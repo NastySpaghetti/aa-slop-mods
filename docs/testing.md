@@ -1,0 +1,56 @@
+# Compatibility validation record
+
+Status: implementation in progress; no compatibility release claim.
+
+## Environment and artifacts
+
+See `research/baseline-2026-12-10.md`, `research/virtual-lab.md`, and `development.md`. Exact latest stable milestone: AA 18.2.664624, long version code 182664624, base SHA-256 `978f5f9a21460646d71abf0415062a15aa3dfcf881465c90b3d1e0eb002c9934`. Primary initial lab is Android 14 / API 34 x86_64 with ARM64 translation, Magisk 29.0, Vector 2.2 / 3080 / API 102, and Windows DHU 2.0.
+
+## Build and unit checks
+
+- Untouched upstream debug and release builds: passed.
+- JDK 17 baseline debug build: passed.
+- Compatibility foundation unit suite: 5 tests, 0 failures, 0 errors; debug assembly passed.
+- Build-script smoke check (`-Tasks help`): passed.
+- Report serialization follow-up: unit suite and debug assembly passed.
+- Typed flag getters and per-override tracing: unit suite and debug assembly passed. Boolean, Long and Double override callbacks observed during DHU projection.
+
+Known environmental test failure: the host's PATH was embedded into a malformed test-worker Java argument. A scoped minimal PATH and fresh Gradle daemon resolved it; see `development.md`. A temporary compilation failure occurred while an early build overlapped edits to the reporting constants; subsequent completed-source builds pass. Do not edit application source while its validation build is still running.
+
+## Runtime observations, 2026-12-10
+
+| Check | Result | Meaning and limit |
+| --- | --- | --- |
+| Root and Vector after cold boot | Pass | `magiskd` and `vectord` present, system-server injection logged |
+| Real AA mounted as privileged system app | Pass | Same verified APK/splits replace the emulator stub through a VM-only module; package flags show SYSTEM / PRIVILEGED / UPDATED_SYSTEM_APP |
+| Automotive projection role | Pass | Role holder is AA after normal role assignment in the VM |
+| DHU connection and TLS | Pass | Protocol 1.7 and TLS 1.2 negotiate; this alone is not a projection result |
+| DHU rendered dashboard, module disabled | Pass | Actual frame contains navigation/media cards and rail; Maps permission was then granted in the empty VM |
+| DHU rendered launcher, module disabled | Pass | App grid captured; establishes the control |
+| Original module on AA 18.2 | Reproduced failures | NoSuchMethodError and wrong protobuf field type in projection/car/shared processes |
+| Exact artifact profile selection | Pass | Correct digest/profile logged in the VM |
+| First two object flag accessors | Installed, insufficient | Typed cache paths bypass them; a rendered stock launcher did not prove flag behavior |
+| Five flag accessor registration | Pass | New typed getters and object getters register in provider/projection/car/shared/watchdog processes |
+| Primitive override callbacks | Exercised | Real projection logs show Boolean/Long/Double overrides applied, including telemetry sampling and widescreen breakpoint; values are not logged |
+| Process-report retention after serialization | Pass | All five process entries coexist in the stored report |
+| Welcome compatibility status | Pass | Displays Some hooks unavailable; does not report full compatibility |
+| Framework telemetry-bind callback | Exercised | Logs blocking matching Clearcut/usage/client-telemetry service actions; not a comprehensive claim about network telemetry |
+| Projection with initial migrated hooks | Pass | Dashboard and launcher still render; unmigrated features are explicitly unavailable |
+| Phone Apps on API 34 | OS prerequisite unmet | Static code requires API 35+; use a newer VM for feature validation |
+
+No account or real user contacts/messages were added to the test VM. VM-only permissions and notification-listener access were necessary for onboarding. The test image already contained Maps, Google app, TTS, and media apps.
+
+## Local visual evidence
+
+Frames remain in the checkout's ignored `re/` directory; they are test artifacts, not bundled application assets. The Maps location is the emulator's simulated location, not the operator's physical location.
+
+| Frame | SHA-256 | Observation |
+| --- | --- | --- |
+| `dhu-baseline-2.png` | `0c100dc5d1297c577c80f1a1bd294bdd4cbe1c68ee4d5fae8e48e930e6818f53` | Module-disabled rendered dashboard before Maps permission |
+| `dhu-baseline-launcher.png` | `7301eb36ea6126816888e944b3eef6272faa0eb15b306450e888edca90fce6f4` | Module-disabled launcher |
+| `dhu-flags-dashboard.png` | `d4f040c560830ea414aa0d4a72518dc4a3521407fd29e37503beaaf9518a0019` | Rendered dashboard with initial migrated object hooks |
+| `dhu-flags-launcher.png` | `fc9b8d9a7c5caeed520775b5bc46c9b20d794126c1b0fe82a3c373b5917197a1` | Stock launcher with only object hooks; helped expose the missing typed path |
+
+## Remaining acceptance work
+
+Validate user flag behavior and Phone Apps on API 35+, exercise unknown-build rejection and stale-report paths in the VM, migrate all remaining feature groups with preflight/dependencies/rollback, perform legacy regression, measure overhead/stability, and finish release signing/update-channel/rollback documentation. A current development APK is not a completed release candidate.

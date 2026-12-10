@@ -7,6 +7,7 @@ Static evidence is not runtime verification. Original source says 17.6 without s
 | Logical operation | Original | New observation | Status |
 | --- | --- | --- | --- |
 | Phenotype access | `wck.fE(): Object`, `wck.fF(Context): Object`; field `b: String` | `xgs.ew(): Object`, `xgs.ex(Context): Object`; field `b: String` | Structurally checked using REA class inventories and offline code |
+| Primitive Phenotype reads | General accessors in original implementation | `xgy.l(Context): boolean`, `xhe.l(Context): long`, `xhc.k(): double` bypass `ew/ex` | Cache fast paths observed offline; additional getter hooks required |
 | Package-filter protobuf | `absk`, has-bits `b`, mode `c` | `acsy`, equivalent normalized class structure | Candidate pending targeted validation |
 | Density selection | `fyq.e(DrawingSpec,jkr): int` | `$AdjustNumericDeviceStateItemByPercentageParamsFactory.v(DrawingSpec,klj): int` | Offline call-flow observation; raw DEX owner still to confirm |
 | Sensor conversion | `fyq.f(int,abpy): CarSensorEvent` | Same factory's `x(int,acqn): CarSensorEvent` | Offline switch matches sensor cases; raw DEX owner still to confirm |
@@ -21,6 +22,16 @@ REA evidence:
 - 18.2 `xgs` inventory: `ev_30189391e2a0e396ff33e868f3a77e00dbd9f7d53839680822d5bd7ab3eedd62`.
 
 The original `hookAllMethods` registrations can return an empty set on the wrong class without throwing. Therefore logging an override count after those calls does not establish that any flag hooks were installed. The compatibility installer must require nonempty, exact registrations.
+
+## Runtime correction: typed cache paths
+
+With the initial two object accessors installed, DHU projection still rendered the stock launcher without Phone Apps. Offline review showed that 18.2 Boolean/long/double callers use specialized getters that read their own primitive cache, bypassing `ew/ex`. Mapping the old names to those two new object methods alone was incomplete. The adapter now resolves and tracks all five getters. String/protobuf values still use the object accessors. The cache's shared slow path is not a suitable sole hook because already-cached reads bypass it.
+
+Follow-up tracing observed Boolean, Long and Double override callbacks during a real DHU session, including telemetry sampling/logging and the widescreen breakpoint. All five process reports coexist after serialized bridge writes. The trace logs flag names/types once per process, without logging user-supplied values. Phone Apps behavior still requires the newer-OS test below.
+
+Phone Apps also has a genuine OS prerequisite: `nbs.b(rvi,boolean)` returns false for `Build.VERSION.SDK_INT < 35`, and `ntq.b(Intent)` chooses the legacy launcher if that native-app check fails. API 34 can validate projection and many hooks, but cannot establish Phone Apps behavior. Validate that feature on an API 35+ VM rather than defeating the OS prerequisite.
+
+REA 18.2 typed Boolean accessor inventory: `ev_1001f6f825a6117f5fa1d4f9974da8342ec0d637053c7ad6e7dc3cefd8ad4369`; its `l(Context)` method Evidence: `ev_959500b0c43006019c7a65c35cc2ba361b6833e01a7278e02484e3bd399e1a2a`.
 
 ## Offline discovery helper
 

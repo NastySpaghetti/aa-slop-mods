@@ -55,6 +55,7 @@ import java.util.function.Consumer
 import uk.noammm.aamods.compat.Compatibility
 import uk.noammm.aamods.compat.CompatibilityProfile
 import uk.noammm.aamods.compat.Registration
+import uk.noammm.aamods.compat.FlagValueType
 import org.json.JSONObject
 import java.io.File
 
@@ -136,6 +137,22 @@ class Entry : IXposedHookLoadPackage {
             require(method.returnType == Any::class.java && !Modifier.isStatic(method.modifiers) &&
                 !Modifier.isAbstract(method.modifiers)) { "Unexpected flag accessor: $method" }
         }
+        // 18.2's primitive getters have their own cache fast path and bypass ew/ex.
+        // Hook their actual getters, rather than invalidating caches on every read.
+        val typed = symbols.typedAccessors.map { accessor ->
+            val parameters = if (accessor.withContext) arrayOf(Context::class.java) else emptyArray()
+            XposedHelpers.findClass(accessor.owner, cl).getDeclaredMethod(accessor.method, *parameters).apply {
+                isAccessible = true
+                val expected = when (accessor.type) {
+                    FlagValueType.BOOLEAN -> Boolean::class.javaPrimitiveType
+                    FlagValueType.LONG -> Long::class.javaPrimitiveType
+                    FlagValueType.DOUBLE -> Double::class.javaPrimitiveType
+                }
+                require(returnType == expected && !Modifier.isStatic(modifiers) && !Modifier.isAbstract(modifiers)) {
+                    "Unexpected typed flag accessor: $this"
+                }
+            }
+        }
         val name = owner.getDeclaredField("b").apply { isAccessible = true }
         require(name.type == String::class.java) { "Unexpected flag-name field type" }
         // Package filter proto: b is the has-bits, c the mode
@@ -153,19 +170,23 @@ class Entry : IXposedHookLoadPackage {
         }
         val hook = object : XC_MethodHook() {
             override fun afterHookedMethod(param: MethodHookParam) {
+                if (param.hasThrowable()) return
                 val flagName = name.get(param.thisObject) as? String ?: return
                 if (allowAllFilter != null && flagName in allowAll) {
                     param.result = allowAllFilter
+                    logOnce("flag override applied: $flagName (package filter)")
                     return
                 }
                 val value = overrides[flagName] ?: return
-                convert(param.result, value)?.let { param.result = it }
+                convert(param.result, value)?.let {
+                    param.result = it
+                    logOnce("flag override applied: $flagName (${it.javaClass.simpleName})")
+                }
             }
         }
-        Registration.install(
-            listOf({ XposedBridge.hookMethod(read, hook) }, { XposedBridge.hookMethod(readWithContext, hook) }),
-        ) { it.unhook() }
-        log("installed 2 flag accessors for ${overrides.size + allowAll.size} overrides")
+        val methods = listOf(read, readWithContext) + typed
+        Registration.install(methods.map { method -> { XposedBridge.hookMethod(method, hook) } }) { it.unhook() }
+        log("installed ${methods.size} flag accessors for ${overrides.size + allowAll.size} overrides")
     }
 
     private fun flagOverrides(): Map<String, String> {

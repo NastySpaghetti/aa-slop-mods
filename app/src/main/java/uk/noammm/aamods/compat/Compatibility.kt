@@ -4,7 +4,15 @@ import java.io.File
 import java.security.MessageDigest
 
 // Profiles bind to the exact analyzed base APK. A version family is not a code identity.
-data class FlagSymbols(val owner: String, val read: String, val readWithContext: String, val packageFilter: String)
+enum class FlagValueType { BOOLEAN, LONG, DOUBLE }
+data class TypedFlagAccessor(val owner: String, val method: String, val withContext: Boolean, val type: FlagValueType)
+data class FlagSymbols(
+    val owner: String,
+    val read: String,
+    val readWithContext: String,
+    val packageFilter: String,
+    val typedAccessors: List<TypedFlagAccessor> = emptyList(),
+)
 
 data class CompatibilityProfile(
     val id: String,
@@ -26,7 +34,11 @@ object Compatibility {
         CompatibilityProfile(
             "18.2.664624-arm64-api32", 182664624,
             "978f5f9a21460646d71abf0415062a15aa3dfcf881465c90b3d1e0eb002c9934",
-            FlagSymbols("xgs", "ew", "ex", "acsy"), setOf("flags", "telemetry binds"),
+            FlagSymbols("xgs", "ew", "ex", "acsy", listOf(
+                TypedFlagAccessor("xgy", "l", true, FlagValueType.BOOLEAN),
+                TypedFlagAccessor("xhe", "l", true, FlagValueType.LONG),
+                TypedFlagAccessor("xhc", "k", false, FlagValueType.DOUBLE),
+            )), setOf("flags", "telemetry binds"),
         ),
     )
 

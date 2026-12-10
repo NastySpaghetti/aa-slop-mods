@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "a022cbd plus synthetic timeout and recovery control",
+  "indexedAtSource": "040b9f4 plus immutable clean rc5 archive",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -1282,6 +1282,118 @@
       "moduleBuildId": "f23056b0c2799776aaebae8f5fde01d0acf44a3007ec393d43ec5756c65a8ad7",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc5-040b9f4/aa-mods-0.2-rc5-debug.apk",
+      "kind": "candidate-build-artifact",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 7547655,
+      "sha256": "6187d09b3e32f440791e47b60e335f9e2c2475f5ed264cc963c5138d83dad96c"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc5-040b9f4/aa-mods-0.2-rc5-release-unsigned.apk",
+      "kind": "candidate-build-artifact",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 6119198,
+      "sha256": "990b6fd1f899793985be45d6d6dc00802f1a4ba408ec2b2e50f146ce3bb09f24"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc5-040b9f4/build.log",
+      "kind": "candidate-build-artifact",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 9568,
+      "sha256": "e7e80b7c1ebf095ee8fefb6971a6ed5790dada3ec9c4827a55066ce48fad6075"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc5-040b9f4/debug-signature.txt",
+      "kind": "candidate-build-artifact",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 972,
+      "sha256": "0b928a6d44e4cfa45edca4ee686fa565b325f7ee5c880cd5342c4a0f469268df"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc5-040b9f4/provenance.json",
+      "kind": "candidate-build-artifact",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 1131,
+      "sha256": "dc9281f0dfb63d0235025a316d3faa1704b1f0255362a7b0ec4425226792f166"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc5-040b9f4/unsigned-verification.txt",
+      "kind": "candidate-build-artifact",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 54,
+      "sha256": "191c571fdec14ff7a912a66097a6bdbe9dae1fd90930b31d90ff41f759c025dd"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc5-040b9f4/unit-tests/TEST-uk.noammm.aamods.compat.CompatibilityTest.xml",
+      "kind": "candidate-build-artifact",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 956,
+      "sha256": "f9bd97d49706f427468e1bd20f5606a7b86e26f974cc3851c47d32be1ac20196"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc5-040b9f4/unit-tests/TEST-uk.noammm.aamods.compat.RailLayoutContractTest.xml",
+      "kind": "candidate-build-artifact",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 868,
+      "sha256": "a8b1a525a897613cb4cd5ab3a6162bef32aeec6ee948b7b73afe3596f916db69"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc5-040b9f4/unit-tests/TEST-uk.noammm.aamods.compat.RegistrationPreflightTest.xml",
+      "kind": "candidate-build-artifact",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 923,
+      "sha256": "da18d913c478c3904b866e943a3c3a75e7ff0b5d7c40441fcc3912a81540c68e"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc5-040b9f4/unit-tests/TEST-uk.noammm.aamods.compat.ReportIdentityTest.xml",
+      "kind": "candidate-build-artifact",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 1123,
+      "sha256": "9cbb81781948ba1bfaa1b400a805dafeb126171676df59ae2a41e5cbca4763d9"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc5-040b9f4/unit-tests/TEST-uk.noammm.aamods.compat.ServerShutdownTest.xml",
+      "kind": "candidate-build-artifact",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 569,
+      "sha256": "50509ea954754d3106818e73cfd1d2486e69607be04de845e05a9130c57dc7b0"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc5-040b9f4/unit-tests/TEST-uk.noammm.aamods.compat.ServerStopRequestTest.xml",
+      "kind": "candidate-build-artifact",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 911,
+      "sha256": "7380b4fae27a363b8fcab8c1b4aeba1bf4a278d067c10e3230e82196818fc963"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc5-040b9f4/unit-tests/TEST-uk.noammm.aamods.compat.ServerTeardownTest.xml",
+      "kind": "candidate-build-artifact",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 1135,
+      "sha256": "46f0cf2c6a08971f5fbb3ad9485cdbabf6069f77c7b93cf4c90c88aaef928e30"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc5-040b9f4/unit-tests/TEST-uk.noammm.aamods.PhoneScreenTrustTest.xml",
+      "kind": "candidate-build-artifact",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 714,
+      "sha256": "dc759735a943bdccce9a08c53efd889ca8674ca868623c40bd644f357cffb50a"
     }
   ]
 }

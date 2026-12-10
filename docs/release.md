@@ -1,14 +1,24 @@
 # Local release candidate and update policy
 
-VersionCode 7 / versionName 0.2-rc5 is the next local candidate checkpoint. Clean-checkout build, signing provenance and exact-byte runtime acceptance are pending. It adds the measured cold-start timing repair and bounded developer-server display-release guard; development runtime results are recorded separately from candidate acceptance. It includes readable diagnostics, native rail/focus repairs and accepted-connection teardown before phone-screen handoff. No push, pull request, release upload or published update channel is authorized.
+VersionCode 7 / versionName 0.2-rc5 is the current local candidate checkpoint. Clean-checkout build and signing provenance pass; exact-byte runtime acceptance remains pending. It adds the measured cold-start timing repair and bounded developer-server display-release guard; development runtime results are recorded separately from candidate acceptance. It includes readable diagnostics, native rail/focus repairs and accepted-connection teardown before phone-screen handoff. No push, pull request, release upload or published update channel is authorized.
 
 Archived rc2 has a recorded DHU-to-phone handoff crash and must not be presented as the fixed candidate. Its successful representative flows below remain historical evidence. Development-source lifecycle repairs are recorded in testing.md; final rc3 runtime evidence must identify the newly built APK bytes.
 
-The rc3 archive below is historical and does not include subsequent diagnostics, rail/focus, component-label or accepted-connection teardown repairs. Use the rc4 identities for current validation.
+The rc3 archive below is historical and does not include subsequent diagnostics, rail/focus, component-label or accepted-connection teardown repairs. Use the rc5 identities for current validation; older archives retain their own evidence.
 
 A later RailFocusAnchor experiment passed first selection but failed repeated traversal and was reverted. After reverting that trial, production matched archived rc4; a subsequent cold-start timing change is being validated separately. The anchor trial must not be presented as a delivered repair. Controller/reconnect acceptance remains open.
 
-Development after rc4 changes cold-start time allowances and adds a bounded temporary-display release guard for subsequent developer-server connections. Build bdbbc8ba2b652a4fd6edcb5d306b43bf2156eed281c265e5476f9d04ecc1afd2 passes one first-attempt beta cold boot; it is not the immutable archive below. A new clean-checkout candidate and cross-profile checks remain required before delivering those changed bytes.
+Development after rc4 changes cold-start time allowances and adds a bounded temporary-display release guard for subsequent developer-server connections. Build bdbbc8ba2b652a4fd6edcb5d306b43bf2156eed281c265e5476f9d04ecc1afd2 passes one first-attempt beta cold boot; it is not the immutable archive below. Rc5 below now freezes both timing and display-release repairs. Development cross-profile and timeout controls pass; exact archived rc5 runtime repetition remains required.
+
+## Clean rc5 build checkpoint
+
+Source `040b9f46b0685dd04407df19a220f949bacdeacc` built in a newly attached detached checkout, clean before and after. JDK 17.0.21+2 completed `testDebugUnitTest assembleDebug assembleRelease lintVitalRelease --no-watch-fs` in 2m 11s. Eight XML suites report 34 tests with zero failures/errors; both APK variants assemble and release vital lint passes. Separately, 15 rail-runner fixtures, seven glyph fixtures and actionlint pass. Hosted CI has not run. MODULE_BUILD_ID is `41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2`; code 7 / 0.2-rc5.
+
+| Archived rc5 artifact | SHA-256 |
+| --- | --- |
+| aa-mods-0.2-rc5-debug.apk | 6187d09b3e32f440791e47b60e335f9e2c2475f5ed264cc963c5138d83dad96c |
+| aa-mods-0.2-rc5-release-unsigned.apk | 990b6fd1f899793985be45d6d6dc00802f1a4ba408ec2b2e50f146ce3bb09f24 |
+
 
 ## Clean rc4 build checkpoint
 

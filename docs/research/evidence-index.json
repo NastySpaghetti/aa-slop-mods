@@ -2207,113 +2207,141 @@
       "root": "lab",
       "path": "evidence/rc5-control-module-before.json",
       "kind": "disabled-module-boot-control",
-      "moduleBuildId": "module disabled; installed rc5 unchanged",
+      "moduleBuildId": null,
       "bytes": 170,
-      "sha256": "1639ffb0ac52ab0102270c92c49fb4ebf28430808d62d10e905847c3dd7bd0b2"
+      "sha256": "1639ffb0ac52ab0102270c92c49fb4ebf28430808d62d10e905847c3dd7bd0b2",
+      "installedModuleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "context": "Disabled-module boot comparison; before/after enablement and scope records have their own states"
     },
     {
       "root": "lab",
       "path": "evidence/rc5-control-module-disabled.json",
       "kind": "disabled-module-boot-control",
-      "moduleBuildId": "module disabled; installed rc5 unchanged",
+      "moduleBuildId": null,
       "bytes": 171,
-      "sha256": "0e358117df0d7483cbbb3915d47f379e87df4b85d6a03c9468778182fdc95925"
+      "sha256": "0e358117df0d7483cbbb3915d47f379e87df4b85d6a03c9468778182fdc95925",
+      "installedModuleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "context": "Disabled-module boot comparison; before/after enablement and scope records have their own states"
     },
     {
       "root": "lab",
       "path": "evidence/rc5-control-scope-before.json",
       "kind": "disabled-module-boot-control",
-      "moduleBuildId": "module disabled; installed rc5 unchanged",
+      "moduleBuildId": null,
       "bytes": 235,
-      "sha256": "fa9e5cd7856088358b0202fd6d512a55279f94c856a46b3817b15fe4bf33acd8"
+      "sha256": "fa9e5cd7856088358b0202fd6d512a55279f94c856a46b3817b15fe4bf33acd8",
+      "installedModuleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "context": "Disabled-module boot comparison; before/after enablement and scope records have their own states"
     },
     {
       "root": "lab",
       "path": "evidence/rc5-control-prefs-before.txt",
       "kind": "disabled-module-boot-control",
-      "moduleBuildId": "module disabled; installed rc5 unchanged",
+      "moduleBuildId": null,
       "bytes": 151,
-      "sha256": "75f216b09aabe9743034ce5a975613ef1ddb7065ba4d699ea01f642a32f8c2ef"
+      "sha256": "75f216b09aabe9743034ce5a975613ef1ddb7065ba4d699ea01f642a32f8c2ef",
+      "installedModuleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "context": "Disabled-module boot comparison; before/after enablement and scope records have their own states"
     },
     {
       "root": "lab",
       "path": "evidence/rc5-disabled-boot-observations.jsonl",
       "kind": "disabled-module-boot-control",
-      "moduleBuildId": "module disabled; installed rc5 unchanged",
+      "moduleBuildId": null,
       "bytes": 1183,
-      "sha256": "bd04144b99172f714cccec7b709979ca6b90b32fb5e1e7e74e47678b780c967c"
+      "sha256": "bd04144b99172f714cccec7b709979ca6b90b32fb5e1e7e74e47678b780c967c",
+      "installedModuleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "context": "Disabled-module boot comparison; before/after enablement and scope records have their own states"
     },
     {
       "root": "lab",
       "path": "evidence/rc5-disabled-boot-prewatchdog.txt",
       "kind": "disabled-module-boot-control",
-      "moduleBuildId": "module disabled; installed rc5 unchanged",
+      "moduleBuildId": null,
       "bytes": 382987,
-      "sha256": "8bc7c20218a8775465eca8454c943f7c893b12ddba99a47368355045b7fd9f2d"
+      "sha256": "8bc7c20218a8775465eca8454c943f7c893b12ddba99a47368355045b7fd9f2d",
+      "installedModuleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "context": "Disabled-module boot comparison; before/after enablement and scope records have their own states"
     },
     {
       "root": "lab",
       "path": "evidence/rc5-disabled-boot-anr-subjects.txt",
       "kind": "disabled-module-boot-control",
-      "moduleBuildId": "module disabled; installed rc5 unchanged",
+      "moduleBuildId": null,
       "bytes": 1249,
-      "sha256": "891be1348224a7efce3447c1b92e7c0543407b69417411158bf92d860e085c76"
+      "sha256": "891be1348224a7efce3447c1b92e7c0543407b69417411158bf92d860e085c76",
+      "installedModuleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "context": "Disabled-module boot comparison; before/after enablement and scope records have their own states"
     },
     {
       "root": "lab",
       "path": "evidence/rc5-disabled-boot-module-final.json",
       "kind": "disabled-module-boot-control",
-      "moduleBuildId": "module disabled; installed rc5 unchanged",
+      "moduleBuildId": null,
       "bytes": 171,
-      "sha256": "0e358117df0d7483cbbb3915d47f379e87df4b85d6a03c9468778182fdc95925"
+      "sha256": "0e358117df0d7483cbbb3915d47f379e87df4b85d6a03c9468778182fdc95925",
+      "installedModuleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "context": "Disabled-module boot comparison; before/after enablement and scope records have their own states"
     },
     {
       "root": "lab",
       "path": "evidence/rc5-disabled-boot-vector-final.txt",
       "kind": "disabled-module-boot-control",
-      "moduleBuildId": "module disabled; installed rc5 unchanged",
+      "moduleBuildId": null,
       "bytes": 22,
-      "sha256": "8fa77a08f211648447b65c5e816b91562b1f360dcf703493018eabfdddd841ee"
+      "sha256": "8fa77a08f211648447b65c5e816b91562b1f360dcf703493018eabfdddd841ee",
+      "installedModuleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "context": "Disabled-module boot comparison; before/after enablement and scope records have their own states"
     },
     {
       "root": "lab",
       "path": "evidence/rc5-disabled-boot-final-log.txt",
       "kind": "disabled-module-boot-control",
-      "moduleBuildId": "module disabled; installed rc5 unchanged",
+      "moduleBuildId": null,
       "bytes": 2204515,
-      "sha256": "fcddbf795699a75404503cd12d812420a7d97fe7d0bfaee3c91e5ccf77f971c0"
+      "sha256": "fcddbf795699a75404503cd12d812420a7d97fe7d0bfaee3c91e5ccf77f971c0",
+      "installedModuleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "context": "Disabled-module boot comparison; before/after enablement and scope records have their own states"
     },
     {
       "root": "lab",
       "path": "evidence/rc5-control-prefs-after-disabled.txt",
       "kind": "disabled-module-boot-control",
-      "moduleBuildId": "module disabled; installed rc5 unchanged",
+      "moduleBuildId": null,
       "bytes": 151,
-      "sha256": "75f216b09aabe9743034ce5a975613ef1ddb7065ba4d699ea01f642a32f8c2ef"
+      "sha256": "75f216b09aabe9743034ce5a975613ef1ddb7065ba4d699ea01f642a32f8c2ef",
+      "installedModuleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "context": "Disabled-module boot comparison; before/after enablement and scope records have their own states"
     },
     {
       "root": "lab",
       "path": "evidence/rc5-control-module-restored.json",
       "kind": "disabled-module-boot-control",
-      "moduleBuildId": "module disabled; installed rc5 unchanged",
+      "moduleBuildId": null,
       "bytes": 170,
-      "sha256": "1639ffb0ac52ab0102270c92c49fb4ebf28430808d62d10e905847c3dd7bd0b2"
+      "sha256": "1639ffb0ac52ab0102270c92c49fb4ebf28430808d62d10e905847c3dd7bd0b2",
+      "installedModuleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "context": "Disabled-module boot comparison; before/after enablement and scope records have their own states"
     },
     {
       "root": "lab",
       "path": "evidence/rc5-control-scope-restored.json",
       "kind": "disabled-module-boot-control",
-      "moduleBuildId": "module disabled; installed rc5 unchanged",
+      "moduleBuildId": null,
       "bytes": 235,
-      "sha256": "fa9e5cd7856088358b0202fd6d512a55279f94c856a46b3817b15fe4bf33acd8"
+      "sha256": "fa9e5cd7856088358b0202fd6d512a55279f94c856a46b3817b15fe4bf33acd8",
+      "installedModuleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "context": "Disabled-module boot comparison; before/after enablement and scope records have their own states"
     },
     {
       "root": "lab",
       "path": "evidence/rc5-disabled-boot-final-crash.txt",
       "kind": "disabled-module-boot-control",
-      "moduleBuildId": "module disabled; installed rc5 unchanged",
+      "moduleBuildId": null,
       "bytes": 6966,
-      "sha256": "2c86ff273d4e425c87b759ab001f728bac4ae397e7bce3b86fd86e6126db79bc"
+      "sha256": "2c86ff273d4e425c87b759ab001f728bac4ae397e7bce3b86fd86e6126db79bc",
+      "installedModuleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "context": "Disabled-module boot comparison; before/after enablement and scope records have their own states"
     }
   ]
 }

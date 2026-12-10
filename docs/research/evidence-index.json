@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "f1bf170 plus rc5 beta cold recovery and horizontal DHU evidence",
+  "indexedAtSource": "ba6dbad plus rc5 vertical reconnect and diagnostics export",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -1578,6 +1578,94 @@
       "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
       "bytes": 2635510,
       "sha256": "ea9d4358a86892fdd2340ca10b4c745a6198b138aea9189edd48cac27991fd52"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-beta-vertical-focus.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 334876,
+      "sha256": "67996dde533e28e87f3702e88fb0b16dd8cc923ddc1572277bf664e2456df327"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-beta-vertical-open.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 89453,
+      "sha256": "103a15789a2f42a3ea19781c635236394799c5849dbc6410de301a6526f806fa"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-beta-vertical-selection.txt",
+      "kind": "runtime-log",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 2688922,
+      "sha256": "be6e4420850030686cafce7ccbca2600e6c4bfbb6aee3d76a8ec8fb7ac845859"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-beta-horizontal-glyphs.json",
+      "kind": "rendered-glyph-result",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 733,
+      "sha256": "6bc2455f42e4ce45891fe47a1a0882090008ea5471d0257097d22a5c6161fbdd"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-beta-vertical-glyphs.json",
+      "kind": "rendered-glyph-result",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 729,
+      "sha256": "f2576fb0bacc2fb76889095bbbba763b48a290f1caeb8350317555e111fd9497"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-legacy-diagnostics-ready.png",
+      "kind": "diagnostics-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 257180,
+      "sha256": "7791d082b99da1ec9988113220b45ce0c9150a5f9121e057755b956ca7147cbb"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-legacy-diagnostics-bottom.png",
+      "kind": "diagnostics-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 259540,
+      "sha256": "1cbba0fa74fe1f1c5d6e46db7f3d589c2993b3f12ae37bf14116c95b5d1e7314"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-legacy-diagnostics-ui.xml",
+      "kind": "diagnostics-ui-tree",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 7977,
+      "sha256": "2058195f8fa84d1a0901cba65b1f01771df1f9334ffc5057b356ad92c8e691b2"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-legacy-exported-report.json",
+      "kind": "sanitized-export",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 5285,
+      "sha256": "97038c6c1c0018d25f1405b893ac718fe24a26496465fbb3efc761152d7927af"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-legacy-diagnostics-helper-crash.txt",
+      "kind": "harness-error-log",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 2454,
+      "sha256": "3a46b9ceea979a7fefa0513fb86922f602d3ad4aa365fa361af40095076d8222"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-soak-negative.jsonl",
+      "kind": "negative-control",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 96,
+      "sha256": "b286d909eaa8ad85a7ab0cb247113cbde30a85ae85fe9ed7c98c90ae90191366"
     }
   ]
 }

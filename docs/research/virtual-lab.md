@@ -1,5 +1,7 @@
 # Virtual Android lab
 
+Snapshot inventory checked through the live emulator console during rc3 preparation: API 34 lists only `clean-root-before-vector` (67 MiB VM state, saved 2026-12-10 09:53:35); API 36 reports no available snapshot. These are not final configured-candidate recovery checkpoints. Configured snapshots and restoration verification remain acceptance work; launch scripts use no automatic snapshot loading.
+
 The primary isolated VM is `AACompatRoot_API36`, ADB serial `emulator-5584`, using API 36 Google APIs x86_64. The retained legacy lab is `AACompatRoot_API34`, serial `emulator-5582`, using API 34 Google APIs x86_64 revision 14. Emulator 36.5.10 runs with WHPX, SwiftShader, 4 cores, 4 GiB RAM per VM, no audio/window and no snapshot auto-loading. ABI lists include ARM64 translation.
 
 Do not modify the user's pre-existing AVDs. Task AVDs and artifacts live under the ignored workspace `environments/`, `artifacts/`, `tools/`, and `evidence/` directories.

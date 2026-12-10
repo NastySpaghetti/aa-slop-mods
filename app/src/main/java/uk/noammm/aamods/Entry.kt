@@ -67,6 +67,7 @@ class Entry : IXposedHookLoadPackage {
     private var baseSha256 = "unknown"
     private var processName = ""
     private val hookStates = LinkedHashMap<String, String>()
+    private val initialized = java.util.concurrent.atomic.AtomicBoolean(false)
 
     override fun handleLoadPackage(lpparam: XC_LoadPackage.LoadPackageParam) {
         if (lpparam.packageName == SYSTEM_FRAMEWORK) {
@@ -76,6 +77,9 @@ class Entry : IXposedHookLoadPackage {
             return
         }
         if (lpparam.packageName != GEARHEAD) return
+        // Native-app hosting can load another AA package context in the same process.
+        // It is not the application's loader and must not replace the active adapters.
+        if (!lpparam.isFirstApplication || !initialized.compareAndSet(false, true)) return
         cl = lpparam.classLoader
         prefs = XSharedPreferences(BuildConfig.APPLICATION_ID, Prefs.FILE)
         processName = lpparam.processName

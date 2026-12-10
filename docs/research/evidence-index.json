@@ -3827,6 +3827,54 @@
       "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
       "bytes": 783,
       "sha256": "59d014a0bedcba7c16ab449f435056df90de595c2535fe1d1a8b0fa8d5cb819a"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-beta-handoff-initial.png",
+      "kind": "rc6-beta-active-dhu-to-phone-handoff",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 831472,
+      "sha256": "0494d6783924303a9ccfea4d5e6c6b14b45c7fd2af661304f24ce138b928ad75"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-beta-handoff-touch.png",
+      "kind": "rc6-beta-active-dhu-to-phone-handoff",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 605770,
+      "sha256": "fa3ad9838a49e86870671b66ea6ac59f0c1b9ad88efadee68394369f7947a74c"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-beta-handoff-initial-epoch.txt",
+      "kind": "rc6-beta-active-dhu-to-phone-handoff",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 2943645,
+      "sha256": "533800e471a82c0a6fdc639f4dc490fde59df64d0856269662b9796ea9745f8f"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-beta-handoff-state.xml",
+      "kind": "rc6-beta-active-dhu-to-phone-handoff",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 6549,
+      "sha256": "a9e55913bc6b8cc5348e081e121eef88730b28052ef8c089f041b01a4d855ac4"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-beta-handoff-crash.txt",
+      "kind": "rc6-beta-active-dhu-to-phone-handoff",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 135,
+      "sha256": "ce9c0e6b432ca610cd4adb6464a0cf2c42e400d9c494748bfac308e82a29f6dc"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-beta-handoff-exit.txt",
+      "kind": "rc6-beta-active-dhu-to-phone-handoff",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 456,
+      "sha256": "757ca142836e4489279a4dcb3ecc8a5f38a6f6942d0dc057626d1ea56984bd11"
     }
   ]
 }

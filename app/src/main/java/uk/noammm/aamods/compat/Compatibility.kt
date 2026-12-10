@@ -90,7 +90,7 @@ object Compatibility {
             LauncherSymbols("mqj", "mqi", "mqg"),
             AppUiSymbols(MethodSymbol("fyq", "e"), "jkr", "mqs", "mre", "mrd", "mqv", "qsh",
                 "ygw", "qji", "nuz", "nvh"),
-            ConnectionSymbols("rvx", "jqk", "rxr", "shi"),
+            ConnectionSymbols("rvx", "jqk", "rxr", "shi", ShutdownWorker("wuj", "a", "b", 13)),
             NavigationSymbols("mpj", "mpk", "qrh", "qsh", listOf("mun", "muc"), "mqb", "mqe", "lqn", "lqj", "lqk"),
             RecentsSymbols("njv", "nkj", "nne", "nkf", "g", "k", MethodSymbol("kfn", "h"),
                 "lgu", "qsk", "q", "w", "ew", "ioh", "inu", "inn", "lns", false, "lnp", "lor"),

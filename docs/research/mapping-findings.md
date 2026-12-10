@@ -4,6 +4,8 @@ Targets: 17.6.663454 / 176663454, Android 12L+ arm64 variant, base SHA-256 `fc91
 
 Static evidence is not runtime verification. Original source says 17.6 without specifying the full build; this acquired 17.6 artifact matches its flag symbols, but the complete original symbol inventory still needs validation.
 
+Legacy developer-server shutdown follow-up: REA method inspection `ev_f71aef49a5ae72bdce4a196f736eaa14cb8d611c2c241fb17a63432a82eb9168` (parent `ev_11ce3ed2a1177dc1b2784ff798fbf5f5f4b980f7e99b4e4f2d43558f4e68ff36`) identifies runtime default-package `wuj.run(): void`, implementing Runnable. Its context field is `a: Object`, branch field `b: int`, and branch 13 is the developer-server accept loop. The service constructs `wuj(this, 13, null)`; shutdown closes then clears service field `c: ServerSocket`, while the worker rereads `c.isClosed()`. This matches the observed 17.6 shutdown NPE. The exact legacy profile now supplies this worker to the existing narrow race predicate, which requires the shutdown marker, missing socket, matching NPE text and worker run stack frame. Other branches and unrelated errors remain visible. Entry preflights the declared fields/method and service type before registering the group. Runtime validation is recorded separately in testing.md.
+
 | Logical operation | Original | New observation | Status |
 | --- | --- | --- | --- |
 | Phenotype access | `wck.fE(): Object`, `wck.fF(Context): Object`; field `b: String` | `xgs.ew(): Object`, `xgs.ex(Context): Object`; field `b: String` | Structurally checked using REA class inventories and offline code |

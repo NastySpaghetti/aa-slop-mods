@@ -14,6 +14,9 @@ Beta on-phone projection now renders the native Maps/media dashboard (`beta-phon
 
 Status: implementation in progress; no compatibility release claim.
 
+
+The current required-app hook deliberately excludes AA's own package from its status override. Decompiled beta mtj.b and twt.a compare installed package version with the required minimum and return a distinct out-of-date status. That exclusion explains why other required apps can appear satisfied while AA blocks setup, but does not yet explain the minimum being requested. Raw logs/runtime state remain in ignored local evidence. A mistakenly invoked shell UiAction helper omitted its required text argument and generated a shell-process exception; this is not an AA/module crash and the crash buffer is therefore not claimed empty for this attempt.
+
 Settings startup timing comparison at source `7f8b625` / API 36 / exact 18.2: alternated Vector module disabled/enabled across eight launches, force-stopping AA before each launch. The first pair was designated warm-up before measurement. The public DefaultSettingsActivity is a redirect and returned no TotalTime; that preliminary attempt was rejected and module enablement restored. The measured target was the observed Material3SettingsActivity, invoked with `am start -W`.
 
 | Module mode | Warm-up TotalTime (ms) | Three measured TotalTime samples (ms), in run order | Median (ms) |

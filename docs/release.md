@@ -1,10 +1,21 @@
 # Local release candidate and update policy
 
-This branch uses versionCode 5 / versionName 0.2-rc3. Its fresh clean-checkout build passes; exact-candidate runtime acceptance is pending. It includes the developer-service teardown handshake, verified legacy shutdown-worker mapping and expanded preflight tests. This is an independent local compatibility candidate, not an upstream release. Earlier rc1/rc2 hashes below remain historical checkpoints and do not identify rc3. No push, pull request, release upload or published update channel is authorized.
+VersionCode 6 / versionName 0.2-rc4 is the current local build checkpoint. Its clean-checkout build and signing checks pass; exact-byte runtime acceptance is pending. It includes readable diagnostics, native rail/focus repairs and accepted-connection teardown before phone-screen handoff. No push, pull request, release upload or published update channel is authorized.
 
 Archived rc2 has a recorded DHU-to-phone handoff crash and must not be presented as the fixed candidate. Its successful representative flows below remain historical evidence. Development-source lifecycle repairs are recorded in testing.md; final rc3 runtime evidence must identify the newly built APK bytes.
 
-Current source is newer than the immutable rc3 archive below. Later changes include readable compatibility diagnostics, repaired native Recents focus/layout contracts, component-label fallback and measured geometry/controller regression gates. They require a new clean-checkout candidate and exact-byte acceptance. The archived rc3 hashes do not identify these newer changes.
+The rc3 archive below is historical and does not include subsequent diagnostics, rail/focus, component-label or accepted-connection teardown repairs. Use the rc4 identities for current validation.
+
+## Clean rc4 build checkpoint
+
+Source `6af954779e9b44cfe8ddac4f4ebce65cb2e72154` built in a new attached, detached verification checkout, clean before and after the build. JDK 17.0.21+2 completed `testDebugUnitTest assembleDebug assembleRelease lintVitalRelease --no-watch-fs` in 1m 54s. All 34 JVM tests pass; both APK variants assemble and release vital lint passes. Separately, eight PowerShell evidence-runner checks, seven Python rendered-glyph fixture checks and actionlint pass. Hosted CI has not run. MODULE_BUILD_ID is `6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688`. The manifest identifies code 6 / 0.2-rc4.
+
+| Archived rc4 artifact | SHA-256 |
+| --- | --- |
+| `aa-mods-0.2-rc4-debug.apk` | `3bf67641390acbe20c09e148d6ede9bdaee4d5b9df70898c9cc02966515952e4` |
+| `aa-mods-0.2-rc4-release-unsigned.apk` | `2c0024c4ba04e8226bd612c860fc30d912ae4754a98f919249c37f636f22dfec` |
+
+Task-local archive: `artifacts/release-candidates/0.2-rc4-6af9547/`, outside Git. It contains both APKs, provenance.json, build.log, signature results and 34-test XML. The debug APK verifies under v2 with signer SHA-256 `09944d61610a1ec79fbfdaec958373f4963c36baee11bf8ffa94d290157578c6`. The unsigned release does not verify as signed, as intended. **Runtime acceptance of these exact APK bytes is pending.** Earlier development-source runtime observations remain evidence for their own checkpoints and do not automatically certify rc4.
 
 ## Clean rc3 build checkpoint
 

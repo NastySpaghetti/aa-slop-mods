@@ -2,7 +2,7 @@
 
 ## Local compatibility work — unreleased
 
-This branch continues upstream `9c8eceb`. Development builds still carry `0.2-rc3` / 5, but source is newer than the immutable rc3 archive. A new clean-checkout candidate remains required. Earlier rc1/rc2 builds are historical checkpoints; rc2 has a recorded DHU-to-phone handoff failure. A label alone does not identify a local rebuild; use MODULE_BUILD_ID and APK SHA-256 from the relevant checkpoint. No release has been published.
+This branch continues upstream `9c8eceb`. The current checkpoint is `0.2-rc4` / 6. Its clean-checkout build passes 34 JVM tests, both APK assemblies and release vital lint; exact-byte runtime acceptance remains pending. Earlier rc1/rc2 builds are historical checkpoints; rc2 has a recorded DHU-to-phone handoff failure. A label alone does not identify a local rebuild; use MODULE_BUILD_ID and APK SHA-256 from the relevant checkpoint. No release has been published.
 
 - Added independent exact-artifact profiles for Android Auto 17.6.663454, 18.2.664624 stable and the supplied 18.3.165004 daily beta. Unknown base APK digests are rejected instead of matched by version family.
 - Added reviewed adapters for changed flag readers, app validation, startup, recents, application UI, connection handling and framework integration. Mappings and their semantic evidence are recorded in the research notes.

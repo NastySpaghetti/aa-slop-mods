@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "cff89d7",
+  "indexedAtSource": "6c10169",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -171,33 +171,89 @@
       "root": "checkout",
       "path": "app/build/test-results/testDebugUnitTest/TEST-uk.noammm.aamods.compat.CompatibilityTest.xml",
       "kind": "unit-test-result",
-      "moduleBuildId": "471bb0dde3cb2ae56d66f071d9fe50f12b49855feb57de420bb51b8ec4b7ea6e",
+      "moduleBuildId": "7967b401889a9937cee683cea9879e4d95c5ced5293fb7c970351faaa77e3f54",
       "bytes": 957,
-      "sha256": "21b2fa97e7d669a0b6bdd8bf077eab3a9a554093bb729827331d1fa8b4af6ac4"
+      "sha256": "b1abc5d2becc47e8390b4b16c9260c5f28306cfad9955b8bdcb6b3971d8db841"
     },
     {
       "root": "checkout",
       "path": "app/build/test-results/testDebugUnitTest/TEST-uk.noammm.aamods.compat.ReportIdentityTest.xml",
       "kind": "unit-test-result",
-      "moduleBuildId": "471bb0dde3cb2ae56d66f071d9fe50f12b49855feb57de420bb51b8ec4b7ea6e",
-      "bytes": 1123,
-      "sha256": "6a475568c0d27331fff050a62b3b6d882bf25af479cc05ecdb60566eb31e74f7"
+      "moduleBuildId": "7967b401889a9937cee683cea9879e4d95c5ced5293fb7c970351faaa77e3f54",
+      "bytes": 1125,
+      "sha256": "e27cb0b87572c2c781610177046579b4b810dde0238817166ddebfb6e797172a"
     },
     {
       "root": "checkout",
       "path": "app/build/test-results/testDebugUnitTest/TEST-uk.noammm.aamods.compat.ServerShutdownTest.xml",
       "kind": "unit-test-result",
-      "moduleBuildId": "471bb0dde3cb2ae56d66f071d9fe50f12b49855feb57de420bb51b8ec4b7ea6e",
+      "moduleBuildId": "7967b401889a9937cee683cea9879e4d95c5ced5293fb7c970351faaa77e3f54",
       "bytes": 569,
-      "sha256": "4235563aa8d4e78003321c40dfd82015938bd963a6f21146e2e843adcc4ce49a"
+      "sha256": "be8d4ef646de123e6f1359c81425f9642a29e348d69cbb3ff85f0af8f15ee118"
     },
     {
       "root": "checkout",
       "path": "app/build/test-results/testDebugUnitTest/TEST-uk.noammm.aamods.PhoneScreenTrustTest.xml",
       "kind": "unit-test-result",
-      "moduleBuildId": "471bb0dde3cb2ae56d66f071d9fe50f12b49855feb57de420bb51b8ec4b7ea6e",
+      "moduleBuildId": "7967b401889a9937cee683cea9879e4d95c5ced5293fb7c970351faaa77e3f54",
       "bytes": 714,
-      "sha256": "d3a747bde91c8a9d7796447e37da914c02ea1156d9799f8bc55a1e0d81f92af9"
+      "sha256": "49234f4aee2ea26bbc9af80dc3d05a57aa7ada1eeb8ffe87c8d5e03863af28b9"
+    },
+    {
+      "root": "checkout",
+      "path": "re/passenger-restricted-entertainment.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "7967b401889a9937cee683cea9879e4d95c5ced5293fb7c970351faaa77e3f54",
+      "bytes": 87198,
+      "sha256": "34ff03f161a97f678075ff0b20fa2c3e34a8797b086e6a97f229fb9d6e8519ba"
+    },
+    {
+      "root": "checkout",
+      "path": "re/passenger-games-library.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "7967b401889a9937cee683cea9879e4d95c5ced5293fb7c970351faaa77e3f54",
+      "bytes": 229786,
+      "sha256": "7d37de94a54d5b5cd623edb1f3dd1acefdc891f55c532881c79987d9abc2f979"
+    },
+    {
+      "root": "checkout",
+      "path": "re/passenger-diamond-board.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "7967b401889a9937cee683cea9879e4d95c5ced5293fb7c970351faaa77e3f54",
+      "bytes": 492063,
+      "sha256": "f82b498d22546efeb6a70a7710b37af854c4216da7dbe42376427bc09b5861aa"
+    },
+    {
+      "root": "checkout",
+      "path": "re/passenger-diamond-scored.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "7967b401889a9937cee683cea9879e4d95c5ced5293fb7c970351faaa77e3f54",
+      "bytes": 493956,
+      "sha256": "f3309c85e0a8af4d64a2c4069b9deeb7ea71a30def55b1e592d6275f527828e4"
+    },
+    {
+      "root": "checkout",
+      "path": "re/beta-update-control-dashboard.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "7967b401889a9937cee683cea9879e4d95c5ced5293fb7c970351faaa77e3f54",
+      "bytes": 162597,
+      "sha256": "8a6bd3859c1beeb05a86b14b53261922182cf949c539b60203a4a020df5455b3"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/passenger-game-beta-state.xml",
+      "kind": "runtime-state",
+      "moduleBuildId": "7967b401889a9937cee683cea9879e4d95c5ced5293fb7c970351faaa77e3f54",
+      "bytes": 6554,
+      "sha256": "964ce2d004dec280b4057783d91c6e28795f9b86d16ba2e4ac9883316e36cc88"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/aa-update-control-build.log",
+      "kind": "debug-build-and-16-tests",
+      "moduleBuildId": "7967b401889a9937cee683cea9879e4d95c5ced5293fb7c970351faaa77e3f54",
+      "bytes": 4000,
+      "sha256": "9af64eac2c55a7fe7a8fec7f6005852738ec9678156eb9a49eb84327131815ff"
     }
   ]
 }

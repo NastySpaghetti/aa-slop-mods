@@ -1340,7 +1340,17 @@ class Entry : IXposedHookLoadPackage {
         val symbols = requireNotNull(profile).recents
         queueRecentsMethod(symbols.rail, "onViewCreated", arrayOf(View::class.java, Bundle::class.java), object : XC_MethodHook() {
             override fun afterHookedMethod(param: MethodHookParam) {
-                rail = param.thisObject
+                if (param.hasThrowable()) return
+                val owner = param.thisObject
+                rail = owner
+                (param.args[0] as View).addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
+                    override fun onViewAttachedToWindow(view: View) = Unit
+                    override fun onViewDetachedFromWindow(view: View) {
+                        // An old view can detach after its replacement was created.
+                        if (rail === owner) rail = null
+                        view.removeOnAttachStateChangeListener(this)
+                    }
+                })
             }
         })
         queueRecentsMethod(symbols.rail, symbols.railBind, arrayOf(XposedHelpers.findClass(RAIL_SLOT, cl), XposedHelpers.findClass(symbols.railItem, cl)), object : XC_MethodHook() {
@@ -1372,9 +1382,12 @@ class Entry : IXposedHookLoadPackage {
         val slots = symbols.railViews.map { XposedHelpers.getObjectField(fragment, it) as View? }
         val first = slots.firstOrNull() ?: return
         first.post {
+            // Region callbacks may queue a refresh just before teardown. Never
+            // bind old views with a new session's model (railItem reads rail).
+            if (rail !== fragment || !first.isAttachedToWindow) return@post
             safely("rail apps") {
                 slots.forEachIndexed { slot, view ->
-                    if (view != null) XposedHelpers.callStaticMethod(fragment.javaClass, symbols.railBind, view, railItem(slot) ?: return@forEachIndexed)
+                    if (view != null && view.isAttachedToWindow) XposedHelpers.callStaticMethod(fragment.javaClass, symbols.railBind, view, railItem(slot) ?: return@forEachIndexed)
                 }
             }
         }

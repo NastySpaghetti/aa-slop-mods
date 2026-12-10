@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "9735375 plus rc5 beta no-hardware-Back navigation",
+  "indexedAtSource": "308ba63 plus exact rc5 stable full rail repeat",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -2042,6 +2042,78 @@
       "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
       "bytes": 87800,
       "sha256": "b291671ddbd40eaf72d9edecf0ca0341491fd7bf6528d88d8afdbb99d05d6ac7"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-stable-horizontal-focus.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 180461,
+      "sha256": "1b5b64dbe5a35e348b4856be28133546f83119af3c651393e284e3b84d089f85"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-stable-horizontal-open.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 45115,
+      "sha256": "22753f573131a43959ad5c30dfd728ab68314d8c79fe438739c7bbfafee816a4"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-stable-vertical-focus.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 326399,
+      "sha256": "844e2a2bcce28ca64cf9e314e2e69503c6ff6e28c256710d128050bf509f49f9"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-stable-vertical-open.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 88198,
+      "sha256": "b01088148c774a3481ccf5b0b22e9f4bfda5a9af248a6f217745081492c706a6"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-stable-horizontal-selection.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 4639231,
+      "sha256": "0b8cc951691e52b7fd1ac58a3ecb425d814589a9da06c756e3753788240fe6f3"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-stable-horizontal-glyphs.json",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 735,
+      "sha256": "c07aecd82bb17b50002e116be9608c03a4e7822becd553d8c01bc87d4e722177"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-stable-vertical-selection.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 4755806,
+      "sha256": "d7345d1e586bb17645a2a8dd5b38667f114e2af50d4f44ed7dddc80c57d6a4dc"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-stable-vertical-glyphs.json",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 731,
+      "sha256": "61fe0082215ccdeddfa03ffce957b2025de80101ac213c0b84dd4fecc2f05201"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-stable-rail-crash.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
   ]
 }

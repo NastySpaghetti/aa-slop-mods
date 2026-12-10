@@ -244,7 +244,7 @@ class Entry : IXposedHookLoadPackage {
                 .apply { isAccessible = true; require(returnType == event && Modifier.isStatic(modifiers)) }
         }
         val proto = XposedHelpers.findClass(symbols.protoBase, cl)
-        val parse = proto.getDeclaredMethod("B", proto, ByteArray::class.java, XposedHelpers.findClass(symbols.registry, cl))
+        val parse = proto.getDeclaredMethod(symbols.parseMethod, proto, ByteArray::class.java, XposedHelpers.findClass(symbols.registry, cl))
             .apply { isAccessible = true; require(returnType == proto && Modifier.isStatic(modifiers)) }
         val driving = XposedHelpers.findClass(symbols.drivingMessage, cl)
         require(proto.isAssignableFrom(driving))
@@ -449,7 +449,7 @@ class Entry : IXposedHookLoadPackage {
         val declaresUses = helper.getDeclaredMethod("c", android.content.res.Resources::class.java,
             Int::class.javaObjectType, String::class.java, category).apply { isAccessible = true }
         require(declaresUses.returnType == Boolean::class.javaPrimitiveType)
-        val allowed = validator.getDeclaredMethod("v", String::class.java, category,
+        val allowed = validator.getDeclaredMethod(symbols.allowedMethod, String::class.java, category,
             Boolean::class.javaPrimitiveType, XposedHelpers.findClass(symbols.categorySet, cl)).apply { isAccessible = true }
         require(allowed.returnType == Boolean::class.javaPrimitiveType && !Modifier.isStatic(allowed.modifiers))
         Registration.install(listOf({ XposedBridge.hookMethod(allowed, object : XC_MethodReplacement() {
@@ -483,7 +483,7 @@ class Entry : IXposedHookLoadPackage {
         val available = XposedHelpers.findClass(symbols.availability, cl).getDeclaredMethod("b", Context::class.java, Int::class.javaPrimitiveType)
             .apply { isAccessible = true; require(returnType == Int::class.javaPrimitiveType && Modifier.isStatic(modifiers)) }
         val dynamite = XposedHelpers.findClass("com.google.android.gms.dynamite.DynamiteModule", cl)
-        val permitted = dynamite.getDeclaredMethod("h", Context::class.java).apply { isAccessible = true }
+        val permitted = dynamite.getDeclaredMethod(symbols.dynamitePermission, Context::class.java).apply { isAccessible = true }
         require(permitted.returnType == Boolean::class.javaPrimitiveType && Modifier.isStatic(permitted.modifiers))
         val legacyLoader = dynamite.getDeclaredField("f").apply { isAccessible = true }
         require(legacyLoader.type == Boolean::class.javaPrimitiveType && Modifier.isStatic(legacyLoader.modifiers))

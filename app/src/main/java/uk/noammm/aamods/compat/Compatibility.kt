@@ -19,7 +19,7 @@ data class LauncherSymbols(
     val tabBuilder: String, val projectionApp: String, val appKey: String, val category: String,
 )
 data class AppValidationSymbols(val validator: String, val category: String, val categorySet: String,
-    val resourceValidator: String, val resourceField: String)
+    val resourceValidator: String, val resourceField: String, val allowedMethod: String = "v")
 data class AppUiSymbols(
     val density: MethodSymbol, val densityPolicy: String, val grid: String,
     val itemStatus: String, val item: String, val assistant: String, val token: String,
@@ -29,6 +29,7 @@ data class DrivingSymbols(
     val converters: List<MethodSymbol>, val sensorMessage: String, val protoBase: String,
     val registry: String, val drivingMessage: String, val fusion: String, val parking: String,
     val moderator: String, val moderation: String,
+    val parseMethod: String = "B",
 )
 data class ShutdownWorker(val owner: String, val contextField: String, val branchField: String, val branch: Int)
 data class ConnectionSymbols(val keyManager: String, val start: String, val callback: String, val usbState: String,
@@ -46,7 +47,7 @@ data class RecentsSymbols(
     val mediaConnection: String, val mediaBundle: Boolean, val mediaState: String, val mediaStatus: String,
 )
 data class MicroGSymbols(val availability: String, val verify: MethodSymbol, val verifierContext: String,
-    val contextIsObject: Boolean, val result: String)
+    val contextIsObject: Boolean, val result: String, val dynamitePermission: String = "h")
 data class FlagSymbols(
     val owner: String,
     val read: String,
@@ -119,7 +120,34 @@ object Compatibility {
                 MethodSymbol("com.android.appfunctions.schema.devicestate.v1.\$AdjustNumericDeviceStateItemByPercentageParamsFactory", "x")),
                 "acqn", "acpm", "acpa", "yls", "mkx", "mlb", "nbp", "nbo"),
         ),
-    )
+    ).let { stable ->
+        // The beta is an independent exact artifact. Unmigrated navigation/recents
+        // groups remain gated off; inherited unused symbols are not beta mappings.
+        stable + stable.last().copy(
+            id = "18.3.165004-daily-arm64-api32", versionCode = 183165004,
+            baseSha256 = "b74c3ca57ef47814d9d5f8206a4b5c2eba1603e39b4745e389c87b95cfb2b86e",
+            flags = FlagSymbols("xub", "ev", "ew", "adhb", listOf(
+                TypedFlagAccessor("xug", "l", true, FlagValueType.BOOLEAN),
+                TypedFlagAccessor("xum", "l", true, FlagValueType.LONG),
+                TypedFlagAccessor("xuk", "l", false, FlagValueType.DOUBLE),
+            )),
+            migratedFeatures = setOf("flags", "telemetry binds", "forced apps", "frame rate", "launcher tabs",
+                "phone app rail", "app allowlist", "phone app size", "pinned apps", "assistant tiles",
+                "default apps", "notifications", "lockouts", "phone screen", "phone screen on USB changes",
+                "resolution", "microG"),
+            forcedApps = ForcedAppsSymbols(listOf(MethodSymbol("mtj", "b"), MethodSymbol("twt", "a")),
+                MethodSymbol("ldt", "c"), MethodSymbol("pjg", "m")),
+            video = VideoSymbols(MethodSymbol("keo", "a"), "zfi", MethodSymbol("kew", "E")),
+            launcher = LauncherSymbols("nqk", "\$cid", 14, 15, "hdc", "off", "ofe", "ofc"),
+            appUi = AppUiSymbols(MethodSymbol("ktp", "p"), "kwr", "ofo", "ogc", "ogb", "oft", "siw",
+                "zws", "rzv", "plt", "pme"),
+            connection = ConnectionSymbols("tng", "lco", "tpb", "tyn", ShutdownWorker("ynp", "a", "\$cid", 2)),
+            microG = MicroGSymbols("ucq", MethodSymbol("ucr", "d"), "c", true, "ucn", "j"),
+            appValidation = AppValidationSymbols("khx", "sgq", "zxu", "kho", "t", "t"),
+            driving = DrivingSymbols(listOf(MethodSymbol("sju", "n"), MethodSymbol("ktp", "r")),
+                "adet", "addr", "addf", "yzh", "mwp", "mwt", "nni", "nnh", "A"),
+        )
+    }
 
     fun select(baseSha256: String) = profiles.singleOrNull { it.baseSha256 == baseSha256 }
 

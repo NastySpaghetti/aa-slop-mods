@@ -1,0 +1,21 @@
+# Stable18.2 startup/disconnect investigation
+
+## Failed rc7 attempt
+
+Exact18.2.664624/rc7, boot28, projection4065: the connection had negotiated protocol1.7/TLS1.2 and passed default-display placement, but the retained frame was still the AA logo. The DHU was explicitly quit during initialization. Car service logs CONNECTED→DISCONNECTING at1796941857521, then DISCONNECTED at1796941858419. At1796941860115–137 the projection main thread fails while RailStatusBarFragment.onViewCreated constructs native dependencies: `per` → `nss.l` → `lhs.c` → car sensor Binder, with toll-card-status/OutOfCarLifecycle.
+
+Cached exact-artifact JADX source shows `per` conditionally constructs its toll-status provider using `nss.l(rvi)`. That method invokes the native client operation through the `lhs.c` error wrapper. `pph.v` maps the exact remote IllegalStateException message OutOfCarLifecycle to `spd`; `lhs.c` promotes that to `ljs` with the toll-status message. Thus the failure is a native rail initialization query after disconnect. These observations establish ordering and an error path, not whether the module caused late initialization or whether every native startup has the same race. No broad exception suppression or fabricated toll status is added.
+
+## One AA-process-unhooked comparison
+
+Keep the same AA APK/data, rooted API36 VM and existing system-server773. Temporarily remove only `com.google.android.projection.gearhead/0` from AA Mods' Vector scope, retain `system/0`, and force-stop AA so its new processes cannot retain the previous AA hooks. Scope-before and restored JSON are retained. The control begins at1796942546836; native listener is `*:5277` rather than the module's loopback replacement. Projection9212 loads without AA module probe evidence.
+
+An actual480p DHU negotiates protocol1.7/TLS1.2. Its accepted capture shows a partial Maps startup without a settled rail/dashboard; it is not a full native projection pass. The DHU is explicitly quit at the observation marker1796942586045. At1796942587078 native CarSensorReader logs OutOfCarLifecycle as a warning, but9212 survives the immediate observation and the retained crash-buffer SHA-256 is unchanged (`7f038eece7e0d5a3bb5658a2cf42e71683c4d3206c178100298390b5494f80ac`). The fatal toll-status construction path does not reproduce in this one control.
+
+The original AA/system scope is restored and independently compared equal; AA is force-stopped to prevent the unhooked control process being mistaken for rc7 injection. No active DHU remains from the control.
+
+## Interpretation and next boundary
+
+The control confirms native sensor calls can race disconnect and be handled without a process crash. It does not exonerate or identify an individual module hook: startup timing differs, and the control retains prior framework hooks, permission grants, app data and warm OS state. It is not a pristine stock-ROM or matched cold-boot baseline. Source inspection and the one comparison narrow the open issue to late native rail dependency construction during interrupted startup. Any repair needs a reproduced, scoped lifecycle condition; returning invented sensor values or hiding native features would not satisfy feature preservation.
+
+This is a bounded investigation checkpoint, not a new successful startup acceptance claim. See [the release assessment](../release-assessment.md) for all remaining acceptance items.

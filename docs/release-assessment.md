@@ -22,7 +22,7 @@ Actual rooted phone VMs use Vector and Google's DHU. All three exact artifacts h
 
 | Item | Observed state | Needed next |
 | --- | --- | --- |
-| Stable cold initialization/disconnect | One native AA rail initialization crashes with toll-card-status/OutOfCarLifecycle after car service reports disconnected. Timing supports a lifecycle race; module causality is not proved | Targeted reproduction/comparison and a scoped repair if attributable; no broad exception suppression |
+| Stable cold initialization/disconnect | Native rail initialization crashes after disconnect. One AA-process-unhooked comparison logs a handled native OutOfCarLifecycle warning but does not reproduce the fatal path; causality remains unproved | See [bounded investigation](research/stable-startup-disconnect.md); obtain a scoped reproduced lifecycle condition before repairing, without broad exception suppression |
 | VM cold startup | API36 has process-attach timeouts during Vector/module loading, System UI ANRs and a retained GNSS HAL stop watchdog | Independent environment comparison and/or identified environment repair; recovery is not a clean boot pass |
 | Latest stable recovery touch | Empty client returns135ms; real DHU negotiates and independent display0 gate passes at1796942155294. PID4753/system_server773 survive; crash-buffer SHA stays unchanged. Captured touch frame remains transitional rather than a settled app list | A settled destination observation is still required; this attempt is not a complete input pass |
 | Optional feature/dependency matrix | Exact rc7 diagnostics UI/export now pass on stable18.2; broader optional-feature evidence remains source-specific | Reconcile optional-setting/dependency outcomes; registration is not behavior verification |

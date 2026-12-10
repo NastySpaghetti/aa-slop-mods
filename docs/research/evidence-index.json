@@ -6988,6 +6988,87 @@
       "context": "Exact rc7 stable18.2 Settings dialog scrolling and Android document-picker export; five current registration reports. Not behavior or startup acceptance.",
       "bytes": 5275,
       "sha256": "2951d699374276c74313f3383350d1e35c4ff5a4b75168150e6afdceb0ef7192"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-native-control-after-quit-epoch.txt",
+      "kind": "stable-aa-process-unhooked-startup-control",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "rc7 installed/system hooks retained, AA scope temporarily removed. Native9212 partial startup/quit, handled lifecycle warning/no new crash; not pristine OS or full projection pass. Scope restored. See stable-startup-disconnect.md.",
+      "bytes": 2440762,
+      "sha256": "b86dd2eb18a0dcdbebaf640b988ea06f2954718241da0ccd9353cb0ff64bdd60"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-native-control-connected-epoch.txt",
+      "kind": "stable-aa-process-unhooked-startup-control",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "rc7 installed/system hooks retained, AA scope temporarily removed. Native9212 partial startup/quit, handled lifecycle warning/no new crash; not pristine OS or full projection pass. Scope restored. See stable-startup-disconnect.md.",
+      "bytes": 2406150,
+      "sha256": "937f7c5472188268c17f13e6e5b6a2a37602b60ffbd690d374052230d64d41f2"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-native-control-crash-after.txt",
+      "kind": "stable-aa-process-unhooked-startup-control",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "rc7 installed/system hooks retained, AA scope temporarily removed. Native9212 partial startup/quit, handled lifecycle warning/no new crash; not pristine OS or full projection pass. Scope restored. See stable-startup-disconnect.md.",
+      "bytes": 9826,
+      "sha256": "7f038eece7e0d5a3bb5658a2cf42e71683c4d3206c178100298390b5494f80ac"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-native-control-crash-before.txt",
+      "kind": "stable-aa-process-unhooked-startup-control",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "rc7 installed/system hooks retained, AA scope temporarily removed. Native9212 partial startup/quit, handled lifecycle warning/no new crash; not pristine OS or full projection pass. Scope restored. See stable-startup-disconnect.md.",
+      "bytes": 9826,
+      "sha256": "7f038eece7e0d5a3bb5658a2cf42e71683c4d3206c178100298390b5494f80ac"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-native-control-marker.txt",
+      "kind": "stable-aa-process-unhooked-startup-control",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "rc7 installed/system hooks retained, AA scope temporarily removed. Native9212 partial startup/quit, handled lifecycle warning/no new crash; not pristine OS or full projection pass. Scope restored. See stable-startup-disconnect.md.",
+      "bytes": 15,
+      "sha256": "c20460a9ed6ad20a261e3328d008affcafa780a85ac7c546683d2c0f0f18639a"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-native-control-quit-marker.txt",
+      "kind": "stable-aa-process-unhooked-startup-control",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "rc7 installed/system hooks retained, AA scope temporarily removed. Native9212 partial startup/quit, handled lifecycle warning/no new crash; not pristine OS or full projection pass. Scope restored. See stable-startup-disconnect.md.",
+      "bytes": 15,
+      "sha256": "2f4a7721eeb7c5be4f7781222d808439a6bf514e96c1c4c86d2290c5d5060c3f"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-native-control-scope-before.json",
+      "kind": "stable-aa-process-unhooked-startup-control",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "rc7 installed/system hooks retained, AA scope temporarily removed. Native9212 partial startup/quit, handled lifecycle warning/no new crash; not pristine OS or full projection pass. Scope restored. See stable-startup-disconnect.md.",
+      "bytes": 235,
+      "sha256": "fa9e5cd7856088358b0202fd6d512a55279f94c856a46b3817b15fe4bf33acd8"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-native-control-scope-restored.json",
+      "kind": "stable-aa-process-unhooked-startup-control",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "rc7 installed/system hooks retained, AA scope temporarily removed. Native9212 partial startup/quit, handled lifecycle warning/no new crash; not pristine OS or full projection pass. Scope restored. See stable-startup-disconnect.md.",
+      "bytes": 235,
+      "sha256": "fa9e5cd7856088358b0202fd6d512a55279f94c856a46b3817b15fe4bf33acd8"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-stable-native-control-initial.png",
+      "kind": "stable-aa-process-unhooked-startup-control",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "rc7 installed/system hooks retained, AA scope temporarily removed. Native9212 partial startup/quit, handled lifecycle warning/no new crash; not pristine OS or full projection pass. Scope restored. See stable-startup-disconnect.md.",
+      "bytes": 132713,
+      "sha256": "3cbab302e03bf8eb90fd0fad98551fb9cb9c2f174ed2a647bb5c1a11823d8f95"
     }
   ]
 }

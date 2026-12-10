@@ -1,0 +1,41 @@
+# Current local candidate validation
+
+Checkpoint: 2026-12-10, evidence through `e99a0f7`. This document summarizes the current candidate; historical development and failed experiments remain in [testing.md](testing.md). It is not a claim that every optional feature, phone or head unit has been exercised.
+
+## Candidate identity
+
+- Source: `040b9f46b0685dd04407df19a220f949bacdeacc`, version `0.2-rc5` / code `7`.
+- Module build ID: `41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2`.
+- Installable local debug APK SHA-256: `6187d09b3e32f440791e47b60e335f9e2c2475f5ed264cc963c5138d83dad96c`.
+- Unsigned release SHA-256: `990b6fd1f899793985be45d6d6dc00802f1a4ba408ec2b2e50f146ce3bb09f24`.
+- Immutable lab archive: `artifacts/release-candidates/0.2-rc5-040b9f4/`. Paths are relative to the lab root, outside source Git.
+
+The attached clean verification checkout built both variants, all 34 JVM tests and release vital lint in 2m 11s. Fifteen evidence-runner fixtures, seven glyph fixtures and actionlint pass separately. The debug v2 signature verifies; the release intentionally requires signing. The archive's original pending runtime field is retained as a historical checkpoint. Later documentation does not mutate those bytes. See [release provenance](release.md).
+
+## Exact archived-byte runtime results
+
+Each row identifies an exact analyzed AA artifact, with guest module hash matching the debug APK above. These results use rooted phone VMs with Vector, ARM64 translation and actual headless DHU 2.1 hybrid, not Android Automotive OS as a substitute.
+
+| Scenario | 17.6.663454 / API 34 | 18.2.664624 / API 36 | 18.3.165004 daily / API 36 |
+| --- | --- | --- | --- |
+| Fresh process diagnostics | Five current reports, no enabled unavailable groups | Five current reports, no enabled unavailable groups | Five current reports, no enabled unavailable groups |
+| On-phone projection / completed exit | Launcher renders; listener closes, process survives | Maps renders; listener closes, process survives | Maps and three-tab launcher render after cold-start intervention; listener closes, process survives |
+| DHU horizontal and vertical rail | Geometry, ordered focus round trip, visible native ring, click → Open apps, all three glyph checks pass | Same checks pass | Same checks pass |
+| Immediate 480p → 1080p reconnect | Same PID 26242 | Same PID 22994; native display release wait 71 ms | Same PID 2185; native display release wait 79 ms |
+| Fifteen-minute soak / later reconnect | Not repeated on rc5 | Not repeated on rc5 | 31 passing samples; unchanged PID/crash digest/ANR inventory, then touch and 1080p → 480p reconnect/controller activation/glyph checks pass |
+| Cold boot | Boot 13 explicitly loads rc5 in system_server; first phone projection renders | Exact rc5 cold boot not repeated | Boot 19 explicitly loads rc5 in system_server, but visible System UI ANR interrupts initialization. Selecting Wait permits the original session to render without restarting AA. Qualified recovery, not clean unattended startup |
+| Configured snapshot restore | Saved/restored configured-rc5-17_6; brief ADB offline interval recovers; root/hash/process retained and fresh phone projection renders | No accepted API 36 snapshot result | Earlier API 36 snapshot restore did not recover ADB; rc5 does not claim to fix it |
+| Readable diagnostics / document export | Dialog scrolls through all five processes; exported JSON identifies rc5, exact AA and current-installation status | Historical earlier-source UI coverage only | Historical earlier-source UI coverage only |
+| New native tabs / representative passenger apps | Native Phone Apps requires API 35+, so not offered here | Three tabs visible in current vertical launcher | All three tabs visible; Phone Apps → Clock, Entertainment → GameSnacks → Diamond Rush input changes current score 0→200 with DHU restrict all / speed 100 |
+| No hardware Back | New mandatory scenario not repeated yet | New mandatory scenario not repeated yet | Visible game Back arrow selected/clicked by controller → library; populated Open apps → launcher by touch or controller. Empty-list case pending |
+
+Diagnostics establish profile/registration status, not behavior. Focus logs establish selection, not visible activation. Glyph checks establish contrast in measured regions, not icon semantics. Rendered destination frames and process/crash observations supplement those tests. The selected [evidence index](research/evidence-index.json) covers 274 immutable local files and passes its byte/hash verifier; indexing is not independent certification.
+
+## Separate field build
+
+
+## Remaining acceptance work and limits
+
+The per-feature [compatibility matrix](compatibility.md) deliberately retains earlier-source outcomes. Not every original option has a final-candidate behavioral repeat. Remaining local checks include native-layout/optional-settings combinations, exact rc5 stable cold startup, the empty-list no-Back scenario and cross-profile return-navigation checks. The System UI cold-start ANR is retained and its cause is not established by the available stack/scheduling trace. Earlier reconnect failures remain historical evidence alongside the bounded successful scenarios above.
+
+Physical USB, audible media/calls, microG-only firmware, uninstalled-core-app environments and broad real head-unit coverage remain unverified. The small settings-startup comparison is not projection latency or isolated hook overhead. Hosted CI has not run because no push/dispatch is authorized. Maintainer signing and publication require separate authorization; no push, PR or release has occurred. The implementation goal remains active while the acceptance audit and remaining local checks are resolved.

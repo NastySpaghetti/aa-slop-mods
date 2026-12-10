@@ -6808,6 +6808,87 @@
       "context": "Fresh rc7 framework boot28; attach timeouts, System UI ANR and native toll-status initialization crash retained. Restarted4753 recovery/handoff qualified by manual Wait. Transitional frames excluded; see rc7-runtime-validation.md.",
       "bytes": 135775,
       "sha256": "36d2b190f096d757fd98fd62756cf0c222970ed262f5d658d28297e88e0ef066"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-warm-after-empty-epoch.txt",
+      "kind": "rc7-stable-warm-recovery-incomplete-input",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Empty-client135ms, subsequent protocol/default-display, same4753/773 and unchanged crash bytes. Captured touch destination transitional, not accepted as app-list proof. See release-assessment.md.",
+      "bytes": 2613563,
+      "sha256": "a94cc5db23d3829151f8f7e0785348700fc654f630c4226a656b1afe5e83b253"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-warm-after-empty-marker.txt",
+      "kind": "rc7-stable-warm-recovery-incomplete-input",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Empty-client135ms, subsequent protocol/default-display, same4753/773 and unchanged crash bytes. Captured touch destination transitional, not accepted as app-list proof. See release-assessment.md.",
+      "bytes": 15,
+      "sha256": "65d19a4d80d2fecaadebd37bd775dda407b3109750f4e7a7ba0c183b95a91706"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-warm-empty-marker.txt",
+      "kind": "rc7-stable-warm-recovery-incomplete-input",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Empty-client135ms, subsequent protocol/default-display, same4753/773 and unchanged crash bytes. Captured touch destination transitional, not accepted as app-list proof. See release-assessment.md.",
+      "bytes": 15,
+      "sha256": "51612bbfae607c5b9a41e7370716ccbb41ac03157bf9277b3d1b344326c85eb4"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-warm-recovery-crash-after.txt",
+      "kind": "rc7-stable-warm-recovery-incomplete-input",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Empty-client135ms, subsequent protocol/default-display, same4753/773 and unchanged crash bytes. Captured touch destination transitional, not accepted as app-list proof. See release-assessment.md.",
+      "bytes": 9826,
+      "sha256": "7f038eece7e0d5a3bb5658a2cf42e71683c4d3206c178100298390b5494f80ac"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-warm-recovery-crash-before.txt",
+      "kind": "rc7-stable-warm-recovery-incomplete-input",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Empty-client135ms, subsequent protocol/default-display, same4753/773 and unchanged crash bytes. Captured touch destination transitional, not accepted as app-list proof. See release-assessment.md.",
+      "bytes": 9826,
+      "sha256": "7f038eece7e0d5a3bb5658a2cf42e71683c4d3206c178100298390b5494f80ac"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-warm-recovery-epoch.txt",
+      "kind": "rc7-stable-warm-recovery-incomplete-input",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Empty-client135ms, subsequent protocol/default-display, same4753/773 and unchanged crash bytes. Captured touch destination transitional, not accepted as app-list proof. See release-assessment.md.",
+      "bytes": 2843921,
+      "sha256": "44ec2113f801082f1fbf3eda05a8f0b4f1d01316474caf48e25dcf3dbde785f5"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-warm-recovery-final-epoch.txt",
+      "kind": "rc7-stable-warm-recovery-incomplete-input",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Empty-client135ms, subsequent protocol/default-display, same4753/773 and unchanged crash bytes. Captured touch destination transitional, not accepted as app-list proof. See release-assessment.md.",
+      "bytes": 2815965,
+      "sha256": "9f58649ac01597688148692edc7272af45c1a5bce33e1af327cefdd10112356a"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-stable-warm-recovery-touch.png",
+      "kind": "rc7-stable-warm-recovery-incomplete-input",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Empty-client135ms, subsequent protocol/default-display, same4753/773 and unchanged crash bytes. Captured touch destination transitional, not accepted as app-list proof. See release-assessment.md.",
+      "bytes": 67375,
+      "sha256": "c5c6079c7976eb9fd6fc21121965345d0e7b7147cf47d319e13599fdcff3c659"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-stable-warm-recovery.png",
+      "kind": "rc7-stable-warm-recovery-incomplete-input",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Empty-client135ms, subsequent protocol/default-display, same4753/773 and unchanged crash bytes. Captured touch destination transitional, not accepted as app-list proof. See release-assessment.md.",
+      "bytes": 120945,
+      "sha256": "11d0f8030b685532beebfd510da0f198e4ee9dec994450d690c289fdf9525415"
     }
   ]
 }

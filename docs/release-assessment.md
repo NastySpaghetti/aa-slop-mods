@@ -1,0 +1,32 @@
+# rc7 local release assessment
+
+Status: **built and partially runtime validated; final acceptance open**. This document is the current concise assessment. Detailed run history and exclusions remain in [rc7 runtime validation](rc7-runtime-validation.md), [candidate validation](candidate-validation.md) and [the acceptance audit](acceptance-audit.md).
+
+## Deliverable
+
+- Source: `f965deb160c38f7ba3eab68eec5805d7667c9a11`; subsequent documentation commits do not change app source.
+- Version:0.2-rc7/code9; module build ID `a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8`.
+- Installable APK: lab `artifacts/release-candidates/0.2-rc7-f965deb/aa-mods-0.2-rc7-debug.apk`.
+- APK SHA-256: `aa6848c57b7ad3c14a2e9a88a5c91c6cf07129f8713e3a6a11568fa828615727`.
+- Existing local debug signing identity; unsigned release is retained separately. This does not establish upstream signing/update continuity.
+- Exact recognized AA artifacts:17.6.663454,18.2.664624 and18.3.165004 daily, with independent digest-selected mappings. Other builds are rejected rather than matched speculatively.
+
+## Verified work
+
+Clean-checkout build passes42 JVM tests across10 suites, debug/release assembly and release vital lint. Separately42 source-only setup/rail/disconnect/glyph fixtures and actionlint pass. Hosted CI has not run. License, Android manifest and Xposed entry asset remain byte-identical to baseline; production dependencies remain unchanged, with JUnit added for tests. App source still matches the frozen rc7 source.
+
+Actual rooted phone VMs use Vector and Google's DHU. All three exact artifacts have rc7 horizontal/vertical measured rail geometry, ordered dial focus, visible focus ring, glyph and dial-activation evidence. Representative native return navigation is observed; this does not certify every third-party app. Stable/beta retain Entertainment and Phone Apps beside Car-optimized Apps. Phone Apps Clock uses its native virtual display. Beta GameSnacks gameplay responds to input under simulated restrictions, and its native Back arrow is dial-accessible. Beta's15-minute monitor passes; unchanged process identity and no new crash/ANR evidence are bounded observations.
+
+
+## Open defects and acceptance gaps
+
+| Item | Observed state | Needed next |
+| --- | --- | --- |
+| Stable cold initialization/disconnect | One native AA rail initialization crashes with toll-card-status/OutOfCarLifecycle after car service reports disconnected. Timing supports a lifecycle race; module causality is not proved | Targeted reproduction/comparison and a scoped repair if attributable; no broad exception suppression |
+| VM cold startup | API36 has process-attach timeouts during Vector/module loading, System UI ANRs and a retained GNSS HAL stop watchdog | Independent environment comparison and/or identified environment repair; recovery is not a clean boot pass |
+| Latest stable recovery touch | Empty client returns135ms; real DHU negotiates and independent display0 gate passes at1796942155294. PID4753/system_server773 survive; crash-buffer SHA stays unchanged. Captured touch frame remains transitional rather than a settled app list | A settled destination observation is still required; this attempt is not a complete input pass |
+| Final settings/diagnostics and optional matrix | Fresh profile registration reports exist; earlier candidate UI/export and optional-feature evidence are not silently reassigned to rc7 | Finish exact-candidate diagnostics/export and reconcile optional-setting/dependency outcomes |
+| Resolution behavior | Native developer transport skips the preference-read branch; fixed-size DHU does not validate negotiation override | Eligible transport/head-unit evidence, with off/480/720 and fallback comparison |
+| Hardware/environment coverage | Physical USB, audible media/calls, microG-only firmware and broad head-unit coverage absent | Specific external testing; explicitly unverified rather than passed |
+
+No feature is removed to avoid these failures. No upstream push, PR, publication or external message has occurred. The implementation goal remains active; this assessment does not approve the candidate as finished.

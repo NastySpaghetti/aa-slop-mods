@@ -1,5 +1,7 @@
 # Local release candidate and update policy
 
+Current candidate is **0.2-rc7/code9**, frozen source `f965deb`; see [release assessment](release-assessment.md) for exact identities and the open acceptance decision. The rc6 and earlier sections below are historical. rc7 is available for local testing, not approved as a finished release; no publication is authorized.
+
 ## Replacement rc6 freeze
 
 VersionCode 8 / versionName 0.2-rc6 freezes the developer-setup display repair at source 51fb05b593a950c176aff719abe3f5833c1341c1. The clean attached checkout passes all 37 JVM tests across nine suites, both assemblies and release vital lint in 2m 45s. Ten setup-display fixtures, fifteen rail-evidence fixtures, seven glyph fixtures and actionlint pass separately. Exact archived-byte rail/controller/reconnect checks pass on all three profiles; beta also passes a fifteen-minute observation and post-soak reconnect. Remaining acceptance qualifications and retained failures are summarized in candidate-validation.md; trial observations remain separate. The field APK and earlier archives remain unchanged. No publication is authorized.

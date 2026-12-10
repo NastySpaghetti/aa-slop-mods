@@ -1,5 +1,7 @@
 # Implementation acceptance audit
 
+**Current rc7 assessment:** [release assessment](release-assessment.md) and [exact rc7 runtime validation](rc7-runtime-validation.md) supersede the rc6 checkpoint below. The goal is not complete. rc7 passes42 JVM and42 source-only fixtures; exact-byte rail evidence covers all three profiles, but stable cold initialization/VM startup failures and final feature/diagnostics reconciliation remain open. The older table is retained as a historical requirement inventory, not current rc7 acceptance.
+
 Audit checkpoint: frozen rc6 source `51fb05b`, documentation/evidence through `878c341`, 2026-12-10. This is an open requirement audit, not release approval. The approved [implementation plan](plans/IMPLEMENTATION-PLAN.md), [architecture plan](plans/ARCHITECTURAL-PLAN.md) and [user amendments](plans/current-goal.md) define scope. Their historical planning checkboxes are not completion evidence. Exact identities and runtime bounds are in [candidate validation](candidate-validation.md); earlier audit checkpoints are [preserved separately](acceptance-audit-history.md).
 
 | Requirement | Authoritative evidence | Current result |

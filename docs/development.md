@@ -73,3 +73,7 @@ Reports are registration evidence, not proof of callback behavior. The welcome s
 The 18.2 development profile now includes flag access, required-app checks, refactored app validation, launcher tabs/rail, frame rate, and the preference controls under validation. Unmigrated groups remain explicitly unsupported. This is not a finished release candidate. See `testing.md` and the research/decision notes for exact evidence and unresolved work; a registration report does not certify callback behavior.
 
 For the Android 16 lab use `-Name AACompatRoot_API36 -Port 5584 -RamdiskName ramdisk-api36-rootavd.img`. The ramdisk parameter accepts only a filename inside the task-local environments directory.
+
+## TLS test fixture
+
+`app/src/test/resources/unrelated-client.pem` is a public, self-signed test certificate (CN=Unrelated Test Client, OU=Test Only, O=AA Compatibility Lab). It is deliberately unrelated to the bundled phone-screen client certificate. No private key or keystore is committed. A temporary RSA-2048 keytool fixture keystore was used only to export this public certificate and was removed. It is not a trusted production identity or an APK signing key.

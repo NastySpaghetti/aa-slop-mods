@@ -81,3 +81,9 @@ After a cold boot restored `magiskd` and `vectord`, the module's own welcome scr
 The assistant producer callback executes, but a News shortcut remained visible in the tabbed launcher; that is not a pass. A final-grid filter now complements the producer filter to cover cached/inlined paths and logs actual removal counts. Behavioral validation of that correction is pending.
 
 Assistant check clarification: the retained News tile was identified as Google's separate NewsMediaBrowserService, not the synthetic NewsAssistantAction. Producer removal counts and service inventory support the original shortcut-only behavior. The redundant experimental grid filter is removed; no additional media-app exclusion is added.
+
+## Phone-screen runtime checkpoint
+
+With the migrated phone-screen group installed, normal DHU projection still renders. Runtime logs show loopback binding, connection-type handling, and installation of the additional pinned client-certificate policy. Launching AA Mods' HeadUnitActivity after disconnecting DHU completed AA onboarding for the separate AA Mods head unit and rendered the map/media dashboard on the VM's physical display. This exercises the local Unix socket link, AA-side loopback connection, TLS, and the module's decoder/rendering path. `phone-headunit-api36-dashboard-2.png` records the rendered view. USB-change simulation, repeated start/stop, and audio/input still require explicit checks.
+
+Eight JVM tests now pass: the five compatibility/registration tests plus three TLS policy tests. They check exact-pin client acceptance through all entry points, rejection of unrelated/empty clients, and preserved server validation. The unrelated public certificate fixture was generated for tests only; its temporary private key was discarded and is not tracked.

@@ -1,6 +1,17 @@
 # Local release candidate and update policy
 
-This branch uses versionCode 4 / versionName 0.2-rc2. Clean-checkout build and exact-artifact acceptance are in progress. This is an independent local compatibility candidate, not an upstream release. Earlier 0.2-rc1 hashes below remain historical checkpoints and do not identify rc2. No push, pull request, release upload or published update channel is authorized.
+This branch uses versionCode 4 / versionName 0.2-rc2. Its clean-checkout build passes; exact-candidate runtime acceptance remains in progress. This is an independent local compatibility candidate, not an upstream release. Earlier 0.2-rc1 hashes below remain historical checkpoints and do not identify rc2. No push, pull request, release upload or published update channel is authorized.
+
+## Combined rc2 build checkpoint
+
+Source commit `eb40d7a85c6955777d75e66698cd079ce22ba3f3` was checked out into a fresh detached verification worktree, clean before and after the build. JDK 17.0.21+2 ran `testDebugUnitTest assembleDebug assembleRelease lintVitalRelease --no-watch-fs`: all sixteen tests passed, both APK variants assembled, and release vital lint passed. The workflow also passes actionlint. MODULE_BUILD_ID for both variants is `e01291afb8361621fde713f2518cb3ae44acfca1a1410f4995e77ac3dfa63314`.
+
+| Archived rc2 artifact | SHA-256 |
+| --- | --- |
+| `aa-mods-0.2-rc2-debug.apk` | `79fa3ed1da3ff948b8bb4f3d5bec46ed8cf78e2671e3670b78d7590cdac7b1e0` |
+| `aa-mods-0.2-rc2-release-unsigned.apk` | `f5fb40aa7cab93141a09ae0a5f44f9dc64a1cb96e94a52cdbdab4e557f6bb1d4` |
+
+The debug APK verifies under v2 signing with the local signer fingerprint recorded below; its manifest reports versionCode 4 / 0.2-rc2. The archive is task-local `artifacts/release-candidates/0.2-rc2-eb40d7a/`, outside Git, including a provenance manifest, build/signature logs and the sixteen-test XML results. Exact-candidate 17.6 projection has smoke evidence. Stable/beta candidate repetition and the remaining acceptance audit are pending; this checkpoint is not final runtime approval.
 
 The upstream Kotlin/Vector architecture, application ID, preference keys, AGPL license and credits are retained. The candidate accepts only the base APK digests listed in Compatibility.kt. A matching version label alone is insufficient. Other architectures, splits or patch builds require independent artifact analysis and validation.
 

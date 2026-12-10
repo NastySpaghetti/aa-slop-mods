@@ -2,6 +2,8 @@
 
 Snapshot inventory checked through the live emulator console during rc3 preparation: API 34 lists only `clean-root-before-vector` (67 MiB VM state, saved 2026-12-10 09:53:35); API 36 reports no available snapshot. These are not final configured-candidate recovery checkpoints. Configured snapshots and restoration verification remain acceptance work; launch scripts use no automatic snapshot loading.
 
+Rc3 follow-up saved `configured-rc3-17_6` on API 34 and `configured-rc3-18_2` on API 36 after exact-archive installation and closed-listener checks. API 34 restore succeeds, root remains available, the module reports 0.2-rc3 and a fresh phone-head-unit start renders the launcher (`rc3-legacy-restored.png`). API 36 save/load returns OK and the console lists a 140 MiB snapshot, but ADB remains offline immediately after restoration while console ping responds. Stable restoration is therefore not yet accepted; connection recovery is under investigation. These checkpoints contain synthetic lab data and stay outside Git.
+
 The primary isolated VM is `AACompatRoot_API36`, ADB serial `emulator-5584`, using API 36 Google APIs x86_64. The retained legacy lab is `AACompatRoot_API34`, serial `emulator-5582`, using API 34 Google APIs x86_64 revision 14. Emulator 36.5.10 runs with WHPX, SwiftShader, 4 cores, 4 GiB RAM per VM, no audio/window and no snapshot auto-loading. ABI lists include ARM64 translation.
 
 Do not modify the user's pre-existing AVDs. Task AVDs and artifacts live under the ignored workspace `environments/`, `artifacts/`, `tools/`, and `evidence/` directories.

@@ -36,6 +36,13 @@ data class NavigationSymbols(
     val dashboardControllers: List<String>, val mapStartup: String, val appStartup: String,
     val autoplay: String, val autoplayDecision: String, val autoplayResult: String,
 )
+data class RecentsSymbols(
+    val rail: String, val railModel: String, val railItem: String, val railCategory: String,
+    val recentField: String, val railFactory: String, val emptyItem: MethodSymbol,
+    val screen: String, val screenBase: String, val screenIntent: String, val screenView: String, val screenFinish: String,
+    val activityManager: String, val displayManager: String, val activity: String,
+    val mediaConnection: String, val mediaBundle: Boolean, val mediaState: String, val mediaStatus: String,
+)
 data class FlagSymbols(
     val owner: String,
     val read: String,
@@ -56,6 +63,7 @@ data class CompatibilityProfile(
     val appUi: AppUiSymbols,
     val connection: ConnectionSymbols,
     val navigation: NavigationSymbols,
+    val recents: RecentsSymbols,
     val appValidation: AppValidationSymbols? = null,
     val driving: DrivingSymbols? = null,
 ) {
@@ -76,6 +84,8 @@ object Compatibility {
                 "ygw", "qji", "nuz", "nvh"),
             ConnectionSymbols("rvx", "jqk", "rxr", "shi"),
             NavigationSymbols("mpj", "mpk", "qrh", "qsh", listOf("mun", "muc"), "mqb", "mqe", "lqn", "lqj", "lqk"),
+            RecentsSymbols("njv", "nkj", "nne", "nkf", "g", "k", MethodSymbol("kfn", "h"),
+                "lgu", "qsk", "q", "w", "ew", "ioh", "inu", "inn", "lns", false, "lnp", "lor"),
         ),
         CompatibilityProfile(
             "18.2.664624-arm64-api32", 182664624,
@@ -86,7 +96,7 @@ object Compatibility {
                 TypedFlagAccessor("xhc", "k", false, FlagValueType.DOUBLE),
             )), setOf("flags", "telemetry binds", "forced apps", "frame rate", "launcher tabs", "phone app rail", "app allowlist",
                 "phone app size", "pinned apps", "assistant tiles", "default apps", "notifications", "lockouts",
-                "phone screen", "phone screen on USB changes", "resolution", "open apps", "start on launcher"),
+                "phone screen", "phone screen on USB changes", "resolution", "open apps", "start on launcher", "recents"),
             ForcedAppsSymbols(listOf(MethodSymbol("mhq", "b"), MethodSymbol("tiz", "a")),
                 MethodSymbol("ksf", "c"), MethodSymbol("ovt", "k")),
             VideoSymbols(MethodSymbol("jtq", "a"), "yrt", MethodSymbol("jty", "E")),
@@ -95,6 +105,8 @@ object Compatibility {
                 "klj", "nts", "nug", "nuf", "ntx", "rvi", "zis", "rmi", "oyf", "oyq"),
             ConnectionSymbols("szm", "kra", "tbg", "tku"),
             NavigationSymbols("nsj", "nsk", "rue", "rvi", listOf("nxu", "nxk"), "nta", "ntd", "msg", "msc", "msd"),
+            RecentsSymbols("onm", "ona", "oqj", "omw", "f", "m", MethodSymbol("dro", "s"),
+                "miu", "rvl", "s", "x", "di", "jmd", "jlp", "jlj", "mpl", true, "mpi", "mql"),
             AppValidationSymbols("jwz", "rtb", "zjt", "jwr", "r"),
             DrivingSymbols(listOf(MethodSymbol("rwg", "n"),
                 MethodSymbol("com.android.appfunctions.schema.devicestate.v1.\$AdjustNumericDeviceStateItemByPercentageParamsFactory", "x")),

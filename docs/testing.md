@@ -91,3 +91,7 @@ Eight JVM tests now pass: the five compatibility/registration tests plus three T
 On-phone touch check: tapping the visible launcher control through the physical display opened the projected app grid; `phone-headunit-api36-launcher.png` records the resulting frame. This exercises the module's touch transport, not just passive video rendering. Root/Vector remained active during this run.
 
 Phone-screen shutdown check: returning from HeadUnitActivity closed TCP 5277 after asynchronous cleanup. A second launch is being checked separately; an immediate socket query during cleanup is not a failure until the asynchronous stop has completed. The listener observed while running was `[::ffff:127.0.0.1]:5277`, confirming loopback binding.
+
+Startup runtime check on API 36/DHU: a fresh connection opened directly on the tabbed launcher. Startup-region and autoplay-opt-out callbacks executed; all five process reports register startup, tracking and resolution without failures. The resolution preference was changed through the actual settings picker to 480p and persisted. Registration alone does not establish a negotiated resolution cap: no preference-override callback was observed yet with the default developer-head-unit offering. Preserve that distinction in the compatibility matrix.
+
+The second on-phone head-unit start also rendered the dashboard after the prior session's listener closed. Map/media and launcher frames cover horizontal and vertical rail layouts in this lab; they do not certify every head-unit size.

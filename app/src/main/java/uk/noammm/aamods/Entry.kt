@@ -969,24 +969,94 @@ class Entry : IXposedHookLoadPackage {
     }
 
     private fun hookRecents() {
-        recentsButton()
-        recentsScreen()
-        closeReceiver()
-        keepClosedMusicAppsClosed()
-        railShowsOpenApps()
+        val pending = ArrayList<() -> XC_MethodHook.Unhook>()
+        recentsRegistrations = pending
+        try {
+            preflightRecents()
+            recentsButton()
+            recentsScreen()
+            closeReceiver()
+            keepClosedMusicAppsClosed()
+            railShowsOpenApps()
+            Registration.install(pending) { it.unhook() }
+        } finally { recentsRegistrations = null }
+    }
+
+    private var recentsRegistrations: MutableList<() -> XC_MethodHook.Unhook>? = null
+
+    private fun inheritedMethod(owner: Class<*>, name: String, vararg parameters: Class<*>): Method {
+        var current: Class<*>? = owner
+        while (current != null) {
+            try { return current.getDeclaredMethod(name, *parameters).apply { isAccessible = true } }
+            catch (_: NoSuchMethodException) { current = current.superclass }
+        }
+        return owner.getMethod(name, *parameters).apply { isAccessible = true }
+    }
+
+    private fun queueRecentsMethod(owner: String, name: String, parameters: Array<Class<*>>, hook: XC_MethodHook) {
+        val method = inheritedMethod(XposedHelpers.findClass(owner, cl), name, *parameters)
+        require(method.returnType == Void.TYPE && !Modifier.isAbstract(method.modifiers))
+        requireNotNull(recentsRegistrations).add { XposedBridge.hookMethod(method, hook) }
+    }
+
+    private fun preflightRecents() {
+        val symbols = requireNotNull(profile).recents
+        fun type(name: String) = XposedHelpers.findClass(name, cl)
+        fun field(owner: Class<*>, name: String, expected: Class<*>) {
+            require(owner.getDeclaredField(name).type == expected) { "Unexpected $owner.$name type" }
+        }
+        val rail = type(symbols.rail)
+        val model = type(symbols.railModel)
+        field(rail, "c", model)
+        for (name in listOf("H", "I", "J", "K")) require(View::class.java.isAssignableFrom(rail.getDeclaredField(name).type))
+        val item = type(symbols.railItem)
+        val category = type(symbols.railCategory)
+        val recent = category.getDeclaredField(symbols.recentField).apply { isAccessible = true }.get(null)
+        require((recent as Enum<*>).name == "RECENT")
+        require(inheritedMethod(model, symbols.railFactory, ComponentName::class.java, category,
+            Boolean::class.javaPrimitiveType!!, Boolean::class.javaPrimitiveType!!, Boolean::class.javaPrimitiveType!!).returnType == item)
+        val empty = inheritedMethod(type(symbols.emptyItem.owner), symbols.emptyItem.method)
+        require(empty.returnType == item && Modifier.isStatic(empty.modifiers))
+        val screen = type(symbols.screen)
+        require(Context::class.java.isAssignableFrom(screen))
+        require(inheritedMethod(screen, symbols.screenIntent).returnType == Intent::class.java)
+        require(inheritedMethod(screen, symbols.screenView, View::class.java).returnType == Void.TYPE)
+        require(inheritedMethod(screen, symbols.screenFinish).returnType == Void.TYPE)
+        val manager = type(symbols.activityManager)
+        require(Map::class.java.isAssignableFrom(manager.getDeclaredField("u").type))
+        val displays = type(symbols.displayManager)
+        val multimap = displays.getDeclaredField("f").type
+        require(Collection::class.java.isAssignableFrom(inheritedMethod(multimap, "c", Any::class.java).returnType))
+        val activity = type(symbols.activity)
+        require(inheritedMethod(activity, "H").returnType == Boolean::class.javaPrimitiveType)
+        require(inheritedMethod(activity, "y", activity).returnType == Void.TYPE)
+        require(inheritedMethod(activity, "l").returnType == Void.TYPE)
+        val media = type(symbols.mediaConnection)
+        field(media, "l", ComponentName::class.java)
+        require(inheritedMethod(media, "b").returnType == Void.TYPE)
+        require(inheritedMethod(media, "m", Any::class.java).returnType == Void.TYPE)
+        require(inheritedMethod(media, "n").returnType == Boolean::class.javaPrimitiveType)
+        val status = type(symbols.mediaStatus)
+        for ((name, semantic) in listOf("a" to "CONNECTING", "f" to "DISCONNECTED_OUT_OF_CONNECTION_LIFECYCLE")) {
+            val value = status.getDeclaredField(name).apply { isAccessible = true }.get(null)
+            require((value as Enum<*>).name == semantic)
+        }
+        val state = inheritedMethod(type(symbols.mediaState), "a", status)
+        require(state.returnType == type(symbols.mediaState) && Modifier.isStatic(state.modifiers))
     }
 
     // The rail fragment (njv) keeps the apps button (launcher_and_dashboard_icon), or next to phone apps the exit
     // button (native_app_exit_icon), alone in a container at the rail's end with the mic stacked on it. The recents
     // button goes in that container, so everything stacked on it moves along.
     private fun recentsButton() {
-        XposedHelpers.findAndHookMethod("njv", cl, "onViewCreated", View::class.java, Bundle::class.java, object : XC_MethodHook() {
+        queueRecentsMethod(requireNotNull(profile).recents.rail, "onViewCreated", arrayOf(View::class.java, Bundle::class.java), object : XC_MethodHook() {
             override fun afterHookedMethod(param: MethodHookParam) {
                 val root = param.args[0] as View
                 fun id(name: String) = root.resources.getIdentifier(name, "id", GEARHEAD)
                 val rows = listOf("launcher_and_dashboard_icon", "native_app_exit_icon")
                     .mapNotNull { root.findViewById<View>(id(it))?.let { button -> addRecentsNextTo(button) } }
                 if (rows.isEmpty()) return
+                logOnce("recents: rail button inserted")
                 // Arranged after the layout pass that reveals the rail's shape, never inside it
                 root.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
                     root.post {
@@ -1005,12 +1075,13 @@ class Entry : IXposedHookLoadPackage {
     @Volatile private var rail: Any? = null
 
     private fun railShowsOpenApps() {
-        XposedHelpers.findAndHookMethod("njv", cl, "onViewCreated", View::class.java, Bundle::class.java, object : XC_MethodHook() {
+        val symbols = requireNotNull(profile).recents
+        queueRecentsMethod(symbols.rail, "onViewCreated", arrayOf(View::class.java, Bundle::class.java), object : XC_MethodHook() {
             override fun afterHookedMethod(param: MethodHookParam) {
                 rail = param.thisObject
             }
         })
-        XposedHelpers.findAndHookMethod("njv", cl, "m", RAIL_SLOT, "nne", object : XC_MethodHook() {
+        queueRecentsMethod(symbols.rail, "m", arrayOf(XposedHelpers.findClass(RAIL_SLOT, cl), XposedHelpers.findClass(symbols.railItem, cl)), object : XC_MethodHook() {
             override fun beforeHookedMethod(param: MethodHookParam) {
                 val view = param.args[0] as View
                 val slot = if (view.id == View.NO_ID) -1 else RAIL_SLOTS.indexOf(view.resources.getResourceEntryName(view.id))
@@ -1020,11 +1091,12 @@ class Entry : IXposedHookLoadPackage {
     }
 
     private fun railItem(slot: Int): Any? {
+        val symbols = requireNotNull(profile).recents
         val model = rail?.let { XposedHelpers.getObjectField(it, "c") } ?: return null
         val app = synchronized(openApps) { openApps.keys.toList() }.asReversed().getOrNull(slot)
-            ?: return XposedHelpers.callStaticMethod(XposedHelpers.findClass("kfn", cl), "h")
-        val recent = XposedHelpers.getStaticObjectField(XposedHelpers.findClass("nkf", cl), "g")
-        return XposedHelpers.callMethod(model, "k", app, recent, false, false, false)
+            ?: return XposedHelpers.callStaticMethod(XposedHelpers.findClass(symbols.emptyItem.owner, cl), symbols.emptyItem.method)
+        val recent = XposedHelpers.getStaticObjectField(XposedHelpers.findClass(symbols.railCategory, cl), symbols.recentField)
+        return XposedHelpers.callMethod(model, symbols.railFactory, app, recent, false, false, false)
     }
 
     // Binds all four slots again (fitShortcuts makes room for them, rather than Android Auto's two to four by height)
@@ -1116,15 +1188,16 @@ class Entry : IXposedHookLoadPackage {
     // with climate controls use. qrd.q is a car activity's start intent and ovs.w sets its view; a host still open in
     // the background comes back through qsk.e (onNewIntent), so the list is rebuilt there too.
     private fun recentsScreen() {
-        XposedHelpers.findAndHookMethod("lgu", cl, "a", Bundle::class.java, object : XC_MethodHook() {
+        val symbols = requireNotNull(profile).recents
+        queueRecentsMethod(symbols.screen, "a", arrayOf(Bundle::class.java), object : XC_MethodHook() {
             override fun afterHookedMethod(param: MethodHookParam) {
                 val screen = param.thisObject
-                if ((XposedHelpers.callMethod(screen, "q") as? Intent)?.getBooleanExtra(EXTRA_RECENTS, false) == true) showRecents(screen)
+                if ((XposedHelpers.callMethod(screen, symbols.screenIntent) as? Intent)?.getBooleanExtra(EXTRA_RECENTS, false) == true) showRecents(screen)
             }
         })
-        XposedHelpers.findAndHookMethod("qsk", cl, "e", Intent::class.java, object : XC_MethodHook() {
+        queueRecentsMethod(symbols.screenBase, "e", arrayOf(Intent::class.java), object : XC_MethodHook() {
             override fun afterHookedMethod(param: MethodHookParam) {
-                if (param.thisObject.javaClass.name == "lgu" && (param.args[0] as Intent).getBooleanExtra(EXTRA_RECENTS, false)) {
+                if (param.thisObject.javaClass.name == symbols.screen && (param.args[0] as Intent).getBooleanExtra(EXTRA_RECENTS, false)) {
                     showRecents(param.thisObject)
                 }
             }
@@ -1145,7 +1218,8 @@ class Entry : IXposedHookLoadPackage {
                 afterClosing(screen)
             },
         ).build()
-        XposedHelpers.callMethod(screen, "w", view)
+        XposedHelpers.callMethod(screen, requireNotNull(profile).recents.screenView, view)
+        logOnce("recents: app list rendered")
     }
 
     // One app left: it gets the screen to itself. None left: the launcher. Otherwise the updated list.
@@ -1161,7 +1235,7 @@ class Entry : IXposedHookLoadPackage {
     // Opens the app, then finishes the recents screen (qrd.ew) so the next time it opens fresh
     private fun leaveRecents(screen: Any, app: ComponentName) {
         startCarApp(app)
-        XposedHelpers.callMethod(screen, "ew")
+        XposedHelpers.callMethod(screen, requireNotNull(profile).recents.screenFinish)
     }
 
     // Asks :car to stop the app's car screen, then AA Mods to stop the app itself (not Android Auto's own apps). Music
@@ -1200,17 +1274,23 @@ class Entry : IXposedHookLoadPackage {
     private val closedMusicApps: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
 
     private fun keepClosedMusicAppsClosed() {
-        XposedHelpers.findAndHookConstructor("lns", cl, Context::class.java, ComponentName::class.java, object : XC_MethodHook() {
+        val symbols = requireNotNull(profile).recents
+        val parameters = mutableListOf<Class<*>>(Context::class.java, ComponentName::class.java)
+        if (symbols.mediaBundle) parameters.add(Bundle::class.java)
+        val constructor = XposedHelpers.findClass(symbols.mediaConnection, cl).getDeclaredConstructor(*parameters.toTypedArray())
+            .apply { isAccessible = true }
+        val constructed = object : XC_MethodHook() {
             override fun afterHookedMethod(param: MethodHookParam) {
                 musicConnections += java.lang.ref.WeakReference(param.thisObject)
             }
-        })
-        XposedHelpers.findAndHookMethod("lns", cl, "a", object : XC_MethodHook() {
+        }
+        requireNotNull(recentsRegistrations).add { XposedBridge.hookMethod(constructor, constructed) }
+        queueRecentsMethod(symbols.mediaConnection, "a", emptyArray(), object : XC_MethodHook() {
             override fun beforeHookedMethod(param: MethodHookParam) {
                 if (musicApp(param.thisObject) in closedMusicApps) param.result = null
             }
         })
-        XposedHelpers.findAndHookMethod("mpk", cl, "i", Intent::class.java, object : XC_MethodHook() {
+        queueRecentsMethod(requireNotNull(profile).navigation.starter, "i", arrayOf(Intent::class.java), object : XC_MethodHook() {
             override fun beforeHookedMethod(param: MethodHookParam) {
                 (param.args[0] as Intent).component?.let { reconnectMusicApp(it.packageName) }
             }
@@ -1224,8 +1304,11 @@ class Entry : IXposedHookLoadPackage {
         musicConnections.mapNotNull { it.get() }.filter { musicApp(it) == app }
     }
 
-    private fun connectionState(name: String) = XposedHelpers.callStaticMethod(XposedHelpers.findClass("lnp", cl), "a",
-        XposedHelpers.getStaticObjectField(XposedHelpers.findClass("lor", cl), name))
+    private fun connectionState(name: String): Any {
+        val symbols = requireNotNull(profile).recents
+        return XposedHelpers.callStaticMethod(XposedHelpers.findClass(symbols.mediaState, cl), "a",
+            XposedHelpers.getStaticObjectField(XposedHelpers.findClass(symbols.mediaStatus, cl), name))
+    }
 
     // Shown as Android Auto shows a connection it ended itself at the end of a car session (lor.f)
     private fun endMusicConnections(app: String) {
@@ -1256,7 +1339,9 @@ class Entry : IXposedHookLoadPackage {
     // with a broadcast only Android Auto itself can send: a not-exported receiver, or before Android 13 Android Auto's
     // own signature permission for exactly that.
     private fun closeReceiver() {
-        XposedBridge.hookAllConstructors(XposedHelpers.findClass("ioh", cl), object : XC_MethodHook() {
+        val constructors = XposedHelpers.findClass(requireNotNull(profile).recents.activityManager, cl).declaredConstructors
+        require(constructors.isNotEmpty())
+        val hook = object : XC_MethodHook() {
             override fun afterHookedMethod(param: MethodHookParam) {
                 val first = carActivities == null
                 carActivities = param.thisObject
@@ -1275,14 +1360,18 @@ class Entry : IXposedHookLoadPackage {
                     context.registerReceiver(receiver, IntentFilter(ACTION_CLOSE), NOT_EXPORTED_PERMISSION, null)
                 }
             }
-        })
+        }
+        for (constructor in constructors) {
+            constructor.isAccessible = true
+            requireNotNull(recentsRegistrations).add { XposedBridge.hookMethod(constructor, hook) }
+        }
     }
 
     // What ioh.au does, for hidden screens too: ioh.u holds a manager set per display (inu), whose multimap f gives the
     // screens (inn) of a component. A started one (H) is stopped the way au stops it (y); one an app in front of it
     // covers isn't started, so au skips it, and is finished instead (l, finishManager: out of its task and unbound).
     private fun finishCarScreens(carActivities: Any, app: ComponentName) = synchronized(carActivities) {
-        val screen = XposedHelpers.findClass("inn", cl)
+        val screen = XposedHelpers.findClass(requireNotNull(profile).recents.activity, cl)
         val stop = XposedHelpers.findMethodExact(screen, "y", screen)
         for (display in (XposedHelpers.getObjectField(carActivities, "u") as Map<*, *>).values) {
             val screens = XposedHelpers.callMethod(XposedHelpers.getObjectField(display, "f"), "c", app) as Collection<*>

@@ -21,6 +21,9 @@ class AndroidAutoBridge : ContentProvider() {
     // Android's stop-app, as root: it ends the app and its services like a swipe in recents, but keeps its alarms and
     // jobs, so a messenger still gets its notifications (force-stop would cancel those). Without stop-app (before
     // Android 14) only the app's background processes are ended.
+    // Binder reports from several Android Auto processes can arrive together.
+    // Serialize the preferences read/modify/commit so none erases another's report.
+    @Synchronized
     override fun call(method: String, arg: String?, extras: Bundle?): Bundle? {
         checkCaller()
         // Written before returning, since AA Mods is often started just for this call

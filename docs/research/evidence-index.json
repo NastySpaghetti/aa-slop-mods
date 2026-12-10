@@ -8428,6 +8428,231 @@
       "context": "Exact archived rc8 beta H/V/controller/glyph/native return/reconnect; same24769. Older rc7 framework and historical crash bytes retained; five reports fresh by package-update cutoff. See rc8-runtime-validation.md.",
       "bytes": 439879,
       "sha256": "c8b0ed0338a8df479f43da35a29c299475a8572a9b03f46dde0e5df863e72ef7"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-legacy-cleanup-epoch.txt",
+      "kind": "rc8-legacy-rail-handoff-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 legacy H/V/controller/glyph/empty no-Back return/reconnect/active phone handoff and touch. Same2131, empty crash buffer; older rc6 framework remains. See rc8-runtime-validation.md.",
+      "bytes": 3284199,
+      "sha256": "15756bc6cc0914b95ff21502700ad8ef78b91666b1ed86a6fc6a3c0e89a896c8"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-legacy-crash.txt",
+      "kind": "rc8-legacy-rail-handoff-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 legacy H/V/controller/glyph/empty no-Back return/reconnect/active phone handoff and touch. Same2131, empty crash buffer; older rc6 framework remains. See rc8-runtime-validation.md.",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-legacy-first-epoch.txt",
+      "kind": "rc8-legacy-rail-handoff-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 legacy H/V/controller/glyph/empty no-Back return/reconnect/active phone handoff and touch. Same2131, empty crash buffer; older rc6 framework remains. See rc8-runtime-validation.md.",
+      "bytes": 4412474,
+      "sha256": "849f5f9f6d6278f5142f27fe9c7ea0da7c049a103c345acf59bd05eefacbd9e4"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-legacy-first-marker.txt",
+      "kind": "rc8-legacy-rail-handoff-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 legacy H/V/controller/glyph/empty no-Back return/reconnect/active phone handoff and touch. Same2131, empty crash buffer; older rc6 framework remains. See rc8-runtime-validation.md.",
+      "bytes": 15,
+      "sha256": "2a99944f8502844e3ba10f057025cb0aca987305137edb3a98ff98aede04ad92"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-legacy-handoff-epoch.txt",
+      "kind": "rc8-legacy-rail-handoff-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 legacy H/V/controller/glyph/empty no-Back return/reconnect/active phone handoff and touch. Same2131, empty crash buffer; older rc6 framework remains. See rc8-runtime-validation.md.",
+      "bytes": 3613028,
+      "sha256": "df5ee98ee685ba866833b695b420b437f901a4dcc1a84f994eb16612533842cb"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-legacy-handoff-marker.txt",
+      "kind": "rc8-legacy-rail-handoff-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 legacy H/V/controller/glyph/empty no-Back return/reconnect/active phone handoff and touch. Same2131, empty crash buffer; older rc6 framework remains. See rc8-runtime-validation.md.",
+      "bytes": 15,
+      "sha256": "8959c8635ceefdc3fd02d3a68c6fab03193038b0334a9778d4dd3ac101678043"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-legacy-horizontal-epoch.txt",
+      "kind": "rc8-legacy-rail-handoff-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 legacy H/V/controller/glyph/empty no-Back return/reconnect/active phone handoff and touch. Same2131, empty crash buffer; older rc6 framework remains. See rc8-runtime-validation.md.",
+      "bytes": 4351965,
+      "sha256": "706f6a0804aaf67b08d1e7105af69db934eb200099d6d47b427ded263565fd4c"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-legacy-horizontal-final-epoch.txt",
+      "kind": "rc8-legacy-rail-handoff-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 legacy H/V/controller/glyph/empty no-Back return/reconnect/active phone handoff and touch. Same2131, empty crash buffer; older rc6 framework remains. See rc8-runtime-validation.md.",
+      "bytes": 4394376,
+      "sha256": "1a234322780631ffe84787a61cf4ec1148462848a957a8966c2e5e60e03dab89"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-legacy-horizontal-glyphs.json",
+      "kind": "rc8-legacy-rail-handoff-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 legacy H/V/controller/glyph/empty no-Back return/reconnect/active phone handoff and touch. Same2131, empty crash buffer; older rc6 framework remains. See rc8-runtime-validation.md.",
+      "bytes": 784,
+      "sha256": "f17a4043713e1075d42a0be9f8c06248becf54c615039feb58756fd1f7c1a785"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-legacy-reconnect-marker.txt",
+      "kind": "rc8-legacy-rail-handoff-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 legacy H/V/controller/glyph/empty no-Back return/reconnect/active phone handoff and touch. Same2131, empty crash buffer; older rc6 framework remains. See rc8-runtime-validation.md.",
+      "bytes": 15,
+      "sha256": "10f6c86b6263a8c51209bde8a9f2960016e6be73061f0d1858387903cda8f212"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-legacy-state.xml",
+      "kind": "rc8-legacy-rail-handoff-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 legacy H/V/controller/glyph/empty no-Back return/reconnect/active phone handoff and touch. Same2131, empty crash buffer; older rc6 framework remains. See rc8-runtime-validation.md.",
+      "bytes": 6524,
+      "sha256": "8274aab2ea0d5d09d3a77920230b046cdf4621aa386df1f3888d2fd57b70ebff"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-legacy-vertical-focus-epoch.txt",
+      "kind": "rc8-legacy-rail-handoff-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 legacy H/V/controller/glyph/empty no-Back return/reconnect/active phone handoff and touch. Same2131, empty crash buffer; older rc6 framework remains. See rc8-runtime-validation.md.",
+      "bytes": 4263857,
+      "sha256": "54cce11125131202080fb572b01ff9474afc6f4563cc7d84e4e8eb9570b6b647"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-legacy-vertical-glyphs.json",
+      "kind": "rc8-legacy-rail-handoff-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 legacy H/V/controller/glyph/empty no-Back return/reconnect/active phone handoff and touch. Same2131, empty crash buffer; older rc6 framework remains. See rc8-runtime-validation.md.",
+      "bytes": 780,
+      "sha256": "dabc8cae8b016173817c3d5dbdd25302181688c17388d91a6a0306d31b8ed9a9"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-legacy-vertical-initial-epoch.txt",
+      "kind": "rc8-legacy-rail-handoff-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 legacy H/V/controller/glyph/empty no-Back return/reconnect/active phone handoff and touch. Same2131, empty crash buffer; older rc6 framework remains. See rc8-runtime-validation.md.",
+      "bytes": 4212342,
+      "sha256": "5471a8973949c464f8fc94ee42f2c5f8e6232b842694caf63e690bb1c366d0d1"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc8-legacy-first.png",
+      "kind": "rc8-legacy-rail-handoff-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 legacy H/V/controller/glyph/empty no-Back return/reconnect/active phone handoff and touch. Same2131, empty crash buffer; older rc6 framework remains. See rc8-runtime-validation.md.",
+      "bytes": 166132,
+      "sha256": "f5a2ecd8f98db69e12162aeed8bc6951a7877ecd5c2b5af5e9e66ecca629fc3b"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc8-legacy-horizontal-focus.png",
+      "kind": "rc8-legacy-rail-handoff-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 legacy H/V/controller/glyph/empty no-Back return/reconnect/active phone handoff and touch. Same2131, empty crash buffer; older rc6 framework remains. See rc8-runtime-validation.md.",
+      "bytes": 172412,
+      "sha256": "ba0c3c99377292ae258a6b6edf1a4b9f38c12db1452ee6d8b104efe3c2937958"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc8-legacy-horizontal-open.png",
+      "kind": "rc8-legacy-rail-handoff-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 legacy H/V/controller/glyph/empty no-Back return/reconnect/active phone handoff and touch. Same2131, empty crash buffer; older rc6 framework remains. See rc8-runtime-validation.md.",
+      "bytes": 25636,
+      "sha256": "a75775af5ca0a6f04d68ae2e32546a2899329c23d618ffb04cf7681c6c98e544"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc8-legacy-horizontal-return.png",
+      "kind": "rc8-legacy-rail-handoff-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 legacy H/V/controller/glyph/empty no-Back return/reconnect/active phone handoff and touch. Same2131, empty crash buffer; older rc6 framework remains. See rc8-runtime-validation.md.",
+      "bytes": 159204,
+      "sha256": "ae0ddd49420fad38cb94b2a2325163d3d69c2c95ee398014ef77960889039f4c"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc8-legacy-phone-touch.png",
+      "kind": "rc8-legacy-rail-handoff-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 legacy H/V/controller/glyph/empty no-Back return/reconnect/active phone handoff and touch. Same2131, empty crash buffer; older rc6 framework remains. See rc8-runtime-validation.md.",
+      "bytes": 89665,
+      "sha256": "63c85414545d9a00e4b893b62f83900b39de61768b7dc8a49c7e7acf7c750479"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc8-legacy-phone.png",
+      "kind": "rc8-legacy-rail-handoff-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 legacy H/V/controller/glyph/empty no-Back return/reconnect/active phone handoff and touch. Same2131, empty crash buffer; older rc6 framework remains. See rc8-runtime-validation.md.",
+      "bytes": 543880,
+      "sha256": "705d9fd38b9a1af2a61d2a4e856726c8e4f3b568adb8fdda3d629aededd743cc"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc8-legacy-return-focus.png",
+      "kind": "rc8-legacy-rail-handoff-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 legacy H/V/controller/glyph/empty no-Back return/reconnect/active phone handoff and touch. Same2131, empty crash buffer; older rc6 framework remains. See rc8-runtime-validation.md.",
+      "bytes": 31086,
+      "sha256": "d491cbdbbf6d815f4754ef3b567e64b1289c67b8964861f557deee992ff7681f"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc8-legacy-vertical-focus.png",
+      "kind": "rc8-legacy-rail-handoff-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 legacy H/V/controller/glyph/empty no-Back return/reconnect/active phone handoff and touch. Same2131, empty crash buffer; older rc6 framework remains. See rc8-runtime-validation.md.",
+      "bytes": 404512,
+      "sha256": "7cb7e70e44ed53ab1069369f6f362d8f3364130f7540a608394662f78d932faf"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc8-legacy-vertical-initial.png",
+      "kind": "rc8-legacy-rail-handoff-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 legacy H/V/controller/glyph/empty no-Back return/reconnect/active phone handoff and touch. Same2131, empty crash buffer; older rc6 framework remains. See rc8-runtime-validation.md.",
+      "bytes": 390543,
+      "sha256": "62fd4d4f12ef01ce7c53d44b7a98973859f87aa35698fba88ca427358d6e3cee"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc8-legacy-vertical-open.png",
+      "kind": "rc8-legacy-rail-handoff-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 legacy H/V/controller/glyph/empty no-Back return/reconnect/active phone handoff and touch. Same2131, empty crash buffer; older rc6 framework remains. See rc8-runtime-validation.md.",
+      "bytes": 47633,
+      "sha256": "1d8fba216e71aa3ee6cd98fced16007ac9c16d7f8d2111a7cb1b0984ff310e69"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc8-legacy-vertical-return.png",
+      "kind": "rc8-legacy-rail-handoff-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 legacy H/V/controller/glyph/empty no-Back return/reconnect/active phone handoff and touch. Same2131, empty crash buffer; older rc6 framework remains. See rc8-runtime-validation.md.",
+      "bytes": 394867,
+      "sha256": "0d3d6b40793aaa49541754cde543465b75db080608123f9f14486f081d8e2d2d"
     }
   ]
 }

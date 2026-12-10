@@ -17,3 +17,13 @@ The crash buffer still contains the historical4065 native initialization failure
 ## Remaining exact-byte checks
 
 Legacy17.6 and stable18.2 rc8 projection checks, final diagnostics/release reconciliation, and any required lifecycle/native-app cases still need their own evidence. The archived trial's all-profile rail ownership result is not reassigned to rc8 bytes. Cold-start, resolution, hardware/audio and other acceptance gaps remain in [release assessment](release-assessment.md) and [the acceptance audit](acceptance-audit.md).
+
+## Legacy17.6 rails, empty return and active phone handoff
+
+Exact archived rc8 on rooted API34 emulator-5582, projection2131; existing system_server601 retains older rc6 framework hooks. Saved defaults keep Open apps layout/Recents/Start on launcher enabled; saved microG flag has no installed target package. Guest module hash matches the archive. Five reports match the legacy base digest/profile/current rc8 build and postdate package-update cutoff1796944723973; registration-only qualification remains.
+
+Actual480p DHU negotiates1.7/TLS1.2 and independent setup placement1796945184268 passes. Native grid renders; horizontal geometry1796945229421, ordered controller traversal, visible Recents ring and glyph checks pass. Dial activation reaches No open apps. From that empty screen, down focuses Recents, left rotation focuses native launcher, visible ring is captured, and dial click returns to the native grid without hardware Back or closing apps.
+
+Actual1080p reconnect retains2131, negotiates1.7/TLS1.2 and independently places setup on display0 at1796945319460. The grid renders. Left navigation reaches microphone before the ordered vertical traversal; geometry1796945373411, selected ring/glyphs and dial activation pass. Native Apps touch returns the empty list to the grid without Back.
+
+Starting phone HeadUnitActivity while that DHU is active causes expected disconnect/exit0, acknowledges prior forwarding stop and creates the replacement. Independent setup placement1796945465448 passes. A2400×1080 native grid renders; phone touch80,850 opens No open apps.2131 survives. After the case, three Android Back events clean up; the listener is closed and the retained crash buffer has zero bytes. Back here is post-case cleanup, not no-Back navigation proof. These are warm configured-runtime results, not fresh rc8 framework boot, physical USB/audio or exhaustive feature acceptance.

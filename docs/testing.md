@@ -43,6 +43,8 @@ Current scope also includes the user-supplied 18.3.165004 daily beta, as a separ
 
 ## Environment and artifacts
 
+Selected local frames, runtime state, diagnostic exports, timing data and build/test results are indexed by byte count, SHA-256 and module source ID in [evidence-index.json](research/evidence-index.json). Raw files remain ignored/outside Git. Verify their retained bytes with `./scripts/Test-EvidenceIndex.ps1 -LabRoot 'ABSOLUTE_TASK_LAB_PATH'`. The index is a checkpoint, not a complete archive or an independent compatibility verdict. Subsequent builds can replace generated test XML; a resulting mismatch means the retained file differs, not that the earlier observation has been reproduced.
+
 See `research/baseline-2026-12-10.md`, `research/virtual-lab.md`, and `development.md`. Exact latest stable milestone: AA 18.2.664624, long version code 182664624, base SHA-256 `978f5f9a21460646d71abf0415062a15aa3dfcf881465c90b3d1e0eb002c9934`. Primary initial lab is Android 14 / API 34 x86_64 with ARM64 translation, Magisk 29.0, Vector 2.2 / 3080 / API 102, and Windows DHU 2.0.
 
 ## Build and unit checks

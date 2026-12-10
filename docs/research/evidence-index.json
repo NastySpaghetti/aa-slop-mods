@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "indexedAtSource": "cff89d7",
+  "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
+  "roots": {
+    "lab": "Task-local lab outside source Git",
+    "checkout": "Implementation checkout; ignored generated files are not tracked"
+  },
+  "entries": [
+    {
+      "root": "checkout",
+      "path": "re/stable36-native-dashboard.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "9d922c6379eeb7d72ad1779cdf99cd0612f7e00cae8841ac9de182df2f71eed7",
+      "bytes": 162777,
+      "sha256": "c417187264c84cdeead02f684aa655148df5a9590af71b1a61d3e96699ba99b6"
+    },
+    {
+      "root": "checkout",
+      "path": "re/stable36-native-tabs.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "9d922c6379eeb7d72ad1779cdf99cd0612f7e00cae8841ac9de182df2f71eed7",
+      "bytes": 173556,
+      "sha256": "a8ff677a7cdc9493171e3b10ebbdfe1196c8ae691fa281991723d6c5ab40cc05"
+    },
+    {
+      "root": "checkout",
+      "path": "re/stable36-entertainment.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "9d922c6379eeb7d72ad1779cdf99cd0612f7e00cae8841ac9de182df2f71eed7",
+      "bytes": 86587,
+      "sha256": "302ddb071c7277b31f9564c9a0077d7ab25456811f5ba89646304db477d3b9c4"
+    },
+    {
+      "root": "checkout",
+      "path": "re/stable36-phone-apps.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "9d922c6379eeb7d72ad1779cdf99cd0612f7e00cae8841ac9de182df2f71eed7",
+      "bytes": 190004,
+      "sha256": "6ff3e225f851f0d5b637f940e59b89d65e1289d4aa933e5e8c36dbed788c30ff"
+    },
+    {
+      "root": "checkout",
+      "path": "re/stable36-native-recents.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "9d922c6379eeb7d72ad1779cdf99cd0612f7e00cae8841ac9de182df2f71eed7",
+      "bytes": 66413,
+      "sha256": "c11131d5ebf9aefdec60f8218827ad2b948f27d661e727bc1368a805e81ea697"
+    },
+    {
+      "root": "checkout",
+      "path": "re/dhu-legacy17-native-tabs-current.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "9d922c6379eeb7d72ad1779cdf99cd0612f7e00cae8841ac9de182df2f71eed7",
+      "bytes": 162187,
+      "sha256": "041e9056e8467b615786122a2c6e93c1690568449c31b2ba532b9ddd7e85fbdc"
+    },
+    {
+      "root": "checkout",
+      "path": "re/beta-lifecycle-restart-ready.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "9d922c6379eeb7d72ad1779cdf99cd0612f7e00cae8841ac9de182df2f71eed7",
+      "bytes": 825357,
+      "sha256": "a705f8dc61b87436f664d51c7ea34bbf77c3e225612d3d1b03b2c8872659db1f"
+    },
+    {
+      "root": "checkout",
+      "path": "re/beta-media-fixture-open.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "9d922c6379eeb7d72ad1779cdf99cd0612f7e00cae8841ac9de182df2f71eed7",
+      "bytes": 222740,
+      "sha256": "b2f161192367c9c098b9e7a686327517e62ef4eda787c866b2bfe181ac99b679"
+    },
+    {
+      "root": "checkout",
+      "path": "re/beta-media-recents.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "9d922c6379eeb7d72ad1779cdf99cd0612f7e00cae8841ac9de182df2f71eed7",
+      "bytes": 319740,
+      "sha256": "1a12e10c0c7b15d1a255dae50c5f78849243297445789d12e69a8d186759563b"
+    },
+    {
+      "root": "checkout",
+      "path": "re/beta-media-closed.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "9d922c6379eeb7d72ad1779cdf99cd0612f7e00cae8841ac9de182df2f71eed7",
+      "bytes": 256698,
+      "sha256": "72d4763ea6f04208f7429ec5629280bdf1beb52c8363eba1354cf8a1afa70005"
+    },
+    {
+      "root": "checkout",
+      "path": "re/beta-media-reopened.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "9d922c6379eeb7d72ad1779cdf99cd0612f7e00cae8841ac9de182df2f71eed7",
+      "bytes": 223946,
+      "sha256": "119afbe3e6a9e2ecf8cba40c2e6f610f46999194025e8b7fd20a519872492c8a"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/stable36-current-state.xml",
+      "kind": "runtime-state",
+      "moduleBuildId": "9d922c6379eeb7d72ad1779cdf99cd0612f7e00cae8841ac9de182df2f71eed7",
+      "bytes": 6524,
+      "sha256": "517c9ac27e896bb9b57381d69a8a4342bfc8547ebe50765e83735b27fe1b372a"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/beta-lifecycle-state.xml",
+      "kind": "runtime-state",
+      "moduleBuildId": "9d922c6379eeb7d72ad1779cdf99cd0612f7e00cae8841ac9de182df2f71eed7",
+      "bytes": 6550,
+      "sha256": "85580d679f0cf4239d7b30aa8195a799accda79580514bda25e3f000b7dc0a46"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/diagnostics-export-stale.json",
+      "kind": "saved-diagnostic",
+      "moduleBuildId": "acfa280b150b9ef76a7634d2a641aa6c8628cd974ebf21a5634bb4a70d9c2633",
+      "bytes": 5281,
+      "sha256": "cce7a72b35d97bb35d437b2d463eb572b2201eb7580ddaaaaa5c484322d67bb2"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/diagnostics-export-current.json",
+      "kind": "saved-diagnostic",
+      "moduleBuildId": "acfa280b150b9ef76a7634d2a641aa6c8628cd974ebf21a5634bb4a70d9c2633",
+      "bytes": 3316,
+      "sha256": "a882e46fda9b2d667199848e8e43a527b4df8fd05be521e0616f1d6ccc232739"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/freshness-unified-export.json",
+      "kind": "runtime-observation",
+      "moduleBuildId": "471bb0dde3cb2ae56d66f071d9fe50f12b49855feb57de420bb51b8ec4b7ea6e",
+      "bytes": 1357,
+      "sha256": "c52afb0c1e38aa8e7de7836c5cc5d3eec8c1d1a4d4de79de51266009d5b81b7e"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/freshness-current-runtime-state.xml",
+      "kind": "runtime-observation",
+      "moduleBuildId": "471bb0dde3cb2ae56d66f071d9fe50f12b49855feb57de420bb51b8ec4b7ea6e",
+      "bytes": 1801,
+      "sha256": "38bf347eaffe178577ab5b9d17198455471194158dd53105f009239dde2a34cc"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/settings-startup-comparison.json",
+      "kind": "runtime-observation",
+      "moduleBuildId": "471bb0dde3cb2ae56d66f071d9fe50f12b49855feb57de420bb51b8ec4b7ea6e",
+      "bytes": 3447,
+      "sha256": "bbb319d099d552246dbbe677e77a5682f72e73e129456f74fa587b00ff62744d"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/report-freshness-build.log",
+      "kind": "debug-build-and-16-tests",
+      "moduleBuildId": "471bb0dde3cb2ae56d66f071d9fe50f12b49855feb57de420bb51b8ec4b7ea6e",
+      "bytes": 3893,
+      "sha256": "06541154c4b7dc98afa82fada444a491940adfb5ed9063b4e58ed743a4f3ea27"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/ci-task-validation.log",
+      "kind": "debug-release-lint-and-10-tests",
+      "moduleBuildId": "acfa280b150b9ef76a7634d2a641aa6c8628cd974ebf21a5634bb4a70d9c2633",
+      "bytes": 6839,
+      "sha256": "aea5b263049691f69c56be81dbf20d2d187d24dbd10bbc4e187dfa732bac6b2a"
+    },
+    {
+      "root": "checkout",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-uk.noammm.aamods.compat.CompatibilityTest.xml",
+      "kind": "unit-test-result",
+      "moduleBuildId": "471bb0dde3cb2ae56d66f071d9fe50f12b49855feb57de420bb51b8ec4b7ea6e",
+      "bytes": 957,
+      "sha256": "21b2fa97e7d669a0b6bdd8bf077eab3a9a554093bb729827331d1fa8b4af6ac4"
+    },
+    {
+      "root": "checkout",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-uk.noammm.aamods.compat.ReportIdentityTest.xml",
+      "kind": "unit-test-result",
+      "moduleBuildId": "471bb0dde3cb2ae56d66f071d9fe50f12b49855feb57de420bb51b8ec4b7ea6e",
+      "bytes": 1123,
+      "sha256": "6a475568c0d27331fff050a62b3b6d882bf25af479cc05ecdb60566eb31e74f7"
+    },
+    {
+      "root": "checkout",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-uk.noammm.aamods.compat.ServerShutdownTest.xml",
+      "kind": "unit-test-result",
+      "moduleBuildId": "471bb0dde3cb2ae56d66f071d9fe50f12b49855feb57de420bb51b8ec4b7ea6e",
+      "bytes": 569,
+      "sha256": "4235563aa8d4e78003321c40dfd82015938bd963a6f21146e2e843adcc4ce49a"
+    },
+    {
+      "root": "checkout",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-uk.noammm.aamods.PhoneScreenTrustTest.xml",
+      "kind": "unit-test-result",
+      "moduleBuildId": "471bb0dde3cb2ae56d66f071d9fe50f12b49855feb57de420bb51b8ec4b7ea6e",
+      "bytes": 714,
+      "sha256": "d3a747bde91c8a9d7796447e37da914c02ea1156d9799f8bc55a1e0d81f92af9"
+    }
+  ]
+}

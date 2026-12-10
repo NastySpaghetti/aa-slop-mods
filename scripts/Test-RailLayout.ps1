@@ -1,5 +1,7 @@
+[CmdletBinding(DefaultParameterSetName = 'Runtime')]
 param(
-    [Parameter(Mandatory)][string]$Serial,
+    [Parameter(Mandatory, ParameterSetName = 'Runtime')][string]$Serial,
+    [Parameter(Mandatory, ParameterSetName = 'Replay')][string]$LogPath,
     [Parameter(Mandatory)][string]$Profile,
     [Parameter(Mandatory)][ValidatePattern('^[0-9a-f]{64}$')][string]$ModuleBuildId,
     [Parameter(Mandatory)][long]$SinceUnixMs,
@@ -8,8 +10,12 @@ param(
     [string]$Adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
 )
 $ErrorActionPreference = 'Stop'
-$lines = & $Adb -s $Serial logcat -d
-if ($LASTEXITCODE -ne 0) { throw 'Cannot read runtime test evidence' }
+if ($PSCmdlet.ParameterSetName -eq 'Replay') {
+    $lines = Get-Content -LiteralPath $LogPath
+} else {
+    $lines = & $Adb -s $Serial logcat -d
+    if ($LASTEXITCODE -ne 0) { throw 'Cannot read runtime test evidence' }
+}
 $reports = @($lines | ForEach-Object {
     $marker = 'rail-layout-test: '
     $offset = $_.IndexOf($marker, [StringComparison]::Ordinal)
@@ -36,7 +42,11 @@ if ($Controller) {
                 $event.at -ge $SinceUnixMs -and $event.role -eq 'recents') { $event }
         }
     })
-    if ($focus.Count -eq 0) { throw 'Missing fresh controller focus evidence for Recents' }
-    Write-Output "PASS $Profile Recents received controller focus"
+    foreach ($orientation in $Orientations) {
+        if (@($focus | Where-Object orientation -eq $orientation).Count -eq 0) {
+            throw "Missing fresh $orientation controller focus evidence for Recents"
+        }
+        Write-Output "PASS $Profile $orientation Recents received controller focus"
+    }
 }
 Write-Output 'Geometry passed. Screenshot review, separate hit targets, rotary activation and process/crash checks remain required.'

@@ -1191,6 +1191,7 @@ class Entry : IXposedHookLoadPackage {
                     }
                     log("rail-focus-test: " + JSONObject().put("moduleBuildId", BuildConfig.MODULE_BUILD_ID)
                         .put("profile", profile?.id).put("role", role).put("type", focused?.javaClass?.name)
+                        .put("orientation", if (root.height > root.width) "vertical" else "horizontal")
                         .put("at", System.currentTimeMillis()))
                     root.post { reportRailLayoutForTest(root, rows, root.findViewById(id("assistant_icon_container"))) }
                 }

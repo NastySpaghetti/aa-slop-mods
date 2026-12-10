@@ -37,4 +37,4 @@ The exact rc7 Settings screen opens Compatibility status, identifies the current
 
 A development follow-up now guards rail ownership across view detachment and queued refreshes. The APK identified above remains immutable rc7; current working source may include that later follow-up. It is not a new accepted candidate or a claimed fix for the native toll-status initialization crash. See architecture.md and the mandatory rail lifecycle regression procedure.
 
-The refined follow-up now has [stable18.2 native-layout and changed-path runtime evidence](rail-ownership-validation.md), including updated shortcuts after reconnect and exact restoration of the temporary test setting. Legacy/beta changed-path acceptance and a replacement freeze remain pending.
+The refined follow-up now has [changed-path reconnect/shortcut-refresh evidence on all three exact supported artifacts](rail-ownership-validation.md), including correct removal of a closed app from the replacement rail and unchanged/restored settings. Stable18.2 additionally has native-layout H/V smoke coverage on these bytes. A replacement release freeze and the broader acceptance/startup issues remain pending.

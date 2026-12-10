@@ -1,5 +1,7 @@
 # Rail ownership development follow-up
 
+Current checkpoint,2026-12-11: the refined build passes representative changed-path reconnect/shortcut refresh on17.6,18.2 and18.3. Earlier pending statements below describe intermediate checkpoints. Native-layout OFF H/V smoke coverage on these refined bytes is stable18.2; other native-layout evidence remains source-specific. No replacement release freeze or cold-start-failure resolution is claimed.
+
 Source `2a6eaf1`, module build `898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf`, debug APK SHA-256 `6adb4665f8841ffa7a6db7df30bd0689c7c1024d16272b1c886337b2d112df06`. Archive `artifacts/rail-owner-reattach-trial-2a6eaf1`. This retains a development rc7 label but is **not** frozen rc7/f975 initial trial.42 JVM tests/debug assembly pass in47s. The installed primary VM APK is independently hashed to these refined bytes. System_server773 still contains frozen rc7 hooks; AA processes load the refinement. No fresh-framework or cold-boot claim.
 
 ## Native-layout compatibility smoke check

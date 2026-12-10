@@ -2,7 +2,6 @@ package uk.noammm.aamods
 
 import android.content.Context
 import android.os.Build
-import android.provider.Settings
 import org.json.JSONArray
 import org.json.JSONObject
 import uk.noammm.aamods.compat.Compatibility
@@ -18,16 +17,8 @@ object Diagnostics {
 
     fun snapshot(context: Context): String {
         val state = context.getSharedPreferences(AppState.FILE, Context.MODE_PRIVATE)
-        val module = context.packageManager.getPackageInfo(context.packageName, 0)
         val aa = runCatching { context.packageManager.getPackageInfo(Entry.GEARHEAD, 0) }.getOrNull()
-        val boot = Settings.Global.getInt(context.contentResolver, Settings.Global.BOOT_COUNT, -1)
-        val current = aa != null && boot >= 0 &&
-            state.getString(AppState.LOADED_BUILD_ID, null) == BuildConfig.MODULE_BUILD_ID &&
-            state.getString(AppState.LOADED_VERSION, null) == BuildConfig.VERSION_NAME &&
-            state.getInt(AppState.REPORT_BOOT_COUNT, -1) == boot &&
-            state.getLong(AppState.REPORT_MODULE_UPDATED_AT, 0) == module.lastUpdateTime &&
-            state.getLong(AppState.LOADED_AA_UPDATED_AT, 0) == aa.lastUpdateTime &&
-            state.getLong(AppState.LOADED_AT, 0) > module.lastUpdateTime
+        val current = AppState.isCurrent(context)
         val reports = runCatching {
             JSONObject(state.getString(AppState.HOOK_REPORTS, "{}").orEmpty())
         }.getOrElse { JSONObject() }

@@ -47,6 +47,19 @@ object Prefs {
 
 // AA Mods' own state, which the hooks never read
 object AppState {
+    fun isCurrent(context: Context): Boolean {
+        val state = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+        val moduleUpdated = context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime
+        val aaUpdated = runCatching { context.packageManager.getPackageInfo(Entry.GEARHEAD, 0).lastUpdateTime }.getOrNull()
+        val boot = android.provider.Settings.Global.getInt(context.contentResolver,
+            android.provider.Settings.Global.BOOT_COUNT, -1)
+        return uk.noammm.aamods.compat.ReportIdentity(
+            state.getString(LOADED_VERSION, null), state.getString(LOADED_BUILD_ID, null),
+            state.getLong(REPORT_MODULE_UPDATED_AT, 0), state.getLong(LOADED_AA_UPDATED_AT, 0),
+            state.getInt(REPORT_BOOT_COUNT, -1), state.getLong(LOADED_AT, 0),
+        ).matches(BuildConfig.VERSION_NAME, BuildConfig.MODULE_BUILD_ID, moduleUpdated, aaUpdated, boot)
+    }
+
     const val FILE = "state"
     const val WELCOME_DONE = "welcome_done"
     // The AA Mods version the module last reported running inside Android Auto with, and when

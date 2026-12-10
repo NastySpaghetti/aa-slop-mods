@@ -107,17 +107,7 @@ class WelcomeActivity : AppCompatActivity() {
         }
     }
 
-    private fun loaded(): Boolean {
-        val installed = packageManager.getPackageInfo(packageName, 0).lastUpdateTime
-        val aaUpdated = runCatching { packageManager.getPackageInfo(Entry.GEARHEAD, 0).lastUpdateTime }.getOrNull() ?: return false
-        val bootCount = android.provider.Settings.Global.getInt(contentResolver,
-            android.provider.Settings.Global.BOOT_COUNT, -1)
-        return state.getString(AppState.LOADED_VERSION, null) == BuildConfig.VERSION_NAME &&
-            state.getString(AppState.LOADED_BUILD_ID, null) == BuildConfig.MODULE_BUILD_ID &&
-            bootCount >= 0 && state.getInt(AppState.REPORT_BOOT_COUNT, -1) == bootCount &&
-            state.getLong(AppState.LOADED_AT, 0) > installed &&
-            state.getLong(AppState.LOADED_AA_UPDATED_AT, 0) == aaUpdated
-    }
+    private fun loaded() = AppState.isCurrent(this)
 
     private fun explainVector() {
         MaterialAlertDialogBuilder(this)

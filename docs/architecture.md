@@ -28,6 +28,8 @@ Private module state retains reports separately per process. Each report records
 
 The welcome screen checks version, source-build identity, boot and package update identity before showing loaded state. Unavailable enabled hooks produce a distinct status. The screen does not certify projection or per-feature behavior; those observations are recorded explicitly in the compatibility matrix. Settings offers an explicit document-picker export of allowlisted build and per-process registration status. It omits preferences, installed-app lists, raw errors and logs, and marks stale generations. Fuller status presentation remains unfinished.
 
+Welcome and export freshness use a single AppState predicate, with `compat/ReportIdentity` providing the independently tested comparison. A report must match version, source, both package-update identities and a known current boot; its timestamp must postdate both installations. Six negative/positive generation tests supplement the earlier VM stale/current export controls.
+
 ## Build, lineage and delivery
 
 The application remains Kotlin with its original application ID, Vector architecture, preference keys, AGPL license and credits. New native-feature behavior is documented in decision record 0002. Production-source and relevant build-configuration bytes determine MODULE_BUILD_ID; this identifies loaded source, not a signing authority or reproducible APK guarantee.

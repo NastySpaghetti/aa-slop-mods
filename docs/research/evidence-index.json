@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "f965deb rc7 beta/legacy runtime; stable boot28 qualified recovery with cold-start failures retained",
+  "indexedAtSource": "7010277 rc8 clean archive; exact runtime pending; earlier source-bound results retained",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -8086,6 +8086,177 @@
       "context": "Beta changed path after explicit restart21535; first19752/native rail, misnamed initial clock and blank launcher captures excluded. Shortcut removal after reconnect and exact settings restore pass. Older rc7 framework remains; see rail-ownership-validation.md.",
       "bytes": 25188,
       "sha256": "e4a47f13b3a94291194d78c041acb51818277085bbad98db083713d9abbf72fb"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc8-7010277/aa-mods-0.2-rc8-debug.apk",
+      "kind": "rc8-clean-build-archive",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Clean7010277 rc8/code10 build/unit/assemblies/vital lint/signatures; exact freeze-byte runtime pending. Trial rail results retain separate identity.",
+      "bytes": 7552083,
+      "sha256": "4dd60534ca668e34ce9f4cf87f5bd7fb0a0c507e647ec1647ff900a4c01a6310"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc8-7010277/aa-mods-0.2-rc8-release-unsigned.apk",
+      "kind": "rc8-clean-build-archive",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Clean7010277 rc8/code10 build/unit/assemblies/vital lint/signatures; exact freeze-byte runtime pending. Trial rail results retain separate identity.",
+      "bytes": 6123022,
+      "sha256": "033348c42b50ecd6060fe3af80b0069cf3d43a076cd964c7791168b74118cf0b"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc8-7010277/build.log",
+      "kind": "rc8-clean-build-archive",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Clean7010277 rc8/code10 build/unit/assemblies/vital lint/signatures; exact freeze-byte runtime pending. Trial rail results retain separate identity.",
+      "bytes": 9368,
+      "sha256": "67e0b5ed4b8e0a8857dcf36c028d55a7754b03d38553b4bea0726a13de63c9f4"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc8-7010277/debug-signature.txt",
+      "kind": "rc8-clean-build-archive",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Clean7010277 rc8/code10 build/unit/assemblies/vital lint/signatures; exact freeze-byte runtime pending. Trial rail results retain separate identity.",
+      "bytes": 972,
+      "sha256": "0b928a6d44e4cfa45edca4ee686fa565b325f7ee5c880cd5342c4a0f469268df"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc8-7010277/fixtures.log",
+      "kind": "rc8-clean-build-archive",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Clean7010277 rc8/code10 build/unit/assemblies/vital lint/signatures; exact freeze-byte runtime pending. Trial rail results retain separate identity.",
+      "bytes": 1211,
+      "sha256": "7ba30eb37be76810c7e6c8015c706ad18000472b4f856eabd10ce7164cd058e3"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc8-7010277/provenance.json",
+      "kind": "rc8-clean-build-archive",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Clean7010277 rc8/code10 build/unit/assemblies/vital lint/signatures; exact freeze-byte runtime pending. Trial rail results retain separate identity.",
+      "bytes": 934,
+      "sha256": "998fff7fca0a61ac7c3e6e275474b2591ace81674ca6f096ae87b864e0437ac3"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc8-7010277/TEST-uk.noammm.aamods.compat.CompatibilityTest.xml",
+      "kind": "rc8-clean-build-archive",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Clean7010277 rc8/code10 build/unit/assemblies/vital lint/signatures; exact freeze-byte runtime pending. Trial rail results retain separate identity.",
+      "bytes": 959,
+      "sha256": "e9a23e931c7904113ffb774821f316f2c3467750987fa42829d91b4bb5fb03e3"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc8-7010277/TEST-uk.noammm.aamods.compat.DeveloperSetupLaunchTest.xml",
+      "kind": "rc8-clean-build-archive",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Clean7010277 rc8/code10 build/unit/assemblies/vital lint/signatures; exact freeze-byte runtime pending. Trial rail results retain separate identity.",
+      "bytes": 754,
+      "sha256": "b7290203318ab5d05b88a0c4f4287436834ae3b712fa4dbdf865a8fcac157b91"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc8-7010277/TEST-uk.noammm.aamods.compat.NativeStartDispatchTest.xml",
+      "kind": "rc8-clean-build-archive",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Clean7010277 rc8/code10 build/unit/assemblies/vital lint/signatures; exact freeze-byte runtime pending. Trial rail results retain separate identity.",
+      "bytes": 1055,
+      "sha256": "62a705430ff40c440240ad910caab762a4db1c94342bfb95d937268dee93f7f8"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc8-7010277/TEST-uk.noammm.aamods.compat.RailLayoutContractTest.xml",
+      "kind": "rc8-clean-build-archive",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Clean7010277 rc8/code10 build/unit/assemblies/vital lint/signatures; exact freeze-byte runtime pending. Trial rail results retain separate identity.",
+      "bytes": 870,
+      "sha256": "2149a6ea9a37a1ced2aa4d2fb0aa3dd921f5c55e4ec5c7fe89f7ba521109bbdc"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc8-7010277/TEST-uk.noammm.aamods.compat.RegistrationPreflightTest.xml",
+      "kind": "rc8-clean-build-archive",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Clean7010277 rc8/code10 build/unit/assemblies/vital lint/signatures; exact freeze-byte runtime pending. Trial rail results retain separate identity.",
+      "bytes": 923,
+      "sha256": "e8186eba4112ef707c71088dff440dfd98769adf209459305f9dd9422a432ae4"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc8-7010277/TEST-uk.noammm.aamods.compat.ReportIdentityTest.xml",
+      "kind": "rc8-clean-build-archive",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Clean7010277 rc8/code10 build/unit/assemblies/vital lint/signatures; exact freeze-byte runtime pending. Trial rail results retain separate identity.",
+      "bytes": 1125,
+      "sha256": "4fdd8c08460c7d9fe9c3f3ef58f60961701b31ec6cd60cf97c20bcd97e7f67b7"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc8-7010277/TEST-uk.noammm.aamods.compat.ServerShutdownTest.xml",
+      "kind": "rc8-clean-build-archive",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Clean7010277 rc8/code10 build/unit/assemblies/vital lint/signatures; exact freeze-byte runtime pending. Trial rail results retain separate identity.",
+      "bytes": 569,
+      "sha256": "2f055a135e20303b4422a90bc90b758bff9497eb3163f7e3018229d8bffae972"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc8-7010277/TEST-uk.noammm.aamods.compat.ServerStopRequestTest.xml",
+      "kind": "rc8-clean-build-archive",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Clean7010277 rc8/code10 build/unit/assemblies/vital lint/signatures; exact freeze-byte runtime pending. Trial rail results retain separate identity.",
+      "bytes": 913,
+      "sha256": "5c2f78a80a7f6fd8df90a7b2a81626c855e61d04b15a076399e7f585b040fb2d"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc8-7010277/TEST-uk.noammm.aamods.compat.ServerTeardownTest.xml",
+      "kind": "rc8-clean-build-archive",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Clean7010277 rc8/code10 build/unit/assemblies/vital lint/signatures; exact freeze-byte runtime pending. Trial rail results retain separate identity.",
+      "bytes": 1135,
+      "sha256": "8ff2f713acf755fd35f3da57d478cb5cb52ac79f6b854407e1e06071ffa19a4b"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc8-7010277/TEST-uk.noammm.aamods.PhoneScreenTrustTest.xml",
+      "kind": "rc8-clean-build-archive",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Clean7010277 rc8/code10 build/unit/assemblies/vital lint/signatures; exact freeze-byte runtime pending. Trial rail results retain separate identity.",
+      "bytes": 712,
+      "sha256": "1313739f32e62510c04532fad80fa66cea83fd086a370f364f681698617207bd"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc8-7010277/unsigned-verification.txt",
+      "kind": "rc8-clean-build-archive",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Clean7010277 rc8/code10 build/unit/assemblies/vital lint/signatures; exact freeze-byte runtime pending. Trial rail results retain separate identity.",
+      "bytes": 54,
+      "sha256": "191c571fdec14ff7a912a66097a6bdbe9dae1fd90930b31d90ff41f759c025dd"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-clean-build.log",
+      "kind": "rc8-clean-build-archive",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Clean7010277 rc8/code10 build/unit/assemblies/vital lint/signatures; exact freeze-byte runtime pending. Trial rail results retain separate identity.",
+      "bytes": 9368,
+      "sha256": "67e0b5ed4b8e0a8857dcf36c028d55a7754b03d38553b4bea0726a13de63c9f4"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-source-fixtures.log",
+      "kind": "rc8-clean-build-archive",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Clean7010277 rc8/code10 build/unit/assemblies/vital lint/signatures; exact freeze-byte runtime pending. Trial rail results retain separate identity.",
+      "bytes": 1211,
+      "sha256": "7ba30eb37be76810c7e6c8015c706ad18000472b4f856eabd10ce7164cd058e3"
     }
   ]
 }

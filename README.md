@@ -4,7 +4,7 @@
 
 <h1 align="center">AA Mods</h1>
 
-Current local candidate: **0.2-rc7**, with final acceptance still open. See the [release assessment](docs/release-assessment.md) for the exact APK, verified results and open startup defects. Older candidate results below retain their original identities.
+Current local candidate: **0.2-rc8**, clean build archived with final runtime acceptance still open. See the [release assessment](docs/release-assessment.md) for the exact APK, verified results and open startup defects. Older candidate results below retain their original identities.
 
 <p align="center">
   Tweaks for Android Auto.

@@ -1,6 +1,6 @@
 # Local release candidate and update policy
 
-Current candidate is **0.2-rc7/code9**, frozen source `f965deb`; see [release assessment](release-assessment.md) for exact identities and the open acceptance decision. The rc6 and earlier sections below are historical. rc7 is available for local testing, not approved as a finished release; no publication is authorized.
+Current candidate is **0.2-rc8/code10**, frozen source `7010277`; see [release assessment](release-assessment.md) for exact identities and open acceptance. Its clean-checkout42 JVM tests, both assemblies/release vital lint,42 source-only fixtures and actionlint pass. The17-file archive is `artifacts/release-candidates/0.2-rc8-7010277`. Debugv2 uses the existing local certificate; release is unsigned. Exact freeze-byte runtime acceptance remains pending. Earlier sections below are historical; no publication is authorized.
 
 ## Replacement rc6 freeze
 

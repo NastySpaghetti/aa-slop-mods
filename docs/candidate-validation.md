@@ -1,5 +1,11 @@
 # Current local candidate validation
 
+## Replacement rc8 — clean build archived; exact-byte runtime pending
+
+Source7010277/version0.2-rc8/code10 builds in a new clean attached checkout in2m24s:42 JVM tests across10 suites, zero failures/errors, debug/release assembly and release vital lint pass. Separately42 source-only fixtures and actionlint pass. Build ID `87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7`; debug SHA256 `4dd60534ca668e34ce9f4cf87f5bd7fb0a0c507e647ec1647ff900a4c01a6310`; unsigned release SHA256 `033348c42b50ecd6060fe3af80b0069cf3d43a076cd964c7791168b74118cf0b`. Archive artifacts/release-candidates/0.2-rc8-7010277 contains17 immutable files. Debugv2 signing verifies; release remains unsigned.
+
+The production delta from rc7 is rail-owner lifetime/attachment guarding plus version metadata. [Rail refinement runtime evidence](rail-ownership-validation.md) covers the changed path across all three exact profiles, but remains separate trial bytes. Exact rc8 runtime and final acceptance remain pending. The native cold initialization crash and VM failures are not claimed fixed. Earlier rc7/rc6 sections below remain historical.
+
 ## Replacement rc7 — clean build passed, runtime acceptance in progress
 
 Exact archived rc7 now has beta and legacy horizontal/vertical rail, controller and no-hardware-Back observations; beta native apps/game input and a completed15-minute monitor; and interrupted-client recovery and active phone handoff on both profiles. Stable18.2 also passes both rail/controller layouts and populated-list activation/return, but its later Clock case is interrupted by a system-server GNSS HAL stop watchdog, followed by AA DeadSystemException. Stable final-byte recovery/handoff and a healthy completed run remain pending. See [the current rc7 runtime checkpoint](rc7-runtime-validation.md) for precise evidence, excluded transitional captures and limits. These attempts retain older rc6 framework hooks; a fully restarted Android runtime is the next verification, not an already achieved fresh rc7 framework pass.

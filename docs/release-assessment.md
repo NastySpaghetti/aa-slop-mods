@@ -1,4 +1,12 @@
-# rc7 local release assessment
+# rc8 local release assessment
+
+Current candidate: **0.2-rc8/code10**, source `7010277a7c4e8571917cd1325452a5a224ba91a5`, module build ID `87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7`. The new attached clean checkout passes42 JVM tests across10 suites, both assemblies and release vital lint in2m24s; separately42 source-only fixtures and actionlint pass. Hosted CI has not run.
+
+Installable archive: lab `artifacts/release-candidates/0.2-rc8-7010277/aa-mods-0.2-rc8-debug.apk`, SHA-256 `4dd60534ca668e34ce9f4cf87f5bd7fb0a0c507e647ec1647ff900a4c01a6310`. Debugv2 verifies with the existing local signing certificate. Unsigned release SHA-256 `033348c42b50ecd6060fe3af80b0069cf3d43a076cd964c7791168b74118cf0b`; it requires signing. The17-file immutable archive includes build/fixture logs,10 test reports and provenance/signature records.
+
+This freezes the rail ownership guard whose development bytes have changed-path reconnect/shortcut-refresh evidence on all three supported AA profiles. Those trial results retain their own identity; exact rc8 freeze-byte runtime acceptance is pending. The startup, optional-feature and hardware gaps below remain open. No native toll-status exception is suppressed. No push/PR/publication is authorized or performed; the goal is not complete.
+
+## Prior rc7 assessment and retained open issues
 
 Status: **built and partially runtime validated; final acceptance open**. This document is the current concise assessment. Detailed run history and exclusions remain in [rc7 runtime validation](rc7-runtime-validation.md), [candidate validation](candidate-validation.md) and [the acceptance audit](acceptance-audit.md).
 

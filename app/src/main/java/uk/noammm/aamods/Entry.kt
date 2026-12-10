@@ -1152,13 +1152,15 @@ class Entry : IXposedHookLoadPackage {
                 if (rows.isEmpty()) return
                 logOnce("recents: rail button inserted")
                 // Arranged after the layout pass that reveals the rail's shape, never inside it
-                root.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+                fun arrange() {
                     root.post {
                         val vertical = root.height > root.width
                         rows.forEach { it.arrange(vertical, root.width) }
                         if (vertical) fitShortcuts(root, ::id)
                     }
                 }
+                root.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> arrange() }
+                arrange()
             }
         })
     }
@@ -1257,9 +1259,17 @@ class Entry : IXposedHookLoadPackage {
     }
 
     private fun addRecentsNextTo(next: View): RecentsRow? {
-        val container = next.parent as? ViewGroup ?: return null
+        // Controller-enabled AA wraps its native button in a FocusInterceptor.
+        // Its only child must remain the original FocusRingHolder, not our row.
+        val adjacent = (next.parent as? View)?.takeIf {
+            it.javaClass.name == "com.google.android.apps.auto.components.coolwalk.focusring.FocusInterceptor"
+        } ?: next
+        val container = adjacent.parent as? ViewGroup ?: return null
         val context = next.context
+        val placement = adjacent.layoutParams
         val size = next.layoutParams.width
+        val height = next.layoutParams.height
+        if (size <= 0 || height <= 0) return null
         val button = ImageView(context).apply {
             val module = moduleContext(context)
             setImageDrawable(module.getDrawable(R.drawable.ic_recents)?.mutate()?.apply { setTint(RAIL_ICON) })
@@ -1270,17 +1280,26 @@ class Entry : IXposedHookLoadPackage {
                 setBackgroundResource(ripple.resourceId)
             }
             contentDescription = module.getString(R.string.recents_title)
+            isFocusable = true
             setOnClickListener { startCarApp(ComponentName(GEARHEAD, RECENTS_HOST), Intent().putExtra(EXTRA_RECENTS, true)) }
         }
-        val height = next.layoutParams.height
-        container.removeView(next)
+        container.removeView(adjacent)
         val row = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             addView(button, LinearLayout.LayoutParams(size, height))
-            addView(next)
+            addView(adjacent, LinearLayout.LayoutParams(size, height))
         }
-        container.addView(row)
-        return RecentsRow(row, button, next)
+        // Sibling constraints (including the microphone) target this container ID.
+        // Keep that anchor on a direct child of the rail, outside the native focus wrapper.
+        val anchor = android.widget.FrameLayout(context).apply {
+            if (adjacent !== next) {
+                id = adjacent.id
+                adjacent.id = View.NO_ID
+            }
+            addView(row)
+        }
+        container.addView(anchor, placement)
+        return RecentsRow(row, button, adjacent)
     }
 
     // The recents screen borrows the climate control screen (HvacCarActivityService, car activity lgu), which only cars

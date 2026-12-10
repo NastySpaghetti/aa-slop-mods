@@ -114,7 +114,13 @@ class RecentsScreen(
 
     private fun icon(app: ComponentName) = info(app)?.loadIcon(context.packageManager)
 
-    private fun label(app: ComponentName) = info(app)?.loadLabel(context.packageManager)?.toString() ?: app.packageName
+    private fun label(app: ComponentName): String {
+        val component = info(app) ?: return app.packageName
+        val label = component.loadLabel(context.packageManager).toString()
+        // Some AA proxy activities expose a format resource, not a finished app name.
+        // PackageManager does not substitute its argument; show the owning app instead.
+        return if ("%1\$s" in label) component.applicationInfo.loadLabel(context.packageManager).toString() else label
+    }
 
     private companion object {
         // Android Auto's own dark car surfaces

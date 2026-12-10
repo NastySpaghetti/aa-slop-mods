@@ -21,6 +21,8 @@
 AA Mods is a Vector (Xposed) module that changes how Android Auto behaves on your phone and on the car screen.
 Everything is a switch in its settings app.
 
+This local compatibility branch continues ImNoammm's AA Mods from commit `9c8eceb`. It targets the exact analyzed Android Auto **18.2.664624-release** ARM64 / Android 12L+ base APK and retains a separate **17.6.663454** profile. Other APKs are rejected by digest instead of guessing internal class names. Version `0.2-rc1` is a local candidate; validation and remaining limits are recorded in [the compatibility matrix](docs/compatibility.md) and [test evidence](docs/testing.md). No upstream release or publication is implied.
+
 I wanted Android Auto to do what I tell it: open on the launcher instead of starting navigation and music by
 itself, let me close apps, run on microG and stop sending Google its telemetry. It grew from there.
 
@@ -43,15 +45,14 @@ itself, let me close apps, run on microG and stop sending Google its telemetry. 
 
 ## Getting it
 
-You'll need a rooted phone with Vector and Android Auto 17.6. AA Mods hooks Android Auto's internal code, which
-changes with every version.
+You'll need a rooted Android runtime with Vector and an exact supported Android Auto artifact. AA Mods hooks Android Auto's internal code, which changes with every version. A matching version label alone does not establish a matching APK; see [artifact identities](docs/research/baseline-2026-12-10.md).
 
-1. Grab the APK from [Releases](https://github.com/ImNoammm/aa-mods/releases) and install it.
+1. For this branch, build the local debug candidate using [development instructions](docs/development.md). Original upstream releases remain at [ImNoammm/aa-mods](https://github.com/ImNoammm/aa-mods/releases); they are separate artifacts.
 2. In Vector, turn on AA Mods and tick Android Auto in its scope. For the microG switch on a phone where Android
    Auto didn't come preinstalled, tick System Framework too and reboot.
 3. Open AA Mods. The first screen checks root, Vector and Android Auto, and can restart Android Auto for you.
 
-After that it checks GitHub for a new version every time you open it, and updates from inside the app.
+This branch has no automatic update channel. Install local candidates manually. Read [signing, migration and rollback](docs/release.md) before replacing another installation.
 
 ## Building it
 
@@ -60,13 +61,14 @@ You'll need JDK 17 and the Android SDK.
 ```sh
 git clone https://github.com/ImNoammm/aa-mods.git
 cd aa-mods
-./gradlew assembleRelease
+./gradlew testDebugUnitTest assembleDebug assembleRelease
 ```
 
-The APK ends up in `app/build/outputs/apk/release/`.
+The installable development APK is in `app/build/outputs/apk/debug/`; the release APK in `app/build/outputs/apk/release/` is unsigned. Do not distribute a debug-signed APK as a production release.
 
 ## Credits
 
+- Original AA Mods implementation and Kotlin/Vector architecture: [ImNoammm](https://github.com/ImNoammm/aa-mods). Existing preference behavior and lineage are retained in this compatibility continuation.
 - The car screen on the phone is ported from [Headunit Revived](https://github.com/andreknieriem/open-headunit),
   which builds on Michael Reid's headunit (AGPL-3.0).
 - Icons are Google's [Material Symbols](https://github.com/google/material-design-icons) (Apache License 2.0).

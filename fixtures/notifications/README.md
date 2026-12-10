@@ -14,4 +14,6 @@ Install only into an explicitly selected task VM and grant POST_NOTIFICATIONS th
 
 The builds use a local debug signing key. Do not publish these APKs as part of AA Mods.
 
+Android 16 rejects an incoming CallStyle notification without a foreground service, user-initiated job or full-screen intent. The call fixture now declares USE_FULL_SCREEN_INTENT and targets a local, immediately finishing placeholder activity. In this task VM only, allow the `USE_FULL_SCREEN_INTENT` app-op before the call test. This adds no real calling capability. An OS-posted CallStyle still needs to reach AA before it counts as a call retention test.
+
 The initial synthetic message used only the media declaration and a platform reply action. Android posted it, but that did not establish eligibility for AA's messaging path. The fixture now also declares notification support and uses AndroidX MessagingStyle with reply/mark-as-read actions handled by a local IntentService. AndroidX Core 1.16.0 matches the production project's already resolved transitive version. Contract reference: https://developer.android.com/training/cars/communication/notification-messaging . No production dependency was changed. The fixture has no network permission and no real communication capability.

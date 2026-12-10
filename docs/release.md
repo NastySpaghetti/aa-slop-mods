@@ -22,4 +22,19 @@ Disable AA Mods in Vector and restart Android Auto; reboot if System Framework w
 
 ## Acceptance
 
+## Candidate artifact checkpoint
+
+The source at `4d7c13f` builds with JDK 17 / SDK 36. Ten JVM tests pass; debug assembly, unsigned release assembly and release vital lint pass. The debug APK's manifest reports versionCode 3 and versionName 0.2-rc1. apksigner verifies its local debug signature.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `app/build/outputs/apk/debug/app-debug.apk` | `e6972c376e285249aead7c1d9b202ce25435a368713ddaca1c8ab2ea0469ca41` |
+| `app/build/outputs/apk/release/app-release-unsigned.apk` | `5904b17b7cf7e5113815908bda78a324cda26ddc9057ee36e44907e7bf64bf7e` |
+
+Local debug signer certificate SHA-256: `09944d61610a1ec79fbfdaec958373f4963c36baee11bf8ffa94d290157578c6`. Rebuilding may change artifact bytes; verify against this checkpoint only for these exact files.
+
+The debug candidate was installed and cold-booted in API 36. DHU completed TLS and rendered the tabbed launcher; all five process reports identify 0.2-rc1 and the exact 18.2 profile with no unavailable enabled groups. The welcome screen reaches Module loaded. This does not turn registration-only cases into behavioral passes.
+
+## Outstanding acceptance
+
 An APK build is not sufficient release evidence. See testing.md for observations and remaining cases. Do not label unobserved negotiation, physical USB, real sensor, microG-only ROM or legacy regression behavior as passed. No physical head unit or driving test has been performed.

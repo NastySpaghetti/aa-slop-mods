@@ -1,6 +1,6 @@
 # Virtual Android lab
 
-The active isolated VM is `AACompatRoot_API34`, ADB serial `emulator-5582`, using API 34 Google APIs x86_64 revision 14. Emulator 36.5.10 runs with WHPX, SwiftShader, 4 cores, 4 GiB RAM, no audio/window and no snapshot auto-loading. ABI list includes ARM64 translation.
+The primary isolated VM is `AACompatRoot_API36`, ADB serial `emulator-5584`, using API 36 Google APIs x86_64. The retained legacy lab is `AACompatRoot_API34`, serial `emulator-5582`, using API 34 Google APIs x86_64 revision 14. Emulator 36.5.10 runs with WHPX, SwiftShader, 4 cores, 4 GiB RAM per VM, no audio/window and no snapshot auto-loading. ABI lists include ARM64 translation.
 
 Do not modify the user's pre-existing AVDs. Task AVDs and artifacts live under the ignored workspace `environments/`, `artifacts/`, `tools/`, and `evidence/` directories.
 
@@ -50,6 +50,7 @@ The private permissions XML needed `u:object_r:system_file:s0`; an ADB push had 
 A later provisioning/runtime issue stopped `magiskd` while `vectord` and existing injected processes continued running. New processes then lacked Vector injection; AA Mods' welcome screen correctly showed Not enabled. Restarting the daemon alone did not restore new-process injection. A cold reboot restored both daemons, module self-injection, and primary AA process injection. The cause of the daemon exit is not established. Treat this as a lab stability issue; verify both daemons and fresh injection before each acceptance run. The Android 16 accessibility helper also remains unreliable for some immediately queried windows; observed UIAutomator bounds plus explicit display-0 input were used for onboarding. Its successful runs do not establish universal helper support.
 
 The small API 36 package-specific permission XML is tracked at `scripts/android/privapp-permissions-aa-lab.xml` for reproducibility. It belongs only in the isolated lab's private product module; it is not distributed in the AA Mods APK. Use root ownership, mode 0644 and system_file SELinux labeling when staging it.
+
 ## Vector system-server scope spelling
 
 For Vector 2.2-3080 CLI, use `scope add uk.noammm.aamods system/0` for system_server, not `android/0`. The module still receives the legacy package name `android` in handleLoadPackage. The wrong CLI scope injects no module into system_server even though Vector itself initializes there. This distinction is confirmed by [the Vector maintainer's explanation](https://github.com/JingMatrix/Vector/issues/1061) and by fresh boot logs in this lab. Choose the System Framework/system_server entry in the manager UI. Reboot after changing this scope.

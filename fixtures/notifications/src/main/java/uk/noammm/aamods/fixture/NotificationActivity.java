@@ -38,6 +38,8 @@ public final class NotificationActivity extends Activity {
         switch (kind) {
             case "call":
                 notification.setCategory(Notification.CATEGORY_CALL).setOngoing(true)
+                    .setFullScreenIntent(PendingIntent.getActivity(this, 1, new Intent(this, CallScreen.class),
+                        PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT), true)
                     .setStyle(Notification.CallStyle.forIncomingCall(sender, dismiss, action("accept", false)));
                 break;
             case "media":

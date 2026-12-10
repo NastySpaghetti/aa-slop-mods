@@ -1,6 +1,7 @@
 package uk.noammm.aamods
 
 import android.app.AndroidAppHelper
+import android.app.ActivityOptions
 import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.ContentProviderClient
@@ -15,6 +16,7 @@ import android.os.Build
 import android.os.Bundle
 import android.util.TypedValue
 import android.view.KeyEvent
+import android.view.Display
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
@@ -821,6 +823,16 @@ class Entry : IXposedHookLoadPackage {
         require(start.returnType == Int::class.javaPrimitiveType)
         val bind = ServerSocket::class.java.getDeclaredMethod("bind", SocketAddress::class.java, Int::class.javaPrimitiveType)
         val init = SSLContext::class.java.getDeclaredMethod("init", Array<KeyManager>::class.java, Array<TrustManager>::class.java, SecureRandom::class.java)
+        val launch = XposedHelpers.findClass("android.app.ContextImpl", cl).getDeclaredMethod(
+            "startActivity", Intent::class.java, Bundle::class.java).apply {
+            Registration.requireConcreteMethod(this, Void.TYPE)
+        }
+        // Hidden in the SDK stubs; retain the native options instead of replacing
+        // animation, task or caller metadata with a new default bundle.
+        val readOptions = ActivityOptions::class.java.getDeclaredMethod("fromBundle", Bundle::class.java).apply {
+            isAccessible = true
+            Registration.requireConcreteMethod(this, ActivityOptions::class.java, isStatic = true)
+        }
         val serviceClass = start.declaringClass
         // Verified on all three exact artifacts: this call owns accepted-socket
         // forwarding and invokes the remote stop operation before returning.
@@ -922,6 +934,33 @@ class Entry : IXposedHookLoadPackage {
         val operations = mutableListOf({ XposedBridge.hookMethod(start, startHook) },
             { XposedBridge.hookMethod(destroy, destroyHook) },
             { XposedBridge.hookMethod(bind, bindHook) }, { XposedBridge.hookMethod(init, trustHook) })
+        operations.add { XposedBridge.hookMethod(launch, object : XC_MethodHook() {
+            override fun beforeHookedMethod(param: MethodHookParam) {
+                val intent = param.args[0] as? Intent ?: return
+                val target = intent.component
+                val policy = uk.noammm.aamods.compat.DeveloperSetupLaunch
+                if (!policy.isTarget(intent.action, target?.packageName, target?.className)) return
+                if (!policy.isDeveloperConnection(intent.getIntExtra("connection_type", -1),
+                        intent.hasExtra("connection_fd"))) return
+                // DisplayManager removal can precede Window Manager discarding
+                // the old launch area. Do not inherit that dying 1x1 display for
+                // this native developer setup trampoline.
+                val options = (param.args[1] as? Bundle)?.let { readOptions.invoke(null, it) as? ActivityOptions }
+                    ?: ActivityOptions.makeBasic()
+                val previous = options.launchDisplayId
+                options.setLaunchDisplayId(Display.DEFAULT_DISPLAY)
+                param.args[1] = options.toBundle()
+                logOnce("phone screen: developer setup anchored to default display")
+                if (BuildConfig.DEBUG) log("setup-display-test: " + JSONObject().apply {
+                    put("moduleBuildId", BuildConfig.MODULE_BUILD_ID)
+                    put("profile", profile?.id)
+                    put("previousDisplay", previous)
+                    put("launchDisplay", options.launchDisplayId)
+                    put("connectionType", DEVELOPER_SERVER_CONNECTION)
+                    put("at", System.currentTimeMillis())
+                })
+            }
+        }) }
         val previousForwarding = java.util.concurrent.atomic.AtomicBoolean(false)
         operations.add { XposedBridge.hookMethod(forwarding, object : XC_MethodHook() {
             override fun beforeHookedMethod(param: MethodHookParam) {

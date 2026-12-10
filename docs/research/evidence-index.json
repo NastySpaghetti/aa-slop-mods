@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "62d124f plus restored runtime qualification",
+  "indexedAtSource": "a1c2b45 plus runtime recovery and stock routing repeat",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -2438,6 +2438,118 @@
       "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
       "bytes": 41631,
       "sha256": "9cc9b3e7b4d0693baa5ddf70a4e770a33f80bc66e6c170a501260993c92f49af"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-recovery23-boot-observations.jsonl",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 871,
+      "sha256": "e19dea71c1a43b11415b4d5fbf83ba8345e5e7e8d4b5e8824e5e46125e8bb8d1"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-recovery23-vector-status.json",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 215,
+      "sha256": "3b2159b6b7fcaa115c69690348e4be871c44a07cc5a9e22142c4f523f9fce226"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-recovery23-module-status.json",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 170,
+      "sha256": "1639ffb0ac52ab0102270c92c49fb4ebf28430808d62d10e905847c3dd7bd0b2"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-recovery23-scope.json",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 235,
+      "sha256": "fa9e5cd7856088358b0202fd6d512a55279f94c856a46b3817b15fe4bf33acd8"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-recovery23-modules.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 13257,
+      "sha256": "621338c98c9dc8df5580ddf988655037c3b0c198e9f3aefd778cb358b29e5e3a"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-recovery23-anr-subjects.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 755,
+      "sha256": "2d1dcc304f45b80454d28088c82076df1dd091a487757513d85f3d8c8b47f140"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-recovery23-settled-log.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 2393768,
+      "sha256": "197603af4468b24a95c1940649e2230876c2eee8fa87b402b0785353d21bf77d"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-recovery23-crash.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 138,
+      "sha256": "266a50acfe6569da01c0f2b210ff920b804496dd215b0c39d4b85aac73c8b050"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-stock23-initial-state.xml",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 6514,
+      "sha256": "36c16d235997f8299f1fcd67288adcf182b382e1f1013f4281d743fa5e8a4779"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-stock23-crash.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 138,
+      "sha256": "266a50acfe6569da01c0f2b210ff920b804496dd215b0c39d4b85aac73c8b050"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-stock23-exit-log.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 6103289,
+      "sha256": "192e0b7831fa4ae36cd6c4beb9af60dd91ca0234f5f1e445895b1ba29c357458"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-recovery23-first.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 41631,
+      "sha256": "9cc9b3e7b4d0693baa5ddf70a4e770a33f80bc66e6c170a501260993c92f49af"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-recovery23-warm.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 539452,
+      "sha256": "9951f21a2a517e2cb34e97841e93da853f79e65bbd0455a4588ecd6c3c4221fc"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-stock23-initial.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 564486,
+      "sha256": "7d76d3bdb4e67c3328af482c66b404231383dcb08aa86c4b2e0f304671f8ea2c"
     }
   ]
 }

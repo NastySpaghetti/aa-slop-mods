@@ -4540,6 +4540,87 @@
       "context": "Exact beta artifact static evidence, not rc6 behavioral verification",
       "bytes": 31904,
       "sha256": "a6e02e3f660926e8b3470ccc5caa212176803830751d7f261a8e497432ac7213"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-stable-boot26-crash.txt",
+      "kind": "rc6-stable-interrupted-startup",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Boot26 initial DHU stdin EOF; native READER_CLOSE and forwarding Binder pending; induced SIGQUIT capture, not spontaneous ANR; no render pass",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-stable-boot26-final-epoch.txt",
+      "kind": "rc6-stable-interrupted-startup",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Boot26 initial DHU stdin EOF; native READER_CLOSE and forwarding Binder pending; induced SIGQUIT capture, not spontaneous ANR; no render pass",
+      "bytes": 2582605,
+      "sha256": "33a2c9f633838dac5c001e126ef176b79f1ff01d52a3fe1415d4da706964fada"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-stable-boot26-first-marker.txt",
+      "kind": "rc6-stable-interrupted-startup",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Boot26 initial DHU stdin EOF; native READER_CLOSE and forwarding Binder pending; induced SIGQUIT capture, not spontaneous ANR; no render pass",
+      "bytes": 15,
+      "sha256": "6cd2245579c9112b24f64a04ca23bb0ebd2d2aa983c66a7d88ba5a4604177f62"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-stable-boot26-modules.txt",
+      "kind": "rc6-stable-interrupted-startup",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Boot26 initial DHU stdin EOF; native READER_CLOSE and forwarding Binder pending; induced SIGQUIT capture, not spontaneous ANR; no render pass",
+      "bytes": 11137,
+      "sha256": "1ac63f1ab31f332b850a1c0b56ffe081a5f43317dc218a7cf8adb67175e61957"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-stable-boot26-projection-sigquit.txt",
+      "kind": "rc6-stable-interrupted-startup",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Boot26 initial DHU stdin EOF; native READER_CLOSE and forwarding Binder pending; induced SIGQUIT capture, not spontaneous ANR; no render pass",
+      "bytes": 49501,
+      "sha256": "25e60c0af395e4f02e7d9a2296589049fca594109edbaa72ccb54cde3c530b39"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-stable-boot26-reboot-host.txt",
+      "kind": "rc6-stable-interrupted-startup",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Boot26 initial DHU stdin EOF; native READER_CLOSE and forwarding Binder pending; induced SIGQUIT capture, not spontaneous ANR; no render pass",
+      "bytes": 30,
+      "sha256": "ca477de2bb483f971cc959b89000cc159b157ac5d739a0bd31d3bbe359496976"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-stable-boot26-start-epoch.txt",
+      "kind": "rc6-stable-interrupted-startup",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Boot26 initial DHU stdin EOF; native READER_CLOSE and forwarding Binder pending; induced SIGQUIT capture, not spontaneous ANR; no render pass",
+      "bytes": 2344744,
+      "sha256": "be64b0894bfb9699c5356204490f41e04b8a920db2c950f483f7fb330d906902"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-stable-boot26-startup.png",
+      "kind": "rc6-stable-interrupted-startup",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Boot26 initial DHU stdin EOF; native READER_CLOSE and forwarding Binder pending; induced SIGQUIT capture, not spontaneous ANR; no render pass",
+      "bytes": 480125,
+      "sha256": "675bce18dfa71bf178fa18e877051a1678e661050f7f8806923d57ebf5b0f033"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-stable-boot26-wait.png",
+      "kind": "rc6-stable-interrupted-startup",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Boot26 initial DHU stdin EOF; native READER_CLOSE and forwarding Binder pending; induced SIGQUIT capture, not spontaneous ANR; no render pass",
+      "bytes": 1379181,
+      "sha256": "dfb65713bdc4b2feb31ee3c20427e9a4b6e1394921309dfdb55c6127613f5841"
     }
   ]
 }

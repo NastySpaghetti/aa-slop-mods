@@ -89,3 +89,5 @@ For the Android 16 lab use `-Name AACompatRoot_API36 -Port 5584 -RamdiskName ram
 ## TLS test fixture
 
 `app/src/test/resources/unrelated-client.pem` is a public, self-signed test certificate (CN=Unrelated Test Client, OU=Test Only, O=AA Compatibility Lab). It is deliberately unrelated to the bundled phone-screen client certificate. No private key or keystore is committed. A temporary RSA-2048 keytool fixture keystore was used only to export this public certificate and was removed. It is not a trusted production identity or an APK signing key.
+
+When driving DHU through the command-session tool, allocate an interactive PTY (tty=true) so its console remains open. A plain-pipe invocation may connect and then immediately exit on stdin EOF. Record any such interrupted client separately; do not reuse that boot/session as an uncontaminated first-connect test. Confirm native protocol/TLS, actual rendering and input rather than treating the host TCP-connected line as success.

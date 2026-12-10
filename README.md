@@ -68,6 +68,10 @@ cd aa-mods
 
 The installable development APK is in `app/build/outputs/apk/debug/`; the release APK in `app/build/outputs/apk/release/` is unsigned. Do not distribute a debug-signed APK as a production release.
 
+## Maintenance documentation
+
+See the [changelog](CHANGELOG.md), [implemented architecture](docs/architecture.md), [troubleshooting guide](docs/troubleshooting.md), [compatibility matrix](docs/compatibility.md), [acceptance audit](docs/acceptance-audit.md) and [local release policy](docs/release.md). Build and lab reproduction instructions are in [development](docs/development.md); source-specific observations are in [testing](docs/testing.md).
+
 ## Credits
 
 - Original AA Mods implementation and Kotlin/Vector architecture: [ImNoammm](https://github.com/ImNoammm/aa-mods). Existing preference behavior and lineage are retained in this compatibility continuation.

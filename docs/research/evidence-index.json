@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "870a4d1 plus completed exact rc5 beta soak and post-soak checks",
+  "indexedAtSource": "7d6caef plus exact rc5 beta passenger-feature repeat",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -1898,6 +1898,94 @@
       "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
       "bytes": 50457,
       "sha256": "5e79b937a167590b6b2a44a846ed2304e6fc516414907cfdefdb5a79c9f804c2"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-beta-passenger-launcher.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 153656,
+      "sha256": "eac869ad6771cca6dc40c97a7da51be71d349653091f23e47f34936860111d06"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-beta-passenger-phone-apps.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 175452,
+      "sha256": "eb90a81a2051cef95c3c04e5093e6e9e43748e83bac16996cc9be688c1ee5d19"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-beta-passenger-clock.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 73126,
+      "sha256": "4c36b913ec7771f635634d25c282691479f33cddce4a2f3d11d18911d8948345"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-beta-passenger-entertainment.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 83721,
+      "sha256": "1bb013ec6e4145b8ca131fa27e1c4e0c9dc73ba76e82fcd960e6765138235b33"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-beta-passenger-games.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 239564,
+      "sha256": "0d8171fd3cd310f4154a30c1ccb6146933c46842292d8ff37293d2a7d8c8c8a5"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-beta-passenger-diamond-ready.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 426110,
+      "sha256": "24d0a76f7fc965145b0dc89d3d7abb944fb9563ef93f256ff1ff011bca5038e0"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-beta-passenger-diamond-menu.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 459369,
+      "sha256": "ba0c2d8358fd381a94d8262872ca2ffc024ceb5fd1886e9b4c598d3f0aa81f4a"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-beta-passenger-diamond-board.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 487342,
+      "sha256": "6a7ab1946eb3d0876166e991975d4487b677a11a5dea4a82cd6b2fde903da4c2"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-beta-passenger-diamond-score.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 488852,
+      "sha256": "021cdf4d762fc7f2db02d5dfa9d73d273de873d729e819fd97af0403ab4da401"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-beta-passenger-log.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 4237626,
+      "sha256": "438fe9f0764164b92a768caa24a15dd99fb88c7a607889be0a2ecbafe77c77b6"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-beta-passenger-crash.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
   ]
 }

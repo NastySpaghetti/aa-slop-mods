@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<permissions>
+  <privapp-permissions package="com.google.android.projection.gearhead">
+    <permission name="android.permission.MANAGE_USERS" />
+    <permission name="android.permission.TETHER_PRIVILEGED" />
+    <permission name="android.permission.POWER_SAVER" />
+    <permission name="android.permission.BIND_APPWIDGET" />
+  </privapp-permissions>
+</permissions>

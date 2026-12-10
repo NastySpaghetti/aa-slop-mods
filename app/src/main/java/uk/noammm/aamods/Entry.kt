@@ -1405,17 +1405,35 @@ class Entry : IXposedHookLoadPackage {
         val method = XposedHelpers.findClass(symbols.assistant, cl).getDeclaredMethod("e",
             XposedHelpers.findClass(symbols.token, cl), Boolean::class.javaPrimitiveType).apply { isAccessible = true }
         require(method.returnType == list && Modifier.isStatic(method.modifiers))
-        Registration.install(listOf({ XposedBridge.hookMethod(method,
-            object : XC_MethodHook() {
+        val grid = XposedHelpers.findClass(symbols.grid, cl).getDeclaredMethod("a", List::class.java).apply { isAccessible = true }
+        val status = XposedHelpers.findClass(symbols.itemStatus, cl).getDeclaredField("a").apply { isAccessible = true }
+        require(status.type == appField.declaringClass)
+        val producerHook = object : XC_MethodHook() {
                 override fun afterHookedMethod(param: MethodHookParam) {
                     if (param.hasThrowable()) return
                     val tiles = (param.result as? List<*>) ?: return
-                    param.result = copy.invoke(null, tiles.filter {
+                    val filtered = tiles.filter {
                         (component.invoke(appField.get(it)) as ComponentName).packageName !in hidden
-                    })
-                    logOnce("assistant tiles: news and weather filtered")
+                    }
+                    param.result = copy.invoke(null, filtered)
+                    logOnce("assistant tiles: producer removed ${tiles.size - filtered.size} shortcuts")
                 }
-            }) })) { it.unhook() }
+            }
+        // The tabbed launcher's final grid also covers inlined/cached producer paths.
+        val gridHook = object : XC_MethodHook() {
+            override fun beforeHookedMethod(param: MethodHookParam) {
+                val items = param.args[0] as? List<*> ?: return
+                val filtered = items.filter {
+                    (component.invoke(appField.get(status.get(it))) as ComponentName).packageName !in hidden
+                }
+                param.args[0] = filtered
+                logOnce("assistant tiles: grid removed ${items.size - filtered.size} shortcuts")
+            }
+        }
+        Registration.install(listOf(
+            { XposedBridge.hookMethod(method, producerHook) },
+            { XposedBridge.hookMethod(grid, gridHook) },
+        )) { it.unhook() }
     }
 
     // qji is the default app manager; a(mqg) and b(mqg) are what everything asks for the default per category.

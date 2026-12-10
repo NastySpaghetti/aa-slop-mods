@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "2d00a0b plus exact rc4 initial runtime evidence",
+  "indexedAtSource": "cb48dcc plus disabled-app controls",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -761,6 +761,31 @@
       "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
       "bytes": 5122,
       "sha256": "07ad489f92cf5fd09d58fe61576efca8292cc266d320e8dba73a3915049c6c90"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc4-legacy-google-apps-disabled.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 518383,
+      "sha256": "dab3ed1dd45ee08a641bb57577aa75c93c1a141dd3625666de3f5cd98ccb3470"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc4-legacy-google-apps-disabled-override-off.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 491289,
+      "sha256": "f5d71f9d7b9239a4474790f38dff4fb88eedc3c6cfc9e3f7c71bdd3d632cf070"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc4-legacy-google-apps-disabled-adapters.txt",
+      "kind": "runtime-adapter-log",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "scope": "Contains earlier checkpoints; compare event times",
+      "bytes": 820,
+      "sha256": "df639f56e058d27dfa4d59de7c16941f1a06fee3fa03c49d6e4eb0bbaaa210b8"
     }
   ]
 }

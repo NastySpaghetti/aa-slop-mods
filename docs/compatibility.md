@@ -1,6 +1,6 @@
 # Compatibility and evidence
 
-Candidate: 0.2-rc1, local branch only. This table describes observed behavior, not a blanket claim that every feature works on every head unit.
+Current build checkpoint: 0.2-rc4 / 6, source `6af9547`, local branch only. The clean-checkout build passes 34 JVM tests, both APK assemblies and release vital lint; eight evidence-runner checks and seven rendered-glyph fixture checks pass separately. Exact-byte runtime acceptance is in progress. This table includes earlier development checkpoints, whose observations retain their own identities in testing.md; it does not reattribute all historical behavior to rc4 or claim every feature works on every head unit.
 
 ## Accepted artifacts
 
@@ -35,6 +35,12 @@ Primary runtime: rooted API 36 Google APIs x86_64 VM with ARM64 translation, Mag
 | Telemetry | Denied telemetry binds and typed sampling overrides observed | No comprehensive network-traffic proof |
 | microG | Renamed MicroG-RE 7.6.0 routing, system-server exact-profile gate, location/signature callbacks and rendered DHU launcher | Stock GMS coexists; no microG-only ROM certification; early-boot provider wait observed |
 
+## AA 17.6 legacy coverage
+
+Exact artifact on rooted API 34 with ARM64 translation: archived rc4 device hash matches the clean-build archive and its source identity is reported. Actual on-phone projection renders the native launcher and exits with closed listener, surviving projection PID and unchanged crash buffer. Earlier native-control development source passes horizontal/vertical measured geometry, visible Recents controller focus and activation, plus active-DHU-to-phone handoff with forwarding completion before replacement startup. Those development checks must not be relabeled as rc4 repetitions.
+
+An rc4 scenario with Maps, Google app and Speech Services disabled-user together renders with No required Google apps both on and off. This proves that configured disabled-app case works, but supplies no on/off necessity contrast and does not cover uninstalled packages. Packages and the original setting were restored. API 34 does not supply the newer API-35+ native Phone Apps offering; its absence is not a removed beta feature. Broader setting combinations, full legacy per-feature behavior and hardware/audio remain qualified.
+
 ## AA 18.3 beta runtime coverage
 
 The beta has an independent exact profile. Source contracts, REA Evidence IDs and the typed cache correction are in [beta analysis](research/android-auto-18.3-beta.md). No unknown APK is treated as a nearby supported version.
@@ -56,4 +62,4 @@ See [restriction controls](research/restriction-controls.md) and [active require
 
 ## Outstanding release checks
 
-Ten JVM tests pass for the current combined source. Earlier stable checkpoints also passed unsigned release assembly; their artifact hashes do not identify the later combined source. Runtime evidence is stronger for the cases explicitly listed above than for registration-only cases. Unknown-build runtime rejection was observed before adding the beta profile, including removal of framework permission hooks after package replacement. Current-source 17.6 DHU projection has smoke coverage, while full legacy regression remains incomplete. Current-source 18.2 API 36 projection now confirms native tabs and native-layout/recents coexistence. Final combined artifact verification, broader media reconnect coverage and additional stability measurements remain outstanding. See [testing](testing.md), [mapping contracts](research/mapping-findings.md), [lab reproduction](research/virtual-lab.md) and [release policy](release.md).
+The immutable rc4 archive records source/build/signing hashes and clean build results. Exact-byte startup/render/cleanup checks cover legacy/stable; beta has fresh geometry, controller activation and rendered-glyph checks, with a timed process/crash soak still running at this checkpoint. The earlier beta long-session reconnect failure remains under investigation; the accepted-connection teardown repair passes one active-client handoff on each exact profile at its development checkpoint. Unknown-build runtime rejection was observed before adding the beta profile, including framework unhooking after package replacement. Registration-only cases, uninstalled-app environments, microG-only firmware, audible output, physical USB/head-unit behavior, broader setting combinations and sustained/repeated reconnects remain explicit limits. See [testing](testing.md), [mapping contracts](research/mapping-findings.md), [lab reproduction](research/virtual-lab.md), [rail regression gate](rail-regression-test.md) and [release policy](release.md).

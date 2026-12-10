@@ -4011,6 +4011,134 @@
       "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
       "bytes": 110986,
       "sha256": "46aea8b94ae3801a4742774f63430edd2368bdffad8385ae39308c46d25be36d"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-stable-handoff-initial.png",
+      "kind": "rc6-handoff-and-remaining-return-cases",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 822814,
+      "sha256": "da0208f348fcc3d74467f8905ee0b5fc08121964cb5959925e7a86ad16b88bec"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-stable-phone-open.png",
+      "kind": "rc6-handoff-and-remaining-return-cases",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 238504,
+      "sha256": "9e766a5eb0da1318f8691f8cb7506fe0ca8db01e961b86a1948892b3a5225c6e"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-stable-phone-empty-ready.png",
+      "kind": "rc6-handoff-and-remaining-return-cases",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 139958,
+      "sha256": "a301d40f0fec3806bf1725da4eee1a9a41e75053969df18f74aa9a22e164bab1"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-stable-empty-return.png",
+      "kind": "rc6-handoff-and-remaining-return-cases",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 740787,
+      "sha256": "8bb3564b2ec4b80e84843f499fd3573e8f5f46ae8f1f482a9e3df2d10d183b56"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-stable-empty-return-launcher.png",
+      "kind": "rc6-handoff-and-remaining-return-cases",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 586167,
+      "sha256": "5f3e5b31439dc7666ada4cf9ebb9192085d79b6f250c415966e7835b74bdb5f9"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-stable-handoff-initial-epoch.txt",
+      "kind": "rc6-handoff-and-remaining-return-cases",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 2889285,
+      "sha256": "90b56a4c7c0699f8934d0663c9f914ef70d60e0f35aecc6bd126911209226f6e"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-stable-handoff-final-epoch.txt",
+      "kind": "rc6-handoff-and-remaining-return-cases",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 2685694,
+      "sha256": "cf8fe9c07196003270c4c8f98d4545dfa77a03961d4c13412bfd5fa0a6c8ac5f"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-stable-handoff-exit.txt",
+      "kind": "rc6-handoff-and-remaining-return-cases",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 394,
+      "sha256": "1e632556ed006490835bf4c93fde0b9329051e87c3b4373048ea8320fcf53f08"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-stable-handoff-crash.txt",
+      "kind": "rc6-handoff-and-remaining-return-cases",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 135,
+      "sha256": "ce9c0e6b432ca610cd4adb6464a0cf2c42e400d9c494748bfac308e82a29f6dc"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-legacy-maps.png",
+      "kind": "rc6-handoff-and-remaining-return-cases",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 177781,
+      "sha256": "a568d49d5d7d6de7937684580724c14a4f1acb5a66b6695a7c4cc6237aa8977c"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-legacy-populated-open.png",
+      "kind": "rc6-handoff-and-remaining-return-cases",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 42636,
+      "sha256": "f4c6b728d39ca5bf8f353428d52088ccea3d481968093689381210a4a68f8d4b"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-legacy-populated-return-focus.png",
+      "kind": "rc6-handoff-and-remaining-return-cases",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 48512,
+      "sha256": "54ec68fe9a31cf0b00da3e4b14ddfa9c0f74467ef5dac84bb90d11ef4fd5c9d0"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-legacy-populated-return-first.png",
+      "kind": "rc6-handoff-and-remaining-return-cases",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 178446,
+      "sha256": "c91bd67867b9890b5749f239bd5a2c982a37f243c95e0c8a2e7c904722d38443"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-legacy-populated-return-epoch.txt",
+      "kind": "rc6-handoff-and-remaining-return-cases",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 2665292,
+      "sha256": "fcf8c26763aa41be3779d7975797bbd7a371647bfff4a95bcdfad9f0062cea79"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-legacy-populated-processes.txt",
+      "kind": "rc6-handoff-and-remaining-return-cases",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 12,
+      "sha256": "1188df109b53a9f254dbc00708db012573f128df6984b100cb2b2827028b6a35"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-legacy-populated-crash.txt",
+      "kind": "rc6-handoff-and-remaining-return-cases",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
   ]
 }

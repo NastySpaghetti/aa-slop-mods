@@ -4139,6 +4139,114 @@
       "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-legacy-maps-search.png",
+      "kind": "rc6-native-back-and-beta-empty-system-failure",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "AA processes rc6; beta dying system_server retained earlier rc5 framework hooks from boot 23",
+      "bytes": 83915,
+      "sha256": "dff1902905befeacd02d195d438cf4695fab185d5e4cf4a9db66f0c9c20565b2"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-legacy-maps-back-focus.png",
+      "kind": "rc6-native-back-and-beta-empty-system-failure",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "AA processes rc6; beta dying system_server retained earlier rc5 framework hooks from boot 23",
+      "bytes": 77759,
+      "sha256": "d3e0bb8da8c42fadfdf87252d363318fc3bb89e22b5ccaac7cc4153d329bcfca"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-legacy-maps-back-return.png",
+      "kind": "rc6-native-back-and-beta-empty-system-failure",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "AA processes rc6; beta dying system_server retained earlier rc5 framework hooks from boot 23",
+      "bytes": 194556,
+      "sha256": "f7449d67456ace040decef10076978e3d46ad4bc21c87358a32ec80bf1cc2c4d"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-legacy-native-back-epoch.txt",
+      "kind": "rc6-native-back-and-beta-empty-system-failure",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "AA processes rc6; beta dying system_server retained earlier rc5 framework hooks from boot 23",
+      "bytes": 3555635,
+      "sha256": "e0b9aeaa37a476e173a5cdbeccb7ed58ff789f57b96f3130e8f2e2303653a09e"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-beta-empty-setup.png",
+      "kind": "rc6-native-back-and-beta-empty-system-failure",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "AA processes rc6; beta dying system_server retained earlier rc5 framework hooks from boot 23",
+      "bytes": 57233,
+      "sha256": "f75ff8b3c7066e7a029b5a157fee0b4dc7bf894d480f12407d06e371f6af2a01"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-beta-empty-ready.png",
+      "kind": "rc6-native-back-and-beta-empty-system-failure",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "AA processes rc6; beta dying system_server retained earlier rc5 framework hooks from boot 23",
+      "bytes": 43777,
+      "sha256": "2cb925be9b44ad0049bf7e2659df72ac0db7a9de223c63ae192cf77510a9aa11"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-beta-empty-return-focus.png",
+      "kind": "rc6-native-back-and-beta-empty-system-failure",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "AA processes rc6; beta dying system_server retained earlier rc5 framework hooks from boot 23",
+      "bytes": 49050,
+      "sha256": "7bafb75a73ac57cc2a4def9be2571b82415113d0405a26937399882a2a5a3381"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-beta-empty-return-epoch.txt",
+      "kind": "rc6-native-back-and-beta-empty-system-failure",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "AA processes rc6; beta dying system_server retained earlier rc5 framework hooks from boot 23",
+      "bytes": 2827899,
+      "sha256": "cc97dda99d162a6403b8f8439eccae951680a1ca2b9cdafd72a9a55dfd36ac22"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-beta-empty-failure-crash.txt",
+      "kind": "rc6-native-back-and-beta-empty-system-failure",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "AA processes rc6; beta dying system_server retained earlier rc5 framework hooks from boot 23",
+      "bytes": 3877,
+      "sha256": "58d639c612225060b5914020c095bf44439bbb3b6ac681678881994b61516fb1"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-beta-empty-failure-all.txt",
+      "kind": "rc6-native-back-and-beta-empty-system-failure",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "AA processes rc6; beta dying system_server retained earlier rc5 framework hooks from boot 23",
+      "bytes": 5638512,
+      "sha256": "75f93a4027834c8abb9fabc857c06c6581ab27bf915557c4cd2e510e27c89691"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-beta-empty-prewatchdog.txt",
+      "kind": "rc6-native-back-and-beta-empty-system-failure",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "AA processes rc6; beta dying system_server retained earlier rc5 framework hooks from boot 23",
+      "bytes": 889017,
+      "sha256": "816dfd5c50bb67b0eeb203c0144ecb55616bc8a633938f5c9182a99911de4462"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-beta-empty-watchdog.txt",
+      "kind": "rc6-native-back-and-beta-empty-system-failure",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "AA processes rc6; beta dying system_server retained earlier rc5 framework hooks from boot 23",
+      "bytes": 892691,
+      "sha256": "cd571848544bd5041c7f9e459df8c294eecd43a502df1d4423da414818c6f2ad"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "190eb81 plus rc4 beta cold-boot recovery evidence",
+  "indexedAtSource": "9be2fbd plus cold-start timing repair evidence",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -1002,6 +1002,46 @@
       "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "checkout",
+      "path": "re/cold-budget-first-rendered.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "bdbbc8ba2b652a4fd6edcb5d306b43bf2156eed281c265e5476f9d04ecc1afd2",
+      "bytes": 739261,
+      "sha256": "b59f1180cbafdd7516fbd07673f20dff47779412575fdfa2708dbc3aee845ccc"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/cold-budget-first-state.xml",
+      "kind": "runtime-state",
+      "moduleBuildId": "bdbbc8ba2b652a4fd6edcb5d306b43bf2156eed281c265e5476f9d04ecc1afd2",
+      "bytes": 6549,
+      "sha256": "9ffcff6d3f8a46f7f7ff200a37f947dddc3c1f9cc76eaee7fb64268e42bc687c"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/cold-budget-first-log.txt",
+      "kind": "runtime-log",
+      "moduleBuildId": "bdbbc8ba2b652a4fd6edcb5d306b43bf2156eed281c265e5476f9d04ecc1afd2",
+      "bytes": 2441699,
+      "sha256": "8b59e50dc7121868e57116635c818cff41c8191b27fece3da3044cb1efeda0bf"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/cold-budget-first-crash.txt",
+      "kind": "crash-buffer",
+      "moduleBuildId": "bdbbc8ba2b652a4fd6edcb5d306b43bf2156eed281c265e5476f9d04ecc1afd2",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/cold-budget-first-completion.txt",
+      "kind": "runtime-log",
+      "moduleBuildId": "bdbbc8ba2b652a4fd6edcb5d306b43bf2156eed281c265e5476f9d04ecc1afd2",
+      "bytes": 1261,
+      "sha256": "f91f1cb25cc96708e31e21643bf10e6c3439ad63f40aa498742700d73c9e5750"
     }
   ]
 }

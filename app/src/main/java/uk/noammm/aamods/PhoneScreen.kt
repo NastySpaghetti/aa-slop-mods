@@ -18,6 +18,9 @@ object PhoneScreen {
     const val EXTRA_STOP_REQUEST = "uk.noammm.aamods.PHONE_SCREEN_STOP_REQUEST"
     val LINK: Uri = AndroidAutoBridge.URI.buildUpon().appendPath("phone_screen_link").build()
     private const val SERVER = "com.google.android.projection.gearhead/.companion.DeveloperHeadUnitNetworkService"
+    // Cold Vector/AA initialization took ten seconds before the first teardown
+    // acknowledgement in the VM. Keep a bound without cancelling a live cold start.
+    private const val SERVER_STOP_TIMEOUT_SECONDS = 20L
     private var waiting: ParcelFileDescriptor? = null
     private var startup: ServerStopRequest? = null
     private val commands = Executors.newSingleThreadExecutor()
@@ -36,7 +39,7 @@ object PhoneScreen {
             // Wait for service destruction AND accepted forwarding/remote stop
             // completion before creating its replacement.
             val stop = "am start-foreground-service -a shutdown -n $SERVER --es $EXTRA_STOP_REQUEST ${request.id}"
-            if (!runAsRoot(stop) || !request.await(8, TimeUnit.SECONDS) || !current(request)) {
+            if (!runAsRoot(stop) || !request.await(SERVER_STOP_TIMEOUT_SECONDS, TimeUnit.SECONDS) || !current(request)) {
                 failStartup(request)
                 return@execute
             }

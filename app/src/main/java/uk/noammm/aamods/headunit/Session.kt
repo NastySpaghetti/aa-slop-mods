@@ -390,7 +390,9 @@ internal class Session(
 
     private companion object {
         const val TAG = "AAModsPhoneScreen"
-        const val HANDSHAKE_TIMEOUT_MS = 25_000L // the server's start included
+        // Includes cold AA process/Vector initialization, acknowledged server
+        // replacement and native car-service startup, not just the TLS exchange.
+        const val HANDSHAKE_TIMEOUT_MS = 60_000L
         const val MEDIA_DATA_OFFSET = 10 // type + 8-byte timestamp
         const val VIDEO_MAX_UNACKED = 16
         const val AUDIO_MAX_UNACKED = 16

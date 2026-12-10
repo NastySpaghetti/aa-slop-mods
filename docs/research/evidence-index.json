@@ -3070,6 +3070,110 @@
       "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "checkout",
+      "path": "re/setup-trial-beta-phone-apps.png",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 768004,
+      "sha256": "7f0bc63706bc1c4c3cff3012056501f421f2278d0cb0285347f281a498626c37"
+    },
+    {
+      "root": "checkout",
+      "path": "re/setup-trial-beta-clock.png",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 463667,
+      "sha256": "08de343e20f322602c4ef32224c7081cb670950f13fed9b7fe865fae31132aad"
+    },
+    {
+      "root": "checkout",
+      "path": "re/setup-trial-beta-entertainment.png",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 427436,
+      "sha256": "87ce09ff3e57174f8ecf16571eba9267dc74570ebbf7dfe6914309b97d097104"
+    },
+    {
+      "root": "checkout",
+      "path": "re/setup-trial-beta-library.png",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 904325,
+      "sha256": "4becb1958a880580af45b03831b420369e3fd6504229208625403b8231ffa9f1"
+    },
+    {
+      "root": "checkout",
+      "path": "re/setup-trial-beta-diamond-settled.png",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 1618406,
+      "sha256": "573143aeea1aa21fafd7e5fc07098fe0baa72ce2e9054b45a24d8c61302e1b1e"
+    },
+    {
+      "root": "checkout",
+      "path": "re/setup-trial-beta-diamond-score.png",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 1621636,
+      "sha256": "8938b40d79d9ab8062ede611f8b3dcdfe434dc8f1dc99155e6d635ca5ef969e4"
+    },
+    {
+      "root": "checkout",
+      "path": "re/setup-trial-beta-h-recents.png",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 164239,
+      "sha256": "21ba1204c2e223cf7ba12ce5859472a65cd6dcc72daa14441ad24db00efaeb66"
+    },
+    {
+      "root": "checkout",
+      "path": "re/setup-trial-beta-h-open.png",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 91892,
+      "sha256": "031dbc17c78b1006ec986d7b81bc138ed8bbb607700cfb65236dab6d06aaf582"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/setup-trial-beta-clock-activities.txt",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 109999,
+      "sha256": "4a0d2d54109b82a27514489945d7fe34c372e5827c352158ffd771b5ef557a48"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/setup-trial-beta-passenger-epoch.txt",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 2675776,
+      "sha256": "d5bfedf76af15e6439731720c3d2b205ac2c57e363a274f46f1caaa7216e3b1d"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/setup-trial-beta-passenger-crash.txt",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 135,
+      "sha256": "ce9c0e6b432ca610cd4adb6464a0cf2c42e400d9c494748bfac308e82a29f6dc"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/setup-trial-beta-horizontal-selection.txt",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 2951859,
+      "sha256": "44d6cfe02a6c2aa072cfbb01196d15430b6167beb85f034b8d92dd2341d3dc08"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/setup-trial-beta-horizontal-glyphs.json",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 777,
+      "sha256": "1e257aa5d910e6441353132c88b622e23f34f0813de5a6def6c5dde60e37e3ff"
     }
   ]
 }

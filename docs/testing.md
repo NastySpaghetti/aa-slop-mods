@@ -14,6 +14,8 @@ Beta on-phone projection now renders the native Maps/media dashboard (`beta-phon
 
 Status: implementation in progress; no compatibility release claim.
 
+Exact rc5 beta navigation without hardware Back: controller rotation selects the visible Diamond Rush Back arrow, and click returns to the game library. In populated Open apps, down focuses microphone, then separate left rotations focus Recents and launcher. The retained native launcher ring and settled three-tab launcher after click prove exit without closing apps or sending Back. Touch launcher return also renders. Earlier rapid-input/intermediate captures do not certify destinations; an unintended microphone activation and Assistant dismissal attempt are not navigation passes. No production navigation change was made. Empty-list and cross-profile repetitions remain pending; see the new required return-navigation regression.
+
 Exact rc5 beta passenger-feature repeat: same archived build 41ad... and PID 2185, with DHU restrict all and speed 100 and all four driving sensors enabled in 480p-controller.ini. All three native tabs remain. Phone Apps opens Clock; Entertainment opens the populated GameSnacks library. Diamond Rush loads a board at current score 0; tapping observed adjacent gems (263,93) and (301,93) changes the board and current score to 200 (rc5-beta-passenger-diamond-board.png / rc5-beta-passenger-diamond-score.png). The high-score header already showed 200; it is not the new-input proof. The initial black loading frame is not accepted. The retained crash buffer is empty. This verifies representative touch gameplay with Always parked enabled, not all games, audio or a fresh on/off necessity contrast.
 
 

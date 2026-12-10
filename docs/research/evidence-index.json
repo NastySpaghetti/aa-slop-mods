@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "7d6caef plus exact rc5 beta passenger-feature repeat",
+  "indexedAtSource": "9735375 plus rc5 beta no-hardware-Back navigation",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -1986,6 +1986,62 @@
       "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-beta-dial-native-back-focus.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 462441,
+      "sha256": "e9307c49d1d5a5040d1e6925fcb1d39e33bbcd4b266dd70fd51094b71a9fe363"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-beta-dial-native-back-return.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 229588,
+      "sha256": "d8003d9549d4c22b3ba3c07f7a5c258a46dd211a0ac23d361c1eae062fcd8095"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-beta-no-back-recents-ready.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 118448,
+      "sha256": "9a66831965d9fd0bd89f52eb70b16dc466339a1d8d0f7eb90b12cfd505e79bb2"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-beta-no-back-recents-focus.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 123186,
+      "sha256": "1ca7949fd71b7f345e184400a4f0d4170797ab7eaaf2a520cb0695b9b6e47a34"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-beta-no-back-launcher-focus.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 123230,
+      "sha256": "ff077fa9f2f34fc58d33b2d1de776a12af921b45b9e4f89ee21d7e0e6c267e7c"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-beta-no-back-launcher-settled.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 87336,
+      "sha256": "f0b59d285cb09e046ebd034d7219469b6ee5f43fe1cb923cd0e9ca1628880f3b"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-beta-touch-launcher-return-ready.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 87800,
+      "sha256": "b291671ddbd40eaf72d9edecf0ca0341491fd7bf6528d88d8afdbb99d05d6ac7"
     }
   ]
 }

@@ -30,6 +30,8 @@ The current runner has ten checks: it additionally rejects an earlier Recents se
 
 Record the exact AA base digest/profile, Android/Vector versions, module source-build ID and APK hash. Capture the initial crash buffer and projection PID. Use separate DHU sessions with `scripts/dhu/480p-sensors.ini` (touch) and `scripts/dhu/480p-controller.ini` (touch plus controller). Also exercise a vertical rail using the 1080p offering; record actual negotiated layout rather than assuming resolution guarantees orientation.
 
+For new controller runs record and explicitly pass `-i hybrid` (or `-i rotary` for a separate controller-only case). Google's [DHU documentation](https://developer.android.com/training/cars/testing/dhu) distinguishes input modes and their default keycodes; the default configuration path can defer to touch/controller settings. Do not silently treat an earlier unspecified-mode observation as an explicit hybrid test. Capture controller movement to both native controls and Recents, including movement back out of Recents, before activation. A native-only comparison can temporarily disable Recents, but restore the saved choice afterward and identify any AA process restart as a new generation.
+
 For each offered layout, check native dashboard, launcher and Phone Apps where supported, with Recents enabled. Repeat with Open apps layout both off and on. Retain all native categories available on the target.
 
 1. Capture the whole projected frame after layout settles and again after switching screens.

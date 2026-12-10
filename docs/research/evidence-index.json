@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "82592d6 plus beta soak and unaccepted controller evidence",
+  "indexedAtSource": "00dcd25 plus headless controller comparison",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -858,6 +858,46 @@
       "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
       "bytes": 317822,
       "sha256": "493e69b1d71bd28f193695a244d0358711963bdf298f8fc520bb47be5020b8ef"
+    },
+    {
+      "root": "checkout",
+      "path": "re/dhu21-headless-hybrid-focus.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 325233,
+      "sha256": "fbc0b0b3ee9348ff086418c0ab19b2448df1efd8e6edbd5524d468ac284e6820"
+    },
+    {
+      "root": "checkout",
+      "path": "re/dhu21-headless-hybrid-open.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 91425,
+      "sha256": "94d6b584ed4d11d2e19845f9b6a49cfcf900fb08d0f01dc72c85806f65617b29"
+    },
+    {
+      "root": "checkout",
+      "path": "re/dhu21-headless-hybrid-repeat.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 101052,
+      "sha256": "f97fca8a61663dc8ebd48b7bd359f116cdf0457038b2786a4b9a069488fd0add"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc4-beta-headless-hybrid-probes.txt",
+      "kind": "runtime-log",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 3058101,
+      "sha256": "cddeb665500cbe753e2c148e76f7ee6726cf05ae023aed8ba51a036b25b28933"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc4-beta-headless-hybrid-crash.txt",
+      "kind": "crash-buffer",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 7505,
+      "sha256": "05b42c57ca5ac11df3159b7cb476df33781d4e850b538be28a93b6d6e4e7175e"
     }
   ]
 }

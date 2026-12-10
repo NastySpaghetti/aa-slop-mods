@@ -6,6 +6,8 @@ Archived rc2 has a recorded DHU-to-phone handoff crash and must not be presented
 
 The rc3 archive below is historical and does not include subsequent diagnostics, rail/focus, component-label or accepted-connection teardown repairs. Use the rc4 identities for current validation.
 
+A later RailFocusAnchor experiment passed first selection but failed repeated traversal and was reverted. Production source again matches the archived rc4 implementation; that trial must not be presented as a delivered repair. Controller/reconnect acceptance remains open.
+
 ## Clean rc4 build checkpoint
 
 Source `6af954779e9b44cfe8ddac4f4ebce65cb2e72154` built in a new attached, detached verification checkout, clean before and after the build. JDK 17.0.21+2 completed `testDebugUnitTest assembleDebug assembleRelease lintVitalRelease --no-watch-fs` in 1m 54s. All 34 JVM tests pass; both APK variants assemble and release vital lint passes. Separately, eight PowerShell evidence-runner checks, seven Python rendered-glyph fixture checks and actionlint pass. Hosted CI has not run. MODULE_BUILD_ID is `6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688`. The manifest identifies code 6 / 0.2-rc4.

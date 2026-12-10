@@ -1,0 +1,27 @@
+# Implementation acceptance audit
+
+Audit point: source `b032803`, 2026-12-10. This is an open-work record, not a release approval. The approved [implementation plan](plans/IMPLEMENTATION-PLAN.md), [architecture plan](plans/ARCHITECTURAL-PLAN.md) and [user amendments](plans/current-goal.md) define the requirements. Their historical unchecked boxes do not establish current status.
+
+| Requirement | Evidence inspected | Result and remaining work |
+| --- | --- | --- |
+| Preserve baseline history, Kotlin/Vector design, identity, preferences and attribution | Git history, Entry/Prefs, README, LICENSE, current diff | Retained; final full-diff review remains required |
+| Isolated attached worktree and local-only Git | Current checkout/branch, clean status, focused commit history | Worktree in use; no push/PR/publication performed |
+| Baseline/tool inventory and upstream issue analysis | research/baseline-2026-12-10.md, issue-2-errors.txt, development.md | Baseline builds and tool provenance recorded; issue archive does not establish its exact AA artifact |
+| Rooted VM, Vector and actual DHU projection before hardware | research/virtual-lab.md, testing.md, fresh protocol/TLS and rendered frames | Established on API 34/36; physical USB, audio and real head-unit coverage absent |
+| Clean/configured snapshots and reproducible recovery | Lab scripts and virtual-lab notes | Launch/recovery instructions exist; a current, independently verified snapshot inventory remains to be checked |
+| Freeze stable, legacy and supplied beta independently; use REA | Compatibility profiles, artifact manifests, REA IDs and method evidence in research notes | Three exact base digests mapped; REA MCP signature evidence plus documented CLI Android fallback; no unknown-variant claim |
+| Exact identity, structural checks and installation rollback | Compatibility.kt, Entry.kt, Registration.kt, ten JVM test results | Implemented; rollback ordering/empty-operation/hash tests pass; explicit signature/dependency-negative test coverage remains incomplete |
+| Unknown artifact and package-update rejection | Beta analysis before enabling its profile, runtime framework unhook observation | Runtime negative control recorded; no speculative nearby-version fallback |
+| Accurate per-process diagnostics and stale-state rejection | AndroidAutoBridge, WelcomeActivity, source-build/boot/update runtime checks | Separate process reports and freshness checks implemented; loaded status does not mean behavior verified; sanitized local export and fuller status UI still missing |
+| Preserve all newer native tabs and allow native layout with recents | Fresh stable API 36 and beta frames, settings and reports | Three tabs, Entertainment placement, Phone Apps and native dashboard/recents coexistence observed; more layouts/apps remain untested |
+| Account for every original feature group | Compatibility matrix and mapping notes | Groups have explicit reported outcomes; several remain registration-only or partially exercised; resolution negotiation is not a behavioral pass |
+| Driver-facing entertainment outside parked use and broader driving-safeguard bypasses requested in amendments | User amendments and restriction audit | Not completed; no further implementation or validation of driving-safeguard bypasses is being undertaken. This scope conflict prevents claiming the full amended objective complete |
+| Stateful app close/reconnect and head-unit lifecycle | Beta fixture close/reopen, stable app close cases, beta repeated head-unit lifecycle | Short positive checks recorded; active audio, broader service behavior and long-duration cases remain unverified |
+| Legacy/stable/beta regression and settings combinations | Exact-build runtime reports and frames in testing.md | Legacy smoke and stable/beta representative projection pass; not exhaustive per-feature regression or all toggle/dependency combinations |
+| Calls, missing-app cases, stock GMS and microG-only environments | Synthetic fixture observations and framework notes | MESSAGING control contrast and stock-GMS/microG coexistence observed; call category, missing-app matrix and microG-only ROM not certified |
+| Display/input coverage and overhead/stability measurement | 480p/1080p offerings, rail orientations, touch and repeated lifecycle observations | Representative frames/touch available; rotary, fixed-scenario startup overhead and sustained stability measurements incomplete |
+| Pinned build/lint/test CI without proprietary artifacts | .github inventory | No CI workflow implemented |
+| Maintenance documentation, changelog, troubleshooting and recovery | Current docs inventory, README, release/development notes | Architecture now described separately from original plan; final changelog and consolidated troubleshooting/evidence manifest remain unfinished |
+| Final clean-checkout candidate, signing/build provenance and hashes | release.md, completed combined-source build log and test XML | Combined-source debug/release/vital lint pass; local hashes and source ID recorded; final clean-checkout build and candidate installation/identity verification still required |
+
+The goal is not complete. Remaining items must not be relabeled as passed by reducing the scope to the demonstrated VM scenarios. Hardware-dependent limits must remain explicit, and the driving-safeguard scope conflict must not be hidden inside a compatibility release claim.

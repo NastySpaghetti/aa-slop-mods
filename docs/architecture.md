@@ -1,0 +1,35 @@
+# Implemented compatibility architecture
+
+This describes the implementation at `b032803`; the approved planning documents remain historical snapshots. See [acceptance audit](acceptance-audit.md) for requirements not yet implemented or verified.
+
+## Runtime entry and identity
+
+`Entry.handleLoadPackage` retains the upstream Vector/Xposed API 82 entry point. Android Auto initialization accepts only the first application callback and runs once per module instance, avoiding a secondary hosted application's class loader replacing the AA loader. Framework integration has a separate system-server lifecycle.
+
+`compat/Compatibility.kt` binds reviewed symbol profiles to exact base APK SHA-256 values for 17.6.663454, 18.2.664624 and 18.3.165004 daily beta. Labels and version families are not sufficient identities. Unknown digests do not receive speculative obfuscated hooks. The analyzed ARM64/split combinations and runtime coverage are recorded in [compatibility](compatibility.md).
+
+Profiles contain logical groups for flags, app validation, launcher metadata, application UI, connection handling, navigation/startup, recents and framework-related integration. Parameter, return, field and constructor checks in `Entry` resolve the prerequisites used by the migrated adapters before registration. A symbol's existence is not semantic evidence; reviewed call-flow evidence remains in the research notes. There is no runtime DEX-scanning dependency.
+
+## Registration and stateful features
+
+`Registration.install` rejects an empty operation set, retains newly created unhook handles and rolls back in reverse order when installation fails. Rollback failures are attached to the original failure. It cannot reverse callbacks or side effects that have already happened; restarting affected processes remains necessary. The retained legacy path is not a claim that every older helper has been redesigned transactionally.
+
+Open-app tracking is required by launcher startup or recents. The independent Open apps layout preference controls the legacy dashboard/rail replacement. With that layout disabled, recents can track applications while AA owns its native dashboard and shortcuts. The preference defaults to the prior layout behavior. The former Entertainment-merging hook and its mapping fields were removed; AA owns the three native tab partitions.
+
+Phone-screen projection retains the existing HeadUnitActivity, local socket transport, decoder/rendering path and bridge. Client-certificate handling pins the bundled phone-screen identity rather than trusting unrelated clients. The shutdown guard recognizes the observed worker branch and null-socket shutdown condition; it does not suppress arbitrary AA exceptions. Unit and rendered lifecycle evidence are separate checks.
+
+Framework integration waits for system readiness and evaluates the installed AA artifact before enabling its permission hooks. Package add/replace/remove events cause re-evaluation and removal of hooks for unsupported artifacts. Removing hooks does not undo permissions already granted; rollback guidance documents that distinction.
+
+## Diagnostics and trust boundaries
+
+`AndroidAutoBridge` retains the caller-package restriction to Android Auto for reports, the phone link and app-stop requests. Report input has limits on process names, digests, profile identifiers, feature counts and encoded sizes. App-stop requests validate package syntax and exclude AA and the module itself. Concurrent Binder report updates are serialized.
+
+Private module state retains reports separately per process. Each report records digest, selected profile, timestamp, PID and registration status by feature. Reports from an old or missing module source-build ID are rejected. AA/module update times and Android boot count invalidate older generations. A retained report is not proof that its process is still alive.
+
+The welcome screen checks version, source-build identity, boot and package update identity before showing loaded state. Unavailable enabled hooks produce a distinct status. The screen does not certify projection or per-feature behavior; those observations are recorded explicitly in the compatibility matrix. A local sanitized diagnostic export and fuller status presentation remain unfinished plan requirements.
+
+## Build, lineage and delivery
+
+The application remains Kotlin with its original application ID, Vector architecture, preference keys, AGPL license and credits. New native-feature behavior is documented in decision record 0002. Production-source and relevant build-configuration bytes determine MODULE_BUILD_ID; this identifies loaded source, not a signing authority or reproducible APK guarantee.
+
+Debug builds use the workstation's development key. Release assembly is unsigned. The local branch has an empty update repository, so the updater makes no request for an unrelated upstream release. Artifact hashes, source identity and signing constraints are recorded in [release policy](release.md). All work remains local; publication and upstream changes are outside the current authorization.

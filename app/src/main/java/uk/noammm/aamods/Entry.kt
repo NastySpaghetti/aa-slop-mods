@@ -664,11 +664,18 @@ class Entry : IXposedHookLoadPackage {
     // ivf.a picks the frame rate for each video mode the car offers: 60 where the car allows it, 30 otherwise. Every
     // frame is drawn, H.264-encoded and encrypted on the phone, so 30 halves that work (and the bitrate) on 60 fps cars.
     private fun hookFrameRate() {
-        XposedHelpers.findAndHookMethod("ivf", cl, "a", "xqe", object : XC_MethodHook() {
+        val symbols = requireNotNull(profile).video
+        val method = XposedHelpers.findClass(symbols.frameRate.owner, cl).getDeclaredMethod(
+            symbols.frameRate.method, XposedHelpers.findClass(symbols.configuration, cl),
+        ).apply { isAccessible = true }
+        require(method.returnType == Int::class.javaPrimitiveType && Modifier.isStatic(method.modifiers))
+        Registration.install(listOf({ XposedBridge.hookMethod(method, object : XC_MethodHook() {
             override fun afterHookedMethod(param: MethodHookParam) {
+                if (param.hasThrowable()) return
                 param.result = minOf(param.result as Int, 30)
+                logOnce("frame rate: 30 fps cap applied")
             }
-        })
+        }) })) { it.unhook() }
     }
 
     // Android Auto's own developer setting "Video resolution" (car_video_resolution in its carservice prefs) limits

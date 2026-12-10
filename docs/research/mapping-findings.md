@@ -44,3 +44,9 @@ The script, sanitized mapping findings, and exact artifact identities are tracke
 ## Required-app checks: 18.2 migration
 
 The package requirement status checks map to `mhq.b(Context): int` and `tiz.a(Context): int`, each with package-name field `a: String`. In `mhq`, method `a(Context)` returns the installed version code and must not be used as the status check merely because its signature matches. Assistant availability moved from `jrl.b(Context)` to static `ksf.c(Context): boolean`; launcher customization remains static `ovt.k(ComponentName): boolean` (old `nsn.k`). Offline bodies preserve the package-manager checks and Maps exclusion semantics. All four exact methods and both package fields are resolved before registration, with reverse-order rollback on registration failure. Runtime behavior remains pending; successful compilation and unit tests do not establish feature behavior.
+
+## Video frame-rate mapping
+
+The existing 30 fps cap maps from static `ivf.a(xqe): int` to static `jtq.a(yrt): int`. The new body chooses 30/60 based on advertised configuration and encoder/device limits; the adapter preserves the lower result with `minOf(original, 30)`. Exact parameter, return type, and static modifier are checked before registration. Registration is tracked and exceptions from the original are preserved. The debug build and five unit tests pass; advertised/negotiated 30 fps behavior still needs DHU evidence.
+
+Resolution is **not** migrated by class renaming: old `ivn.B(int)` corresponds to a different method in 18.2 (`jty.E(int)` is the observed configuration check; `jty.B` now takes `yrm`). Keep this feature unavailable until its complete method/field contract is validated.

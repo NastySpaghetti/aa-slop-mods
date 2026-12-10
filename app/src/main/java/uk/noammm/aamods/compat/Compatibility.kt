@@ -13,6 +13,7 @@ data class ForcedAppsSymbols(
     val assistantAvailable: MethodSymbol,
     val launcherCustomizable: MethodSymbol,
 )
+data class VideoSymbols(val frameRate: MethodSymbol, val configuration: String)
 data class FlagSymbols(
     val owner: String,
     val read: String,
@@ -28,6 +29,7 @@ data class CompatibilityProfile(
     val flags: FlagSymbols,
     val migratedFeatures: Set<String>?,
     val forcedApps: ForcedAppsSymbols,
+    val video: VideoSymbols,
 ) {
     fun supports(feature: String) = migratedFeatures == null || feature in migratedFeatures
 }
@@ -40,6 +42,7 @@ object Compatibility {
             FlagSymbols("wck", "fE", "fF", "absk"), null,
             ForcedAppsSymbols(listOf(MethodSymbol("lfp", "b"), MethodSymbol("sfo", "a")),
                 MethodSymbol("jrl", "b"), MethodSymbol("nsn", "k")),
+            VideoSymbols(MethodSymbol("ivf", "a"), "xqe"),
         ),
         CompatibilityProfile(
             "18.2.664624-arm64-api32", 182664624,
@@ -48,9 +51,10 @@ object Compatibility {
                 TypedFlagAccessor("xgy", "l", true, FlagValueType.BOOLEAN),
                 TypedFlagAccessor("xhe", "l", true, FlagValueType.LONG),
                 TypedFlagAccessor("xhc", "k", false, FlagValueType.DOUBLE),
-            )), setOf("flags", "telemetry binds", "forced apps"),
+            )), setOf("flags", "telemetry binds", "forced apps", "frame rate"),
             ForcedAppsSymbols(listOf(MethodSymbol("mhq", "b"), MethodSymbol("tiz", "a")),
                 MethodSymbol("ksf", "c"), MethodSymbol("ovt", "k")),
+            VideoSymbols(MethodSymbol("jtq", "a"), "yrt"),
         ),
     )
 

@@ -781,9 +781,34 @@ class Entry : IXposedHookLoadPackage {
         require(start.returnType == Int::class.javaPrimitiveType)
         val bind = ServerSocket::class.java.getDeclaredMethod("bind", SocketAddress::class.java, Int::class.javaPrimitiveType)
         val init = SSLContext::class.java.getDeclaredMethod("init", Array<KeyManager>::class.java, Array<TrustManager>::class.java, SecureRandom::class.java)
+        val serviceClass = start.declaringClass
+        val shutdowns = java.util.Collections.synchronizedMap(java.util.WeakHashMap<Any, Boolean>())
+        val worker = symbols.shutdownWorker?.let { worker ->
+            val owner = XposedHelpers.findClass(worker.owner, cl)
+            require(Runnable::class.java.isAssignableFrom(owner))
+            val run = owner.getDeclaredMethod("run").apply { isAccessible = true; require(returnType == Void.TYPE) }
+            val context = owner.getDeclaredField(worker.contextField).apply { isAccessible = true }
+            val branch = owner.getDeclaredField(worker.branchField).apply { isAccessible = true }
+            val socket = serviceClass.getDeclaredField("c").apply { isAccessible = true }
+            require(context.type == Any::class.java && branch.type == Int::class.javaPrimitiveType && socket.type == ServerSocket::class.java)
+            run to object : XC_MethodHook() {
+                override fun afterHookedMethod(param: MethodHookParam) {
+                    if (branch.getInt(param.thisObject) != worker.branch) return
+                    val service = context.get(param.thisObject) ?: return
+                    if (!serviceClass.isInstance(service)) return
+                    if (uk.noammm.aamods.compat.ServerShutdown.isExpectedRace(param.throwable, worker.owner,
+                            shutdowns[service] == true, socket.get(service) == null)) {
+                        param.result = null
+                        logOnce("phone screen: handled developer-server shutdown race")
+                    }
+                }
+            }
+        }
         val startHook = object : XC_MethodHook() {
             override fun beforeHookedMethod(param: MethodHookParam) {
-                if ((param.args[0] as? Intent)?.getBooleanExtra(PhoneScreen.EXTRA_LINK, false) != true) return
+                val intent = param.args[0] as? Intent
+                if (intent?.action == "shutdown") shutdowns[param.thisObject] = true
+                if (intent?.getBooleanExtra(PhoneScreen.EXTRA_LINK, false) != true) return
                 val service = param.thisObject as Context
                 Thread({ linkPhoneScreen(service) }, "AA Mods phone screen link").start()
                 logOnce("phone screen: local link requested")
@@ -809,8 +834,10 @@ class Entry : IXposedHookLoadPackage {
                 logOnce("phone screen: additional pinned certificate configured")
             }
         }
-        Registration.install(listOf({ XposedBridge.hookMethod(start, startHook) },
-            { XposedBridge.hookMethod(bind, bindHook) }, { XposedBridge.hookMethod(init, trustHook) })) { it.unhook() }
+        val operations = mutableListOf({ XposedBridge.hookMethod(start, startHook) },
+            { XposedBridge.hookMethod(bind, bindHook) }, { XposedBridge.hookMethod(init, trustHook) })
+        worker?.let { (method, hook) -> operations.add { XposedBridge.hookMethod(method, hook) } }
+        Registration.install(operations) { it.unhook() }
     }
 
     // ivf.a picks the frame rate for each video mode the car offers: 60 where the car allows it, 30 otherwise. Every

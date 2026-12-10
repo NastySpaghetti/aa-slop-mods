@@ -30,7 +30,9 @@ data class DrivingSymbols(
     val registry: String, val drivingMessage: String, val fusion: String, val parking: String,
     val moderator: String, val moderation: String,
 )
-data class ConnectionSymbols(val keyManager: String, val start: String, val callback: String, val usbState: String)
+data class ShutdownWorker(val owner: String, val contextField: String, val branchField: String, val branch: Int)
+data class ConnectionSymbols(val keyManager: String, val start: String, val callback: String, val usbState: String,
+    val shutdownWorker: ShutdownWorker? = null)
 data class NavigationSymbols(
     val state: String, val starter: String, val route: String, val token: String,
     val dashboardControllers: List<String>, val mapStartup: String, val appStartup: String,
@@ -103,7 +105,7 @@ object Compatibility {
             LauncherSymbols("nfa", "\$cid", 13, 14, "gwf", "nti", "nth", "ntf"),
             AppUiSymbols(MethodSymbol("com.android.appfunctions.schema.devicestate.v1.\$AdjustNumericDeviceStateItemByPercentageParamsFactory", "v"),
                 "klj", "nts", "nug", "nuf", "ntx", "rvi", "zis", "rmi", "oyf", "oyq"),
-            ConnectionSymbols("szm", "kra", "tbg", "tku"),
+            ConnectionSymbols("szm", "kra", "tbg", "tku", ShutdownWorker("xzi", "a", "\$cid", 7)),
             NavigationSymbols("nsj", "nsk", "rue", "rvi", listOf("nxu", "nxk"), "nta", "ntd", "msg", "msc", "msd"),
             RecentsSymbols("onm", "ona", "oqj", "omw", "f", "m", MethodSymbol("dro", "s"),
                 "miu", "rvl", "s", "x", "di", "jmd", "jlp", "jlj", "mpl", true, "mpi", "mql"),

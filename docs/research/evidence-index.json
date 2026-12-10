@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "308ba63 plus exact rc5 stable full rail repeat",
+  "indexedAtSource": "7430ea2 plus rc5 stable boot-20 failure investigation",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -2114,6 +2114,70 @@
       "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-stable-cold-log.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 2122217,
+      "sha256": "94a615f6c24f65b84059837f2c44117002bb5741c92d09a0bf3d3a9397c53665"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-stable-cold-final-log.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 2217213,
+      "sha256": "93d6a66788ff3d902fce63783ae00f36342327ad929c4ba8d8408a14430daabc"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-stable-cold-final-crash.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 6966,
+      "sha256": "d327aea73121194b3a18745d279d4ab5bad870618475a106b70240df9ac635ed"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-stable-cold-anr-subjects.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 1806,
+      "sha256": "0acad8323e91d11917e3e8745a65b7c70868020cba8ae6352db91ebeb7a2d077"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-stable-cold-prewatchdog.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 476377,
+      "sha256": "b142d8b7c758ad9e78b847014845f700873b748e6601c210255cd3c09092b5c1"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-stable-cold-retry-initial.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 43077,
+      "sha256": "5659ea47313c86254411825363097470011e6f41a114f741f86d063d5f27a202"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-stable-cold-late.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 49570,
+      "sha256": "7d43eb09bb2af22869abeae73f2de23dafc5685f047bf00b093d85ddf39c5f64"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-stable-cold-final.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 1378932,
+      "sha256": "1f7a6327148df687f630df824dfa226f9f9981164b26f53c5d8a5f333ec37c00"
     }
   ]
 }

@@ -70,3 +70,5 @@ The small API 36 package-specific permission XML is tracked at `scripts/android/
 ## Vector system-server scope spelling
 
 For Vector 2.2-3080 CLI, use `scope add uk.noammm.aamods system/0` for system_server, not `android/0`. The module still receives the legacy package name `android` in handleLoadPackage. The wrong CLI scope injects no module into system_server even though Vector itself initializes there. This distinction is confirmed by [the Vector maintainer's explanation](https://github.com/JingMatrix/Vector/issues/1061) and by fresh boot logs in this lab. Choose the System Framework/system_server entry in the manager UI. Reboot after changing this scope.
+
+API 36 stable boot 20 is not an accepted clean-start recovery: ADB returns after a prolonged offline interval, but first projection misses teardown acknowledgement amid widespread Android service ANRs. After System UI Wait on a second launch, Android kills projection because its shared provider fails startup. Bluetooth also aborts natively. Preserve this distinction from earlier successful warm DHU checks; testing.md records the sequence and source identities.

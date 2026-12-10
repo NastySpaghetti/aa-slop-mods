@@ -1,6 +1,5 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "9be2fbd plus cold-start timing repair evidence",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",

@@ -1,6 +1,8 @@
 # Compatibility and evidence
 
-Current build checkpoint: 0.2-rc4 / 6, source `6af9547`, local branch only. The clean-checkout build passes 34 JVM tests, both APK assemblies and release vital lint; eight evidence-runner checks and seven rendered-glyph fixture checks pass separately. Exact-byte runtime acceptance is in progress. This table includes earlier development checkpoints, whose observations retain their own identities in testing.md; it does not reattribute all historical behavior to rc4 or claim every feature works on every head unit.
+Current build checkpoint: 0.2-rc5 / 7, source `040b9f4`, local branch only. The clean-checkout build passes 34 JVM tests, both APK assemblies and release vital lint; fifteen evidence-runner checks and seven rendered-glyph fixture checks pass separately. Exact-byte runtime acceptance is in progress. This table includes earlier development checkpoints, whose observations retain their own identities in testing.md; it does not reattribute all historical behavior to rc5 or claim every feature works on every head unit.
+
+Exact archived rc5 initial checks now verify the installed APK hash, five current process reports, no enabled unavailable groups, rendered phone projection and completed cleanup on legacy/stable. Later beta/cold-boot acceptance is tracked in testing.md. Development reconnect repair tests on all three profiles, plus a synthetic timeout/recovery control, retain build f23056b0... and are not exact-rc5 evidence.
 
 ## Accepted artifacts
 

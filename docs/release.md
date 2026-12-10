@@ -1,6 +1,6 @@
 # Local release candidate and update policy
 
-VersionCode 6 / versionName 0.2-rc4 is the current local build checkpoint. Its clean-checkout build and signing checks pass; exact-byte runtime acceptance is pending. It includes readable diagnostics, native rail/focus repairs and accepted-connection teardown before phone-screen handoff. No push, pull request, release upload or published update channel is authorized.
+VersionCode 7 / versionName 0.2-rc5 is the next local candidate checkpoint. Clean-checkout build, signing provenance and exact-byte runtime acceptance are pending. It adds the measured cold-start timing repair and bounded developer-server display-release guard; development runtime results are recorded separately from candidate acceptance. It includes readable diagnostics, native rail/focus repairs and accepted-connection teardown before phone-screen handoff. No push, pull request, release upload or published update channel is authorized.
 
 Archived rc2 has a recorded DHU-to-phone handoff crash and must not be presented as the fixed candidate. Its successful representative flows below remain historical evidence. Development-source lifecycle repairs are recorded in testing.md; final rc3 runtime evidence must identify the newly built APK bytes.
 

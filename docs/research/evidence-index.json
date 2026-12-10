@@ -3643,6 +3643,78 @@
       "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
       "bytes": 6548,
       "sha256": "559aa6268a11f4abc6d4cd4eefdb5d3661038fb8b85b5491c537c4b7e3eace4f"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-legacy-cold15-first.png",
+      "kind": "rc6-legacy-boot15-qualified-warm-recovery",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 40951,
+      "sha256": "9a89ba30ab07ebcb7e60028e8b4393852007fbd5018a4b54f7036babef780beb"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-legacy-cold15-after-wait.png",
+      "kind": "rc6-legacy-boot15-qualified-warm-recovery",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 538847,
+      "sha256": "5a4d82283efb5246bd4f13d0e56d6fc72fc9ae32ae74b268e419efdbed8801eb"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-legacy-cold15-warm-later.png",
+      "kind": "rc6-legacy-boot15-qualified-warm-recovery",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 582870,
+      "sha256": "798c2454eb2ce783f79850e2d105541dcf31dff134b5e5bf084df8d7c1f73644"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-legacy-boot15-modules.txt",
+      "kind": "rc6-legacy-boot15-qualified-warm-recovery",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 5985,
+      "sha256": "8ada7db07f12fdbc48c772c3bb1204324d9bf56abe833833acfde795b04c129e"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-legacy-boot15-warm-stream.txt",
+      "kind": "rc6-legacy-boot15-qualified-warm-recovery",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 3796389,
+      "sha256": "82b548d81a7210656db6b2eaf5bacbd6c936936bd69ce3440b9ac9df96ed7e69"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-legacy-boot15-after-wait-epoch.txt",
+      "kind": "rc6-legacy-boot15-qualified-warm-recovery",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 2318613,
+      "sha256": "387db83818e0cf943ff814dd68cadc854822ce5bfd7ff6c78bafa6d3a08ebc48"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-legacy-boot15-state-final.xml",
+      "kind": "rc6-legacy-boot15-qualified-warm-recovery",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 6524,
+      "sha256": "0432ee123cee436b882d36a67fa3a0d325ea2b15fb0de4935c4b5155d039a034"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-legacy-boot15-exit-state.txt",
+      "kind": "rc6-legacy-boot15-qualified-warm-recovery",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 487,
+      "sha256": "42a9011ca5ed1f0e0eb551d4595041d6c9ee75f1818dcdd582cd3403b5ef7edc"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-legacy-boot15-crash-final.txt",
+      "kind": "rc6-legacy-boot15-qualified-warm-recovery",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
   ]
 }

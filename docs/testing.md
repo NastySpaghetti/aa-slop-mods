@@ -6,6 +6,12 @@ Always-parked control comparison on the beta uses tracked `480p-sensors.ini` wit
 
 Native-layout coexistence on the beta: through the actual settings UI, Open apps layout and Start on the app launcher were turned off while Recents remained on and Always parked was restored on. After restarting AA, `dhu-beta-native-layout-dashboard.png` shows the native Maps/media dashboard with its stock Maps, media, Phone and Settings rail shortcuts plus the added recents button. Opening recents renders the tracked-app screen (`dhu-beta-native-layout-recents.png`) without replacing those native shortcuts. No new crash or hook failure was observed. This validates the independent layout choice; its default stays on to preserve the old mod's established behavior.
 
+Later beta game-loading check: Diamond Rush loads its themed game background and the GameSnacks consent page, unlike the earlier Chess Classic error. This establishes that Entertainment is not universally blocked by network failure. The consent page was scrolled to its controls; gameplay interaction remains a separate check. REA inspection of lok.onReceivedError is retained as `ev_f23658efac537f1ee3bf97d4a0c68e7eb77369c988712dde7814055a81d0ff8f`; no speculative error-suppression hook was added.
+
+Current-source 17.6 repeat: module build ID `9d922c6379eeb7d72ad1779cdf99cd0612f7e00cae8841ac9de182df2f71eed7` is reported from the exact legacy artifact after module update/Vector enable/fresh AA processes, without a VM reboot. Five process reports show no unavailable enabled groups; DHU completes TLS and renders the legacy launcher (`dhu-legacy17-native-tabs-current.png`). This is smoke coverage, not a complete repetition of every beta behavior.
+
+Beta on-phone projection now renders the native Maps/media dashboard (`beta-phone-headunit.png`). Touch through HeadUnitActivity opens the launcher and selects Entertainment, with all three tabs visible (`beta-phone-launcher-ready.png`, `beta-phone-entertainment-ready.png`). The running listener is loopback-only at 127.0.0.1:5277 and the local link/pinned TLS adapters execute. Shutdown/start repetition is still being checked separately.
+
 Status: implementation in progress; no compatibility release claim.
 
 Current scope also includes the user-supplied 18.3.165004 daily beta, as a separate exact artifact after the stable milestone. See research/android-auto-18.3-beta.md. Do not infer beta support from the stable build results.

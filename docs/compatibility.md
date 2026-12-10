@@ -50,7 +50,7 @@ The beta has an independent exact profile. Source contracts, REA Evidence IDs an
 | Notifications | Synthetic MESSAGING reaches AA and is suppressed with mute enabled | Calls/media/navigation positive categories and beta mute-off visual repeat |
 | microG and frame-rate control | Exact framework profile accepted; provider/service/location and pinned signature adapters execute; rendered projection and 30 fps cap callback observed | No microG-only ROM or encoded-stream measurement |
 | Startup | Direct launcher startup and autoplay opt-out execute with the new tokenless provider ABI | Other restored-session cases |
-| Phone head unit and shutdown | Exact mappings preflight | Beta on-phone start/stop repetition still pending |
+| Phone head unit and shutdown | Dashboard renders, touch opens launcher/Entertainment, loopback listener and pinned TLS/local link execute | Beta start/stop repetition still pending |
 
 See [restriction controls](research/restriction-controls.md) and [active requirements](plans/current-goal.md) for the distinction between preserving new native features and retaining the old mod's freedom. The Open apps layout switch preserves legacy behavior by default and offers native-layout coexistence; Phone Apps and Always parked remain available.
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "3ba24ee trial: stable, beta and legacy runtime observations",
+  "indexedAtSource": "51fb05b rc6 build and first beta projection; trial evidence retained separately",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -3174,6 +3174,142 @@
       "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
       "bytes": 777,
       "sha256": "1e257aa5d910e6441353132c88b622e23f34f0813de5a6def6c5dde60e37e3ff"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc6-51fb05b/build.log",
+      "kind": "rc6-build-or-initial-runtime",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 9415,
+      "sha256": "6f494ec3eb4015c38df096949594f3b121c029fd60fa64b2c3038df74e5b2527"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc6-51fb05b/fixtures.log",
+      "kind": "rc6-build-or-initial-runtime",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 1197,
+      "sha256": "0742121287dcd157c4bb63c7ed2dd068fcb03134636c29833631fe74c9dd2d1c"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc6-51fb05b/debug-signature.txt",
+      "kind": "rc6-build-or-initial-runtime",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 972,
+      "sha256": "0b928a6d44e4cfa45edca4ee686fa565b325f7ee5c880cd5342c4a0f469268df"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc6-51fb05b/unsigned-verification.txt",
+      "kind": "rc6-build-or-initial-runtime",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 54,
+      "sha256": "191c571fdec14ff7a912a66097a6bdbe9dae1fd90930b31d90ff41f759c025dd"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc6-51fb05b/provenance.json",
+      "kind": "rc6-build-or-initial-runtime",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 1180,
+      "sha256": "a60ce9c60bb20d686e7e2a192d3848dbc133a4f44fe65b6f98578ef6783033be"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc6-51fb05b/tests/TEST-uk.noammm.aamods.compat.CompatibilityTest.xml",
+      "kind": "rc6-build-or-initial-runtime",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 957,
+      "sha256": "e380cb5af29aba7d4a62cfd9b133d385739cbb2bc21ddfe3a2178ab2e1e5a027"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc6-51fb05b/tests/TEST-uk.noammm.aamods.compat.DeveloperSetupLaunchTest.xml",
+      "kind": "rc6-build-or-initial-runtime",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 754,
+      "sha256": "ba147ed7ba761963e099ae8eb7b08ae6a255dc2e7c8dd2c313d99f0b44de4a46"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc6-51fb05b/tests/TEST-uk.noammm.aamods.compat.RailLayoutContractTest.xml",
+      "kind": "rc6-build-or-initial-runtime",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 870,
+      "sha256": "43503054aa9d4b9aad1cc55ff75f658cd22799f51e4a7d08aa05e5a6c190a3d8"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc6-51fb05b/tests/TEST-uk.noammm.aamods.compat.RegistrationPreflightTest.xml",
+      "kind": "rc6-build-or-initial-runtime",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 923,
+      "sha256": "b277936571b9872c08cdab71ea20189591b1694a4933683001e06a60a760108a"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc6-51fb05b/tests/TEST-uk.noammm.aamods.compat.ReportIdentityTest.xml",
+      "kind": "rc6-build-or-initial-runtime",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 1123,
+      "sha256": "e6a71cc4f4e4fd5651ac3f1ed95108e76db7bccb243b2e7b5f36a3881f23a0fd"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc6-51fb05b/tests/TEST-uk.noammm.aamods.compat.ServerShutdownTest.xml",
+      "kind": "rc6-build-or-initial-runtime",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 569,
+      "sha256": "4b7405acb98c9f769c6ca891aa9b18fa9649dfe874f604b84bcaac999c3a0b3c"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc6-51fb05b/tests/TEST-uk.noammm.aamods.compat.ServerStopRequestTest.xml",
+      "kind": "rc6-build-or-initial-runtime",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 913,
+      "sha256": "349282e8afc2e912e1f8ed16a42e15b98d7023b957071004ef927bd4d0d4a173"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc6-51fb05b/tests/TEST-uk.noammm.aamods.compat.ServerTeardownTest.xml",
+      "kind": "rc6-build-or-initial-runtime",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 1135,
+      "sha256": "c8df75c36434e784e2fd1960ec3d4a81f3f981070cba853ff74db970b18c3456"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc6-51fb05b/tests/TEST-uk.noammm.aamods.PhoneScreenTrustTest.xml",
+      "kind": "rc6-build-or-initial-runtime",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 714,
+      "sha256": "ca4a547867b7826256f2407e7f1162187f4b477c0199dddaa9aa98ce3d15a55d"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-beta-initial-state.xml",
+      "kind": "rc6-build-or-initial-runtime",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 4175,
+      "sha256": "3a4aea2ca2b7fc56cba2dc99cf86e7afc413f89d98a4932491c99173b21991da"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-beta-initial-epoch.txt",
+      "kind": "rc6-build-or-initial-runtime",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 2864937,
+      "sha256": "c67f05cae183bc6867ac3a0078d18069a1792dfb774320d1326d34ac6d7fc88e"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-beta-ready.png",
+      "kind": "rc6-build-or-initial-runtime",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 152634,
+      "sha256": "8de9043bdda15d56297b8d95e6fcca7532feb3818021b4f3de3d68e141b1d242"
     }
   ]
 }

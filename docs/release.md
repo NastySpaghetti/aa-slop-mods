@@ -109,3 +109,7 @@ An APK build is not sufficient release evidence. See testing.md for observations
 
 
 Rc6 immutable archive: artifacts/release-candidates/0.2-rc6-51fb05b/ in the task lab. MODULE_BUILD_ID b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1. Debug APK SHA-256 5db70f8c5bc3085163fd893d519836ee50ce462580c73227b91e7469d853bdf8 (7549135 bytes); unsigned release SHA-256 1b086ac3637fd14df49f3dcacfa344eedd0b415e213fc4ccda65b2718eae022f (6120446 bytes). Debug v2 verification passes with the same local certificate SHA-256 09944d61610a1ec79fbfdaec958373f4963c36baee11bf8ffa94d290157578c6. Unsigned release verification intentionally fails and requires maintainer signing. The checkout is clean before and after the build; the archive includes logs, nine XML suites, signing outputs and provenance.json. Its initial runtime-pending field is retained as a historical checkpoint.
+
+## Replacement rc7 freeze
+
+VersionCode9 / versionName0.2-rc7 freezes the developer-start dispatch repair and explicit native-failure propagation after sourcecdee2f8. The earlier7cafed9 trial passes interrupted-client recovery and active DHU-to-phone handoff on all three exact profiles; those bytes are not rc7. The failure refinement passes42 JVM tests/debug assembly, and42 source-only evidence/glyph fixtures/actionlint pass. A new clean verification checkout and exact rc7 byte acceptance remain required. Earlier rc6 and trial archives remain immutable. No publication is authorized.

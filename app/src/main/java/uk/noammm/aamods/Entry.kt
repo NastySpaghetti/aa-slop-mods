@@ -822,10 +822,41 @@ class Entry : IXposedHookLoadPackage {
         val bind = ServerSocket::class.java.getDeclaredMethod("bind", SocketAddress::class.java, Int::class.javaPrimitiveType)
         val init = SSLContext::class.java.getDeclaredMethod("init", Array<KeyManager>::class.java, Array<TrustManager>::class.java, SecureRandom::class.java)
         val serviceClass = start.declaringClass
+        // Verified on all three exact artifacts: this call owns accepted-socket
+        // forwarding and invokes the remote stop operation before returning.
+        val forwarding = serviceClass.getDeclaredMethod("a", java.net.Socket::class.java).apply {
+            Registration.requireConcreteMethod(this, Void.TYPE)
+        }
+        val teardowns = java.util.WeakHashMap<Any, uk.noammm.aamods.compat.ServerTeardown<java.net.Socket>>()
+        fun teardown(service: Any) = synchronized(teardowns) {
+            teardowns.getOrPut(service) { uk.noammm.aamods.compat.ServerTeardown() }
+        }
+        fun acknowledge(service: Any, request: String?) {
+            if (request == null) return
+            runCatching {
+                (service as Context).contentResolver.call(AndroidAutoBridge.URI, AndroidAutoBridge.SERVER_STOPPED, request, null)
+                logOnce("phone screen: prior server connections and service teardown acknowledged")
+            }.onFailure { log("phone screen teardown acknowledgement: ${it.javaClass.simpleName}") }
+        }
+        fun closeAccepted(socket: java.net.Socket) {
+            runCatching { socket.close() }.onFailure { log("phone screen accepted socket close: ${it.javaClass.simpleName}") }
+        }
+        val activeForwarders = java.util.Collections.synchronizedMap(java.util.WeakHashMap<Any, Int>())
+        fun lifecycle(service: Any, event: String, failure: Throwable? = null) {
+            if (!BuildConfig.DEBUG) return
+            log("server-lifecycle-test: " + JSONObject().apply {
+                put("moduleBuildId", BuildConfig.MODULE_BUILD_ID)
+                put("profile", profile?.id)
+                put("service", System.identityHashCode(service))
+                put("event", event)
+                put("activeForwarders", activeForwarders[service] ?: 0)
+                failure?.let { put("failure", it.javaClass.simpleName) }
+                put("at", System.currentTimeMillis())
+            })
+        }
         val destroy = serviceClass.getDeclaredMethod("onDestroy").apply { isAccessible = true }
         Registration.requireConcreteMethod(destroy, Void.TYPE)
         val shutdowns = java.util.Collections.synchronizedMap(java.util.WeakHashMap<Any, Boolean>())
-        val stopRequests = java.util.Collections.synchronizedMap(java.util.WeakHashMap<Any, String>())
         val worker = symbols.shutdownWorker?.let { worker ->
             val owner = XposedHelpers.findClass(worker.owner, cl)
             require(Runnable::class.java.isAssignableFrom(owner))
@@ -850,10 +881,11 @@ class Entry : IXposedHookLoadPackage {
         val startHook = object : XC_MethodHook() {
             override fun beforeHookedMethod(param: MethodHookParam) {
                 val intent = param.args[0] as? Intent
+                lifecycle(param.thisObject, if (intent?.action == "shutdown") "shutdown-request" else "start-request")
                 if (intent?.action == "shutdown") {
                     shutdowns[param.thisObject] = true
                     intent.getStringExtra(PhoneScreen.EXTRA_STOP_REQUEST)?.takeIf { it.matches(Regex("[0-9a-f-]{36}")) }
-                        ?.let { stopRequests[param.thisObject] = it }
+                        ?.let { request -> teardown(param.thisObject).requestStop(request).forEach(::closeAccepted) }
                 }
                 if (intent?.getBooleanExtra(PhoneScreen.EXTRA_LINK, false) != true) return
                 val service = param.thisObject as Context
@@ -863,13 +895,8 @@ class Entry : IXposedHookLoadPackage {
         }
         val destroyHook = object : XC_MethodHook() {
             override fun afterHookedMethod(param: MethodHookParam) {
-                val request = stopRequests.remove(param.thisObject) ?: return
-                if (param.hasThrowable()) return
-                val context = param.thisObject as Context
-                runCatching {
-                    context.contentResolver.call(AndroidAutoBridge.URI, AndroidAutoBridge.SERVER_STOPPED, request, null)
-                    logOnce("phone screen: prior server teardown acknowledged")
-                }.onFailure { log("phone screen teardown acknowledgement: ${it.javaClass.simpleName}") }
+                lifecycle(param.thisObject, "service-destroyed", param.throwable)
+                acknowledge(param.thisObject, teardown(param.thisObject).destroyed(!param.hasThrowable()))
             }
         }
         val bindHook = object : XC_MethodHook() {
@@ -895,6 +922,23 @@ class Entry : IXposedHookLoadPackage {
         val operations = mutableListOf({ XposedBridge.hookMethod(start, startHook) },
             { XposedBridge.hookMethod(destroy, destroyHook) },
             { XposedBridge.hookMethod(bind, bindHook) }, { XposedBridge.hookMethod(init, trustHook) })
+        operations.add { XposedBridge.hookMethod(forwarding, object : XC_MethodHook() {
+            override fun beforeHookedMethod(param: MethodHookParam) {
+                val socket = param.args[0] as java.net.Socket
+                if (teardown(param.thisObject).started(socket)) closeAccepted(socket)
+                synchronized(activeForwarders) {
+                    activeForwarders[param.thisObject] = (activeForwarders[param.thisObject] ?: 0) + 1
+                }
+                lifecycle(param.thisObject, "forwarding-started")
+            }
+            override fun afterHookedMethod(param: MethodHookParam) {
+                synchronized(activeForwarders) {
+                    activeForwarders[param.thisObject] = ((activeForwarders[param.thisObject] ?: 1) - 1).coerceAtLeast(0)
+                }
+                lifecycle(param.thisObject, "forwarding-returned", param.throwable)
+                acknowledge(param.thisObject, teardown(param.thisObject).finished(param.args[0] as java.net.Socket, !param.hasThrowable()))
+            }
+        }) }
         worker?.let { (method, hook) -> operations.add { XposedBridge.hookMethod(method, hook) } }
         Registration.install(operations) { it.unhook() }
     }

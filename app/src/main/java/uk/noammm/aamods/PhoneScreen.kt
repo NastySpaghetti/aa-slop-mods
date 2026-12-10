@@ -33,7 +33,8 @@ object PhoneScreen {
         commands.execute {
             if (!current(request)) return@execute
             // A DHU session can leave a listening service with a stale car Binder.
-            // Wait for onDestroy after shutdown before creating its replacement.
+            // Wait for service destruction AND accepted forwarding/remote stop
+            // completion before creating its replacement.
             val stop = "am start-foreground-service -a shutdown -n $SERVER --es $EXTRA_STOP_REQUEST ${request.id}"
             if (!runAsRoot(stop) || !request.await(8, TimeUnit.SECONDS) || !current(request)) {
                 failStartup(request)

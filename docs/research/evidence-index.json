@@ -5422,6 +5422,42 @@
       "context": "Frozen f965deb clean checkout; build/unit/lint/signature provenance, exact-byte runtime acceptance pending",
       "bytes": 54,
       "sha256": "191c571fdec14ff7a912a66097a6bdbe9dae1fd90930b31d90ff41f759c025dd"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-beta-first-epoch.txt",
+      "kind": "rc7-beta-first-projection",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact archived rc7 AA processes; earlier rc6 framework remains in boot27, microG off; initial480p protocol/display0/dashboard pass; full regression pending",
+      "bytes": 2813077,
+      "sha256": "a546c247a47a88eb56970626387db4001f7b197e92ab5fedb401ba331546b6fb"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-beta-first-marker.txt",
+      "kind": "rc7-beta-first-projection",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact archived rc7 AA processes; earlier rc6 framework remains in boot27, microG off; initial480p protocol/display0/dashboard pass; full regression pending",
+      "bytes": 15,
+      "sha256": "4bea9562cc758b2c369212bc8ffc860887009c5af2f3899aeb73005d5293e4bd"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-beta-first-state.xml",
+      "kind": "rc7-beta-first-projection",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact archived rc7 AA processes; earlier rc6 framework remains in boot27, microG off; initial480p protocol/display0/dashboard pass; full regression pending",
+      "bytes": 6549,
+      "sha256": "f909ce3019d96e87eea461eef0c3dcbc34fbf1d99653fe493dc03dd7d6c661c6"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-first.png",
+      "kind": "rc7-beta-first-projection",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact archived rc7 AA processes; earlier rc6 framework remains in boot27, microG off; initial480p protocol/display0/dashboard pass; full regression pending",
+      "bytes": 161284,
+      "sha256": "7168f79eb2d154aae6ccef34b3601c87087f65bc43c4926156bbff64f8e1a0ed"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "7d7d755 plus rc4 legacy framework recovery",
+  "indexedAtSource": "82592d6 plus beta soak and unaccepted controller evidence",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -810,6 +810,54 @@
       "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
       "bytes": 877,
       "sha256": "10ead7b96e8964d3430fd497eca0085c79039633b13c676773a94b42eef8324a"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc4-beta-soak-monitor.txt",
+      "kind": "timed-process-crash-monitor",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 2095,
+      "sha256": "f9e83b3327e63df8e894748efe91441ee95acda89362c592c8ed68f08bdc09c9"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc4-beta-post-soak-reconnect-probes.txt",
+      "kind": "runtime-probes",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 9312,
+      "sha256": "5d09d38acd4beacfe9554663952524b8e3c8aee0407fd0ff125d6d42c33f81ac"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc4-beta-soak-touch.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 170701,
+      "sha256": "3d53b50a16c5d6039c791e6545b02fe40f2cf50e1f0cb0cd5b11e01a4cafaea0"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc4-beta-reconnect-touch-open.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 87286,
+      "sha256": "4dc82ec6bc4259c5429e43d22ac062a5a8b5279a60620a98f6b0178972ac5be6"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc4-beta-reconnect-vertical-focus.png",
+      "kind": "unaccepted-controller-frame",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 316822,
+      "sha256": "aa9bf0428c047e23107e8201b58736fff4c30131ff80b55bd76be36f8cc8d3d5"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc4-beta-reconnect-vertical-open.png",
+      "kind": "unaccepted-controller-frame",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 317822,
+      "sha256": "493e69b1d71bd28f193695a244d0358711963bdf298f8fc520bb47be5020b8ef"
     }
   ]
 }

@@ -39,14 +39,18 @@ if ($Controller) {
         if ($offset -ge 0) {
             $event = $_.Substring($offset + $marker.Length) | ConvertFrom-Json
             if ($event.profile -ceq $Profile -and $event.moduleBuildId -ceq $ModuleBuildId -and
-                $event.at -ge $SinceUnixMs -and $event.role -eq 'recents') { $event }
+                $event.at -ge $SinceUnixMs) { $event }
         }
     })
     foreach ($orientation in $Orientations) {
-        if (@($focus | Where-Object orientation -eq $orientation).Count -eq 0) {
+        $latestFocus = $focus | Where-Object orientation -eq $orientation | Select-Object -Last 1
+        if (!$latestFocus) {
             throw "Missing fresh $orientation controller focus evidence for Recents"
         }
-        Write-Output "PASS $Profile $orientation Recents received controller focus"
+        if ($latestFocus.role -ne 'recents') {
+            throw "Latest fresh $orientation controller focus is '$($latestFocus.role)', expected Recents"
+        }
+        Write-Output "PASS $Profile $orientation latest controller focus is Recents"
     }
 }
 Write-Output 'Geometry passed. Screenshot review, separate hit targets, rotary activation and process/crash checks remain required.'

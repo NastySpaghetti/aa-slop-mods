@@ -7,8 +7,8 @@ function Layout($orientation, $at = 200, $violations = @(), $source = $build) {
     'rail-layout-test: ' + (@{moduleBuildId=$source;profile='fixture-exact';at=$at;orientation=$orientation;
         checks=@(@{violations=@($violations)})} | ConvertTo-Json -Depth 5 -Compress)
 }
-function Focus($orientation) {
-    'rail-focus-test: ' + (@{moduleBuildId=$build;profile='fixture-exact';at=210;orientation=$orientation;role='recents'} | ConvertTo-Json -Compress)
+function Focus($orientation, $role = 'recents', $at = 210) {
+    'rail-focus-test: ' + (@{moduleBuildId=$build;profile='fixture-exact';at=$at;orientation=$orientation;role=$role} | ConvertTo-Json -Compress)
 }
 function Check($name, $lines, $expectedError, $orientations = @('horizontal'), $controller = $false) {
     [IO.File]::WriteAllLines($log, [string[]]$lines)
@@ -31,4 +31,8 @@ try {
         'Missing fresh vertical controller*' @('horizontal','vertical') $true
     Check 'both orientations independently evidenced' @((Layout 'horizontal'), (Layout 'vertical'), (Focus 'horizontal'), (Focus 'vertical')) `
         $null @('horizontal','vertical') $true
+    Check 'earlier Recents focus cannot hide later focus loss' @((Layout 'horizontal'), (Focus 'horizontal'), (Focus 'horizontal' 'other' 220)) `
+        "Latest fresh horizontal controller focus is 'other', expected Recents" @('horizontal') $true
+    Check 'returning to Recents restores current focus evidence' @((Layout 'horizontal'), (Focus 'horizontal' 'other'), (Focus 'horizontal' 'recents' 220)) `
+        $null @('horizontal') $true
 } finally { Remove-Item -LiteralPath $log }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "fcffe00 plus exact-rc4 round-trip and reconnect evidence",
+  "indexedAtSource": "190eb81 plus rc4 beta cold-boot recovery evidence",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -962,6 +962,46 @@
       "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
       "bytes": 96192,
       "sha256": "ce99ac7bcae4da64c7e00a5e4b787ac04cb083d9136d6e00679265e5ee1b35b1"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc4-beta-cold-boot-launcher.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 584741,
+      "sha256": "0f884793b7bd71595da58f0fcdc2c8783b44155461d6c07d929d8da911505884"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc4-beta-cold-first-start.txt",
+      "kind": "runtime-log",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 2137831,
+      "sha256": "006b41995458aa0ca3fac1ea27c7c41d706e7f6f5e667dd4434e178006ec4cfa"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc4-beta-cold-framework.txt",
+      "kind": "runtime-log",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 22145,
+      "sha256": "b467243bef88dfe719cba56aa0fee6c121153738ee99226d97ec4440ae946611"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc4-beta-cold-state.xml",
+      "kind": "runtime-state",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 6549,
+      "sha256": "0f174e34db3918e9662e0a0014393edbc9f9f74e26c705405d5918676119763b"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc4-beta-cold-crash.txt",
+      "kind": "crash-buffer",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
   ]
 }

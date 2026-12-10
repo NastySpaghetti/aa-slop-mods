@@ -42,6 +42,9 @@ jobs:
       - name: Test developer setup display evidence
         shell: pwsh
         run: ./scripts/tests/Test-DeveloperSetupLaunch.Tests.ps1
+      - name: Test interrupted developer connection evidence
+        shell: pwsh
+        run: ./scripts/tests/Test-DeveloperDisconnectEvidence.Tests.ps1
       - name: Test rendered glyph acceptance and rejection
         shell: pwsh
         run: python scripts/tests/test_rail_frame.py

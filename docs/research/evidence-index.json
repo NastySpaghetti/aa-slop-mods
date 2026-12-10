@@ -4954,6 +4954,321 @@
       "context": "Stable boot27 fresh trial AA6861; earlier rc6 framework remains, microG off; empty-client forwarding returns91ms and next DHU renders without restart; not final candidate",
       "bytes": 58520,
       "sha256": "a54fe91e5b4e89eb22640f171a75340d713b8926982e999956c7331d602356a7"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/dispatch-trial-beta-after-empty-epoch.txt",
+      "kind": "developer-start-dispatch-cross-profile-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
+      "bytes": 3660959,
+      "sha256": "4c0b4f559c91183f44b86f9acea1e313c4df54153c73282337f983f3b8806cce"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/dispatch-trial-beta-after-empty-marker.txt",
+      "kind": "developer-start-dispatch-cross-profile-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
+      "bytes": 15,
+      "sha256": "dfa42906f5736b816d2e5d6450f9b274485725d0fb27fc4e0df2bad81c724a4e"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/dispatch-trial-beta-crash.txt",
+      "kind": "developer-start-dispatch-cross-profile-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/dispatch-trial-beta-empty-marker.txt",
+      "kind": "developer-start-dispatch-cross-profile-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
+      "bytes": 15,
+      "sha256": "d3057e6223aaacf134490023b2f01bc662ba6bbb333a04d02c44fc551e1c7590"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/dispatch-trial-beta-final-epoch.txt",
+      "kind": "developer-start-dispatch-cross-profile-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
+      "bytes": 2774489,
+      "sha256": "29a865cf104bb33365c70b46b045482b5c4964a370b86011a60be1b7a9fdb64e"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/dispatch-trial-beta-first-epoch.txt",
+      "kind": "developer-start-dispatch-cross-profile-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
+      "bytes": 4556054,
+      "sha256": "342ec2d5c2f2e15d0125b571ebdbf553fcfcd7436cc03a81bcd85c1a019bcad1"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/dispatch-trial-beta-first-marker.txt",
+      "kind": "developer-start-dispatch-cross-profile-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
+      "bytes": 15,
+      "sha256": "5a57ad464355b92e6119a9da90c02f0c9adb0bbab322b7630bbcb4b05b1d60b1"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/dispatch-trial-beta-handoff-epoch.txt",
+      "kind": "developer-start-dispatch-cross-profile-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
+      "bytes": 2748264,
+      "sha256": "7375bad29cc6199395ee3b224e48d9897f5da4da9d59fcbb90fcc059e5aae2e4"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/dispatch-trial-beta-handoff-marker.txt",
+      "kind": "developer-start-dispatch-cross-profile-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
+      "bytes": 15,
+      "sha256": "4454eed7ef36e12778334a9b379f6adf7a6fadb4beb606caf456f87a33fc87e0"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/dispatch-trial-legacy-after-empty-epoch.txt",
+      "kind": "developer-start-dispatch-cross-profile-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
+      "bytes": 4207789,
+      "sha256": "82ef321d19b11033c705734eaea603bf06ec6f3dcf134ae1b5fa202e4ee080bb"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/dispatch-trial-legacy-after-empty-marker.txt",
+      "kind": "developer-start-dispatch-cross-profile-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
+      "bytes": 15,
+      "sha256": "fdc6209b22943bc1980eae4180d2d6fc9d71db20c451c7f2d4f92c1a89a22cc0"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/dispatch-trial-legacy-cleanup-epoch.txt",
+      "kind": "developer-start-dispatch-cross-profile-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
+      "bytes": 4442446,
+      "sha256": "b4c0484432a4fa39af79362ffd82a28e2581422284c843d142437bf43ce5f5e4"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/dispatch-trial-legacy-crash.txt",
+      "kind": "developer-start-dispatch-cross-profile-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/dispatch-trial-legacy-empty-marker.txt",
+      "kind": "developer-start-dispatch-cross-profile-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
+      "bytes": 15,
+      "sha256": "fe65994bf5e4b82df5ea8bdd6db710e6d0785ee2bb63462fae7a5f97fabb901a"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/dispatch-trial-legacy-final-epoch.txt",
+      "kind": "developer-start-dispatch-cross-profile-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
+      "bytes": 4438155,
+      "sha256": "221b9363eebdc58a5a06638ef14c23ffc4e8af10cb13af95a86d6c89f31a5478"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/dispatch-trial-legacy-first-epoch.txt",
+      "kind": "developer-start-dispatch-cross-profile-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
+      "bytes": 3988502,
+      "sha256": "fd42072f93d5da74015f44f40dade4e762bb13b62257cf35b1dcc269d6bbc7f9"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/dispatch-trial-legacy-first-marker.txt",
+      "kind": "developer-start-dispatch-cross-profile-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
+      "bytes": 15,
+      "sha256": "f61e96daad5783534242ece877add1a9f8e2acf04c0747638ab948c8db2509cc"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/dispatch-trial-legacy-handoff-epoch.txt",
+      "kind": "developer-start-dispatch-cross-profile-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
+      "bytes": 4351737,
+      "sha256": "517452852970c2149a4f8c2b576b10ce2b406daadf85ea41c1cb298699f3b047"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/dispatch-trial-legacy-handoff-marker.txt",
+      "kind": "developer-start-dispatch-cross-profile-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
+      "bytes": 15,
+      "sha256": "17b71f7f635e05675714117b35083173839732d2917a63a1a4187090c844f2e7"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/dispatch-trial-stable-handoff-epoch.txt",
+      "kind": "developer-start-dispatch-cross-profile-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
+      "bytes": 4398980,
+      "sha256": "f103382398046d966cff12f61cb95d14a8b2b6bfd08ee9aa2a896c143dc65aa6"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/dispatch-trial-stable-handoff-final.txt",
+      "kind": "developer-start-dispatch-cross-profile-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
+      "bytes": 4496741,
+      "sha256": "7957ee1c6f89d30f581757e37f257e9bdbbc2129e295de0285d129a503f7c073"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/dispatch-trial-stable-handoff-marker.txt",
+      "kind": "developer-start-dispatch-cross-profile-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
+      "bytes": 15,
+      "sha256": "e45564301d9ecdb901e46fa64aa69ed0d57d500998e9327915f0e4ef020bcf98"
+    },
+    {
+      "root": "checkout",
+      "path": "re/dispatch-trial-beta-after-empty.png",
+      "kind": "developer-start-dispatch-cross-profile-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
+      "bytes": 163052,
+      "sha256": "be5e767a1d6d0738161fbddc02f3415e75cd35d868931f94c4bcadcb6072d76a"
+    },
+    {
+      "root": "checkout",
+      "path": "re/dispatch-trial-beta-first.png",
+      "kind": "developer-start-dispatch-cross-profile-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
+      "bytes": 159892,
+      "sha256": "6eec3f68e739ea17c11b9168722760e75bf4be10164351e4810b034616903a74"
+    },
+    {
+      "root": "checkout",
+      "path": "re/dispatch-trial-beta-phone-recents.png",
+      "kind": "developer-start-dispatch-cross-profile-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
+      "bytes": 192707,
+      "sha256": "f00a5612d3e2b086e0212e70053f3844af6211b13c0624b7a53276b2a04f3649"
+    },
+    {
+      "root": "checkout",
+      "path": "re/dispatch-trial-beta-phone.png",
+      "kind": "developer-start-dispatch-cross-profile-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
+      "bytes": 743762,
+      "sha256": "f9075d295e46ed0bd4c77136be270675fcd02d1de2269edda22ba84079e5b9f1"
+    },
+    {
+      "root": "checkout",
+      "path": "re/dispatch-trial-beta-recents.png",
+      "kind": "developer-start-dispatch-cross-profile-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
+      "bytes": 57985,
+      "sha256": "6d065fbd49d6d6c2c0bbb8a18e4564a46cb21f54303267e6e9977ab4a823d109"
+    },
+    {
+      "root": "checkout",
+      "path": "re/dispatch-trial-legacy-after-empty.png",
+      "kind": "developer-start-dispatch-cross-profile-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
+      "bytes": 163901,
+      "sha256": "e52a47045605d62ba82e8f6f4f143e8f60b803049be59bf20532399c9a40aa71"
+    },
+    {
+      "root": "checkout",
+      "path": "re/dispatch-trial-legacy-first.png",
+      "kind": "developer-start-dispatch-cross-profile-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
+      "bytes": 162410,
+      "sha256": "82ad1355a5c5aff1cb9565c1737368acfe3c46d24e30c33fc3a4c25deffdf5b7"
+    },
+    {
+      "root": "checkout",
+      "path": "re/dispatch-trial-legacy-phone-recents.png",
+      "kind": "developer-start-dispatch-cross-profile-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
+      "bytes": 91039,
+      "sha256": "86006c09c93aad8e3f714c7ac9723425311e5542300ed6c7982b044fdad2c7a1"
+    },
+    {
+      "root": "checkout",
+      "path": "re/dispatch-trial-legacy-phone.png",
+      "kind": "developer-start-dispatch-cross-profile-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
+      "bytes": 578415,
+      "sha256": "2b43cf58e190d3b0e222830207ea09b480a1a924e7285985048284259beaccee"
+    },
+    {
+      "root": "checkout",
+      "path": "re/dispatch-trial-legacy-recents.png",
+      "kind": "developer-start-dispatch-cross-profile-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
+      "bytes": 24622,
+      "sha256": "fab82715bdbfa4b4e1d5562564da21f973d6c269b9acea1a4d2120f406317c7c"
+    },
+    {
+      "root": "checkout",
+      "path": "re/dispatch-trial-stable-phone-ready.png",
+      "kind": "developer-start-dispatch-cross-profile-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
+      "bytes": 815915,
+      "sha256": "d089608f4d038b7e55eed9e1567db50cca06240bb26b3b322645065ac89fcc3d"
+    },
+    {
+      "root": "checkout",
+      "path": "re/dispatch-trial-stable-phone-recents.png",
+      "kind": "developer-start-dispatch-cross-profile-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
+      "bytes": 193851,
+      "sha256": "97c1fc2f6746dd5883a6848138923c5a687443ec6f052d026b852be1e588943f"
+    },
+    {
+      "root": "checkout",
+      "path": "re/dispatch-trial-stable-phone.png",
+      "kind": "developer-start-dispatch-cross-profile-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
+      "bytes": 49570,
+      "sha256": "7d43eb09bb2af22869abeae73f2de23dafc5685f047bf00b093d85ddf39c5f64"
     }
   ]
 }

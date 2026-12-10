@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "f965deb rc7 beta/legacy runtime; stable warm run interrupted by system watchdog",
+  "indexedAtSource": "f965deb rc7 beta/legacy runtime; stable boot28 qualified recovery with cold-start failures retained",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -6574,6 +6574,240 @@
       "context": "Exact rc7 AA, earlier rc6 framework. Rail/controller partial passes, then GNSS HAL stop watchdog kills system_server and AA. Blank horizontal launcher and transitional frames excluded. See rc7-runtime-validation.md.",
       "bytes": 490840,
       "sha256": "81de30e5398186f71b23ac7977dcea75bb1de440d9911fc8a5e583ae96d42e20"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-boot28-after-empty-epoch.txt",
+      "kind": "rc7-stable-fresh-framework-qualified-recovery",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Fresh rc7 framework boot28; attach timeouts, System UI ANR and native toll-status initialization crash retained. Restarted4753 recovery/handoff qualified by manual Wait. Transitional frames excluded; see rc7-runtime-validation.md.",
+      "bytes": 2846377,
+      "sha256": "2f83a28ce80fe3a55e47ad56e216594de0d4d929a840fc9cf615ea64e66c6613"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-boot28-after-empty-marker.txt",
+      "kind": "rc7-stable-fresh-framework-qualified-recovery",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Fresh rc7 framework boot28; attach timeouts, System UI ANR and native toll-status initialization crash retained. Restarted4753 recovery/handoff qualified by manual Wait. Transitional frames excluded; see rc7-runtime-validation.md.",
+      "bytes": 15,
+      "sha256": "88add8908f98fd4d224090a2fb4cf0e2e746113006b25750ba5f05744d97ccf4"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-boot28-as-job-anr.txt",
+      "kind": "rc7-stable-fresh-framework-qualified-recovery",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Fresh rc7 framework boot28; attach timeouts, System UI ANR and native toll-status initialization crash retained. Restarted4753 recovery/handoff qualified by manual Wait. Transitional frames excluded; see rc7-runtime-validation.md.",
+      "bytes": 7954,
+      "sha256": "d9be7faed72e03d5658605462422118d87f4d0cc3223e2f45dea1629a324c52a"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-boot28-cleanup-epoch.txt",
+      "kind": "rc7-stable-fresh-framework-qualified-recovery",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Fresh rc7 framework boot28; attach timeouts, System UI ANR and native toll-status initialization crash retained. Restarted4753 recovery/handoff qualified by manual Wait. Transitional frames excluded; see rc7-runtime-validation.md.",
+      "bytes": 2711046,
+      "sha256": "42073e9957cc2da94ae61b54ab826007204e6f1fe842819912f01672d721597a"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-boot28-cleanup-final-epoch.txt",
+      "kind": "rc7-stable-fresh-framework-qualified-recovery",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Fresh rc7 framework boot28; attach timeouts, System UI ANR and native toll-status initialization crash retained. Restarted4753 recovery/handoff qualified by manual Wait. Transitional frames excluded; see rc7-runtime-validation.md.",
+      "bytes": 2623208,
+      "sha256": "e73410da414a40ce09393b49a824c2120a3ecf38b4175880afe8f0ddc7f29ee5"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-boot28-cold-start-epoch.txt",
+      "kind": "rc7-stable-fresh-framework-qualified-recovery",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Fresh rc7 framework boot28; attach timeouts, System UI ANR and native toll-status initialization crash retained. Restarted4753 recovery/handoff qualified by manual Wait. Transitional frames excluded; see rc7-runtime-validation.md.",
+      "bytes": 2279531,
+      "sha256": "9bf1851c7652ac88c18a64ac2ef0ad0add852969c54d3b3cee36279d242f128c"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-boot28-dhu-marker.txt",
+      "kind": "rc7-stable-fresh-framework-qualified-recovery",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Fresh rc7 framework boot28; attach timeouts, System UI ANR and native toll-status initialization crash retained. Restarted4753 recovery/handoff qualified by manual Wait. Transitional frames excluded; see rc7-runtime-validation.md.",
+      "bytes": 15,
+      "sha256": "f33b77e8a5fdfb2647ae0f1b2c245efc272947f0ddd0cb90d08bc79b2ad7d9e6"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-boot28-empty-marker.txt",
+      "kind": "rc7-stable-fresh-framework-qualified-recovery",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Fresh rc7 framework boot28; attach timeouts, System UI ANR and native toll-status initialization crash retained. Restarted4753 recovery/handoff qualified by manual Wait. Transitional frames excluded; see rc7-runtime-validation.md.",
+      "bytes": 15,
+      "sha256": "bbc47798838a0bc85cbdee5bd08f4f727b1faa3e942d0c77b19a091688b90d25"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-boot28-first-attach-timeout-epoch.txt",
+      "kind": "rc7-stable-fresh-framework-qualified-recovery",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Fresh rc7 framework boot28; attach timeouts, System UI ANR and native toll-status initialization crash retained. Restarted4753 recovery/handoff qualified by manual Wait. Transitional frames excluded; see rc7-runtime-validation.md.",
+      "bytes": 2316039,
+      "sha256": "7674637ae5527de10173ad0c69ee44bfbd938a51d903f2ed3287572eeec78a2e"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-boot28-first-crash.txt",
+      "kind": "rc7-stable-fresh-framework-qualified-recovery",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Fresh rc7 framework boot28; attach timeouts, System UI ANR and native toll-status initialization crash retained. Restarted4753 recovery/handoff qualified by manual Wait. Transitional frames excluded; see rc7-runtime-validation.md.",
+      "bytes": 9826,
+      "sha256": "7f038eece7e0d5a3bb5658a2cf42e71683c4d3206c178100298390b5494f80ac"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-boot28-first-epoch.txt",
+      "kind": "rc7-stable-fresh-framework-qualified-recovery",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Fresh rc7 framework boot28; attach timeouts, System UI ANR and native toll-status initialization crash retained. Restarted4753 recovery/handoff qualified by manual Wait. Transitional frames excluded; see rc7-runtime-validation.md.",
+      "bytes": 2558947,
+      "sha256": "9cef17ab69500918119abd2db132a36a92aaccd11c67cc3f6790d8a57c24b8cc"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-boot28-handoff-epoch.txt",
+      "kind": "rc7-stable-fresh-framework-qualified-recovery",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Fresh rc7 framework boot28; attach timeouts, System UI ANR and native toll-status initialization crash retained. Restarted4753 recovery/handoff qualified by manual Wait. Transitional frames excluded; see rc7-runtime-validation.md.",
+      "bytes": 2788051,
+      "sha256": "ce6929ce84336839abcde641686470a864fea60077ae25056a5507bcc1c78d66"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-boot28-handoff-marker.txt",
+      "kind": "rc7-stable-fresh-framework-qualified-recovery",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Fresh rc7 framework boot28; attach timeouts, System UI ANR and native toll-status initialization crash retained. Restarted4753 recovery/handoff qualified by manual Wait. Transitional frames excluded; see rc7-runtime-validation.md.",
+      "bytes": 15,
+      "sha256": "7c3615bc409a76027d28bc24e10b7c4c5a2209f680bdfffb336c676d35824d47"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-boot28-marker.txt",
+      "kind": "rc7-stable-fresh-framework-qualified-recovery",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Fresh rc7 framework boot28; attach timeouts, System UI ANR and native toll-status initialization crash retained. Restarted4753 recovery/handoff qualified by manual Wait. Transitional frames excluded; see rc7-runtime-validation.md.",
+      "bytes": 15,
+      "sha256": "628b682f8e3839475e70c62cd35ee57fa608f6d44ba7ad58286bc2db0a03af5c"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-boot28-phone-start-anr.txt",
+      "kind": "rc7-stable-fresh-framework-qualified-recovery",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Fresh rc7 framework boot28; attach timeouts, System UI ANR and native toll-status initialization crash retained. Restarted4753 recovery/handoff qualified by manual Wait. Transitional frames excluded; see rc7-runtime-validation.md.",
+      "bytes": 42352,
+      "sha256": "636b7a21ad9baf82a25d87d0455f23a223934314bbabf44cb2f602a68f50972c"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-boot28-recovered-epoch.txt",
+      "kind": "rc7-stable-fresh-framework-qualified-recovery",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Fresh rc7 framework boot28; attach timeouts, System UI ANR and native toll-status initialization crash retained. Restarted4753 recovery/handoff qualified by manual Wait. Transitional frames excluded; see rc7-runtime-validation.md.",
+      "bytes": 2942563,
+      "sha256": "9861d193caefba2b8cb31c37c3f4b0897fa35af8cc19542bc0374097e9423fed"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-boot28-second-attach-timeout-epoch.txt",
+      "kind": "rc7-stable-fresh-framework-qualified-recovery",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Fresh rc7 framework boot28; attach timeouts, System UI ANR and native toll-status initialization crash retained. Restarted4753 recovery/handoff qualified by manual Wait. Transitional frames excluded; see rc7-runtime-validation.md.",
+      "bytes": 2291310,
+      "sha256": "c8c87f6a9defc3fd4d902e2c09f5c9095ae35943265d4a89bad47d7b05fb383b"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-boot28-startup-epoch.txt",
+      "kind": "rc7-stable-fresh-framework-qualified-recovery",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Fresh rc7 framework boot28; attach timeouts, System UI ANR and native toll-status initialization crash retained. Restarted4753 recovery/handoff qualified by manual Wait. Transitional frames excluded; see rc7-runtime-validation.md.",
+      "bytes": 2381611,
+      "sha256": "138b303c7e1164cba20f8148f6f1e7d990468d08cf78036d23c31cc22b19b55f"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-boot28-state.xml",
+      "kind": "rc7-stable-fresh-framework-qualified-recovery",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Fresh rc7 framework boot28; attach timeouts, System UI ANR and native toll-status initialization crash retained. Restarted4753 recovery/handoff qualified by manual Wait. Transitional frames excluded; see rc7-runtime-validation.md.",
+      "bytes": 6514,
+      "sha256": "1b89dab3af0eb6ca2aecefd7b97193057386ecef551508bc93d51863d08753c4"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-stable-boot28-first.png",
+      "kind": "rc7-stable-fresh-framework-qualified-recovery",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Fresh rc7 framework boot28; attach timeouts, System UI ANR and native toll-status initialization crash retained. Restarted4753 recovery/handoff qualified by manual Wait. Transitional frames excluded; see rc7-runtime-validation.md.",
+      "bytes": 12436,
+      "sha256": "68f705dd088249e1e8731108f8bf00105981ffd62347c9a59920db802a3010b8"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-stable-boot28-phone-initial.png",
+      "kind": "rc7-stable-fresh-framework-qualified-recovery",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Fresh rc7 framework boot28; attach timeouts, System UI ANR and native toll-status initialization crash retained. Restarted4753 recovery/handoff qualified by manual Wait. Transitional frames excluded; see rc7-runtime-validation.md.",
+      "bytes": 41658,
+      "sha256": "fe145ddd3e1a0162867286be53069a296ce4f123663ab8a8b61a3c76972ba89d"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-stable-boot28-phone-touch.png",
+      "kind": "rc7-stable-fresh-framework-qualified-recovery",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Fresh rc7 framework boot28; attach timeouts, System UI ANR and native toll-status initialization crash retained. Restarted4753 recovery/handoff qualified by manual Wait. Transitional frames excluded; see rc7-runtime-validation.md.",
+      "bytes": 185063,
+      "sha256": "a78346aec28d02e2bd9853f09adf5eb3ae9ae02d47edbb6a509881db5fc68006"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-stable-boot28-phone.png",
+      "kind": "rc7-stable-fresh-framework-qualified-recovery",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Fresh rc7 framework boot28; attach timeouts, System UI ANR and native toll-status initialization crash retained. Restarted4753 recovery/handoff qualified by manual Wait. Transitional frames excluded; see rc7-runtime-validation.md.",
+      "bytes": 648120,
+      "sha256": "50cef9ca62642bd74ce5d2794e809c6ca86cf3e7e428c29062d0f050676d984b"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-stable-boot28-recovered-touch.png",
+      "kind": "rc7-stable-fresh-framework-qualified-recovery",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Fresh rc7 framework boot28; attach timeouts, System UI ANR and native toll-status initialization crash retained. Restarted4753 recovery/handoff qualified by manual Wait. Transitional frames excluded; see rc7-runtime-validation.md.",
+      "bytes": 108980,
+      "sha256": "3a8a8b251fc5b87e151360c14b02eff356e283d09697a32011d033e2525e1512"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-stable-boot28-recovered.png",
+      "kind": "rc7-stable-fresh-framework-qualified-recovery",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Fresh rc7 framework boot28; attach timeouts, System UI ANR and native toll-status initialization crash retained. Restarted4753 recovery/handoff qualified by manual Wait. Transitional frames excluded; see rc7-runtime-validation.md.",
+      "bytes": 161601,
+      "sha256": "87c2b880696c1f217f6e2dcc4f9bcb6dd3ed1314e9bac427a7ebc259b29b92a3"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-stable-boot28-settled.png",
+      "kind": "rc7-stable-fresh-framework-qualified-recovery",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Fresh rc7 framework boot28; attach timeouts, System UI ANR and native toll-status initialization crash retained. Restarted4753 recovery/handoff qualified by manual Wait. Transitional frames excluded; see rc7-runtime-validation.md.",
+      "bytes": 135775,
+      "sha256": "36d2b190f096d757fd98fd62756cf0c222970ed262f5d658d28297e88e0ef066"
     }
   ]
 }

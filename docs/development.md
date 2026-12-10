@@ -60,6 +60,10 @@ The notification-listener component contains a `$` in its class name. Quote the 
 
 ## Diagnostics
 
+In Settings → About, choose **Save compatibility report** and select a destination in Android's document picker. The JSON includes module version/source ID, Android SDK, AA version, exact profile/digest and allowlisted per-process registration states. It excludes preferences, installed-app lists, raw exception messages and logs. No new storage permission is required and the app does not upload the report. The chosen document provider controls the destination; choose local storage for a local-only export.
+
+`reportsMatchCurrentInstallation` is false when the saved state belongs to another module build, package update or Android boot. Even when true, retained process reports do not establish that each process is alive or that callbacks were exercised. `installed` means registration only. The export reduces failure messages to their status category to avoid disclosing arbitrary exception text.
+
 Vector CLI `/data/adb/lspd/cli` exposes status, module enable/disable, scope, and logs. Inspect help from the installed CLI instead of guessing its subcommand flags. Hook logs are under `/data/adb/lspd/log`.
 
 Vector redirects the module's preferences to `/data/misc/<Vector-generated-id>/prefs/uk.noammm.aamods/`. The private app-data path is not a reliable place to look for reports in this runtime. Discover the task VM's actual path and read `state.xml` there. Do not hard-code that generated ID into application code.

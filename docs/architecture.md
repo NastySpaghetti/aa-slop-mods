@@ -26,7 +26,7 @@ Framework integration waits for system readiness and evaluates the installed AA 
 
 Private module state retains reports separately per process. Each report records digest, selected profile, timestamp, PID and registration status by feature. Reports from an old or missing module source-build ID are rejected. AA/module update times and Android boot count invalidate older generations. A retained report is not proof that its process is still alive.
 
-The welcome screen checks version, source-build identity, boot and package update identity before showing loaded state. Unavailable enabled hooks produce a distinct status. The screen does not certify projection or per-feature behavior; those observations are recorded explicitly in the compatibility matrix. A local sanitized diagnostic export and fuller status presentation remain unfinished plan requirements.
+The welcome screen checks version, source-build identity, boot and package update identity before showing loaded state. Unavailable enabled hooks produce a distinct status. The screen does not certify projection or per-feature behavior; those observations are recorded explicitly in the compatibility matrix. Settings offers an explicit document-picker export of allowlisted build and per-process registration status. It omits preferences, installed-app lists, raw errors and logs, and marks stale generations. Fuller status presentation remains unfinished.
 
 ## Build, lineage and delivery
 

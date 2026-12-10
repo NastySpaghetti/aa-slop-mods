@@ -106,6 +106,10 @@
     <string name="flags_helper">One per line: Flag__name=value</string>
 
     <string name="section_about">About</string>
+    <string name="diagnostics_export">Save compatibility report</string>
+    <string name="diagnostics_summary">Save build and hook status. Excludes preferences, app lists and raw logs.</string>
+    <string name="diagnostics_saved">Compatibility report saved</string>
+    <string name="diagnostics_failed">Couldn’t save the compatibility report</string>
     <string name="version_title">AA Mods %1$s</string>
     <string name="update_checking">Checking for updates…</string>
     <string name="update_latest">Up to date</string>

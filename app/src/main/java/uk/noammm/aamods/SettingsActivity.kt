@@ -18,6 +18,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -54,6 +55,17 @@ class SettingsActivity : AppCompatActivity() {
     private var update: Updates.Release? = null
     private val background = Executors.newSingleThreadExecutor()
     private val network = Executors.newSingleThreadExecutor()
+    private val exportDiagnostics = registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        if (uri != null) background.execute {
+            val saved = runCatching {
+                val json = Diagnostics.snapshot(this)
+                requireNotNull(contentResolver.openOutputStream(uri, "wt")).bufferedWriter(Charsets.UTF_8).use { it.write(json) }
+            }.isSuccess
+            runOnUiThread {
+                Snackbar.make(content, if (saved) R.string.diagnostics_saved else R.string.diagnostics_failed, Snackbar.LENGTH_LONG).show()
+            }
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
@@ -137,6 +149,10 @@ class SettingsActivity : AppCompatActivity() {
             field(Prefs.FLAGS, R.drawable.ic_flag, R.string.flags_hint, R.string.flags_helper, multiline = true)
         }
         section(R.string.section_about) {
+            row(R.drawable.ic_terminal, R.string.diagnostics_export).apply {
+                findViewById<TextView>(R.id.summary).setText(R.string.diagnostics_summary)
+                setOnClickListener { exportDiagnostics.launch("aa-mods-diagnostics.json") }
+            }
             version = row(R.drawable.ic_system_update, R.string.app_name).apply {
                 findViewById<TextView>(R.id.title).text = getString(R.string.version_title, Updates.installedVersion(this@SettingsActivity))
                 setOnClickListener { update?.let { showUpdate(it) } ?: checkForUpdates(offer = true) }

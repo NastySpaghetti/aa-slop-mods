@@ -6,7 +6,7 @@ Run this gate for **every newly supported exact Android Auto artifact**, and rep
 
 Debug builds emit bounded `rail-layout-test` measurements after real layout. `RailLayoutContract` rejects overlapping/clipped/missing controls and a recents icon whose measured dimensions, offset, gravity or padding differ from the native button. JVM fixtures explicitly reject the observed stacking, tiny-icon and left-alignment regressions and accept separate horizontal/vertical controls. Release builds do not run the measurement listener.
 
-Before opening a fresh projection session, record `$since = [DateTimeOffset]::Now.ToUnixTimeMilliseconds()`. After the offered layouts settle, run this from the checkout with the **actual current** source-build ID and exact profile:
+Before opening a fresh projection session, record the start marker using the **device clock**, which is also used by runtime probes: `$since = [long](& $adb -s $serial shell date '+%s%3N')`. Check the ADB command succeeded and returned a numeric timestamp; `$adb` is the SDK platform-tools executable and `$serial` is the target VM. Do not substitute the PC clock: a live legacy check found its VM about 21 seconds behind the host, causing fresh evidence to be rejected. After the offered layouts settle, run this from the checkout with the **actual current** source-build ID and exact profile:
 
 ```powershell
 ./scripts/Test-RailLayout.ps1 -Serial emulator-5584 `
@@ -33,7 +33,7 @@ For each offered layout, check native dashboard, launcher and Phone Apps where s
 
 | Exact artifact | Touch horizontal | Controller horizontal | Vertical | Native/Open apps layouts | Result |
 | --- | --- | --- | --- | --- | --- |
-| 17.6.663454 | Pending current repair | Pending | 494aa6 measured geometry and rendered spacing pass on API 34 phone head unit | Other combinations pending | Open |
+| 17.6.663454 | 826f4b measured geometry and rendered spacing pass | 826f4b orientation-specific focus, visible ring and click → Open apps pass | 826f4b geometry/focus/ring/click pass | Configured legacy layout checked; one reconnect retains PID; alternate settings and independent touch targets pending | Open |
 | 18.2.664624 | 494aa6 spacing/touch pass; c4fb32 measured horizontal geometry pass | c4fb32 focus trace, visible Recents ring and controller click → Open apps pass | 826f4b vertical geometry, orientation-specific focus gate, visible ring and controller click → Open apps pass | Native layout checked; 826f4b Open apps horizontal/vertical geometry/focus/click and horizontal Phone Apps touch pass; one reconnect retains PID | Open: remaining hit targets/lifecycle combinations |
 | 18.3.165004 daily | Earlier dd4064 spacing/touch pass; 826f4b native-control horizontal geometry pass | 826f4b orientation-specific focus, visible ring and controller click → Open apps pass | 826f4b geometry/focus/ring/click pass | Open apps layout both orientations checked; one reconnect retains PID; native-layout current controller repetition pending | Open: remaining hit targets/settings/lifecycle combinations and earlier reconnect failure |
 

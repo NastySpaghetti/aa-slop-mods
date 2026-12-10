@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "b68f0fa plus current rail evidence",
+  "indexedAtSource": "cf9c8e4 plus legacy rail evidence",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -390,6 +390,54 @@
       "moduleBuildId": "826f4b819a5cff2eb709d1abca7c813394fe0b89eb8681fe304a5d48530b2583",
       "bytes": 6154,
       "sha256": "ec01da8083781ecbdad1d0e0ba8ce0a60f1c688c681fabf4c0f04eb68f843520"
+    },
+    {
+      "root": "checkout",
+      "path": "re/legacy-current-horizontal-focus.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "826f4b819a5cff2eb709d1abca7c813394fe0b89eb8681fe304a5d48530b2583",
+      "bytes": 169900,
+      "sha256": "23ac2b34d2f0af2be766edd44a46397efde6f76b0b6731517ee61783180d5191"
+    },
+    {
+      "root": "checkout",
+      "path": "re/legacy-current-horizontal-open.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "826f4b819a5cff2eb709d1abca7c813394fe0b89eb8681fe304a5d48530b2583",
+      "bytes": 27933,
+      "sha256": "517a4905507a709accb9f8f6dd4b5711e1ba1f4669fa810e6542a317770ec331"
+    },
+    {
+      "root": "checkout",
+      "path": "re/legacy-current-vertical-focus.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "826f4b819a5cff2eb709d1abca7c813394fe0b89eb8681fe304a5d48530b2583",
+      "bytes": 414464,
+      "sha256": "7013385739f4c1dda361aee23905915dffeb5b2c53626b89c6f4f8506d4848aa"
+    },
+    {
+      "root": "checkout",
+      "path": "re/legacy-current-vertical-open.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "826f4b819a5cff2eb709d1abca7c813394fe0b89eb8681fe304a5d48530b2583",
+      "bytes": 50019,
+      "sha256": "08f88a899b092983ede03ceff6a5ce66065df188580840d9b53cd975556f65cb"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/legacy-current-horizontal-probes.txt",
+      "kind": "runtime-probes",
+      "moduleBuildId": "826f4b819a5cff2eb709d1abca7c813394fe0b89eb8681fe304a5d48530b2583",
+      "bytes": 3308,
+      "sha256": "c7685d4c8a97ec1f8baf8ce7ace75e6fbf64aa90cd1bf6cc55ee965575b066b3"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/legacy-current-vertical-probes.txt",
+      "kind": "runtime-probes",
+      "moduleBuildId": "826f4b819a5cff2eb709d1abca7c813394fe0b89eb8681fe304a5d48530b2583",
+      "bytes": 6625,
+      "sha256": "7cb57f4206c413ef09349d1a236baee624411f2038d3994207d83d188df5ae2d"
     }
   ]
 }

@@ -6160,6 +6160,168 @@
       "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
       "bytes": 376060,
       "sha256": "822dfe8aa0fbc8141bc5c0467ffb113396d14d5a485bdd94b42ca50187ccfc00"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-beta-after-empty-epoch.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 beta recovery/handoff, older rc6 framework remains loaded. Transitional rail/media-loading and immediate dial frames excluded from destination acceptance. See docs/rc7-runtime-validation.md.",
+      "bytes": 3102205,
+      "sha256": "52fc625294a7ef2495fd136de346630ea44f8d67f3c4c70c6869f418bfc96a3c"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-beta-after-empty-marker.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 beta recovery/handoff, older rc6 framework remains loaded. Transitional rail/media-loading and immediate dial frames excluded from destination acceptance. See docs/rc7-runtime-validation.md.",
+      "bytes": 15,
+      "sha256": "07275f8cb5788872a6b53e17ecc9d31868abb8b992c5e4ec7c5c4493621bcf1a"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-beta-cleanup-epoch.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 beta recovery/handoff, older rc6 framework remains loaded. Transitional rail/media-loading and immediate dial frames excluded from destination acceptance. See docs/rc7-runtime-validation.md.",
+      "bytes": 2827123,
+      "sha256": "3fcd03e27deab71f4aec4a1e3588183995b534dcb54b5a29281a946af5fccf88"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-beta-crash.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 beta recovery/handoff, older rc6 framework remains loaded. Transitional rail/media-loading and immediate dial frames excluded from destination acceptance. See docs/rc7-runtime-validation.md.",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-beta-empty-marker.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 beta recovery/handoff, older rc6 framework remains loaded. Transitional rail/media-loading and immediate dial frames excluded from destination acceptance. See docs/rc7-runtime-validation.md.",
+      "bytes": 15,
+      "sha256": "e9999beb07f73e0a94023b5200ba285103b5749dfcd0abc32bc8bba77eae9692"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-beta-handoff-epoch.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 beta recovery/handoff, older rc6 framework remains loaded. Transitional rail/media-loading and immediate dial frames excluded from destination acceptance. See docs/rc7-runtime-validation.md.",
+      "bytes": 2887721,
+      "sha256": "afaeb3ad9c8b2f598bddff44c9cae69cd4edf76c2b4931837fb0674211d4bd4b"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-beta-handoff-marker.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 beta recovery/handoff, older rc6 framework remains loaded. Transitional rail/media-loading and immediate dial frames excluded from destination acceptance. See docs/rc7-runtime-validation.md.",
+      "bytes": 15,
+      "sha256": "eb9b485eace903a37601fb45783d85ea308816253c870606079595cfb99861ff"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-beta-post-soak-focus-epoch.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 beta recovery/handoff, older rc6 framework remains loaded. Transitional rail/media-loading and immediate dial frames excluded from destination acceptance. See docs/rc7-runtime-validation.md.",
+      "bytes": 3037078,
+      "sha256": "aeb4b227c30475cf11c3bbbf29a4edbc54b2f5f13f532a286e2ec084b4dbd58c"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-beta-post-soak-glyphs.json",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 beta recovery/handoff, older rc6 framework remains loaded. Transitional rail/media-loading and immediate dial frames excluded from destination acceptance. See docs/rc7-runtime-validation.md.",
+      "bytes": 781,
+      "sha256": "3d45f555df53a0d47b7819baadca825427b7c7e5235f5d40cce3f771ab12e38b"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-beta-recovered-epoch.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 beta recovery/handoff, older rc6 framework remains loaded. Transitional rail/media-loading and immediate dial frames excluded from destination acceptance. See docs/rc7-runtime-validation.md.",
+      "bytes": 2855155,
+      "sha256": "48895eea33bf8827e634071fef13d8ffc4562ef4f44be0b335c66fc1e77dd428"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-phone-settled.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 beta recovery/handoff, older rc6 framework remains loaded. Transitional rail/media-loading and immediate dial frames excluded from destination acceptance. See docs/rc7-runtime-validation.md.",
+      "bytes": 713642,
+      "sha256": "fe4d0d37142218e5ca316efefea51b8378822132d5cda16db69bbaa0a5e9bda4"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-phone-touch.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 beta recovery/handoff, older rc6 framework remains loaded. Transitional rail/media-loading and immediate dial frames excluded from destination acceptance. See docs/rc7-runtime-validation.md.",
+      "bytes": 184417,
+      "sha256": "98afc1de57720527891608142b4b73a75a84ea7724cbc0cb62774678d70599ae"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-phone.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 beta recovery/handoff, older rc6 framework remains loaded. Transitional rail/media-loading and immediate dial frames excluded from destination acceptance. See docs/rc7-runtime-validation.md.",
+      "bytes": 803627,
+      "sha256": "2c575918a990e63139f9f10fd39445838ca923f1bb095e1f75f670c0d90e541e"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-post-soak-focus.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 beta recovery/handoff, older rc6 framework remains loaded. Transitional rail/media-loading and immediate dial frames excluded from destination acceptance. See docs/rc7-runtime-validation.md.",
+      "bytes": 177619,
+      "sha256": "0d211de333a5296d6fd2a6d6a7f652a55c1d067828e96e69d6c431f272bb8230"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-post-soak-open.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 beta recovery/handoff, older rc6 framework remains loaded. Transitional rail/media-loading and immediate dial frames excluded from destination acceptance. See docs/rc7-runtime-validation.md.",
+      "bytes": 177555,
+      "sha256": "5c8452159dbff605e3c033c31307f32c88d148d3a162dcec74c331b1e5a0249a"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-post-soak-settled.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 beta recovery/handoff, older rc6 framework remains loaded. Transitional rail/media-loading and immediate dial frames excluded from destination acceptance. See docs/rc7-runtime-validation.md.",
+      "bytes": 171901,
+      "sha256": "54c70ba0bf033dd724d0301c47fde0c59122464ebf47926e2ab581f7be1e2cac"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-recovered-touch.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 beta recovery/handoff, older rc6 framework remains loaded. Transitional rail/media-loading and immediate dial frames excluded from destination acceptance. See docs/rc7-runtime-validation.md.",
+      "bytes": 57706,
+      "sha256": "1987e5bf2c385c953ef9093bdc0be2fd33c6b653b057b301c2d9aaaed2059cf1"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-recovered.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 beta recovery/handoff, older rc6 framework remains loaded. Transitional rail/media-loading and immediate dial frames excluded from destination acceptance. See docs/rc7-runtime-validation.md.",
+      "bytes": 135409,
+      "sha256": "4b60c265388f6f93599629aa1a0be907de9400012c58b3a855f44264a9d13f91"
     }
   ]
 }

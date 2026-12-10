@@ -150,6 +150,20 @@ class SettingsActivity : AppCompatActivity() {
             field(Prefs.FLAGS, R.drawable.ic_flag, R.string.flags_hint, R.string.flags_helper, multiline = true)
         }
         section(R.string.section_about) {
+            row(R.drawable.ic_extension, R.string.diagnostics_view).apply {
+                findViewById<TextView>(R.id.summary).setText(R.string.diagnostics_view_summary)
+                setOnClickListener {
+                    this@SettingsActivity.background.execute {
+                        val details = runCatching { Diagnostics.describe(this@SettingsActivity) }
+                            .getOrElse { getString(R.string.diagnostics_failed) }
+                        runOnUiThread {
+                            if (!isFinishing && !isDestroyed) MaterialAlertDialogBuilder(this@SettingsActivity)
+                                .setTitle(R.string.diagnostics_view).setMessage(details)
+                                .setPositiveButton(android.R.string.ok, null).show()
+                        }
+                    }
+                }
+            }
             row(R.drawable.ic_terminal, R.string.diagnostics_export).apply {
                 findViewById<TextView>(R.id.summary).setText(R.string.diagnostics_summary)
                 setOnClickListener { exportDiagnostics.launch("aa-mods-diagnostics.json") }

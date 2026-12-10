@@ -1,5 +1,7 @@
 # Exact rc7 runtime validation in progress
 
+Current diagnostics follow-up: exact rc7 UI and JSON export on stable18.2 are verified; see [release assessment](release-assessment.md#diagnostics-deliverable-verified). Earlier paragraphs saying this check remained pending describe their historical checkpoints.
+
 This checkpoint concerns the archived `0.2-rc7-f965deb` debug APK, SHA-256 `aa6848c57b7ad3c14a2e9a88a5c91c6cf07129f8713e3a6a11568fa828615727`, module build ID `a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8`. Both guest module APKs were independently hashed before these runs. This is separate from the earlier developer-start trial and the user's field APK.
 
 ## Runtime qualifications

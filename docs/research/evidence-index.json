@@ -6889,6 +6889,105 @@
       "context": "Empty-client135ms, subsequent protocol/default-display, same4753/773 and unchanged crash bytes. Captured touch destination transitional, not accepted as app-list proof. See release-assessment.md.",
       "bytes": 120945,
       "sha256": "11d0f8030b685532beebfd510da0f198e4ee9dec994450d690c289fdf9525415"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-diagnostics-about.xml",
+      "kind": "rc7-diagnostics-ui-export",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 stable18.2 Settings dialog scrolling and Android document-picker export; five current registration reports. Not behavior or startup acceptance.",
+      "bytes": 20557,
+      "sha256": "c42420a9cfbdb4f5739b6be44db84253c92c96f7debd493d65a2fa8a49e522b2"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-diagnostics-dialog-end.png",
+      "kind": "rc7-diagnostics-ui-export",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 stable18.2 Settings dialog scrolling and Android document-picker export; five current registration reports. Not behavior or startup acceptance.",
+      "bytes": 398822,
+      "sha256": "f31a05031f27ae67ea43d480ca1460573c81db064bbcaa4ad7e852534d673919"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-diagnostics-dialog-end.xml",
+      "kind": "rc7-diagnostics-ui-export",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 stable18.2 Settings dialog scrolling and Android document-picker export; five current registration reports. Not behavior or startup acceptance.",
+      "bytes": 8539,
+      "sha256": "0479386e2c76988493965c28993c28fdb7f717597b0ef033afb70f82c20d6788"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-diagnostics-dialog-top.png",
+      "kind": "rc7-diagnostics-ui-export",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 stable18.2 Settings dialog scrolling and Android document-picker export; five current registration reports. Not behavior or startup acceptance.",
+      "bytes": 255384,
+      "sha256": "3dee8b9753ca0de22946f109788c633334fb4403e3d0d89b986145c02eb8d200"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-diagnostics-dialog-top.xml",
+      "kind": "rc7-diagnostics-ui-export",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 stable18.2 Settings dialog scrolling and Android document-picker export; five current registration reports. Not behavior or startup acceptance.",
+      "bytes": 8539,
+      "sha256": "0479386e2c76988493965c28993c28fdb7f717597b0ef033afb70f82c20d6788"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-diagnostics-picker-named.xml",
+      "kind": "rc7-diagnostics-ui-export",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 stable18.2 Settings dialog scrolling and Android document-picker export; five current registration reports. Not behavior or startup acceptance.",
+      "bytes": 37922,
+      "sha256": "04d357410d802d19db6f24a68c70f401086542514ce6fa4d87e53e3809b4a2b8"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-diagnostics-picker.xml",
+      "kind": "rc7-diagnostics-ui-export",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 stable18.2 Settings dialog scrolling and Android document-picker export; five current registration reports. Not behavior or startup acceptance.",
+      "bytes": 37912,
+      "sha256": "7361a35c1a47b4e62d1f85c231f09554455979e4525bdf35db26b7ee8485a8b4"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-diagnostics-save.xml",
+      "kind": "rc7-diagnostics-ui-export",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 stable18.2 Settings dialog scrolling and Android document-picker export; five current registration reports. Not behavior or startup acceptance.",
+      "bytes": 20557,
+      "sha256": "c42420a9cfbdb4f5739b6be44db84253c92c96f7debd493d65a2fa8a49e522b2"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-diagnostics-saved.png",
+      "kind": "rc7-diagnostics-ui-export",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 stable18.2 Settings dialog scrolling and Android document-picker export; five current registration reports. Not behavior or startup acceptance.",
+      "bytes": 201351,
+      "sha256": "9d6e75b4d8e042d5f418d9b4550f4507645f4bb631c483e299ccec5d57783918"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-diagnostics-settings.xml",
+      "kind": "rc7-diagnostics-ui-export",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 stable18.2 Settings dialog scrolling and Android document-picker export; five current registration reports. Not behavior or startup acceptance.",
+      "bytes": 22376,
+      "sha256": "ca96438bf88eb3901f6495688363279970a95189a9c061698e02534f7d5005d6"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-diagnostics-export.json",
+      "kind": "rc7-diagnostics-ui-export",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 stable18.2 Settings dialog scrolling and Android document-picker export; five current registration reports. Not behavior or startup acceptance.",
+      "bytes": 5275,
+      "sha256": "2951d699374276c74313f3383350d1e35c4ff5a4b75168150e6afdceb0ef7192"
     }
   ]
 }

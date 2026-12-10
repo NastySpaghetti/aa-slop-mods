@@ -29,8 +29,8 @@ For each offered layout, check native dashboard, launcher and Phone Apps where s
 
 | Exact artifact | Touch horizontal | Controller horizontal | Vertical | Native/Open apps layouts | Result |
 | --- | --- | --- | --- | --- | --- |
-| 17.6.663454 | Pending current repair | Pending | Pending | Pending | Open |
-| 18.2.664624 | Pending current repair | Pending | Pending | Pending | Open |
+| 17.6.663454 | Pending current repair | Pending | 494aa6 measured geometry and rendered spacing pass on API 34 phone head unit | Other combinations pending | Open |
+| 18.2.664624 | 494aa6 controller-session geometry, centered-icon review and Recents touch pass | Added Recents rotary activation pending | Pending current revision | Native layout checked; Open apps layout pending | Open |
 | 18.3.165004 daily | Earlier dd4064 spacing/touch pass; repeat native-control revision | Native launcher focus/Exit activation pass; added Recents rotary activation pending | Native-control revision 494aa6 passes measured geometry and centered-icon review; earlier Clock/Recents touch checks recorded separately | Native layout checked; Open apps layout pending | Open |
 
 Current failures and repair evidence are recorded in [testing.md](testing.md). Release acceptance requires resolving failed supported scenarios, not suppressing the native exception. Visual review is required alongside runtime checks; this procedure does not claim an automated pixel assertion.

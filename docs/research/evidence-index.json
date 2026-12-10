@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "cb48dcc plus disabled-app controls",
+  "indexedAtSource": "7d7d755 plus rc4 legacy framework recovery",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -786,6 +786,30 @@
       "scope": "Contains earlier checkpoints; compare event times",
       "bytes": 820,
       "sha256": "df639f56e058d27dfa4d59de7c16941f1a06fee3fa03c49d6e4eb0bbaaa210b8"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc4-legacy-framework-cold-rendered.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 590734,
+      "sha256": "f389879501ec442d7a1740d24180629c6ce4d701aa5bc2a52141ce7fb157993e"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc4-legacy-restored.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 603097,
+      "sha256": "1d034d16ba48b2130c060996440c8cba4373d7bcfcafb6c3ef6520c1b6d6b387"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc4-legacy-framework-cold-boot.txt",
+      "kind": "framework-cold-boot",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 877,
+      "sha256": "10ead7b96e8964d3430fd497eca0085c79039633b13c676773a94b42eef8324a"
     }
   ]
 }

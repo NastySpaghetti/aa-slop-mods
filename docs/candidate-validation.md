@@ -1,5 +1,11 @@
 # Current local candidate validation
 
+## Replacement candidate rc6
+
+Frozen source `51fb05b593a950c176aff719abe3f5833c1341c1`, version `0.2-rc6` / code `8`, adds the developer-setup display repair. A new attached clean verification checkout is building the full unit/assembly/release-lint task set. New APK hashes, signing provenance and exact-byte runtime acceptance are pending. The completed development trial below has a different build ID and must not substitute for those checks. Rc5 results below are retained as a historical baseline, including its later native-layout reconnect failure.
+
+## Previous immutable rc5 and subsequent development evidence
+
 Checkpoint: 2026-12-10, evidence through `e99a0f7`. This document summarizes the current candidate; historical development and failed experiments remain in [testing.md](testing.md). It is not a claim that every optional feature, phone or head unit has been exercised.
 
 ## Candidate identity

@@ -1,5 +1,7 @@
 # Implementation acceptance audit
 
+Replacement checkpoint: frozen rc6 source `51fb05b` is building in a new clean attached checkout. The development repair passes cross-profile default-display placement and immediate reconnect; stable and beta native-layout scenarios and legacy layout each pass H/V rail/input checks. Beta preserves Phone Apps → Clock on a virtual display and representative touch gameplay under simulated restrictions. These are trial observations, not rc6 byte acceptance. The historical table below requires final reconciliation after the replacement build and runtime checks. The current evidence index verifies 403 selected files. The goal remains active.
+
 Audit point: evidence through `e99a0f7` with immutable rc5 source `040b9f4`, 2026-12-10. Current rc5 includes rail/glyph probes, accepted-connection teardown, bounded cold-start time allowances and the developer display-release guard; runtime observations retain their own source-build identities. This is an open-work record, not a release approval. The approved [implementation plan](plans/IMPLEMENTATION-PLAN.md), [architecture plan](plans/ARCHITECTURAL-PLAN.md) and [user amendments](plans/current-goal.md) define the requirements. Their historical unchecked boxes do not establish current status.
 
 | Requirement | Evidence inspected | Result and remaining work |

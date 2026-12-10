@@ -70,6 +70,6 @@ Reports are registration evidence, not proof of callback behavior. The welcome s
 
 ## Current limits
 
-The first 18.2 development profile migrates flag access and keeps the existing telemetry-bind hooks. Other features remain explicitly unsupported pending migration. This is not a finished release candidate. See the research and decision notes for exact evidence and unresolved work.
+The 18.2 development profile now includes flag access, required-app checks, refactored app validation, launcher tabs/rail, frame rate, and the preference controls under validation. Unmigrated groups remain explicitly unsupported. This is not a finished release candidate. See `testing.md` and the research/decision notes for exact evidence and unresolved work; a registration report does not certify callback behavior.
 
 For the Android 16 lab use `-Name AACompatRoot_API36 -Port 5584 -RamdiskName ramdisk-api36-rootavd.img`. The ramdisk parameter accepts only a filename inside the task-local environments directory.

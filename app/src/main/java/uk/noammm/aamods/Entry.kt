@@ -1276,45 +1276,74 @@ class Entry : IXposedHookLoadPackage {
     // fyq.e picks the density of phone apps on the car screen from that car's screen size and dpi. Scale it rather than
     // replace it, so one setting suits every car.
     private fun hookPhoneAppDensity(percent: Int) {
-        XposedHelpers.findAndHookMethod(
-            "fyq", cl, "e", XposedHelpers.findClass("com.google.android.gms.car.DrawingSpec", cl), XposedHelpers.findClass("jkr", cl),
+        require(percent in 25..300) { "Phone app scale outside supported range" }
+        val symbols = requireNotNull(profile).appUi
+        val method = XposedHelpers.findClass(symbols.density.owner, cl).getDeclaredMethod(
+            symbols.density.method, XposedHelpers.findClass("com.google.android.gms.car.DrawingSpec", cl),
+            XposedHelpers.findClass(symbols.densityPolicy, cl)).apply { isAccessible = true }
+        require(method.returnType == Int::class.javaPrimitiveType && Modifier.isStatic(method.modifiers))
+        Registration.install(listOf({ XposedBridge.hookMethod(method,
             object : XC_MethodHook() {
                 override fun afterHookedMethod(param: MethodHookParam) {
+                    if (param.hasThrowable()) return
                     param.result = (param.result as Int) * percent / 100
+                    logOnce("phone app size: density scale applied")
                 }
-            })
+            }) })) { it.unhook() }
     }
 
     // mqs.a builds every launcher tab's grid from its app list (mre, whose a.c.a() is the component). Pinned apps go
     // first, in the order they were pinned; sortedBy is stable, so the rest keep Android Auto's order.
     private fun hookPinnedApps(pinned: List<String>) {
-        XposedHelpers.findAndHookMethod("mqs", cl, "a", List::class.java, object : XC_MethodHook() {
+        val symbols = requireNotNull(profile).appUi
+        val method = XposedHelpers.findClass(symbols.grid, cl).getDeclaredMethod("a", List::class.java).apply { isAccessible = true }
+        val item = XposedHelpers.findClass(symbols.item, cl)
+        val itemField = XposedHelpers.findClass(symbols.itemStatus, cl).getDeclaredField("a").apply { isAccessible = true }
+        require(itemField.type == item)
+        val app = XposedHelpers.findClass(requireNotNull(profile).launcher.projectionApp, cl)
+        val appField = item.getDeclaredField("c").apply { isAccessible = true }
+        require(appField.type == app)
+        val component = app.getDeclaredMethod("a").apply { isAccessible = true }
+        require(component.returnType == ComponentName::class.java)
+        Registration.install(listOf({ XposedBridge.hookMethod(method, object : XC_MethodHook() {
             override fun beforeHookedMethod(param: MethodHookParam) {
                 val apps = param.args[0] as? List<*> ?: return
                 param.args[0] = apps.sortedBy {
-                    val app = XposedHelpers.getObjectField(XposedHelpers.getObjectField(it, "a"), "c")
-                    val pkg = (XposedHelpers.callMethod(app, "a") as ComponentName).packageName
+                    val projectionApp = appField.get(itemField.get(it))
+                    val pkg = (component.invoke(projectionApp) as ComponentName).packageName
                     pinned.indexOf(pkg).let { i -> if (i < 0) pinned.size else i }
                 }
+                logOnce("pinned apps: stable launcher ordering applied")
             }
-        })
+        }) })) { it.unhook() }
     }
 
     // mqv.e builds the launcher's Google Assistant shortcut tiles; each is keyed by a fake component package
     private fun hookAssistantTiles() {
         val hidden = setOf("NewsAssistantAction", "WeatherAssistantAction")
-        val ygw = XposedHelpers.findClass("ygw", cl)
-        XposedHelpers.findAndHookMethod(
-            "mqv", cl, "e", XposedHelpers.findClass("qsh", cl), Boolean::class.javaPrimitiveType,
+        val symbols = requireNotNull(profile).appUi
+        val list = XposedHelpers.findClass(symbols.immutableList, cl)
+        val copy = list.getDeclaredMethod("o", Collection::class.java).apply { isAccessible = true }
+        require(copy.returnType == list && Modifier.isStatic(copy.modifiers))
+        val app = XposedHelpers.findClass(requireNotNull(profile).launcher.projectionApp, cl)
+        val appField = XposedHelpers.findClass(symbols.item, cl).getDeclaredField("c").apply { isAccessible = true }
+        require(appField.type == app)
+        val component = app.getDeclaredMethod("a").apply { isAccessible = true }
+        require(component.returnType == ComponentName::class.java)
+        val method = XposedHelpers.findClass(symbols.assistant, cl).getDeclaredMethod("e",
+            XposedHelpers.findClass(symbols.token, cl), Boolean::class.javaPrimitiveType).apply { isAccessible = true }
+        require(method.returnType == list && Modifier.isStatic(method.modifiers))
+        Registration.install(listOf({ XposedBridge.hookMethod(method,
             object : XC_MethodHook() {
                 override fun afterHookedMethod(param: MethodHookParam) {
+                    if (param.hasThrowable()) return
                     val tiles = (param.result as? List<*>) ?: return
-                    param.result = XposedHelpers.callStaticMethod(ygw, "o", tiles.filter {
-                        val app = XposedHelpers.getObjectField(it, "c")
-                        (XposedHelpers.callMethod(app, "a") as ComponentName).packageName !in hidden
+                    param.result = copy.invoke(null, tiles.filter {
+                        (component.invoke(appField.get(it)) as ComponentName).packageName !in hidden
                     })
+                    logOnce("assistant tiles: news and weather filtered")
                 }
-            })
+            }) })) { it.unhook() }
     }
 
     // qji is the default app manager; a(mqg) and b(mqg) are what everything asks for the default per category.
@@ -1323,28 +1352,51 @@ class Entry : IXposedHookLoadPackage {
         val chosen = mapOf(1 to Prefs.DEFAULT_NAV, 3 to Prefs.DEFAULT_MEDIA)
             .mapValues { ComponentName.unflattenFromString(prefs.getString(it.value, "").orEmpty()) }
             .filterValues { it != null }
-        if (chosen.isEmpty()) return
-        val hook = object : XC_MethodHook() {
-            override fun afterHookedMethod(param: MethodHookParam) {
-                chosen[XposedHelpers.getIntField(param.args[0], "h")]?.let { param.result = it }
+        if (chosen.isEmpty()) { hookStates["default apps"] = "disabled"; return }
+        val symbols = requireNotNull(profile).appUi
+        val category = XposedHelpers.findClass(requireNotNull(profile).launcher.category, cl)
+        val categoryId = category.getDeclaredField("h").apply { isAccessible = true }
+        require(categoryId.type == Int::class.javaPrimitiveType)
+        val methods = listOf("a", "b").map { name ->
+            XposedHelpers.findClass(symbols.defaultApps, cl).getDeclaredMethod(name, category).apply {
+                isAccessible = true
+                require(returnType == ComponentName::class.java && !Modifier.isStatic(modifiers))
             }
         }
-        val mqg = XposedHelpers.findClass("mqg", cl)
-        XposedHelpers.findAndHookMethod("qji", cl, "a", mqg, hook)
-        XposedHelpers.findAndHookMethod("qji", cl, "b", mqg, hook)
+        val hook = object : XC_MethodHook() {
+            override fun afterHookedMethod(param: MethodHookParam) {
+                if (param.hasThrowable()) return
+                chosen[categoryId.getInt(param.args[0])]?.let {
+                    param.result = it
+                    logOnce("default apps: selected category override applied")
+                }
+            }
+        }
+        Registration.install(methods.map { method -> { XposedBridge.hookMethod(method, hook) } }) { it.unhook() }
     }
 
     // nuz.j is where every car notification enters (centre and heads-up). Only calls, media and navigation get through.
     private fun hookNotifications() {
         val keep = setOf("PENDING_CALL", "ONGOING_CALL", "MEDIA", "NAVIGATION", "NAVIGATION_ALERT")
-        XposedHelpers.findAndHookMethod(
-            "nuz", cl, "j", String::class.java, Long::class.javaPrimitiveType, XposedHelpers.findClass("nvh", cl),
+        val symbols = requireNotNull(profile).appUi
+        val notification = XposedHelpers.findClass(symbols.notification, cl)
+        val type = notification.getDeclaredField("x").apply { isAccessible = true }
+        require(type.type.isEnum)
+        val names = requireNotNull(type.type.enumConstants).map { (it as Enum<*>).name }.toSet()
+        require(names.containsAll(keep)) { "Missing required notification categories" }
+        val method = XposedHelpers.findClass(symbols.notifications, cl).getDeclaredMethod("j",
+            String::class.java, Long::class.javaPrimitiveType, notification).apply { isAccessible = true }
+        require(method.returnType == Void.TYPE)
+        Registration.install(listOf({ XposedBridge.hookMethod(method,
             object : XC_MethodHook() {
                 override fun beforeHookedMethod(param: MethodHookParam) {
-                    val type = XposedHelpers.getObjectField(param.args[2], "x") as Enum<*>
-                    if (type.name !in keep) param.result = null
+                    val category = type.get(param.args[2]) as Enum<*>
+                    if (category.name !in keep) {
+                        param.result = null
+                        logOnce("notifications: nonessential category suppressed")
+                    }
                 }
-            })
+            }) })) { it.unhook() }
     }
 
     // Runs in system_server. A preinstalled Android Auto has Google's privileged allowlist and the car projection role,

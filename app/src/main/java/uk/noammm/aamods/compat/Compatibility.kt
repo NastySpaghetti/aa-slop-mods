@@ -20,6 +20,11 @@ data class LauncherSymbols(
 )
 data class AppValidationSymbols(val validator: String, val category: String, val categorySet: String,
     val resourceValidator: String, val resourceField: String)
+data class AppUiSymbols(
+    val density: MethodSymbol, val densityPolicy: String, val grid: String,
+    val itemStatus: String, val item: String, val assistant: String, val token: String,
+    val immutableList: String, val defaultApps: String, val notifications: String, val notification: String,
+)
 data class FlagSymbols(
     val owner: String,
     val read: String,
@@ -37,6 +42,7 @@ data class CompatibilityProfile(
     val forcedApps: ForcedAppsSymbols,
     val video: VideoSymbols,
     val launcher: LauncherSymbols,
+    val appUi: AppUiSymbols,
     val appValidation: AppValidationSymbols? = null,
 ) {
     fun supports(feature: String) = migratedFeatures == null || feature in migratedFeatures
@@ -52,6 +58,8 @@ object Compatibility {
                 MethodSymbol("jrl", "b"), MethodSymbol("nsn", "k")),
             VideoSymbols(MethodSymbol("ivf", "a"), "xqe"),
             LauncherSymbols("mcz", "a", 9, 10, "gnc", "mqj", "mqi", "mqg"),
+            AppUiSymbols(MethodSymbol("fyq", "e"), "jkr", "mqs", "mre", "mrd", "mqv", "qsh",
+                "ygw", "qji", "nuz", "nvh"),
         ),
         CompatibilityProfile(
             "18.2.664624-arm64-api32", 182664624,
@@ -60,11 +68,14 @@ object Compatibility {
                 TypedFlagAccessor("xgy", "l", true, FlagValueType.BOOLEAN),
                 TypedFlagAccessor("xhe", "l", true, FlagValueType.LONG),
                 TypedFlagAccessor("xhc", "k", false, FlagValueType.DOUBLE),
-            )), setOf("flags", "telemetry binds", "forced apps", "frame rate", "launcher tabs", "phone app rail", "app allowlist"),
+            )), setOf("flags", "telemetry binds", "forced apps", "frame rate", "launcher tabs", "phone app rail", "app allowlist",
+                "phone app size", "pinned apps", "assistant tiles", "default apps", "notifications"),
             ForcedAppsSymbols(listOf(MethodSymbol("mhq", "b"), MethodSymbol("tiz", "a")),
                 MethodSymbol("ksf", "c"), MethodSymbol("ovt", "k")),
             VideoSymbols(MethodSymbol("jtq", "a"), "yrt"),
             LauncherSymbols("nfa", "\$cid", 13, 14, "gwf", "nti", "nth", "ntf"),
+            AppUiSymbols(MethodSymbol("com.android.appfunctions.schema.devicestate.v1.\$AdjustNumericDeviceStateItemByPercentageParamsFactory", "v"),
+                "klj", "nts", "nug", "nuf", "ntx", "rvi", "zis", "rmi", "oyf", "oyq"),
             AppValidationSymbols("jwz", "rtb", "zjt", "jwr", "r"),
         ),
     )

@@ -14,6 +14,12 @@ data class ForcedAppsSymbols(
     val launcherCustomizable: MethodSymbol,
 )
 data class VideoSymbols(val frameRate: MethodSymbol, val configuration: String)
+data class LauncherSymbols(
+    val partitionOwner: String, val partitionField: String, val entertainmentCase: Int, val optimizedCase: Int,
+    val tabBuilder: String, val projectionApp: String, val appKey: String, val category: String,
+)
+data class AppValidationSymbols(val validator: String, val category: String, val categorySet: String,
+    val resourceValidator: String, val resourceField: String)
 data class FlagSymbols(
     val owner: String,
     val read: String,
@@ -30,6 +36,8 @@ data class CompatibilityProfile(
     val migratedFeatures: Set<String>?,
     val forcedApps: ForcedAppsSymbols,
     val video: VideoSymbols,
+    val launcher: LauncherSymbols,
+    val appValidation: AppValidationSymbols? = null,
 ) {
     fun supports(feature: String) = migratedFeatures == null || feature in migratedFeatures
 }
@@ -43,6 +51,7 @@ object Compatibility {
             ForcedAppsSymbols(listOf(MethodSymbol("lfp", "b"), MethodSymbol("sfo", "a")),
                 MethodSymbol("jrl", "b"), MethodSymbol("nsn", "k")),
             VideoSymbols(MethodSymbol("ivf", "a"), "xqe"),
+            LauncherSymbols("mcz", "a", 9, 10, "gnc", "mqj", "mqi", "mqg"),
         ),
         CompatibilityProfile(
             "18.2.664624-arm64-api32", 182664624,
@@ -51,10 +60,12 @@ object Compatibility {
                 TypedFlagAccessor("xgy", "l", true, FlagValueType.BOOLEAN),
                 TypedFlagAccessor("xhe", "l", true, FlagValueType.LONG),
                 TypedFlagAccessor("xhc", "k", false, FlagValueType.DOUBLE),
-            )), setOf("flags", "telemetry binds", "forced apps", "frame rate"),
+            )), setOf("flags", "telemetry binds", "forced apps", "frame rate", "launcher tabs", "phone app rail", "app allowlist"),
             ForcedAppsSymbols(listOf(MethodSymbol("mhq", "b"), MethodSymbol("tiz", "a")),
                 MethodSymbol("ksf", "c"), MethodSymbol("ovt", "k")),
             VideoSymbols(MethodSymbol("jtq", "a"), "yrt"),
+            LauncherSymbols("nfa", "\$cid", 13, 14, "gwf", "nti", "nth", "ntf"),
+            AppValidationSymbols("jwz", "rtb", "zjt", "jwr", "r"),
         ),
     )
 

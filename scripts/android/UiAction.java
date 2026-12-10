@@ -21,6 +21,9 @@ public final class UiAction {
     }
 
     public static void main(String[] args) throws Exception {
+        // Android 16 accessibility callbacks construct a main-looper handler even
+        // though this shell process has no Android application entry point.
+        if (Looper.getMainLooper() == null) Looper.prepareMainLooper();
         if (args.length != 3 || !(args[0].equals("inspect") || args[0].equals("click"))) {
             throw new IllegalArgumentException("Usage: UiAction inspect|click PACKAGE EXACT_TEXT");
         }

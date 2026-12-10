@@ -333,6 +333,7 @@ class Entry : IXposedHookLoadPackage {
     // (a <uses> for the category in the app's car XML, which A finds), then Play Store and signature checks. Keep only
     // M, as z applies it (not to native apps), so sideloaded apps work and undeclared ones stay out.
     private fun hookAppAllowlist() {
+        profile?.appValidation?.let { hookRefactoredAppAllowlist(it); return }
         val iyh = XposedHelpers.findClass("iyh", cl)
         val qqe = XposedHelpers.findClass("qqe", cl)
         val optional = XposedHelpers.findClass("j\$.util.Optional", cl) // AA's desugared Optional, not java.util's
@@ -361,6 +362,47 @@ class Entry : IXposedHookLoadPackage {
                     }
                 }
             })
+    }
+
+    // 18.2 moved XML parsing into jwr and removed the old optional checkUses arguments.
+    // Preserve the declaration check for car apps; native phone apps have no car XML.
+    private fun hookRefactoredAppAllowlist(symbols: uk.noammm.aamods.compat.AppValidationSymbols) {
+        val validator = XposedHelpers.findClass(symbols.validator, cl)
+        val category = XposedHelpers.findClass(symbols.category, cl)
+        val helper = XposedHelpers.findClass(symbols.resourceValidator, cl)
+        val resourceField = validator.getDeclaredField(symbols.resourceField).apply { isAccessible = true }
+        require(resourceField.type == helper)
+        val nativeField = category.getDeclaredField("j").apply { isAccessible = true }
+        require(nativeField.type == category && Modifier.isStatic(nativeField.modifiers))
+        val nativeApp = nativeField.get(null)
+        val descriptor = helper.getDeclaredMethod("a", String::class.java).apply { isAccessible = true }
+        require(descriptor.returnType == Int::class.javaPrimitiveType)
+        val declaresUses = helper.getDeclaredMethod("c", android.content.res.Resources::class.java,
+            Int::class.javaObjectType, String::class.java, category).apply { isAccessible = true }
+        require(declaresUses.returnType == Boolean::class.javaPrimitiveType)
+        val allowed = validator.getDeclaredMethod("v", String::class.java, category,
+            Boolean::class.javaPrimitiveType, XposedHelpers.findClass(symbols.categorySet, cl)).apply { isAccessible = true }
+        require(allowed.returnType == Boolean::class.javaPrimitiveType && !Modifier.isStatic(allowed.modifiers))
+        Registration.install(listOf({ XposedBridge.hookMethod(allowed, object : XC_MethodReplacement() {
+            override fun replaceHookedMethod(param: MethodHookParam): Any {
+                if (param.args[1] === nativeApp) {
+                    logOnce("app allowlist: native validation override applied")
+                    return true
+                }
+                return try {
+                    val pkg = param.args[0] as? String ?: return false
+                    val resourceValidator = resourceField.get(param.thisObject)
+                    val id = descriptor.invoke(resourceValidator, pkg) as Int
+                    val resources = if (id == 0) null else
+                        AndroidAppHelper.currentApplication().packageManager.getResourcesForApplication(pkg)
+                    (declaresUses.invoke(resourceValidator, resources, id.takeIf { it != 0 }, pkg, param.args[1]) as Boolean)
+                        .also { logOnce("app allowlist: car declaration check executed") }
+                } catch (_: Throwable) {
+                    logOnce("app allowlist: declaration check failed closed")
+                    false
+                }
+            }
+        }) })) { it.unhook() }
     }
 
     // With the microG switch Android Auto gets everything it would from Play Services from an installed microG app and
@@ -1173,36 +1215,57 @@ class Entry : IXposedHookLoadPackage {
     // IMMERSIVE area (launch rule nrw) and hides the rail until a swipe (nrm). Not immersive, a phone app runs in the
     // normal app area beside the rail, like any Android Auto app.
     private fun keepRailBesidePhoneApps() {
+        val symbols = requireNotNull(profile).launcher
         val bool = Boolean::class.javaPrimitiveType
-        XposedHelpers.findAndHookConstructor("mqj", cl, "mqi", "mqg", bool, bool, bool, object : XC_MethodHook() {
+        val constructor = XposedHelpers.findClass(symbols.projectionApp, cl).getDeclaredConstructor(
+            XposedHelpers.findClass(symbols.appKey, cl), XposedHelpers.findClass(symbols.category, cl), bool, bool, bool,
+        ).apply { isAccessible = true }
+        Registration.install(listOf({ XposedBridge.hookMethod(constructor, object : XC_MethodHook() {
             override fun beforeHookedMethod(param: MethodHookParam) {
-                if (param.args[4] == true) param.args[3] = false // isNativeApp -> not isImmersiveApp
+                if (param.args[4] == true) {
+                    param.args[3] = false // isNativeApp -> not isImmersiveApp
+                    logOnce("phone app rail: native app made non-immersive")
+                }
             }
-        })
+        }) })) { it.unhook() }
     }
 
     // The Cradle launcher (mqs) splits apps with mcz: case 9 keeps parked-only ones for the Entertainment tab
     // (Google's games), case 10 the rest for Car Optimized Apps. Put everything in Car Optimized Apps and drop the
     // then empty Entertainment tab from the template (TabTemplateInternal copies gnc.d, the tab list).
     private fun hookLauncherTabs() {
-        XposedHelpers.findAndHookMethod("mcz", cl, "invoke", Any::class.java, object : XC_MethodHook() {
+        val symbols = requireNotNull(profile).launcher
+        val partition = XposedHelpers.findClass(symbols.partitionOwner, cl)
+        val invoke = partition.getDeclaredMethod("invoke", Any::class.java).apply { isAccessible = true }
+        require(invoke.returnType == Any::class.java)
+        val branch = partition.getDeclaredField(symbols.partitionField).apply { isAccessible = true }
+        require(branch.type == Int::class.javaPrimitiveType)
+        val builder = XposedHelpers.findClass(symbols.tabBuilder, cl)
+        val tabsField = builder.getDeclaredField("d").apply { isAccessible = true }
+        require(List::class.java.isAssignableFrom(tabsField.type))
+        val constructor = XposedHelpers.findClass("com.android.car.libraries.apphost.internal.model.TabTemplateInternal", cl)
+            .getDeclaredConstructor(builder).apply { isAccessible = true }
+        val partitionHook = object : XC_MethodHook() {
             override fun beforeHookedMethod(param: MethodHookParam) {
-                when (XposedHelpers.getIntField(param.thisObject, "a")) {
-                    9 -> param.result = ArrayList<Any>()
-                    10 -> param.result = ArrayList(param.args[0] as List<*>)
+                when (branch.getInt(param.thisObject)) {
+                    symbols.entertainmentCase -> param.result = ArrayList<Any>()
+                    symbols.optimizedCase -> param.result = ArrayList(param.args[0] as List<*>)
                 }
             }
-        })
-        XposedHelpers.findAndHookConstructor(
-            "com.android.car.libraries.apphost.internal.model.TabTemplateInternal", cl, XposedHelpers.findClass("gnc", cl),
-            object : XC_MethodHook() {
+        }
+        val tabsHook = object : XC_MethodHook() {
                 override fun beforeHookedMethod(param: MethodHookParam) {
-                    val tabs = XposedHelpers.getObjectField(param.args[0], "d") as List<*>
-                    XposedHelpers.setObjectField(param.args[0], "d", ArrayList(tabs.filter {
+                    val tabs = tabsField.get(param.args[0]) as List<*>
+                    tabsField.set(param.args[0], ArrayList(tabs.filter {
                         XposedHelpers.callMethod(it, "getContentId") != "ENTERTAINMENT_APPS_ID"
                     }))
+                    logOnce("launcher tabs: entertainment tab removed")
                 }
-            })
+            }
+        Registration.install(listOf(
+            { XposedBridge.hookMethod(invoke, partitionHook) },
+            { XposedBridge.hookMethod(constructor, tabsHook) },
+        )) { it.unhook() }
     }
 
     // fyq.e picks the density of phone apps on the car screen from that car's screen size and dpi. Scale it rather than

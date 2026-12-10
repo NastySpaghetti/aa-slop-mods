@@ -8,6 +8,7 @@ This branch continues upstream `9c8eceb`. Version metadata remains `0.2-rc1` / 3
 - Added reviewed adapters for changed flag readers, app validation, startup, recents, application UI, connection handling and framework integration. Mappings and their semantic evidence are recorded in the research notes.
 - Removed the historical Entertainment tab-merging hook. Car Optimized Apps, Entertainment Apps and Phone Apps coexist in stable and beta API 36 projection checks.
 - Added Open apps layout as a separate preference, preserving legacy layout defaults while allowing native dashboard/shortcuts alongside recents tracking.
+- Added a separate, default-off control to retain an exact supported AA build when setup's delivered minimum-version configuration blocks it. Keeps real package-version checks and unknown-artifact rejection; beta projection was restored after the observed minimum 2100000000 gate.
 - Added per-process registration reports, source-build and boot identity, package-update invalidation and framework re-evaluation after AA package changes. Welcome status distinguishes loaded state from unavailable hooks; it does not certify feature behavior.
 - Added a sanitized compatibility report saved through Android's document picker. Welcome and export now share a tested freshness predicate.
 - Added transactional registration rollback for migrated groups, pinned phone-screen client-certificate handling and a targeted guard for the observed developer-server shutdown race.

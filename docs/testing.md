@@ -14,6 +14,8 @@ Beta on-phone projection now renders the native Maps/media dashboard (`beta-phon
 
 Status: implementation in progress; no compatibility release claim.
 
+Beta self-update control follow-up: source build `7967b401889a9937cee683cea9879e4d95c5ced5293fb7c970351faaa77e3f54` passes all sixteen JVM tests and debug assembly. The new Keep the supported Android Auto build switch was visibly off by default, then enabled through the actual Settings UI; its saved preference is true. After fresh AA processes, the typed LegacyFrx minimum override executed and mtj.b reported installed 183165004 / minimum 183165004 / status 1, compared with installed 183165004 / minimum 2100000000 / status 2 in the preceding diagnostic build. DHU completed TLS and rendered the native Maps/media dashboard (`beta-update-control-dashboard.png`). No self-update status is forged; the flag adjusts the minimum before the normal comparison. A same-source off/on repeat and stable/legacy coverage for this new control remain to be checked. This resolves the observed beta projection blocker, not the pending gameplay check.
+
 
 The current required-app hook deliberately excludes AA's own package from its status override. Decompiled beta mtj.b and twt.a compare installed package version with the required minimum and return a distinct out-of-date status. That exclusion explains why other required apps can appear satisfied while AA blocks setup, but does not yet explain the minimum being requested. Raw logs/runtime state remain in ignored local evidence. A mistakenly invoked shell UiAction helper omitted its required text argument and generated a shell-process exception; this is not an AA/module crash and the crash buffer is therefore not claimed empty for this attempt.
 

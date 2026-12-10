@@ -199,6 +199,11 @@ class Entry : IXposedHookLoadPackage {
         // dashboard (map + cards) only shows on demand. Wide screens otherwise get the widescreen layout, whose app area
         // always stops at the dashboard column. Android Auto picks widescreen from this width (1240dp by default) up.
         if (onlyOpenApps()) map["SystemUi__widescreen_breakpoint_dp"] = "1000000"
+        // Optional setup policy override for the exact APK already accepted by
+        // the compatibility boundary. Do not falsify installed package versions.
+        if (Prefs.on(prefs, Prefs.IGNORE_AA_UPDATE)) profile?.let {
+            map["LegacyFrx__frx_gearhead_min_version"] = it.versionCode.toString()
+        }
         // The user's own overrides come last so they win over the presets
         prefs.getString(Prefs.FLAGS, "").orEmpty().lineSequence()
             .map { it.trim() }
@@ -376,6 +381,15 @@ class Entry : IXposedHookLoadPackage {
         val operations = checks.map { (method, field) ->
             { XposedBridge.hookMethod(method, object : XC_MethodHook() {
                 override fun afterHookedMethod(param: MethodHookParam) {
+                    if (!param.hasThrowable() && field.get(param.thisObject) == GEARHEAD) {
+                        // Keep AA's own update policy intact, but make an otherwise
+                        // opaque setup refusal diagnosable for an exact supported APK.
+                        runCatching {
+                            val minimum = field.declaringClass.getDeclaredField("c").apply { isAccessible = true }
+                            val installed = (param.args[0] as Context).packageManager.getPackageInfo(GEARHEAD, 0).versionCode
+                            logOnce("required AA version: ${method.declaringClass.name}.${method.name}; installed=$installed; minimum=${minimum.getInt(param.thisObject)}; status=${param.result}")
+                        }
+                    }
                     if (!param.hasThrowable() && field.get(param.thisObject) != GEARHEAD) {
                         param.result = 1
                         logOnce("forced apps: package check override applied")

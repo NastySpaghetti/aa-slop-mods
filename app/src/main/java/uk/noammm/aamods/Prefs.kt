@@ -10,6 +10,7 @@ object Prefs {
 
     const val NO_LOCKOUTS = "no_lockouts"
     const val NO_FORCED_APPS = "no_forced_apps"
+    const val IGNORE_AA_UPDATE = "ignore_aa_update"
     const val ANY_CAR_APP = "any_car_app"
     const val ANY_APP_LAUNCHER = "any_app_launcher"
     const val PHONE_APP_SCALE = "phone_app_scale"
@@ -30,7 +31,7 @@ object Prefs {
     const val MICROG = "microg"
 
     // Every switch starts on except these, which change more than most people want or need setting up
-    private val OFF_BY_DEFAULT = setOf(MICROG, CUSTOM_TILE, LIGHTER, MUTE_NOTIFICATIONS)
+    private val OFF_BY_DEFAULT = setOf(MICROG, CUSTOM_TILE, LIGHTER, MUTE_NOTIFICATIONS, IGNORE_AA_UPDATE)
 
     fun on(prefs: SharedPreferences, key: String) = prefs.getBoolean(key, key !in OFF_BY_DEFAULT)
 

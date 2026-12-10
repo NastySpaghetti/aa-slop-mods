@@ -1,6 +1,11 @@
 # Current local candidate validation
 
-## Frozen rc6 identity
+## Replacement rc7 — clean build passed, runtime acceptance pending
+
+Frozen source `f965deb160c38f7ba3eab68eec5805d7667c9a11`, version0.2-rc7/code9, builds from the new clean attached aa-rc7-check checkout in2m6s. All42 JVM tests across10 suites, both assemblies and release vital lint pass. Separately42 source-only fixtures and actionlint pass. Build ID `a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8`; installable debug SHA256 `aa6848c57b7ad3c14a2e9a88a5c91c6cf07129f8713e3a6a11568fa828615727`; unsigned release SHA256 `7414be53848208c16041585d2945bd54fac6c36ddcc696c201f5ee20157ee700`. Archive: artifacts/release-candidates/0.2-rc7-f965deb. Debugv2 verifies with the existing local certificate; release remains unsigned. Both verification and main worktrees are clean at this checkpoint.
+
+This candidate contains developer-start dispatch plus explicit native-failure propagation. The earlier7cafed9 trial passes interrupted-client recovery and active handoff on all three exact profiles; those results do not replace exact rc7 byte acceptance. That runtime acceptance is pending. No push/PR/publication is authorized. The rc6 results below remain historical, including its later interrupted-client failure.
+## Frozen rc6 identity (historical)
 
 Current candidate: **0.2-rc6 / version code 8**, source `51fb05b593a950c176aff719abe3f5833c1341c1`. Documentation/evidence commits retain this artifact unchanged. A subsequent developer-start dispatch trial changes source separately and is not accepted replacement bytes; see decision 0004. No push, pull request or publication has occurred.
 
@@ -60,4 +65,4 @@ Detailed earlier rc5, development-trial and rc6 checkpoints are preserved in [ca
 
 ## Replacement rc7 work in progress
 
-The branch now freezes version0.2-rc7/code9 with decision0004's developer-start dispatch and explicit native-failure propagation. Clean-checkout build and exact-byte acceptance are pending. The rc6 identity/results above remain a historical immutable checkpoint, not a result for rc7. See developer-start-trial-validation.md for independently identified cross-profile development results; the failure-path refinement has42 passing JVM tests but was not installed during those earlier runtime checks.
+The branch now freezes version0.2-rc7/code9 with decision0004's developer-start dispatch and explicit native-failure propagation. Clean-checkout build now passes as identified above; exact-byte acceptance remains pending. The rc6 identity/results above remain a historical immutable checkpoint, not a result for rc7. See developer-start-trial-validation.md for independently identified cross-profile development results; the failure-path refinement has42 passing JVM tests but was not installed during those earlier runtime checks.

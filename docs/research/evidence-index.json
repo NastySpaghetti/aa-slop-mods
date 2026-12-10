@@ -5269,6 +5269,159 @@
       "context": "Trial7cafed9; separate normal, empty-client, post-empty render/touch and active handoff cases. Earlier rc6 framework remains; initial logo/loading captures excluded from complete-content pass. See developer-start-trial-validation.md",
       "bytes": 49570,
       "sha256": "7d43eb09bb2af22869abeae73f2de23dafc5685f047bf00b093d85ddf39c5f64"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc7-f965deb/aa-mods-0.2-rc7-debug.apk",
+      "kind": "rc7-clean-build-archive",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Frozen f965deb clean checkout; build/unit/lint/signature provenance, exact-byte runtime acceptance pending",
+      "bytes": 7551411,
+      "sha256": "aa6848c57b7ad3c14a2e9a88a5c91c6cf07129f8713e3a6a11568fa828615727"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc7-f965deb/aa-mods-0.2-rc7-release-unsigned.apk",
+      "kind": "rc7-clean-build-archive",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Frozen f965deb clean checkout; build/unit/lint/signature provenance, exact-byte runtime acceptance pending",
+      "bytes": 6122398,
+      "sha256": "7414be53848208c16041585d2945bd54fac6c36ddcc696c201f5ee20157ee700"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc7-f965deb/build.log",
+      "kind": "rc7-clean-build-archive",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Frozen f965deb clean checkout; build/unit/lint/signature provenance, exact-byte runtime acceptance pending",
+      "bytes": 9367,
+      "sha256": "f029957a07ea812ff2da0db04f27b7f67a69185c916d3b9249aa220f22e6f822"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc7-f965deb/debug-signature.txt",
+      "kind": "rc7-clean-build-archive",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Frozen f965deb clean checkout; build/unit/lint/signature provenance, exact-byte runtime acceptance pending",
+      "bytes": 972,
+      "sha256": "0b928a6d44e4cfa45edca4ee686fa565b325f7ee5c880cd5342c4a0f469268df"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc7-f965deb/fixtures.log",
+      "kind": "rc7-clean-build-archive",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Frozen f965deb clean checkout; build/unit/lint/signature provenance, exact-byte runtime acceptance pending",
+      "bytes": 1194,
+      "sha256": "684fd6bdeaf90b98d9a39dfbe0c078a3fb813a42d3691b8de3fbc5ac7b5e04fe"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc7-f965deb/provenance.json",
+      "kind": "rc7-clean-build-archive",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Frozen f965deb clean checkout; build/unit/lint/signature provenance, exact-byte runtime acceptance pending",
+      "bytes": 924,
+      "sha256": "9c66e85cdecde60dba1d1c7ced05309080ba39a6854112c2fdae5f4dfbbc0f0e"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc7-f965deb/TEST-uk.noammm.aamods.compat.CompatibilityTest.xml",
+      "kind": "rc7-clean-build-archive",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Frozen f965deb clean checkout; build/unit/lint/signature provenance, exact-byte runtime acceptance pending",
+      "bytes": 956,
+      "sha256": "439e5a7f377ce2bb3ce29f70a2848b6c18be1e91a3b620d29b25fde524e5e078"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc7-f965deb/TEST-uk.noammm.aamods.compat.DeveloperSetupLaunchTest.xml",
+      "kind": "rc7-clean-build-archive",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Frozen f965deb clean checkout; build/unit/lint/signature provenance, exact-byte runtime acceptance pending",
+      "bytes": 754,
+      "sha256": "689909c8c92e45fb398292cf3d646c0dfba2662b7136575577521ecaf6910fea"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc7-f965deb/TEST-uk.noammm.aamods.compat.NativeStartDispatchTest.xml",
+      "kind": "rc7-clean-build-archive",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Frozen f965deb clean checkout; build/unit/lint/signature provenance, exact-byte runtime acceptance pending",
+      "bytes": 1055,
+      "sha256": "54ee2f4e5825a21688292a6f06d0b9d15effafcb22ad00e159150be138c37744"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc7-f965deb/TEST-uk.noammm.aamods.compat.RailLayoutContractTest.xml",
+      "kind": "rc7-clean-build-archive",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Frozen f965deb clean checkout; build/unit/lint/signature provenance, exact-byte runtime acceptance pending",
+      "bytes": 870,
+      "sha256": "6dcf601a695142c4d18d3f2d7986f897c0d10964d25aff75e4f1d76dd331b819"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc7-f965deb/TEST-uk.noammm.aamods.compat.RegistrationPreflightTest.xml",
+      "kind": "rc7-clean-build-archive",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Frozen f965deb clean checkout; build/unit/lint/signature provenance, exact-byte runtime acceptance pending",
+      "bytes": 923,
+      "sha256": "7c3f10c9673679d6ab3c73e89936fc8a49c69138d10ab2f10caca53bd32e48c6"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc7-f965deb/TEST-uk.noammm.aamods.compat.ReportIdentityTest.xml",
+      "kind": "rc7-clean-build-archive",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Frozen f965deb clean checkout; build/unit/lint/signature provenance, exact-byte runtime acceptance pending",
+      "bytes": 1121,
+      "sha256": "fbceb1b7283ff5421c17737297bff5420636d4eed3d5db8daa5392238bce9baa"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc7-f965deb/TEST-uk.noammm.aamods.compat.ServerShutdownTest.xml",
+      "kind": "rc7-clean-build-archive",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Frozen f965deb clean checkout; build/unit/lint/signature provenance, exact-byte runtime acceptance pending",
+      "bytes": 569,
+      "sha256": "7863da5a0ad1b846879b729646712aa0a02fbadb76c0a1e7ec903a7169bae7c6"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc7-f965deb/TEST-uk.noammm.aamods.compat.ServerStopRequestTest.xml",
+      "kind": "rc7-clean-build-archive",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Frozen f965deb clean checkout; build/unit/lint/signature provenance, exact-byte runtime acceptance pending",
+      "bytes": 913,
+      "sha256": "d832d31b3ebf540d827a6c3637071eab5de70f1e57286563db0f5513d78bf405"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc7-f965deb/TEST-uk.noammm.aamods.compat.ServerTeardownTest.xml",
+      "kind": "rc7-clean-build-archive",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Frozen f965deb clean checkout; build/unit/lint/signature provenance, exact-byte runtime acceptance pending",
+      "bytes": 1135,
+      "sha256": "d420c3e4da921a283336ae7ae69cd6503aa6997c159a39f83dec2d0a0e4c73c4"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc7-f965deb/TEST-uk.noammm.aamods.PhoneScreenTrustTest.xml",
+      "kind": "rc7-clean-build-archive",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Frozen f965deb clean checkout; build/unit/lint/signature provenance, exact-byte runtime acceptance pending",
+      "bytes": 714,
+      "sha256": "4815e7e0df9df5daa78b47015107a4d7f5352ac4b711e54505192b78b594bbb0"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc7-f965deb/unsigned-verification.txt",
+      "kind": "rc7-clean-build-archive",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Frozen f965deb clean checkout; build/unit/lint/signature provenance, exact-byte runtime acceptance pending",
+      "bytes": 54,
+      "sha256": "191c571fdec14ff7a912a66097a6bdbe9dae1fd90930b31d90ff41f759c025dd"
     }
   ]
 }

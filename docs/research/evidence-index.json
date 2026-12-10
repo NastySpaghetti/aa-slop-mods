@@ -3875,6 +3875,142 @@
       "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
       "bytes": 456,
       "sha256": "757ca142836e4489279a4dcb3ecc8a5f38a6f6942d0dc057626d1ea56984bd11"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-stable-h-recents.png",
+      "kind": "rc6-stable-native-layout-rail-reconnect",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 181054,
+      "sha256": "68549c393784a97b30bd317d8a36c4d483abfb9e976faa5537cc7e72496c991d"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-stable-h-open.png",
+      "kind": "rc6-stable-native-layout-rail-reconnect",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 58468,
+      "sha256": "c59f64481470ed9bd656d7c7e52c3c4fc957a09dcc297882a1696b692561c6e4"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-stable-v-recents.png",
+      "kind": "rc6-stable-native-layout-rail-reconnect",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 527233,
+      "sha256": "b2b77f641c5827fd92fcf3498706b34fdf8be561f96f9a76ccecae26e19839db"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-stable-v-open.png",
+      "kind": "rc6-stable-native-layout-rail-reconnect",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 448513,
+      "sha256": "695610d15228b6441d61ac73b4003ec4aa3b614dd60a60cf0f95e1845c2013b9"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-stable-return-dashboard.png",
+      "kind": "rc6-stable-native-layout-rail-reconnect",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 628949,
+      "sha256": "04101e58f4e9465d097d10285a16294833c40e080469e2a2ff195d3183a0dd31"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-stable-return-launcher.png",
+      "kind": "rc6-stable-native-layout-rail-reconnect",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 626134,
+      "sha256": "1f90a1bc9ce0291d19c4697d77c6cef93cf2a072c37d3c4c923d258a90fa06ce"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-stable-phone-apps.png",
+      "kind": "rc6-stable-native-layout-rail-reconnect",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 772251,
+      "sha256": "9062ee8cb8ded3de1c3cef1fb1488bac24c8206c7ad2a808d0b82d2ee7cf6d5d"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-stable-clock.png",
+      "kind": "rc6-stable-native-layout-rail-reconnect",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 455457,
+      "sha256": "7cfa1f22d1a1d77e3a6a1d4a9c6793f1d2eaaa311e3913131b5297f113783dd9"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-stable-horizontal-selection.txt",
+      "kind": "rc6-stable-native-layout-rail-reconnect",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 2813602,
+      "sha256": "0ff9de67c00a510548bf255ad1e23f1ca81e3c4cb07a4e7eb7f37f10e9acbdd6"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-stable-horizontal-glyphs.json",
+      "kind": "rc6-stable-native-layout-rail-reconnect",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 777,
+      "sha256": "f28c4ffbb39c8dc5051a4af3ab9732d4a3c3029bd1a3f3bb2baa35c797d3d77e"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-stable-vertical-selection.txt",
+      "kind": "rc6-stable-native-layout-rail-reconnect",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 2979869,
+      "sha256": "0d2baf99145f642f2a0ce827667a8f34326380571f2574a944aa71cff6bd3e96"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-stable-vertical-glyphs.json",
+      "kind": "rc6-stable-native-layout-rail-reconnect",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 775,
+      "sha256": "dfa936378337d086ccaa9f25e21c4fb6f68f21ef5fed008a5122ef523268a082"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-stable-reconnect-epoch.txt",
+      "kind": "rc6-stable-native-layout-rail-reconnect",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 2956759,
+      "sha256": "ef55c4cd32ef1ec95aebc8a06664e650bf5b449a4c3255608579ec2dfc83e279"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-stable-state.xml",
+      "kind": "rc6-stable-native-layout-rail-reconnect",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 6519,
+      "sha256": "4d40a685db66aaaf7c5ec75134bec9b7df08027b3ee56293b5b7f78321d5abf0"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-stable-rail-crash.txt",
+      "kind": "rc6-stable-native-layout-rail-reconnect",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 135,
+      "sha256": "ce9c0e6b432ca610cd4adb6464a0cf2c42e400d9c494748bfac308e82a29f6dc"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-stable-return-selection.txt",
+      "kind": "rc6-stable-native-layout-rail-reconnect",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 2889054,
+      "sha256": "5407327e1c7afac960fea2b1ce468622877016a74b8343c4fc215bac299363b1"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-stable-clock-activities.txt",
+      "kind": "rc6-stable-native-layout-rail-reconnect",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 110986,
+      "sha256": "46aea8b94ae3801a4742774f63430edd2368bdffad8385ae39308c46d25be36d"
     }
   ]
 }

@@ -6,7 +6,6 @@ import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.app.Person;
-import android.app.RemoteInput;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
@@ -25,21 +24,18 @@ public final class NotificationActivity extends Activity {
         }
         manager.createNotificationChannel(new NotificationChannel("fixture", "Synthetic compatibility tests",
             NotificationManager.IMPORTANCE_HIGH));
+        if (kind.equals("message")) {
+            manager.notify(kind.hashCode(), message());
+            Log.i("AAFixture", "Posted message from " + getPackageName());
+            finish();
+            return;
+        }
         PendingIntent dismiss = action("dismiss", false);
         Person sender = new Person.Builder().setName("Fixture sender").setImportant(true).build();
         Notification.Builder notification = new Notification.Builder(this, "fixture")
             .setSmallIcon(android.R.drawable.ic_dialog_info).setContentTitle("AA synthetic " + kind)
             .setContentText("Local compatibility test only").setAutoCancel(true);
         switch (kind) {
-            case "message":
-                RemoteInput reply = new RemoteInput.Builder("reply").setLabel("Local fixture reply").build();
-                PendingIntent replyAction = action("reply", true);
-                notification.setCategory(Notification.CATEGORY_MESSAGE)
-                    .setStyle(new Notification.MessagingStyle(sender)
-                        .addMessage("Synthetic AA compatibility message", System.currentTimeMillis(), sender))
-                    .addAction(new Notification.Action.Builder(android.R.drawable.ic_menu_send, "Local reply", replyAction)
-                        .addRemoteInput(reply).setSemanticAction(Notification.Action.SEMANTIC_ACTION_REPLY).build());
-                break;
             case "call":
                 notification.setCategory(Notification.CATEGORY_CALL).setOngoing(true)
                     .setStyle(Notification.CallStyle.forIncomingCall(sender, dismiss, action("accept", false)));
@@ -59,8 +55,27 @@ public final class NotificationActivity extends Activity {
         finish();
     }
 
+    private Notification message() {
+        androidx.core.app.Person sender = new androidx.core.app.Person.Builder().setName("Fixture sender").build();
+        androidx.core.app.RemoteInput reply = new androidx.core.app.RemoteInput.Builder("reply").setLabel("Local fixture reply").build();
+        androidx.core.app.NotificationCompat.Action replyAction = new androidx.core.app.NotificationCompat.Action.Builder(
+            android.R.drawable.ic_menu_send, "Local reply", action("reply", true))
+            .addRemoteInput(reply).setSemanticAction(androidx.core.app.NotificationCompat.Action.SEMANTIC_ACTION_REPLY)
+            .setShowsUserInterface(false).build();
+        androidx.core.app.NotificationCompat.Action readAction = new androidx.core.app.NotificationCompat.Action.Builder(
+            android.R.drawable.ic_menu_view, "Mark as read", action("read", false))
+            .setSemanticAction(androidx.core.app.NotificationCompat.Action.SEMANTIC_ACTION_MARK_AS_READ)
+            .setShowsUserInterface(false).build();
+        return new androidx.core.app.NotificationCompat.Builder(this, "fixture")
+            .setSmallIcon(android.R.drawable.ic_dialog_info).setContentTitle("AA synthetic message")
+            .setCategory(Notification.CATEGORY_MESSAGE).setAutoCancel(true)
+            .setStyle(new androidx.core.app.NotificationCompat.MessagingStyle(sender)
+                .addMessage("Synthetic AA compatibility message", System.currentTimeMillis(), sender))
+            .addAction(replyAction).addAction(readAction).build();
+    }
+
     private PendingIntent action(String action, boolean mutable) {
-        return PendingIntent.getBroadcast(this, action.hashCode(), new Intent(this, LocalAction.class).setAction(action),
+        return PendingIntent.getService(this, action.hashCode(), new Intent(this, LocalAction.class).setAction(action),
             PendingIntent.FLAG_UPDATE_CURRENT | (mutable ? PendingIntent.FLAG_MUTABLE : PendingIntent.FLAG_IMMUTABLE));
     }
 }

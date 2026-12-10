@@ -1,13 +1,13 @@
 package uk.noammm.aamods.fixture;
 
 import android.app.NotificationManager;
-import android.content.BroadcastReceiver;
-import android.content.Context;
+import android.app.IntentService;
 import android.content.Intent;
 
 /** Reply/call buttons only dismiss local fixtures; they never send messages or calls. */
-public final class LocalAction extends BroadcastReceiver {
-    @Override public void onReceive(Context context, Intent intent) {
-        context.getSystemService(NotificationManager.class).cancelAll();
+public final class LocalAction extends IntentService {
+    public LocalAction() { super("AA fixture actions"); }
+    @Override public void onHandleIntent(Intent intent) {
+        getSystemService(NotificationManager.class).cancelAll();
     }
 }

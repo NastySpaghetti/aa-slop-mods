@@ -13,3 +13,5 @@ The declared variant (`uk.noammm.aamods.fixture.declared`) declares car media su
 Install only into an explicitly selected task VM and grant POST_NOTIFICATIONS there. Start the activity with `--es kind message`, `call`, `media`, `navigation`, or `cancel`. Reply/call action intents remain entirely local. Record which notifications actually reach AA's notification pipeline; a posted Android notification alone does not establish projection or filtering.
 
 The builds use a local debug signing key. Do not publish these APKs as part of AA Mods.
+
+The initial synthetic message used only the media declaration and a platform reply action. Android posted it, but that did not establish eligibility for AA's messaging path. The fixture now also declares notification support and uses AndroidX MessagingStyle with reply/mark-as-read actions handled by a local IntentService. AndroidX Core 1.16.0 matches the production project's already resolved transitive version. Contract reference: https://developer.android.com/training/cars/communication/notification-messaging . No production dependency was changed. The fixture has no network permission and no real communication capability.

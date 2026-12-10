@@ -1,5 +1,7 @@
 plugins { id("com.android.application") version "8.7.3" }
 
+dependencies { implementation("androidx.core:core:1.16.0") }
+
 android {
     namespace = "uk.noammm.aamods.fixture"
     compileSdk = 36

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "3ba24ee plus stable setup-display trial and rc5 counterexample",
+  "indexedAtSource": "3ba24ee trial: stable, beta and legacy runtime observations",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -2926,6 +2926,150 @@
       "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
       "bytes": 384724,
       "sha256": "9644f291d15dfdb5a0fa1da26a8cf8a718e62c858245aa7e456391b28f5daed2"
+    },
+    {
+      "root": "checkout",
+      "path": "re/setup-beta-trial-recents-ring.png",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 457813,
+      "sha256": "ef49b1a929193adb91182e4e63b5b5e4afc6bd3fbd884c6f50739c726ac6a513"
+    },
+    {
+      "root": "checkout",
+      "path": "re/setup-beta-trial-return-dashboard.png",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 596512,
+      "sha256": "b9410b025b8ba93db70156b6df4a20328a7bc695d211e66fd4d65643a6a89787"
+    },
+    {
+      "root": "checkout",
+      "path": "re/setup-beta-trial-return-launcher.png",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 641069,
+      "sha256": "2ab2d01cec40ce8d2d29ce1f49989f31e6d00e72cdf3d2c8b1d80fc35d391098"
+    },
+    {
+      "root": "checkout",
+      "path": "re/setup-legacy-trial-initial.png",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 157983,
+      "sha256": "413a0601591b0e78b0ab70763e2fffa71c398299114b7208e892de9f2aa3d77e"
+    },
+    {
+      "root": "checkout",
+      "path": "re/setup-legacy-trial-h-recents.png",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 163959,
+      "sha256": "cb90aea676b59213228f2b0c0acc35fdfb35bcae3eb75ed260b03b70baed6baa"
+    },
+    {
+      "root": "checkout",
+      "path": "re/setup-legacy-trial-h-open.png",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 25548,
+      "sha256": "1942be34feb562e344aa32f7bd96b96a1848b077ff516364e7a81567f6f77ab0"
+    },
+    {
+      "root": "checkout",
+      "path": "re/setup-legacy-trial-h-return.png",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 163583,
+      "sha256": "8e0d3c308421197ddd99d6e8c89532a88a24d49cf97e15ffd15fcdef0bf1adbb"
+    },
+    {
+      "root": "checkout",
+      "path": "re/setup-legacy-trial-v-recents.png",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 416366,
+      "sha256": "b5e9e08f1ec4c4eab184a57575f5c9257239cc9220ff8b1bb5e8f78b0ae17415"
+    },
+    {
+      "root": "checkout",
+      "path": "re/setup-legacy-trial-v-open.png",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 49823,
+      "sha256": "16168e8ddef9fe966723897f10e336076356b76747dc9448660795f44c16eb74"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/setup-trial-beta-vertical-glyphs.json",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 778,
+      "sha256": "3617570f831c09127a263a73872b37cf76f9e17938bc190b641b20ac34e76701"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/setup-trial-legacy-horizontal-glyphs.json",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 777,
+      "sha256": "2305cbc814da5238a2488e17ec1686bb3641271c4ef0837f0c6f7006a84c7caa"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/setup-trial-legacy-vertical-glyphs.json",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 777,
+      "sha256": "be00c1cb9e140f5dca8b977face8835dd2a5d7a667819d294855db47d2b2d7df"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/setup-trial-legacy-final-epoch.txt",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 2919542,
+      "sha256": "f5adb45640c9d36f01e57c9813dd0036eebf5fa3f8f0116cee4d041aa023ec7e"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/setup-trial-legacy-horizontal-selection.txt",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 2426578,
+      "sha256": "4bc2501c264220e7367c36a518bc08f31e39d8992a60a1edde6d880eeaff73ba"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/setup-trial-legacy-reconnect-epoch.txt",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 2889941,
+      "sha256": "d62da403622e4346006cb001c9a2d5822d06b58e095b8616904c5b78065e3e33"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/setup-trial-legacy-return-selection.txt",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 2470956,
+      "sha256": "194bd4e23ec837db1b0f38bda8d56e973d1d591b324a06548b36295ab55d1cf0"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/setup-trial-legacy-vertical-selection.txt",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 2931386,
+      "sha256": "f4c809dcd69ec18cc939a17835cd7428b3b31c9dd5a333585e9e7b7c55f9be26"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/setup-trial-legacy-crash-final.txt",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
   ]
 }

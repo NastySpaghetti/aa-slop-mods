@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "e4be0a8",
+  "indexedAtSource": "b68f0fa plus current rail evidence",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -270,6 +270,126 @@
       "moduleBuildId": "2cbeb57921b884dd658b0c667e76b93e9d0ec2a761a8f011d551898cc9fe4227",
       "bytes": 713,
       "sha256": "9603380a8bc0ae4a06046a91fc0e88c4d00af390e5633256d59151770a623b94"
+    },
+    {
+      "root": "checkout",
+      "path": "re/stable-open-layout-horizontal.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "826f4b819a5cff2eb709d1abca7c813394fe0b89eb8681fe304a5d48530b2583",
+      "bytes": 165980,
+      "sha256": "12cb151ca56bc9899eaf49c01aab784eb3d9a76e5f80322e24d171c43c1e79c6"
+    },
+    {
+      "root": "checkout",
+      "path": "re/stable-open-layout-horizontal-focus.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "826f4b819a5cff2eb709d1abca7c813394fe0b89eb8681fe304a5d48530b2583",
+      "bytes": 170400,
+      "sha256": "bf1bfc6d985ab3fad3d214a8e34156274219a1fc3dfb7c06bf7ebd1dbe089f28"
+    },
+    {
+      "root": "checkout",
+      "path": "re/stable-open-layout-horizontal-open.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "826f4b819a5cff2eb709d1abca7c813394fe0b89eb8681fe304a5d48530b2583",
+      "bytes": 50144,
+      "sha256": "73f44a4da9e596d7282dd5bdd82375221d8b5a49cf3fca94231de91559a99b56"
+    },
+    {
+      "root": "checkout",
+      "path": "re/stable-open-layout-phone-apps.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "826f4b819a5cff2eb709d1abca7c813394fe0b89eb8681fe304a5d48530b2583",
+      "bytes": 177593,
+      "sha256": "39054774e1c00fa27231c4ab1a3023db0df64e4a49a7da9d40559ff6008109c0"
+    },
+    {
+      "root": "checkout",
+      "path": "re/stable-open-vertical-reconnect.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "826f4b819a5cff2eb709d1abca7c813394fe0b89eb8681fe304a5d48530b2583",
+      "bytes": 320526,
+      "sha256": "f331e1f6a15f9628bac34c90843baa996cb93c35852b1e13bf0d271e0be652db"
+    },
+    {
+      "root": "checkout",
+      "path": "re/stable-open-vertical-focus.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "826f4b819a5cff2eb709d1abca7c813394fe0b89eb8681fe304a5d48530b2583",
+      "bytes": 335086,
+      "sha256": "a563573d2a7e34e671ca3e51c691c5b5b394a63a9a95bad7e162f57193d5c5ec"
+    },
+    {
+      "root": "checkout",
+      "path": "re/stable-open-vertical-open.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "826f4b819a5cff2eb709d1abca7c813394fe0b89eb8681fe304a5d48530b2583",
+      "bytes": 89518,
+      "sha256": "318d9d9fac5ef9a7aaea6a5b394eb89fd0ef58a89e35581c78c9f49934844efc"
+    },
+    {
+      "root": "checkout",
+      "path": "re/beta-open-horizontal-focus.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "826f4b819a5cff2eb709d1abca7c813394fe0b89eb8681fe304a5d48530b2583",
+      "bytes": 174095,
+      "sha256": "4f891709c706b9b0ab01580e82a77b87f125c03a19b2c821f51e227cd4718383"
+    },
+    {
+      "root": "checkout",
+      "path": "re/beta-open-horizontal-open.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "826f4b819a5cff2eb709d1abca7c813394fe0b89eb8681fe304a5d48530b2583",
+      "bytes": 46265,
+      "sha256": "31c1cc1ce64d45bbff2613ceaa483de0b3ab1b4f2ff2b00595fc6ed45b4b98dc"
+    },
+    {
+      "root": "checkout",
+      "path": "re/beta-open-vertical-focus.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "826f4b819a5cff2eb709d1abca7c813394fe0b89eb8681fe304a5d48530b2583",
+      "bytes": 350878,
+      "sha256": "0745d02971cc68c4b73ab3ede8788885003089674f45435e20ecef92022e8069"
+    },
+    {
+      "root": "checkout",
+      "path": "re/beta-open-vertical-open.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "826f4b819a5cff2eb709d1abca7c813394fe0b89eb8681fe304a5d48530b2583",
+      "bytes": 88152,
+      "sha256": "c89fd19bd1ee6629eec6e2f88995b95e55210384817f1ddb04965ba8e0c3bed5"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/stable-open-layout-horizontal-probes.txt",
+      "kind": "runtime-probes",
+      "moduleBuildId": "826f4b819a5cff2eb709d1abca7c813394fe0b89eb8681fe304a5d48530b2583",
+      "bytes": 3380,
+      "sha256": "895975f38a30203a8548d025de7b9a79236223e847ef9eee2b85c8aea4e60ebc"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/stable-open-vertical-probes.txt",
+      "kind": "runtime-probes",
+      "moduleBuildId": "826f4b819a5cff2eb709d1abca7c813394fe0b89eb8681fe304a5d48530b2583",
+      "bytes": 3389,
+      "sha256": "bc95c3b306332499f6f3e734ddefb83cb584e6f0c8128065df8a02119a411098"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/beta-open-horizontal-probes.txt",
+      "kind": "runtime-probes",
+      "moduleBuildId": "826f4b819a5cff2eb709d1abca7c813394fe0b89eb8681fe304a5d48530b2583",
+      "bytes": 3416,
+      "sha256": "e89679ebe0befd130c008431dcc53e509901dd6becabbb423356260f72194212"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/beta-open-vertical-probes.txt",
+      "kind": "runtime-probes",
+      "moduleBuildId": "826f4b819a5cff2eb709d1abca7c813394fe0b89eb8681fe304a5d48530b2583",
+      "bytes": 6154,
+      "sha256": "ec01da8083781ecbdad1d0e0ba8ce0a60f1c688c681fabf4c0f04eb68f843520"
     }
   ]
 }

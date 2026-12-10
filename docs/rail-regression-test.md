@@ -26,6 +26,8 @@ For each offered layout, check native dashboard, launcher and Phone Apps where s
 
 1. Capture the whole projected frame after layout settles and again after switching screens.
 2. Launcher, Recents and microphone must have distinct, non-overlapping visible and clickable areas. No stacked icons on horizontal rails; vertical rails must have intentional separate rows. No clipping against the display edge, shortcuts or status area.
+
+   Inspect the actual microphone glyph after entering Recents, after leaving Assistant and after controller focus changes. Debug `microphoneDrawing` records view/drawable state but cannot prove the final composited pixels are visible. A valid container with a missing glyph remains a visual failure even if its touch target works.
 3. Touch Launcher and Recents separately and verify the corresponding screen. Activate the microphone separately and verify its own response; do not infer correct hit targets from appearance alone.
 4. With controller enabled, use `dpad rotate right`, `dpad rotate left`, `dpad click` and `dpad back`. Verify visible focus movement and activation of native rail controls and Recents, without replacing the native focus-wrapper contract.
 5. Repeat after reconnect, process restart and a fresh layout. Compare projection PID and crash buffers; a restarted process showing a new frame does not erase an earlier failure.

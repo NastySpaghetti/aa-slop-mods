@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "cf9c8e4 plus legacy rail evidence",
+  "indexedAtSource": "6357f00 plus microphone investigation",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -438,6 +438,30 @@
       "moduleBuildId": "826f4b819a5cff2eb709d1abca7c813394fe0b89eb8681fe304a5d48530b2583",
       "bytes": 6625,
       "sha256": "7cb57f4206c413ef09349d1a236baee624411f2038d3994207d83d188df5ae2d"
+    },
+    {
+      "root": "checkout",
+      "path": "re/legacy-mic-drawing-probe-recents.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "8490765c2a6c538826c471104bc8227745f31b76ed2c087beacf3bfa21ce5f0e",
+      "bytes": 48782,
+      "sha256": "b234a1755a80152702b6a9430a637dace5690080f72a36549843ddbc50bcca9f"
+    },
+    {
+      "root": "checkout",
+      "path": "re/legacy-mic-drawing-controller.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "8490765c2a6c538826c471104bc8227745f31b76ed2c087beacf3bfa21ce5f0e",
+      "bytes": 49982,
+      "sha256": "0922c9bc198c87213cc7891b697606dc52b246bb2570bd80f023a73054883a36"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/legacy-microphone-drawing-probes.txt",
+      "kind": "runtime-probes",
+      "moduleBuildId": "8490765c2a6c538826c471104bc8227745f31b76ed2c087beacf3bfa21ce5f0e",
+      "bytes": 5775,
+      "sha256": "614fcd1d3d3876e99d93858630001d7a65afab160581e88348fedd532cba678e"
     }
   ]
 }

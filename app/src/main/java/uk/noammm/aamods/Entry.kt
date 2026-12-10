@@ -1284,6 +1284,25 @@ class Entry : IXposedHookLoadPackage {
             return null
         }
         val rail = bounds(root)
+        fun drawingState(view: View): org.json.JSONArray {
+            val states = org.json.JSONArray()
+            fun visit(child: View) {
+                if (child is android.widget.TextView) states.put(JSONObject().apply {
+                    put("type", child.javaClass.simpleName)
+                    put("alpha", child.alpha.toDouble())
+                    put("shown", child.isShown)
+                    put("enabled", child.isEnabled)
+                    put("icon", icon(child)?.toString())
+                    put("tint", child.compoundDrawableTintList?.getColorForState(child.drawableState, 0))
+                    put("drawables", org.json.JSONArray(child.compoundDrawablesRelative.map { drawable ->
+                        drawable?.let { JSONObject().put("type", it.javaClass.simpleName).put("alpha", it.alpha) }
+                    }))
+                })
+                if (child is ViewGroup) for (index in 0 until child.childCount) visit(child.getChildAt(index))
+            }
+            visit(view)
+            return states
+        }
         val checks = org.json.JSONArray()
         for (row in rows.filter { it.recents.isShown && it.next.isShown }) {
             val controls = listOfNotNull(row.next, row.recents, microphone?.takeIf { it.isShown }).map(::bounds)
@@ -1306,6 +1325,7 @@ class Entry : IXposedHookLoadPackage {
             put("moduleBuildId", BuildConfig.MODULE_BUILD_ID)
             put("profile", profile?.id)
             put("orientation", if (root.height > root.width) "vertical" else "horizontal")
+            microphone?.let { put("microphoneDrawing", drawingState(it)) }
             if (BuildConfig.DEBUG) put("focusOrder", org.json.JSONArray(runCatching {
                 root.getFocusables(View.FOCUS_FORWARD).map { view ->
                     fun resourceName(id: Int) = if (id == View.NO_ID) "none" else

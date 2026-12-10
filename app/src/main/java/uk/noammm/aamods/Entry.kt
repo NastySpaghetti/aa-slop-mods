@@ -133,8 +133,7 @@ class Entry : IXposedHookLoadPackage {
         val read = owner.getDeclaredMethod(symbols.read).apply { isAccessible = true }
         val readWithContext = owner.getDeclaredMethod(symbols.readWithContext, Context::class.java).apply { isAccessible = true }
         for (method in listOf(read, readWithContext)) {
-            require(method.returnType == Any::class.java && !Modifier.isStatic(method.modifiers) &&
-                !Modifier.isAbstract(method.modifiers)) { "Unexpected flag accessor: $method" }
+            Registration.requireConcreteMethod(method, Any::class.java)
         }
         // 18.2's primitive getters have their own cache fast path and bypass ew/ex.
         // Hook their actual getters, rather than invalidating caches on every read.
@@ -147,9 +146,7 @@ class Entry : IXposedHookLoadPackage {
                     FlagValueType.LONG -> Long::class.javaPrimitiveType
                     FlagValueType.DOUBLE -> Double::class.javaPrimitiveType
                 }
-                require(returnType == expected && !Modifier.isStatic(modifiers) && !Modifier.isAbstract(modifiers)) {
-                    "Unexpected typed flag accessor: $this"
-                }
+                Registration.requireConcreteMethod(this, requireNotNull(expected))
             }
         }
         val name = owner.getDeclaredField("b").apply { isAccessible = true }
@@ -826,7 +823,7 @@ class Entry : IXposedHookLoadPackage {
         val init = SSLContext::class.java.getDeclaredMethod("init", Array<KeyManager>::class.java, Array<TrustManager>::class.java, SecureRandom::class.java)
         val serviceClass = start.declaringClass
         val destroy = serviceClass.getDeclaredMethod("onDestroy").apply { isAccessible = true }
-        require(destroy.returnType == Void.TYPE && !Modifier.isStatic(destroy.modifiers))
+        Registration.requireConcreteMethod(destroy, Void.TYPE)
         val shutdowns = java.util.Collections.synchronizedMap(java.util.WeakHashMap<Any, Boolean>())
         val stopRequests = java.util.Collections.synchronizedMap(java.util.WeakHashMap<Any, String>())
         val worker = symbols.shutdownWorker?.let { worker ->
@@ -1853,7 +1850,7 @@ class Entry : IXposedHookLoadPackage {
             hookStates[what] = "disabled"
             return
         }
-        val unavailable = dependencies.filter { hookStates[it] != "installed" }
+        val unavailable = Registration.unavailableDependencies(dependencies, hookStates)
         if (unavailable.isNotEmpty()) {
             hookStates[what] = "blocked: ${unavailable.joinToString()}"
             log("$what: unavailable dependencies: ${unavailable.joinToString()}")

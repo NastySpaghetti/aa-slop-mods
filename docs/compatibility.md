@@ -8,6 +8,7 @@ Candidate: 0.2-rc1, local branch only. This table describes observed behavior, n
 | --- | --- | --- |
 | 18.2.664624-release / 182664624 | `978f5f9a21460646d71abf0415062a15aa3dfcf881465c90b3d1e0eb002c9934` | Frozen latest stable target identified at kickoff; ARM64, Android 12L+ |
 | 17.6.663454-release / 176663454 | `fc9109c7c174da43576b60113cfeb72245fd10d4410f7271564c1d7f5daed4fc` | Retained legacy artifact; regression work recorded separately |
+| 18.3.165004-release.daily / 183165004 | `b74c3ca57ef47814d9d5f8206a4b5c2eba1603e39b4745e389c87b95cfb2b86e` | User-supplied ARM64 / Android 12L+ beta; independent mappings and runtime evidence |
 | Any other digest | Rejected | No speculative obfuscated hooks |
 
 ## AA 18.2 runtime coverage
@@ -17,7 +18,7 @@ Primary runtime: rooted API 36 Google APIs x86_64 VM with ARM64 translation, Mag
 | Feature | Evidence | Remaining limit |
 | --- | --- | --- |
 | Exact identity and flag overrides | Five accessors register across five AA processes; Boolean/Long/Double callbacks execute | Arbitrary user overrides and all flag names not exhaustively tested |
-| Phone Apps / launcher tabs | Tab appears, games move into optimized grid, Clock launches | Broader app categories and layouts |
+| Phone Apps / launcher tabs | Phone Apps appears and Clock launches | Historical game-merging behavior was removed at the user's request; revised Entertainment coexistence is validated on the beta and still needs an 18.2 repeat |
 | Native rail / sizing / pins | Clock renders with rail; 130% gives 260 dpi; Clock/Chrome pin order visible | Toggle-off and additional apps |
 | Car app declarations | Declared media fixture appears in optimized grid; undeclared counterpart absent | More declarations/categories; negative result is fixture-specific |
 | Startup / autoplay | Direct launcher startup and opt-out callbacks observed | All restored-session cases |
@@ -34,6 +35,25 @@ Primary runtime: rooted API 36 Google APIs x86_64 VM with ARM64 translation, Mag
 | Telemetry | Denied telemetry binds and typed sampling overrides observed | No comprehensive network-traffic proof |
 | microG | Renamed MicroG-RE 7.6.0 routing, system-server exact-profile gate, location/signature callbacks and rendered DHU launcher | Stock GMS coexists; no microG-only ROM certification; early-boot provider wait observed |
 
-## Release status
+## AA 18.3 beta runtime coverage
+
+The beta has an independent exact profile. Source contracts, REA Evidence IDs and the typed cache correction are in [beta analysis](research/android-auto-18.3-beta.md). No unknown APK is treated as a nearby supported version.
+
+| Check | Observed result | Remaining limit |
+| --- | --- | --- |
+| Exact identity, preflight and typed flags | Five AA process reports accept the exact digest; Boolean/Long/Double overrides execute; no enabled-group failures observed | Final candidate repetition after remaining changes |
+| Native tabs | Car Optimized Apps, Entertainment Apps and Phone Apps coexist; GameSnacks remains in Entertainment | More installed entertainment apps |
+| Phone Apps, rail, scale and pins | Clock renders with its control rail; density adapter executes, resulting display 172 dpi in this beta offering; Clock/Chrome pin order retained | Absolute DPI differs from the stable build's base calculation |
+| Recents and closing | Clock card renders; closing it removes the process and returns to launcher | Media reconnect and broader app cases |
+| Native layout coexistence | With Open apps layout and startup override off, native Maps/media dashboard and stock shortcuts remain alongside working recents | More head-unit sizes/layouts |
+| Always parked | Explicit DHU restrictions grey/block GameSnacks when off; the same app opens its library when on | Individual game loading hit an internet error; visible gameplay not yet established |
+| Notifications | Synthetic MESSAGING reaches AA and is suppressed with mute enabled | Calls/media/navigation positive categories and beta mute-off visual repeat |
+| microG and frame-rate control | Exact framework profile accepted; provider/service/location and pinned signature adapters execute; rendered projection and 30 fps cap callback observed | No microG-only ROM or encoded-stream measurement |
+| Startup | Direct launcher startup and autoplay opt-out execute with the new tokenless provider ABI | Other restored-session cases |
+| Phone head unit and shutdown | Exact mappings preflight | Beta on-phone start/stop repetition still pending |
+
+See [restriction controls](research/restriction-controls.md) and [active requirements](plans/current-goal.md) for the distinction between preserving new native features and retaining the old mod's freedom. The Open apps layout switch preserves legacy behavior by default and offers native-layout coexistence; Phone Apps and Always parked remain available.
+
+## Outstanding release checks
 
 Ten JVM tests pass and both debug and unsigned release assemblies build. Runtime evidence is stronger for the cases explicitly listed above than for registration-only cases. A completed full acceptance run, legacy regression, unknown-build runtime rejection and additional stability measurements are still required before broad distribution. See [testing](testing.md), [mapping contracts](research/mapping-findings.md), [lab reproduction](research/virtual-lab.md) and [release policy](release.md).

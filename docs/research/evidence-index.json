@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "1d3a809 plus fully rebooted disabled-module control",
+  "indexedAtSource": "f935d7f plus exact rc5 legacy empty-list return",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -2342,6 +2342,62 @@
       "sha256": "2c86ff273d4e425c87b759ab001f728bac4ae397e7bce3b86fd86e6126db79bc",
       "installedModuleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
       "context": "Disabled-module boot comparison; before/after enablement and scope records have their own states"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-legacy-no-back-current.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 30849,
+      "sha256": "84889f58f13398606a09164720459f49a66dd57a84b98d3d3154a2d1d8273cd7"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-legacy-no-back-launcher-focus.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 30991,
+      "sha256": "f3f45e02c7d2842aaedd9daf03129054265ab405242ec4cfcb2412ad0da755b5"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-legacy-no-back-launcher-return.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 163317,
+      "sha256": "6ceeff98d0eb9591b4a0cc46fc3304d0799ae34ab75b591bcff43841fe0049e6"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-legacy-no-back-selection.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 2722049,
+      "sha256": "a1d25a393a285d0565acdee88a946ff3d9d23293cdc258cd64c49454d18bb8af"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-legacy-no-back-completion-log.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 2696052,
+      "sha256": "6464b02e68b2e85e3cd2a176dd323ec92af4377f33c2eb530d83124a07cfb5bb"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-legacy-no-back-crash.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-legacy-no-back-completion-crash.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
   ]
 }

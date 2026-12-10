@@ -8257,6 +8257,177 @@
       "context": "Clean7010277 rc8/code10 build/unit/assemblies/vital lint/signatures; exact freeze-byte runtime pending. Trial rail results retain separate identity.",
       "bytes": 1211,
       "sha256": "7ba30eb37be76810c7e6c8015c706ad18000472b4f856eabd10ce7164cd058e3"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-beta-first-epoch.txt",
+      "kind": "rc8-beta-native-rail-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 beta H/V/controller/glyph/native return/reconnect; same24769. Older rc7 framework and historical crash bytes retained; five reports fresh by package-update cutoff. See rc8-runtime-validation.md.",
+      "bytes": 4584993,
+      "sha256": "45c9bb355dd6ab8c1a2a282d21e99a07941d0228b2dedb8f9335ba0be75bcf26"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-beta-first-marker.txt",
+      "kind": "rc8-beta-native-rail-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 beta H/V/controller/glyph/native return/reconnect; same24769. Older rc7 framework and historical crash bytes retained; five reports fresh by package-update cutoff. See rc8-runtime-validation.md.",
+      "bytes": 15,
+      "sha256": "8b80de22deda03438343fdfe0c35264b6ad439e2ac37992a73bd190521b1a86b"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-beta-first-state.xml",
+      "kind": "rc8-beta-native-rail-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 beta H/V/controller/glyph/native return/reconnect; same24769. Older rc7 framework and historical crash bytes retained; five reports fresh by package-update cutoff. See rc8-runtime-validation.md.",
+      "bytes": 6549,
+      "sha256": "e326b2d29ad47621a7a44bf126faa6d1045c14a014b70d9645d2f17551762d5c"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-beta-horizontal-epoch.txt",
+      "kind": "rc8-beta-native-rail-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 beta H/V/controller/glyph/native return/reconnect; same24769. Older rc7 framework and historical crash bytes retained; five reports fresh by package-update cutoff. See rc8-runtime-validation.md.",
+      "bytes": 4677418,
+      "sha256": "85a7dce311fa67f0a3c6ab0fe0e76df4fff6371be73f8faa1e823dfa11a75c17"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-beta-horizontal-final-epoch.txt",
+      "kind": "rc8-beta-native-rail-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 beta H/V/controller/glyph/native return/reconnect; same24769. Older rc7 framework and historical crash bytes retained; five reports fresh by package-update cutoff. See rc8-runtime-validation.md.",
+      "bytes": 4665856,
+      "sha256": "641d6d4e57732181036a51d9cec5f4a75a0d2ee668d3d8a45125095d939415e3"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-beta-horizontal-glyphs.json",
+      "kind": "rc8-beta-native-rail-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 beta H/V/controller/glyph/native return/reconnect; same24769. Older rc7 framework and historical crash bytes retained; five reports fresh by package-update cutoff. See rc8-runtime-validation.md.",
+      "bytes": 782,
+      "sha256": "428181e1667a2f3801a5fe7189cdbe7f14446e6119c54fd3f103a67fa8aff306"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-beta-rail-crash.txt",
+      "kind": "rc8-beta-native-rail-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 beta H/V/controller/glyph/native return/reconnect; same24769. Older rc7 framework and historical crash bytes retained; five reports fresh by package-update cutoff. See rc8-runtime-validation.md.",
+      "bytes": 9826,
+      "sha256": "7f038eece7e0d5a3bb5658a2cf42e71683c4d3206c178100298390b5494f80ac"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-beta-rail-final-epoch.txt",
+      "kind": "rc8-beta-native-rail-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 beta H/V/controller/glyph/native return/reconnect; same24769. Older rc7 framework and historical crash bytes retained; five reports fresh by package-update cutoff. See rc8-runtime-validation.md.",
+      "bytes": 3315995,
+      "sha256": "571871bef71c70b1cf34c9812af7d0d218905256a7e3061844e4afa7a640911d"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-beta-vertical-focus-epoch.txt",
+      "kind": "rc8-beta-native-rail-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 beta H/V/controller/glyph/native return/reconnect; same24769. Older rc7 framework and historical crash bytes retained; five reports fresh by package-update cutoff. See rc8-runtime-validation.md.",
+      "bytes": 4417759,
+      "sha256": "cb9ddcdf350b4e7f1dc7a1891206e1747a79b2f421e70efa23b0de03c2f16253"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-beta-vertical-glyphs.json",
+      "kind": "rc8-beta-native-rail-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 beta H/V/controller/glyph/native return/reconnect; same24769. Older rc7 framework and historical crash bytes retained; five reports fresh by package-update cutoff. See rc8-runtime-validation.md.",
+      "bytes": 778,
+      "sha256": "0afd0d1dc601d0f0765934149eed48e86f6319ef526a29ba6a84ad458e8e1c6f"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-beta-vertical-initial-epoch.txt",
+      "kind": "rc8-beta-native-rail-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 beta H/V/controller/glyph/native return/reconnect; same24769. Older rc7 framework and historical crash bytes retained; five reports fresh by package-update cutoff. See rc8-runtime-validation.md.",
+      "bytes": 4473022,
+      "sha256": "79ab3ab113fa47589e496d416bc00b6580074e012102ce2a051a7402a390bc00"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-beta-vertical-marker.txt",
+      "kind": "rc8-beta-native-rail-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 beta H/V/controller/glyph/native return/reconnect; same24769. Older rc7 framework and historical crash bytes retained; five reports fresh by package-update cutoff. See rc8-runtime-validation.md.",
+      "bytes": 15,
+      "sha256": "110e02436b7d39be0a7eff2cab854bde98e658b85c72c131b80d861a8701eaa7"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc8-beta-first.png",
+      "kind": "rc8-beta-native-rail-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 beta H/V/controller/glyph/native return/reconnect; same24769. Older rc7 framework and historical crash bytes retained; five reports fresh by package-update cutoff. See rc8-runtime-validation.md.",
+      "bytes": 167978,
+      "sha256": "26da3101fd28217aeb70f57f2ec3e113e1e353047d74add51842192dd23075fc"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc8-beta-horizontal-focus.png",
+      "kind": "rc8-beta-native-rail-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 beta H/V/controller/glyph/native return/reconnect; same24769. Older rc7 framework and historical crash bytes retained; five reports fresh by package-update cutoff. See rc8-runtime-validation.md.",
+      "bytes": 208226,
+      "sha256": "ebc5e89b248b71b9b8f9ba5dcc5ac151b85074d78435075d6f465f7871d07bfc"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc8-beta-horizontal-open.png",
+      "kind": "rc8-beta-native-rail-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 beta H/V/controller/glyph/native return/reconnect; same24769. Older rc7 framework and historical crash bytes retained; five reports fresh by package-update cutoff. See rc8-runtime-validation.md.",
+      "bytes": 58383,
+      "sha256": "e928600d57042e5522df352ddd8667f06e8b5dfd25325f39191c7d2817e33e5f"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc8-beta-horizontal-return.png",
+      "kind": "rc8-beta-native-rail-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 beta H/V/controller/glyph/native return/reconnect; same24769. Older rc7 framework and historical crash bytes retained; five reports fresh by package-update cutoff. See rc8-runtime-validation.md.",
+      "bytes": 167376,
+      "sha256": "d7479515a96f13861b3741aa72015e00e08a45085b733730fca3c80083cdaf3a"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc8-beta-vertical-focus.png",
+      "kind": "rc8-beta-native-rail-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 beta H/V/controller/glyph/native return/reconnect; same24769. Older rc7 framework and historical crash bytes retained; five reports fresh by package-update cutoff. See rc8-runtime-validation.md.",
+      "bytes": 646534,
+      "sha256": "db188839e9c78278213229ca868ecc6cabf4032b9e9dd06d772bbe5dcaa755fd"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc8-beta-vertical-launcher.png",
+      "kind": "rc8-beta-native-rail-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 beta H/V/controller/glyph/native return/reconnect; same24769. Older rc7 framework and historical crash bytes retained; five reports fresh by package-update cutoff. See rc8-runtime-validation.md.",
+      "bytes": 628140,
+      "sha256": "9b980b30a39a22c08c0b4c08fc0efdbf96b60bdfda8a5f672630652330866a8e"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc8-beta-vertical-open.png",
+      "kind": "rc8-beta-native-rail-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact archived rc8 beta H/V/controller/glyph/native return/reconnect; same24769. Older rc7 framework and historical crash bytes retained; five reports fresh by package-update cutoff. See rc8-runtime-validation.md.",
+      "bytes": 439879,
+      "sha256": "c8b0ed0338a8df479f43da35a29c299475a8572a9b03f46dde0e5df863e72ef7"
     }
   ]
 }

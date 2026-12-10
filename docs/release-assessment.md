@@ -6,6 +6,8 @@ Installable archive: lab `artifacts/release-candidates/0.2-rc8-7010277/aa-mods-0
 
 This freezes the rail ownership guard whose development bytes have changed-path reconnect/shortcut-refresh evidence on all three supported AA profiles. Those trial results retain their own identity; exact rc8 freeze-byte runtime acceptance is pending. The startup, optional-feature and hardware gaps below remain open. No native toll-status exception is suppressed. No push/PR/publication is authorized or performed; the goal is not complete.
 
+Exact archived rc8 now passes [beta18.3 H/V rail, ordered dial activation, native return and reconnect checks](rc8-runtime-validation.md), with guest APK hash and five registration reports verified. Legacy/stable exact-byte work and overall acceptance remain open. Older framework hooks and historical crash bytes remain explicitly qualified.
+
 ## Prior rc7 assessment and retained open issues
 
 Status: **built and partially runtime validated; final acceptance open**. This document is the current concise assessment. Detailed run history and exclusions remain in [rc7 runtime validation](rc7-runtime-validation.md), [candidate validation](candidate-validation.md) and [the acceptance audit](acceptance-audit.md).

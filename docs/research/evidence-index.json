@@ -2870,6 +2870,62 @@
       "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
       "bytes": 394,
       "sha256": "b3fc18875ee8942a26a42e97826299314abd73fca5633626676c6825c195a324"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/setup-trial-beta-initial-epoch.txt",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 2793655,
+      "sha256": "cf432f5641ea868dc4331139c0005082051c484be4805d3e580e9fb045930e5e"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/setup-trial-beta-reconnect-epoch.txt",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 2955775,
+      "sha256": "ddc6a7a3899e02f37dfe21589dfae1a6719bf169179905503534ed5628eb9c1a"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/setup-trial-beta-vertical-selection.txt",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 2928931,
+      "sha256": "21e7c514f371f0b97d78d901c4373612efd2884d73e7b94df5f5b54bf4c90e5d"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/setup-trial-beta-final-crash.txt",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 138,
+      "sha256": "266a50acfe6569da01c0f2b210ff920b804496dd215b0c39d4b85aac73c8b050"
+    },
+    {
+      "root": "checkout",
+      "path": "re/setup-trial-beta-ready.png",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 162617,
+      "sha256": "83756bb6f2ac827b87b08713d908430e05cc130fbb049db6e788f9fcaf329b75"
+    },
+    {
+      "root": "checkout",
+      "path": "re/setup-trial-beta-reconnect-ready.png",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 455820,
+      "sha256": "189b54b0adf953c634da232db58e0bbae9de4da7153bbe75510ecde796c269a0"
+    },
+    {
+      "root": "checkout",
+      "path": "re/setup-trial-beta-open-apps.png",
+      "kind": "development-trial-observation",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 384724,
+      "sha256": "9644f291d15dfdb5a0fa1da26a8cf8a718e62c858245aa7e456391b28f5daed2"
     }
   ]
 }

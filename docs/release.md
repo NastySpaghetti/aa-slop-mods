@@ -1,6 +1,6 @@
 # Local release candidate and update policy
 
-This branch uses versionCode 3 / versionName 0.2-rc1. It is an independent local compatibility candidate, not an upstream release. No push, pull request, release upload or published update channel is authorized.
+This branch uses versionCode 4 / versionName 0.2-rc2. Clean-checkout build and exact-artifact acceptance are in progress. This is an independent local compatibility candidate, not an upstream release. Earlier 0.2-rc1 hashes below remain historical checkpoints and do not identify rc2. No push, pull request, release upload or published update channel is authorized.
 
 The upstream Kotlin/Vector architecture, application ID, preference keys, AGPL license and credits are retained. The candidate accepts only the base APK digests listed in Compatibility.kt. A matching version label alone is insufficient. Other architectures, splits or patch builds require independent artifact analysis and validation.
 

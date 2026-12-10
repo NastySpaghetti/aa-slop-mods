@@ -2,7 +2,7 @@
 
 ## Local compatibility work — unreleased
 
-This branch continues upstream `9c8eceb`. Version metadata remains `0.2-rc1` / 3; that label alone does not identify a local rebuild. Use MODULE_BUILD_ID and APK SHA-256 from the relevant checkpoint. No release has been published.
+This branch continues upstream `9c8eceb`. The combined candidate is `0.2-rc2` / 4 and is undergoing clean-checkout acceptance. Earlier `0.2-rc1` / 3 builds are historical checkpoints. A label alone does not identify a local rebuild; use MODULE_BUILD_ID and APK SHA-256 from the relevant checkpoint. No release has been published.
 
 - Added independent exact-artifact profiles for Android Auto 17.6.663454, 18.2.664624 stable and the supplied 18.3.165004 daily beta. Unknown base APK digests are rejected instead of matched by version family.
 - Added reviewed adapters for changed flag readers, app validation, startup, recents, application UI, connection handling and framework integration. Mappings and their semantic evidence are recorded in the research notes.

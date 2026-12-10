@@ -7690,6 +7690,168 @@
       "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
       "bytes": 437704,
       "sha256": "3182c47c546d06abf6efd768cef0bb0768720f81fb55378f5018d9b8abf45208"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-legacy-before-reconnect-epoch.txt",
+      "kind": "rail-owner-refinement-legacy-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Exact17.6 changed-path shortcut refresh through reconnect; same29807, older rc6 framework. Settings unchanged. See rail-ownership-validation.md; not frozen rc7.",
+      "bytes": 5118290,
+      "sha256": "689d18cc23c30d128a7a336a2949c46627eb72c8ce50451430ff3b757f79e97a"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-legacy-crash.txt",
+      "kind": "rail-owner-refinement-legacy-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Exact17.6 changed-path shortcut refresh through reconnect; same29807, older rc6 framework. Settings unchanged. See rail-ownership-validation.md; not frozen rc7.",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-legacy-final-epoch.txt",
+      "kind": "rail-owner-refinement-legacy-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Exact17.6 changed-path shortcut refresh through reconnect; same29807, older rc6 framework. Settings unchanged. See rail-ownership-validation.md; not frozen rc7.",
+      "bytes": 5352007,
+      "sha256": "6243a481baebf8be085b268a700b88b97ea08354961596eec2f07ea8ec2702db"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-legacy-first-epoch.txt",
+      "kind": "rail-owner-refinement-legacy-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Exact17.6 changed-path shortcut refresh through reconnect; same29807, older rc6 framework. Settings unchanged. See rail-ownership-validation.md; not frozen rc7.",
+      "bytes": 5262169,
+      "sha256": "43c2b1b4cf028b1b2a4e448beb3742f7f1feea8c60dd6e8cc1cd31a5cdc13bd1"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-legacy-first-marker.txt",
+      "kind": "rail-owner-refinement-legacy-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Exact17.6 changed-path shortcut refresh through reconnect; same29807, older rc6 framework. Settings unchanged. See rail-ownership-validation.md; not frozen rc7.",
+      "bytes": 15,
+      "sha256": "9aaaee3be09d811e3d5c55c20ae3c1bbd9e524028086bda1235a903f848de3bc"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-legacy-focus-epoch.txt",
+      "kind": "rail-owner-refinement-legacy-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Exact17.6 changed-path shortcut refresh through reconnect; same29807, older rc6 framework. Settings unchanged. See rail-ownership-validation.md; not frozen rc7.",
+      "bytes": 5279605,
+      "sha256": "1cf5a66c7538e8fa82c6857c3081ae7cadc86b922ddf6c058211cb536ecd09e6"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-legacy-glyphs.json",
+      "kind": "rail-owner-refinement-legacy-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Exact17.6 changed-path shortcut refresh through reconnect; same29807, older rc6 framework. Settings unchanged. See rail-ownership-validation.md; not frozen rc7.",
+      "bytes": 783,
+      "sha256": "860f2da323e78a2f1d0d118356bed7051e0513309b91ae243cb8f38130575a2e"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-legacy-reconnect-marker.txt",
+      "kind": "rail-owner-refinement-legacy-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Exact17.6 changed-path shortcut refresh through reconnect; same29807, older rc6 framework. Settings unchanged. See rail-ownership-validation.md; not frozen rc7.",
+      "bytes": 15,
+      "sha256": "f7a6aa8fa8a8d0927b5b4b1c2d443f96393cbdacbd2373bec1755e5708357042"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-legacy-reconnected-epoch.txt",
+      "kind": "rail-owner-refinement-legacy-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Exact17.6 changed-path shortcut refresh through reconnect; same29807, older rc6 framework. Settings unchanged. See rail-ownership-validation.md; not frozen rc7.",
+      "bytes": 5314016,
+      "sha256": "ebcd7dfec69aa60454ea69834ec4c7087816c1dc03dedda2c46719304346a85f"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-legacy-settings-after.xml",
+      "kind": "rail-owner-refinement-legacy-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Exact17.6 changed-path shortcut refresh through reconnect; same29807, older rc6 framework. Settings unchanged. See rail-ownership-validation.md; not frozen rc7.",
+      "bytes": 664,
+      "sha256": "fd0e0b2afa100c56f28576b1e267d699a5908247486f95357acc6e83226ae38c"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-legacy-settings-before.xml",
+      "kind": "rail-owner-refinement-legacy-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Exact17.6 changed-path shortcut refresh through reconnect; same29807, older rc6 framework. Settings unchanged. See rail-ownership-validation.md; not frozen rc7.",
+      "bytes": 664,
+      "sha256": "fd0e0b2afa100c56f28576b1e267d699a5908247486f95357acc6e83226ae38c"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rail-reattach-legacy-apps.png",
+      "kind": "rail-owner-refinement-legacy-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Exact17.6 changed-path shortcut refresh through reconnect; same29807, older rc6 framework. Settings unchanged. See rail-ownership-validation.md; not frozen rc7.",
+      "bytes": 183597,
+      "sha256": "14b4b38dc58b9b8e85d40ef52d998d989c7e4a30183052ded7c8158185c7391f"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rail-reattach-legacy-first.png",
+      "kind": "rail-owner-refinement-legacy-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Exact17.6 changed-path shortcut refresh through reconnect; same29807, older rc6 framework. Settings unchanged. See rail-ownership-validation.md; not frozen rc7.",
+      "bytes": 152560,
+      "sha256": "7a64b4da5c2fa83f3cc596364808987b9831040098d68df5fb4e7f79be519680"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rail-reattach-legacy-focus.png",
+      "kind": "rail-owner-refinement-legacy-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Exact17.6 changed-path shortcut refresh through reconnect; same29807, older rc6 framework. Settings unchanged. See rail-ownership-validation.md; not frozen rc7.",
+      "bytes": 177771,
+      "sha256": "6260e97083de5ac964ea920d57013a83ae8aab1a38191a0a6b39ef43780f76c8"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rail-reattach-legacy-gamesnacks-closed.png",
+      "kind": "rail-owner-refinement-legacy-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Exact17.6 changed-path shortcut refresh through reconnect; same29807, older rc6 framework. Settings unchanged. See rail-ownership-validation.md; not frozen rc7.",
+      "bytes": 178148,
+      "sha256": "054ba1578aa7271c132887430d189f44e32042a95ce4c18bd9ba5965fbc6ecca"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rail-reattach-legacy-gamesnacks.png",
+      "kind": "rail-owner-refinement-legacy-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Exact17.6 changed-path shortcut refresh through reconnect; same29807, older rc6 framework. Settings unchanged. See rail-ownership-validation.md; not frozen rc7.",
+      "bytes": 151496,
+      "sha256": "33cbf9c6ff40f4e414830cdd805d5e65779b4dcb8a72ca54195dd3ed46d6de3b"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rail-reattach-legacy-recents.png",
+      "kind": "rail-owner-refinement-legacy-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Exact17.6 changed-path shortcut refresh through reconnect; same29807, older rc6 framework. Settings unchanged. See rail-ownership-validation.md; not frozen rc7.",
+      "bytes": 71838,
+      "sha256": "2396cdab30d621414ded5e8c0a78df13b6a996202ebe0106c1580c8b73542f56"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rail-reattach-legacy-reconnected.png",
+      "kind": "rail-owner-refinement-legacy-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Exact17.6 changed-path shortcut refresh through reconnect; same29807, older rc6 framework. Settings unchanged. See rail-ownership-validation.md; not frozen rc7.",
+      "bytes": 172037,
+      "sha256": "5282b649b6c311df825acbf9fad2ca7ea6b069b5af9a3ea3f90ca8cd2e7b62cd"
     }
   ]
 }

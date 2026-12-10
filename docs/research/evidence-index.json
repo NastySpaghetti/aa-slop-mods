@@ -7852,6 +7852,240 @@
       "context": "Exact17.6 changed-path shortcut refresh through reconnect; same29807, older rc6 framework. Settings unchanged. See rail-ownership-validation.md; not frozen rc7.",
       "bytes": 172037,
       "sha256": "5282b649b6c311df825acbf9fad2ca7ea6b069b5af9a3ea3f90ca8cd2e7b62cd"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-beta-before-reconnect-epoch.txt",
+      "kind": "rail-owner-refinement-beta-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Beta changed path after explicit restart21535; first19752/native rail, misnamed initial clock and blank launcher captures excluded. Shortcut removal after reconnect and exact settings restore pass. Older rc7 framework remains; see rail-ownership-validation.md.",
+      "bytes": 4579832,
+      "sha256": "d1131310d68cfad7db59af5c57d61254cf7dfa5b87c7cf2ef58eab5bae97917d"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-beta-cleanup-epoch.txt",
+      "kind": "rail-owner-refinement-beta-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Beta changed path after explicit restart21535; first19752/native rail, misnamed initial clock and blank launcher captures excluded. Shortcut removal after reconnect and exact settings restore pass. Older rc7 framework remains; see rail-ownership-validation.md.",
+      "bytes": 4766974,
+      "sha256": "cf7f82fcb1fe314d9e4f41134fab977ef41889fe121a1d7e4d71a478f58b00be"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-beta-crash.txt",
+      "kind": "rail-owner-refinement-beta-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Beta changed path after explicit restart21535; first19752/native rail, misnamed initial clock and blank launcher captures excluded. Shortcut removal after reconnect and exact settings restore pass. Older rc7 framework remains; see rail-ownership-validation.md.",
+      "bytes": 9826,
+      "sha256": "7f038eece7e0d5a3bb5658a2cf42e71683c4d3206c178100298390b5494f80ac"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-beta-enabled-first-epoch.txt",
+      "kind": "rail-owner-refinement-beta-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Beta changed path after explicit restart21535; first19752/native rail, misnamed initial clock and blank launcher captures excluded. Shortcut removal after reconnect and exact settings restore pass. Older rc7 framework remains; see rail-ownership-validation.md.",
+      "bytes": 4702051,
+      "sha256": "805a22af9eb94c6a7d47eb2c741bb5fad8980ae7906d6c41c9353a2e45c7bdc2"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-beta-enabled-restart-epoch.txt",
+      "kind": "rail-owner-refinement-beta-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Beta changed path after explicit restart21535; first19752/native rail, misnamed initial clock and blank launcher captures excluded. Shortcut removal after reconnect and exact settings restore pass. Older rc7 framework remains; see rail-ownership-validation.md.",
+      "bytes": 4573468,
+      "sha256": "333cb1ead99a105a80aa3b1e4e47ad555c54494e47f2494144f46690be34bb36"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-beta-enabled-restart-marker.txt",
+      "kind": "rail-owner-refinement-beta-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Beta changed path after explicit restart21535; first19752/native rail, misnamed initial clock and blank launcher captures excluded. Shortcut removal after reconnect and exact settings restore pass. Older rc7 framework remains; see rail-ownership-validation.md.",
+      "bytes": 15,
+      "sha256": "77ee6ec7ec34d5dfc4d08b2e9823570d2751b4db0b02d5b561fe39192da0a7bb"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-beta-final-epoch.txt",
+      "kind": "rail-owner-refinement-beta-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Beta changed path after explicit restart21535; first19752/native rail, misnamed initial clock and blank launcher captures excluded. Shortcut removal after reconnect and exact settings restore pass. Older rc7 framework remains; see rail-ownership-validation.md.",
+      "bytes": 4620118,
+      "sha256": "50a216b2ed7303c387ed0dc0955ec5fe6186bc8ce4a6c1dff5021f3a3ee4dbd6"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-beta-first-epoch.txt",
+      "kind": "rail-owner-refinement-beta-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Beta changed path after explicit restart21535; first19752/native rail, misnamed initial clock and blank launcher captures excluded. Shortcut removal after reconnect and exact settings restore pass. Older rc7 framework remains; see rail-ownership-validation.md.",
+      "bytes": 4573730,
+      "sha256": "ff51ee04bca5a11fccc4201b30217318b1fb616a5445f5a8410d948537105746"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-beta-first-marker.txt",
+      "kind": "rail-owner-refinement-beta-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Beta changed path after explicit restart21535; first19752/native rail, misnamed initial clock and blank launcher captures excluded. Shortcut removal after reconnect and exact settings restore pass. Older rc7 framework remains; see rail-ownership-validation.md.",
+      "bytes": 15,
+      "sha256": "1ef01cd31f9935444c6c34f008e3e5bbca7f9bacdcd3e40d7e085ba9b4bd2157"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-beta-focus-epoch.txt",
+      "kind": "rail-owner-refinement-beta-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Beta changed path after explicit restart21535; first19752/native rail, misnamed initial clock and blank launcher captures excluded. Shortcut removal after reconnect and exact settings restore pass. Older rc7 framework remains; see rail-ownership-validation.md.",
+      "bytes": 4802109,
+      "sha256": "e50c6f066f05e5f770b9b508756d12e9d399a6467c27c9128dba37934e0f367e"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-beta-glyphs.json",
+      "kind": "rail-owner-refinement-beta-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Beta changed path after explicit restart21535; first19752/native rail, misnamed initial clock and blank launcher captures excluded. Shortcut removal after reconnect and exact settings restore pass. Older rc7 framework remains; see rail-ownership-validation.md.",
+      "bytes": 781,
+      "sha256": "5d17e6f3cd9420bcd7b4828b2e985d7386491ac25741ead424ac64726c7ea8fa"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-beta-reconnect-epoch.txt",
+      "kind": "rail-owner-refinement-beta-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Beta changed path after explicit restart21535; first19752/native rail, misnamed initial clock and blank launcher captures excluded. Shortcut removal after reconnect and exact settings restore pass. Older rc7 framework remains; see rail-ownership-validation.md.",
+      "bytes": 4752750,
+      "sha256": "fe4675345c229d25833e70323a91f7797a0a0a5e8558838ff669cd0b336f9e2d"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-beta-reconnect-marker.txt",
+      "kind": "rail-owner-refinement-beta-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Beta changed path after explicit restart21535; first19752/native rail, misnamed initial clock and blank launcher captures excluded. Shortcut removal after reconnect and exact settings restore pass. Older rc7 framework remains; see rail-ownership-validation.md.",
+      "bytes": 15,
+      "sha256": "cf79093530ea6d02b57b7b79e00ee3563a1b8cc1d914d69059e1c8fd3ffa1e01"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-beta-settings-before.xml",
+      "kind": "rail-owner-refinement-beta-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Beta changed path after explicit restart21535; first19752/native rail, misnamed initial clock and blank launcher captures excluded. Shortcut removal after reconnect and exact settings restore pass. Older rc7 framework remains; see rail-ownership-validation.md.",
+      "bytes": 818,
+      "sha256": "47fcd68f69995b81f4c794c1a11a4b7deb222748a1cc65d16863f7fca9adffda"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-beta-settings-enabled.xml",
+      "kind": "rail-owner-refinement-beta-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Beta changed path after explicit restart21535; first19752/native rail, misnamed initial clock and blank launcher captures excluded. Shortcut removal after reconnect and exact settings restore pass. Older rc7 framework remains; see rail-ownership-validation.md.",
+      "bytes": 817,
+      "sha256": "757fe3889a2638081c571d4b3309140f4acb1e23ab15000895b96a0510344a42"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-beta-settings-restored.xml",
+      "kind": "rail-owner-refinement-beta-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Beta changed path after explicit restart21535; first19752/native rail, misnamed initial clock and blank launcher captures excluded. Shortcut removal after reconnect and exact settings restore pass. Older rc7 framework remains; see rail-ownership-validation.md.",
+      "bytes": 818,
+      "sha256": "47fcd68f69995b81f4c794c1a11a4b7deb222748a1cc65d16863f7fca9adffda"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rail-reattach-beta-clock-closed.png",
+      "kind": "rail-owner-refinement-beta-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Beta changed path after explicit restart21535; first19752/native rail, misnamed initial clock and blank launcher captures excluded. Shortcut removal after reconnect and exact settings restore pass. Older rc7 framework remains; see rail-ownership-validation.md.",
+      "bytes": 194472,
+      "sha256": "db90f73701a0366421acb608a19f4bb7ddd421037611b4ec1789738245fecbd2"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rail-reattach-beta-clock.png",
+      "kind": "rail-owner-refinement-beta-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Beta changed path after explicit restart21535; first19752/native rail, misnamed initial clock and blank launcher captures excluded. Shortcut removal after reconnect and exact settings restore pass. Older rc7 framework remains; see rail-ownership-validation.md.",
+      "bytes": 198707,
+      "sha256": "44f52c5a3482c6f56660605f2187138c1e5b651af22fa9070c0ffd027c06136c"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rail-reattach-beta-enabled-clock.png",
+      "kind": "rail-owner-refinement-beta-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Beta changed path after explicit restart21535; first19752/native rail, misnamed initial clock and blank launcher captures excluded. Shortcut removal after reconnect and exact settings restore pass. Older rc7 framework remains; see rail-ownership-validation.md.",
+      "bytes": 71241,
+      "sha256": "d68612c0e781648fd967a64ebc4062b055affb5aa02e23c3bdc052c0857f64fc"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rail-reattach-beta-enabled-first.png",
+      "kind": "rail-owner-refinement-beta-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Beta changed path after explicit restart21535; first19752/native rail, misnamed initial clock and blank launcher captures excluded. Shortcut removal after reconnect and exact settings restore pass. Older rc7 framework remains; see rail-ownership-validation.md.",
+      "bytes": 168929,
+      "sha256": "5b564ae31524b6826a4779f5499d207339f91fd47270e057e27df854a95f3ff8"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rail-reattach-beta-first.png",
+      "kind": "rail-owner-refinement-beta-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Beta changed path after explicit restart21535; first19752/native rail, misnamed initial clock and blank launcher captures excluded. Shortcut removal after reconnect and exact settings restore pass. Older rc7 framework remains; see rail-ownership-validation.md.",
+      "bytes": 199267,
+      "sha256": "153e02fc81c482aa8c0bdd7fbb0bbd7eb474ad9a87c14c3f8e7dcc0c7a298f14"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rail-reattach-beta-focus.png",
+      "kind": "rail-owner-refinement-beta-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Beta changed path after explicit restart21535; first19752/native rail, misnamed initial clock and blank launcher captures excluded. Shortcut removal after reconnect and exact settings restore pass. Older rc7 framework remains; see rail-ownership-validation.md.",
+      "bytes": 160747,
+      "sha256": "1281022e9b46f0a950b8acc7f3b1f52a277cc87a6d6b686c0d14230c4fd3c0bb"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rail-reattach-beta-launcher.png",
+      "kind": "rail-owner-refinement-beta-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Beta changed path after explicit restart21535; first19752/native rail, misnamed initial clock and blank launcher captures excluded. Shortcut removal after reconnect and exact settings restore pass. Older rc7 framework remains; see rail-ownership-validation.md.",
+      "bytes": 15518,
+      "sha256": "32fc9ccce845240c836c5924ef045d1825385734412db26e08c682382d2a28a7"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rail-reattach-beta-layout.xml",
+      "kind": "rail-owner-refinement-beta-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Beta changed path after explicit restart21535; first19752/native rail, misnamed initial clock and blank launcher captures excluded. Shortcut removal after reconnect and exact settings restore pass. Older rc7 framework remains; see rail-ownership-validation.md.",
+      "bytes": 25189,
+      "sha256": "2f9b3e81eb959b6963f5f2f5ae46e568c4b00ee23832fc6c48889cd1e4dfc2f1"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rail-reattach-beta-recents.png",
+      "kind": "rail-owner-refinement-beta-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Beta changed path after explicit restart21535; first19752/native rail, misnamed initial clock and blank launcher captures excluded. Shortcut removal after reconnect and exact settings restore pass. Older rc7 framework remains; see rail-ownership-validation.md.",
+      "bytes": 69859,
+      "sha256": "8299559bef7d4b83ea513df754e4ea5a8a83fa936b4d2f3f1e250449cda252a0"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rail-reattach-beta-settings-restore.xml",
+      "kind": "rail-owner-refinement-beta-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Beta changed path after explicit restart21535; first19752/native rail, misnamed initial clock and blank launcher captures excluded. Shortcut removal after reconnect and exact settings restore pass. Older rc7 framework remains; see rail-ownership-validation.md.",
+      "bytes": 25188,
+      "sha256": "e4a47f13b3a94291194d78c041acb51818277085bbad98db083713d9abbf72fb"
     }
   ]
 }

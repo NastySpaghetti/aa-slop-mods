@@ -30,7 +30,7 @@ The supplementary JADX export completed with 260 errors; it is incomplete source
 
 | Group | Verified 18.3 contract / change |
 | --- | --- |
-| Flags | `xub.ev():Object`, `ew(Context):Object`; field b is the flag name; typed `xug.l(Context):boolean`, `xum.l(Context):long`, `xuk.l():double`; package filter `adhb` b/c fields |
+| Flags | `xub.ev():Object`, `ew(Context):Object`; field b is the flag name; typed cache readers `xug.m(Context):boolean`, `xum.m(Context):long`, `xuk.l():double`; package filter `adhb` b/c fields |
 | Required apps | `mtj.b(Context):int` is status, while a is the version getter; `twt.a(Context):int`; assistant `ldt.c(Context):boolean`; customization `pjg.m(ComponentName):boolean` |
 | Video | `keo.a(zfi):int` is frame-rate selection; `kew.E(int):boolean` remains configuration eligibility |
 | Launcher | `nqk.invoke(Object)`, raw `$cid` field; entertainment/optimized partitions move to cases 14/15; `hdc.d` is the tab list |
@@ -45,3 +45,11 @@ The supplementary JADX export completed with 260 errors; it is incomplete source
 REA class Evidence: flag base `ev_6cffae221439e09f4c3f2a64e36ded1fd91c9a69b8a6e2164be01810a32dca3e`; merged utility `ev_b09db8c96d3d33f131ed4adbab9b04e3a272e8fc52db743ae1bff504ad2cb5a8` includes raw prototypes `(Lcom/google/android/gms/car/DrawingSpec;Lkwr;)I` and `(ILadet;)Lcom/google/android/gms/car/CarSensorEvent;`; launcher discriminator `ev_b28454431984f02fbf615d52a67d4f9016d1910df577014ef3acf896da9b7747` confirms `$cid:int`. Package parent Evidence is `ev_4465d8a4f4fba75eb50d20e47510d814cb5b718c838a32d5c53214d0557af3d5`; its complete record is retained in the lab alongside the summary.
 
 The initial beta profile enables only these migrated groups. Startup/app tracking/recents stay unavailable pending their separate contract changes and runtime checks. Older profiles retain their original method defaults. A new exact profile and successful reflection preflight do not by themselves establish behavioral passes.
+
+## Startup and recents follow-up
+
+The next adapter revision explicitly maps app tracking to `oeg.k(CarRegionId,off,long)`, singleton b and current-app f; app starter `oeh.a/i/k` with route shu; dashboard suppression targets okm/ojz.p. Startup providers oex/ofa now return their Intent through **c() without the previous token argument**. Autoplay uses neb.get with ndy(ndx,ComponentName), and ndx.e retains NO_AUTOPLAY_USER_OPTED_OUT.
+
+Recents now uses rail pba, model paq, item pdz and category pal.f=RECENT. The binder moves m→l, the four view fields move H/I/J/K→G/H/I/J, and empty-item construction moves to pdx.e(). The model's m factory now takes **ofe + pal + four booleans**, using the verified static ofe.c(ComponentName) key factory, instead of ComponentName + category + three booleans. Screen mun/siz retains s/x/di methods. Car activity manager jwz.u, display state jwl.f and activity jwe H/y/l retain the relevant contracts. Media connection nbe(Context,ComponentName,Bundle) uses nba/ncd states with unchanged semantic CONNECTING and DISCONNECTED_OUT_OF_CONNECTION_LIFECYCLE. Reflection preflight and VM behavior are checked separately.
+
+Cache-path correction: although xug.l/xum.l exist, aedj's generated flag accessors call **m(null)** directly. The first beta run logged Double overrides and rendered Maps but did not establish Boolean/Long overrides or Phone Apps behavior. The revised profile hooks m, covering direct cached calls and calls through l. Similarity and successful registration alone would have missed this distinction.

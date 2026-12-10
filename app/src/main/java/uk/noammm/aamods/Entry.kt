@@ -737,8 +737,9 @@ class Entry : IXposedHookLoadPackage {
     private fun hookStartOnLauncher() {
         val symbols = requireNotNull(profile).navigation
         val token = XposedHelpers.findClass(symbols.token, cl)
+        val startupParameters = if (symbols.startupWithToken) arrayOf(token) else emptyArray()
         val startup = listOf(symbols.mapStartup, symbols.appStartup).map { owner ->
-            XposedHelpers.findClass(owner, cl).getDeclaredMethod("b", token).apply {
+            XposedHelpers.findClass(owner, cl).getDeclaredMethod(symbols.startupMethod, *startupParameters).apply {
                 isAccessible = true; require(returnType == Intent::class.java)
             }
         }
@@ -1065,13 +1066,20 @@ class Entry : IXposedHookLoadPackage {
         val rail = type(symbols.rail)
         val model = type(symbols.railModel)
         field(rail, "c", model)
-        for (name in listOf("H", "I", "J", "K")) require(View::class.java.isAssignableFrom(rail.getDeclaredField(name).type))
+        require(symbols.railViews.size == RAIL_SLOTS.size)
+        for (name in symbols.railViews) require(View::class.java.isAssignableFrom(rail.getDeclaredField(name).type))
         val item = type(symbols.railItem)
         val category = type(symbols.railCategory)
         val recent = category.getDeclaredField(symbols.recentField).apply { isAccessible = true }.get(null)
         require((recent as Enum<*>).name == "RECENT")
-        require(inheritedMethod(model, symbols.railFactory, ComponentName::class.java, category,
-            Boolean::class.javaPrimitiveType!!, Boolean::class.javaPrimitiveType!!, Boolean::class.javaPrimitiveType!!).returnType == item)
+        val keyType = symbols.railKeyFactory?.let { factory ->
+            val method = inheritedMethod(type(factory.owner), factory.method, ComponentName::class.java)
+            require(Modifier.isStatic(method.modifiers) && method.returnType == type(requireNotNull(profile).launcher.appKey))
+            method.returnType
+        } ?: ComponentName::class.java
+        require(symbols.railFactoryFlags in 3..4)
+        val factoryParameters = listOf(keyType, category) + List(symbols.railFactoryFlags) { Boolean::class.javaPrimitiveType!! }
+        require(inheritedMethod(model, symbols.railFactory, *factoryParameters.toTypedArray()).returnType == item)
         val empty = inheritedMethod(type(symbols.emptyItem.owner), symbols.emptyItem.method)
         require(empty.returnType == item && Modifier.isStatic(empty.modifiers))
         val screen = type(symbols.screen)
@@ -1138,7 +1146,7 @@ class Entry : IXposedHookLoadPackage {
                 rail = param.thisObject
             }
         })
-        queueRecentsMethod(symbols.rail, "m", arrayOf(XposedHelpers.findClass(RAIL_SLOT, cl), XposedHelpers.findClass(symbols.railItem, cl)), object : XC_MethodHook() {
+        queueRecentsMethod(symbols.rail, symbols.railBind, arrayOf(XposedHelpers.findClass(RAIL_SLOT, cl), XposedHelpers.findClass(symbols.railItem, cl)), object : XC_MethodHook() {
             override fun beforeHookedMethod(param: MethodHookParam) {
                 val view = param.args[0] as View
                 val slot = if (view.id == View.NO_ID) -1 else RAIL_SLOTS.indexOf(view.resources.getResourceEntryName(view.id))
@@ -1153,18 +1161,23 @@ class Entry : IXposedHookLoadPackage {
         val app = synchronized(openApps) { openApps.keys.toList() }.asReversed().getOrNull(slot)
             ?: return XposedHelpers.callStaticMethod(XposedHelpers.findClass(symbols.emptyItem.owner, cl), symbols.emptyItem.method)
         val recent = XposedHelpers.getStaticObjectField(XposedHelpers.findClass(symbols.railCategory, cl), symbols.recentField)
-        return XposedHelpers.callMethod(model, symbols.railFactory, app, recent, false, false, false)
+        val key = symbols.railKeyFactory?.let { factory ->
+            XposedHelpers.callStaticMethod(XposedHelpers.findClass(factory.owner, cl), factory.method, app)
+        } ?: app
+        val arguments = listOf(key, recent) + List(symbols.railFactoryFlags) { false }
+        return XposedHelpers.callMethod(model, symbols.railFactory, *arguments.toTypedArray())
     }
 
     // Binds all four slots again (fitShortcuts makes room for them, rather than Android Auto's two to four by height)
     private fun refreshRail() {
         val fragment = rail ?: return
-        val slots = listOf("H", "I", "J", "K").map { XposedHelpers.getObjectField(fragment, it) as View? }
+        val symbols = requireNotNull(profile).recents
+        val slots = symbols.railViews.map { XposedHelpers.getObjectField(fragment, it) as View? }
         val first = slots.firstOrNull() ?: return
         first.post {
             safely("rail apps") {
                 slots.forEachIndexed { slot, view ->
-                    if (view != null) XposedHelpers.callStaticMethod(fragment.javaClass, "m", view, railItem(slot) ?: return@forEachIndexed)
+                    if (view != null) XposedHelpers.callStaticMethod(fragment.javaClass, symbols.railBind, view, railItem(slot) ?: return@forEachIndexed)
                 }
             }
         }

@@ -38,6 +38,7 @@ data class NavigationSymbols(
     val state: String, val starter: String, val route: String, val token: String,
     val dashboardControllers: List<String>, val mapStartup: String, val appStartup: String,
     val autoplay: String, val autoplayDecision: String, val autoplayResult: String,
+    val startupMethod: String = "b", val startupWithToken: Boolean = true,
 )
 data class RecentsSymbols(
     val rail: String, val railModel: String, val railItem: String, val railCategory: String,
@@ -45,6 +46,8 @@ data class RecentsSymbols(
     val screen: String, val screenBase: String, val screenIntent: String, val screenView: String, val screenFinish: String,
     val activityManager: String, val displayManager: String, val activity: String,
     val mediaConnection: String, val mediaBundle: Boolean, val mediaState: String, val mediaStatus: String,
+    val railBind: String = "m", val railViews: List<String> = listOf("H", "I", "J", "K"),
+    val railKeyFactory: MethodSymbol? = null, val railFactoryFlags: Int = 3,
 )
 data class MicroGSymbols(val availability: String, val verify: MethodSymbol, val verifierContext: String,
     val contextIsObject: Boolean, val result: String, val dynamitePermission: String = "h")
@@ -121,20 +124,20 @@ object Compatibility {
                 "acqn", "acpm", "acpa", "yls", "mkx", "mlb", "nbp", "nbo"),
         ),
     ).let { stable ->
-        // The beta is an independent exact artifact. Unmigrated navigation/recents
-        // groups remain gated off; inherited unused symbols are not beta mappings.
+        // The beta is an independent exact artifact; every obfuscated symbol group
+        // below is explicit so it cannot silently inherit a stable build's mapping.
         stable + stable.last().copy(
             id = "18.3.165004-daily-arm64-api32", versionCode = 183165004,
             baseSha256 = "b74c3ca57ef47814d9d5f8206a4b5c2eba1603e39b4745e389c87b95cfb2b86e",
             flags = FlagSymbols("xub", "ev", "ew", "adhb", listOf(
-                TypedFlagAccessor("xug", "l", true, FlagValueType.BOOLEAN),
-                TypedFlagAccessor("xum", "l", true, FlagValueType.LONG),
+                TypedFlagAccessor("xug", "m", true, FlagValueType.BOOLEAN),
+                TypedFlagAccessor("xum", "m", true, FlagValueType.LONG),
                 TypedFlagAccessor("xuk", "l", false, FlagValueType.DOUBLE),
             )),
             migratedFeatures = setOf("flags", "telemetry binds", "forced apps", "frame rate", "launcher tabs",
                 "phone app rail", "app allowlist", "phone app size", "pinned apps", "assistant tiles",
                 "default apps", "notifications", "lockouts", "phone screen", "phone screen on USB changes",
-                "resolution", "microG"),
+                "resolution", "microG", "open apps", "start on launcher", "recents"),
             forcedApps = ForcedAppsSymbols(listOf(MethodSymbol("mtj", "b"), MethodSymbol("twt", "a")),
                 MethodSymbol("ldt", "c"), MethodSymbol("pjg", "m")),
             video = VideoSymbols(MethodSymbol("keo", "a"), "zfi", MethodSymbol("kew", "E")),
@@ -142,6 +145,11 @@ object Compatibility {
             appUi = AppUiSymbols(MethodSymbol("ktp", "p"), "kwr", "ofo", "ogc", "ogb", "oft", "siw",
                 "zws", "rzv", "plt", "pme"),
             connection = ConnectionSymbols("tng", "lco", "tpb", "tyn", ShutdownWorker("ynp", "a", "\$cid", 2)),
+            navigation = NavigationSymbols("oeg", "oeh", "shu", "siw", listOf("okm", "ojz"),
+                "oex", "ofa", "neb", "ndx", "ndy", "c", false),
+            recents = RecentsSymbols("pba", "paq", "pdz", "pal", "f", "m", MethodSymbol("pdx", "e"),
+                "mun", "siz", "s", "x", "di", "jwz", "jwl", "jwe", "nbe", true, "nba", "ncd",
+                "l", listOf("G", "H", "I", "J"), MethodSymbol("ofe", "c"), 4),
             microG = MicroGSymbols("ucq", MethodSymbol("ucr", "d"), "c", true, "ucn", "j"),
             appValidation = AppValidationSymbols("khx", "sgq", "zxu", "kho", "t", "t"),
             driving = DrivingSymbols(listOf(MethodSymbol("sju", "n"), MethodSymbol("ktp", "r")),

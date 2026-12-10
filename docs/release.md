@@ -8,7 +8,7 @@ The rc3 archive below is historical and does not include subsequent diagnostics,
 
 A later RailFocusAnchor experiment passed first selection but failed repeated traversal and was reverted. After reverting that trial, production matched archived rc4; a subsequent cold-start timing change is being validated separately. The anchor trial must not be presented as a delivered repair. Controller/reconnect acceptance remains open.
 
-Development after rc4 changes only the cold-start time allowances. Build bdbbc8ba2b652a4fd6edcb5d306b43bf2156eed281c265e5476f9d04ecc1afd2 passes one first-attempt beta cold boot; it is not the immutable archive below. A new clean-checkout candidate and cross-profile checks remain required before delivering those changed bytes.
+Development after rc4 changes cold-start time allowances and adds a bounded temporary-display release guard for subsequent developer-server connections. Build bdbbc8ba2b652a4fd6edcb5d306b43bf2156eed281c265e5476f9d04ecc1afd2 passes one first-attempt beta cold boot; it is not the immutable archive below. A new clean-checkout candidate and cross-profile checks remain required before delivering those changed bytes.
 
 ## Clean rc4 build checkpoint
 

@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
+  "indexedAtSource": "e50278d plus display-release guard validation",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -1041,6 +1042,38 @@
       "moduleBuildId": "bdbbc8ba2b652a4fd6edcb5d306b43bf2156eed281c265e5476f9d04ecc1afd2",
       "bytes": 1261,
       "sha256": "f91f1cb25cc96708e31e21643bf10e6c3439ad63f40aa498742700d73c9e5750"
+    },
+    {
+      "root": "checkout",
+      "path": "re/display-guard-second.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "f23056b0c2799776aaebae8f5fde01d0acf44a3007ec393d43ec5756c65a8ad7",
+      "bytes": 327373,
+      "sha256": "838657dc71391da02880468c6c8d72044a2e31cff150fab101a67ce9dbe72c83"
+    },
+    {
+      "root": "checkout",
+      "path": "re/display-guard-third.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "f23056b0c2799776aaebae8f5fde01d0acf44a3007ec393d43ec5756c65a8ad7",
+      "bytes": 168528,
+      "sha256": "6aa9c52a81f91159cc2ad78e82a26b188c7f239d6574167d1340687fb290ad28"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/display-guard-beta-reconnect-log.txt",
+      "kind": "runtime-log",
+      "moduleBuildId": "f23056b0c2799776aaebae8f5fde01d0acf44a3007ec393d43ec5756c65a8ad7",
+      "bytes": 4579033,
+      "sha256": "a57685065e10747107e43843d72c8c7ab38859295a948d4e45a29e3a52b78dbd"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/display-guard-beta-crash.txt",
+      "kind": "crash-buffer",
+      "moduleBuildId": "f23056b0c2799776aaebae8f5fde01d0acf44a3007ec393d43ec5756c65a8ad7",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
   ]
 }

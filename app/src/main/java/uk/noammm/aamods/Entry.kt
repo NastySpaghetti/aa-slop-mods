@@ -922,6 +922,7 @@ class Entry : IXposedHookLoadPackage {
         val operations = mutableListOf({ XposedBridge.hookMethod(start, startHook) },
             { XposedBridge.hookMethod(destroy, destroyHook) },
             { XposedBridge.hookMethod(bind, bindHook) }, { XposedBridge.hookMethod(init, trustHook) })
+        val previousForwarding = java.util.concurrent.atomic.AtomicBoolean(false)
         operations.add { XposedBridge.hookMethod(forwarding, object : XC_MethodHook() {
             override fun beforeHookedMethod(param: MethodHookParam) {
                 val socket = param.args[0] as java.net.Socket
@@ -930,8 +931,29 @@ class Entry : IXposedHookLoadPackage {
                     activeForwarders[param.thisObject] = (activeForwarders[param.thisObject] ?: 0) + 1
                 }
                 lifecycle(param.thisObject, "forwarding-started")
+                // Native stop can return before its virtual display is removed.
+                // An immediate new setup activity may then land on that dying
+                // display and leave the remote start-duplex transaction waiting.
+                // This is only the developer server's accepted-socket worker.
+                if (previousForwarding.get() && !socket.isClosed) {
+                    val displays = (param.thisObject as Context).getSystemService(android.hardware.display.DisplayManager::class.java)
+                    fun previousDisplayPresent() = displays.displays.any { it.name == "CarVirtualDeviceActivityVD" }
+                    if (previousDisplayPresent()) {
+                        lifecycle(param.thisObject, "awaiting-display-release")
+                        val deadline = SystemClock.elapsedRealtime() + 5_000
+                        while (!socket.isClosed && previousDisplayPresent() && SystemClock.elapsedRealtime() < deadline) {
+                            Thread.sleep(25)
+                        }
+                        if (socket.isClosed || previousDisplayPresent()) {
+                            closeAccepted(socket)
+                            lifecycle(param.thisObject, "display-release-timeout")
+                            param.result = null
+                        } else lifecycle(param.thisObject, "display-release-ready")
+                    }
+                }
             }
             override fun afterHookedMethod(param: MethodHookParam) {
+                previousForwarding.set(true)
                 synchronized(activeForwarders) {
                     activeForwarders[param.thisObject] = ((activeForwarders[param.thisObject] ?: 1) - 1).coerceAtLeast(0)
                 }

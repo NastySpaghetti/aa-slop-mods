@@ -3310,6 +3310,230 @@
       "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
       "bytes": 152634,
       "sha256": "8de9043bdda15d56297b8d95e6fcca7532feb3818021b4f3de3d68e141b1d242"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-beta-h-recents.png",
+      "kind": "rc6-exact-byte-rail-and-navigation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 178080,
+      "sha256": "8c554b92dc046b7c5f3c51b29ad0a67fc6addd35c696c5afa46f6568eced9ee5"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-beta-h-open.png",
+      "kind": "rc6-exact-byte-rail-and-navigation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 58509,
+      "sha256": "6bdf81f413c1bd94ade4e5f415d7f274346a4a1f2ec02b05476701ec4a01f5c2"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-beta-v-recents.png",
+      "kind": "rc6-exact-byte-rail-and-navigation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 550842,
+      "sha256": "ec279bdcc1ad212b9559f37d63edc35f81da1d1e6ed7eb4cb883a1672564089e"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-beta-v-open.png",
+      "kind": "rc6-exact-byte-rail-and-navigation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 458257,
+      "sha256": "b203d333d85a97594d704d69d626dc5d0ae0a2559732952c4c4529e026f446a6"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-beta-return-dashboard.png",
+      "kind": "rc6-exact-byte-rail-and-navigation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 568593,
+      "sha256": "362d159b336fbee4c5407999daa6132d4320c15c0f9aab6a3eb93ad47bc44cce"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-beta-return-launcher.png",
+      "kind": "rc6-exact-byte-rail-and-navigation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 628502,
+      "sha256": "e2f6f12673755c160550cd4c14e5e07d8deb2ce25172d80903357861390e6a14"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-beta-phone-apps.png",
+      "kind": "rc6-exact-byte-rail-and-navigation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 806180,
+      "sha256": "44c6aad046b5475be48d7012fad73af62d840f0c158a2ec6b1f43a801840dc5b"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-beta-clock.png",
+      "kind": "rc6-exact-byte-rail-and-navigation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 512921,
+      "sha256": "266f11a5f5c458cdd3b072c2bc3ae5d64e19a15f1665de8efbeb4473ff64abfb"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-legacy-h-recents.png",
+      "kind": "rc6-exact-byte-rail-and-navigation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 174040,
+      "sha256": "54fc428a5a7f6a7102d2d96b76fcdbf0fc2e235abf8736ad6b921fb53bcfad27"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-legacy-h-open.png",
+      "kind": "rc6-exact-byte-rail-and-navigation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 26514,
+      "sha256": "c820f6d971a985c17405ac8c4bd3debfc18e92823131590368ef7e6e6efbf7e0"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-legacy-v-recents.png",
+      "kind": "rc6-exact-byte-rail-and-navigation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 418172,
+      "sha256": "e63071c52e8fb90dc2ed9bbcf8d5519b348e7e7e06fad14ef380f0c80465f4a4"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-legacy-v-open.png",
+      "kind": "rc6-exact-byte-rail-and-navigation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 48938,
+      "sha256": "997c2ee62657698683e47de9d95452d6217ccf495760dfaf517781ec21d6e47e"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-legacy-return-launcher.png",
+      "kind": "rc6-exact-byte-rail-and-navigation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 388533,
+      "sha256": "50349668fbdea99b309a758fc44f1d095529995b101cc95797c8a29fa0859aa9"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-beta-horizontal-selection.txt",
+      "kind": "rc6-exact-byte-rail-and-navigation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 2896970,
+      "sha256": "a740adc153c785e69ef5b8970562e3c92888d8b8324a75747fdd06632119399d"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-beta-horizontal-glyphs.json",
+      "kind": "rc6-exact-byte-rail-and-navigation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 775,
+      "sha256": "e03e4aa709f08b3f3caa331c04e45051830ad9f6454173ba7b54b54abcc83583"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-beta-vertical-selection.txt",
+      "kind": "rc6-exact-byte-rail-and-navigation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 2867889,
+      "sha256": "3a72b5acfe6f01f97af388c1c4153d51157df2989915489a54d603c669027d06"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-beta-vertical-glyphs.json",
+      "kind": "rc6-exact-byte-rail-and-navigation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 773,
+      "sha256": "802424642ba6a0b1dd13fa27498189aae28f4d0afbae9999e9a1df184a8a77bb"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-beta-reconnect-epoch.txt",
+      "kind": "rc6-exact-byte-rail-and-navigation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 2888146,
+      "sha256": "afb54c09fbc6555c50ae0f6bd7968b8f98f0b12eb35c07bad3f623c0353111d7"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-beta-rail-crash.txt",
+      "kind": "rc6-exact-byte-rail-and-navigation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 135,
+      "sha256": "ce9c0e6b432ca610cd4adb6464a0cf2c42e400d9c494748bfac308e82a29f6dc"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-beta-clock-activities.txt",
+      "kind": "rc6-exact-byte-rail-and-navigation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 109995,
+      "sha256": "92a3259536640625d912863dfdd02e13c954bc3c9096449bec55581787d930cb"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-legacy-horizontal-selection.txt",
+      "kind": "rc6-exact-byte-rail-and-navigation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 9507687,
+      "sha256": "09f28cf616a55b2ec8c663979eb78771483573c8f4c3201314aad6e3aa5b807d"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-legacy-horizontal-glyphs.json",
+      "kind": "rc6-exact-byte-rail-and-navigation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 777,
+      "sha256": "d814d5cd769a77d09899b9e590165f0b3ab243b33231ce18be68f72c35847a7d"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-legacy-vertical-selection.txt",
+      "kind": "rc6-exact-byte-rail-and-navigation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 8598078,
+      "sha256": "173842a8ff82207803293006b72c36073f354e491b4d1385852a73810589c8b6"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-legacy-vertical-glyphs.json",
+      "kind": "rc6-exact-byte-rail-and-navigation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 775,
+      "sha256": "3befee279a01c70e0ddf605270cbf68ed94da8c30d58194e062c872ffb3919cc"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-legacy-reconnect-epoch.txt",
+      "kind": "rc6-exact-byte-rail-and-navigation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 8514791,
+      "sha256": "f6a33bdebc1122abacb6e4a96abb39dbe32e6f3f6afc275e621982d3822945db"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-legacy-return-epoch.txt",
+      "kind": "rc6-exact-byte-rail-and-navigation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 8329639,
+      "sha256": "0abd24225f5f22c7a63a43c24ab035d1118d68d6d57516807f0a74497d2613e5"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-legacy-state.xml",
+      "kind": "rc6-exact-byte-rail-and-navigation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 6529,
+      "sha256": "17f55d70b28b9470b69bc99dcc1d2e94ab145dda0f94c9a7754ad963b284c4a1"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-legacy-rail-crash.txt",
+      "kind": "rc6-exact-byte-rail-and-navigation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
   ]
 }

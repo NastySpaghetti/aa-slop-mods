@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "51fb05b rc6 build and first beta projection; trial evidence retained separately",
+  "indexedAtSource": "f965deb rc7 exact-byte beta and legacy runtime checkpoint; stable rc7 pending",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -5458,6 +5458,708 @@
       "context": "Exact archived rc7 AA processes; earlier rc6 framework remains in boot27, microG off; initial480p protocol/display0/dashboard pass; full regression pending",
       "bytes": 161284,
       "sha256": "7168f79eb2d154aae6ccef34b3601c87087f65bc43c4926156bbff64f8e1a0ed"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-beta-15min.jsonl",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 62391,
+      "sha256": "365622dcf94a11d6c0f78a0c4acc8a60a6ea2ae04f1b951a8ddfb84ebfb28f07"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-beta-clock-epoch.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 2741814,
+      "sha256": "eb126efcb11bafb2568e8fc518dbc208979cc78cc482ea39cf101e3dddd02e6f"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-beta-empty-return-epoch.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 2745556,
+      "sha256": "ce2a95b93b623e7e541ce3dab213f793f2674ca98d421b4e97698f5b477ec535"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-beta-empty-return-final-epoch.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 2779172,
+      "sha256": "9a4eda1d40afd47d1f93a449f1a24831158b3e17aa15640687fbdafde4c3dc76"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-beta-empty-return-marker.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 15,
+      "sha256": "e5bc0c501e6b82a1da73ae43d03a1a677ed0023c07088a6bf97a7d53fd2e7865"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-beta-gameplay-epoch.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 2790958,
+      "sha256": "6d02b30605d3d9ba6ecb5759733c0c9fc9ee503d7f92cc2f566d946f40848b90"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-beta-horizontal-epoch.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 2716160,
+      "sha256": "25eaef239f43cab4da74790b5348fa6e8bfa81f9cebdf8cd849f0930077b0998"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-beta-horizontal-marker.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 15,
+      "sha256": "8c238e34eeb69741ed9bef1b86034b12f3939dcdc086cf0f4ec2bed931471fad"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-beta-horizontal-open-glyphs.json",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 781,
+      "sha256": "e369ad07ac422ad5ba4b4a2692c0b6ebbdcf28aa8ec1e8e5a75829f104d2019a"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-beta-native-apps-marker.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 15,
+      "sha256": "25ceb89fad25c94edcbcb9ec991b1074312adb78d4c07c70468bd76b885dd133"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-beta-post-soak-initial-epoch.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 2968393,
+      "sha256": "714eecfb4060424ed8f4f94f4fc03375b9ff359fd545a4d8e5351acc20e9aca1"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-beta-post-soak-marker.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 15,
+      "sha256": "5f762f1f3d0e705c749e76997f08a1f6dc7f91b341156e4ee21d079af5f57f2a"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-beta-vertical-focus-epoch.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 2959910,
+      "sha256": "a90816ec214449ba3a380ca6054c8daad392bbe6f58f0bb555dfa8bea43db517"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-beta-vertical-glyphs.json",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 778,
+      "sha256": "9f8729286bd62f877318bfcf4416170ffb599eb5971d81db1d7f12c46c0a565b"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-beta-vertical-initial-epoch.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 2932627,
+      "sha256": "34ff73352b3b5b14cfdf84bdd757e262f0f69b748d156806fc57c194daa9ca8b"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-beta-vertical-marker.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 15,
+      "sha256": "9499e52406e2cb2994cac027ee2c4a80eaf352addccc95acdbd69ab9f1c706d2"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-beta-vertical-return-epoch.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 2872160,
+      "sha256": "08fbabf90a5968be4ef1ffb2da843c0f5a7b72516bb8defee47f422e649ebf45"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-clean-build.log",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 9367,
+      "sha256": "f029957a07ea812ff2da0db04f27b7f67a69185c916d3b9249aa220f22e6f822"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-legacy-after-empty-epoch.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 5040792,
+      "sha256": "5170bca7e1645d3802dc60db646f947baa95205e756d51920af2f212e6fbe1eb"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-legacy-after-empty-marker.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 15,
+      "sha256": "77f043121ccb1f6de6d69fddbac04aaca0f2e9d7a03241db4cde640f4eb2cd22"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-legacy-cleanup-epoch.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 5521569,
+      "sha256": "2280be5e842e0f62624074a996367dd30db5f0da248c84261803b99594d9d45e"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-legacy-crash.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-legacy-empty-marker.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 15,
+      "sha256": "393e8c5dfca96859de95ba2fa32f5d5335ca934edee27f4aefb739ae90831dc1"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-legacy-first-epoch.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 4195355,
+      "sha256": "7f6738c6806203cb85ac620bac60f156d4f4769973181e1db2c4c133cbff1304"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-legacy-first-marker.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 15,
+      "sha256": "ab980a5270921b7ec1201529c94f401d881fce83186ce70c152742b47c01df08"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-legacy-handoff-epoch.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 5481863,
+      "sha256": "0c0ad6c0d2ac4d640bc9285287a5062448055ffeab258983072b55cfc1cb79f8"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-legacy-handoff-marker.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 15,
+      "sha256": "263ef71665bfec031354f00a79832a346086bb6de0cee00d7359c50a7f192f3f"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-legacy-horizontal-epoch.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 4153616,
+      "sha256": "d6cd17f55cb2b25407642ed61b4776b02d40a42e4cd504e2d07c24428092e563"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-legacy-horizontal-glyphs.json",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 784,
+      "sha256": "a9b67c9a6356267e97ec6d48d5f7c8b1a3f671071f1c02f87aaf4e8b544d06e7"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-legacy-rail-final-epoch.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 5066601,
+      "sha256": "bb3d38c4517dec495ffc126d0cf94f0d916e2f688e21f8019de714e11f20dc13"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-legacy-recovered-epoch.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 4553641,
+      "sha256": "4503a557a1de079b7ac26dc1fcb9a9abe80ff68ffb8fda80134ce988ec41a1ca"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-legacy-state.xml",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 6529,
+      "sha256": "f905643dd00de6ed99069cd1629dd73e008c07aa5b7303619cab3128874b75bb"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-legacy-vertical-focus-epoch.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 4281531,
+      "sha256": "eb27be2dea6ce2852ffc8719f158327fd1733ebf6a55f5c3be51636237e312e6"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-legacy-vertical-glyphs.json",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 780,
+      "sha256": "919bfeef9cd5b1c0820af9b80b51e144835f9b43071b0154d312ce16820b58eb"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-legacy-vertical-initial-epoch.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 4249425,
+      "sha256": "c5f2d8b4f34ba4928986907644d0936150cdf272c9c06fe197566ead20daa442"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-legacy-vertical-marker.txt",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 15,
+      "sha256": "34de6f16aa98509b472a7e0353afcb16774cc574997a52a222b512053748aac0"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-source-fixtures.log",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 1194,
+      "sha256": "684fd6bdeaf90b98d9a39dfbe0c078a3fb813a42d3691b8de3fbc5ac7b5e04fe"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-clock-return.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 586351,
+      "sha256": "3dbedcaf5cfaba06ee64661288a2f827225a1feb920b1261bd4b29ab1d7da476"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-clock.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 499429,
+      "sha256": "f1df056109e7708e214c113f9ca745a940fbd6bd7a32e5c20ed20fc586686de0"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-diamond-board-ready.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 1653856,
+      "sha256": "42597007dad46da4e73eaa85d07169eede988963599e93a394755364e09e3e93"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-diamond-board-zero.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 1574927,
+      "sha256": "8c62eb4fc88e4d42100a0f01edce90caa2a2088a1f0c30764a8bed852008763f"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-diamond-input.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 1515360,
+      "sha256": "c40b8e07040f97c0877bdca22c4bbf066cb3e6f53c89b66f0a2b0adaef749552"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-diamond-menu.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 1423973,
+      "sha256": "9fdc4275968269c878a94c6a52309cb8c1c3754583f5188617cbf880acf2f292"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-empty-open.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 91974,
+      "sha256": "abe480d131fc02ae27022752105a57394ff4547ed9d362bb634d64eeaf3c682c"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-empty-preparation.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 397220,
+      "sha256": "2353828a215b536122afdb33644e30c142346af3f5ef5c786ddafc1de1fe5b62"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-empty-return-dashboard.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 124110,
+      "sha256": "0260d13acdc184642748588604eb94befcbd4e50558aae895737d0a89fce3993"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-empty-return-focus.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 102727,
+      "sha256": "483c15a26b65c5267f02b37787de25495dd463c46c7c736410da1671212281e0"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-empty-return-launcher.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 151751,
+      "sha256": "05d72aea227461b2aaecf5991cdce9e1666a3e819dac1b3cffd9cef5af6cc1ce"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-entertainment.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 480708,
+      "sha256": "1369bcfdc0b5ae722c2e1439084714067e66c566c1bc76dff99ddfd4fd96f9ce"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-game-back-first-focus.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 1565320,
+      "sha256": "3d9a3857370620631ddb4f8b41e8480a471f887026ca1d3544ffb38d63af61bf"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-game-back-focus.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 1565460,
+      "sha256": "09c52adc84e75cbb1399298c07ba61e5b9f0af18ab17015889e3b601e44d45e2"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-game-back-return.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 838983,
+      "sha256": "c8edeefa4755acbf1b3f4f1f8c52f1fc20a0b8e8fc7136cfa9a1af600c389143"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-gamesnacks.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 961125,
+      "sha256": "6c1ac40534a0260e3cc6f81071a0570f46a86e7ef294865ced847e6cb1ce1ebe"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-horizontal-focus.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 180595,
+      "sha256": "0e5bee0bf8e6e31377d4ae70a1b7f1f4c3846061abbb4bd5b3410a1e6dda8b45"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-horizontal-open.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 58379,
+      "sha256": "36a1a1a00ddea1bb5cfc57108d3b64a42cd7bfa8b3f6453d3f3ba7bd9640a8cf"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-horizontal-return-dashboard.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 159815,
+      "sha256": "1b7453e4e748e191a275f9cd89ed81d500891bf5244e9eb69124b6a675e2be2f"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-horizontal-return-launcher.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 171702,
+      "sha256": "ab01320ae3f87a00daff07cd858377adbff63bf318f4a07418ac6c30d3333d22"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-native-launcher-again.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 815229,
+      "sha256": "8bdafe1bf01342c01bc7011f2e8831fa4e1ba49a81cfa977da4441a0225a7fd4"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-phone-apps.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 827484,
+      "sha256": "7d505a3b8bb0769ceadd34e95c139423ba1865f74d4dae5268092e8549f9caa0"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-vertical-focus.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 645956,
+      "sha256": "7fb0f37239ab46a5b53b707da3f014f049de048e1b4d21e2f866927b8b186519"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-vertical-initial.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 587426,
+      "sha256": "d04bc734d0a67b6ce784089a0f60b3ec5a2d2d21345cef3f9c1e7f5242164c40"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-vertical-open.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 458556,
+      "sha256": "4ae83f045122055af5fcbc8d7cc08db08522d87c866c27d019820fc23adf5ba3"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-vertical-return-dashboard.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 612795,
+      "sha256": "8fc3071ebf8ccdcd81bf8909d9de2dd79c24470f3faf6544ab230d5470234818"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-vertical-return-focus.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 468484,
+      "sha256": "9482954ee3c709a6929f883bd3c43a1ba2aa9b379953068aff31b9f1a9d33e79"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-beta-vertical-return-launcher.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 697619,
+      "sha256": "414022f51e2d278bca8977ece564fd5c184096e7984ffe54441c6ae1970b2f32"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-legacy-first.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 161699,
+      "sha256": "8ad89a328fe7305c1ba423308a070fdf1bf74cc519c40ac506a4ccc72cfcb550"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-legacy-horizontal-focus.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 167352,
+      "sha256": "4b77b2ad2ae8e446f458967521b646ee992a9f8207fad6ae2ba7497a8122a8e2"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-legacy-horizontal-open.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 25519,
+      "sha256": "091000a74e4efb77fec3662d18152c3a2c35fbd9ad7a4d0b079a028226862e06"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-legacy-horizontal-return-focus.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 30827,
+      "sha256": "3824c11dc0a6b43e95a528634e8778c4d6b1d391446af1180517cb0001888857"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-legacy-horizontal-return.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 169297,
+      "sha256": "bbbbb98aeb5701e4ed756e7a7d34c456684c999496a230c0fdf4253ce513a473"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-legacy-phone-touch.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 90004,
+      "sha256": "641ca3e8d1bf00d6d0d35bbbd3b628aab75db6ac85043bacac7a01f5e4375cf5"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-legacy-phone.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 588045,
+      "sha256": "70380e75350262a429adb6cb466aeb6bc4b797bca0ab62428472946e2ca6deec"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-legacy-recovered-touch.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 24746,
+      "sha256": "4c50a4e015bb40da0404401eeaa9c954258a712f44e3c32179bf822c8d04e75a"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-legacy-recovered.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 161370,
+      "sha256": "788a623c79d9d7be57aa913e19d23b840d6d66b262631083338c6c5ce955c2b1"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-legacy-vertical-focus.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 388400,
+      "sha256": "86e1e78745e960a7c758b18213334becbe7fe77f2b5bc06296a531b6a0ab5b1d"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-legacy-vertical-initial.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 381498,
+      "sha256": "5b2973532a4d87ea6487e048726d5249fdb894c20bd2f99c1c76ec6dbe7f1444"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-legacy-vertical-open.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 45506,
+      "sha256": "d25265ede8fae0a90be4ad31655f716d6724efaee469b32e8ea3a669b10789ae"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-legacy-vertical-return.png",
+      "kind": "rc7-runtime-checkpoint",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA processes; older rc6 framework remains loaded. Supporting captures include loading/title and empty-pane frames, not all acceptance frames. See docs/rc7-runtime-validation.md for per-case acceptance and pending checks.",
+      "bytes": 376060,
+      "sha256": "822dfe8aa0fbc8141bc5c0467ffb113396d14d5a485bdd94b42ca50187ccfc00"
     }
   ]
 }

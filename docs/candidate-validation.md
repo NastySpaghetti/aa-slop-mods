@@ -1,6 +1,8 @@
 # Current local candidate validation
 
-## Replacement rc7 — clean build passed, runtime acceptance pending
+## Replacement rc7 — clean build passed, runtime acceptance in progress
+
+Exact archived rc7 now has beta and legacy horizontal/vertical rail, controller and no-hardware-Back observations; beta native apps/game input and a completed15-minute monitor; and legacy interrupted-client recovery and active phone handoff. See [the current rc7 runtime checkpoint](rc7-runtime-validation.md) for precise evidence and limits. Stable18.2 final-byte runtime, beta recovery/handoff and full post-soak reconnect acceptance remain pending. The retained system-server hooks are older rc6, so these runs do not establish a fresh rc7 framework boot.
 
 Frozen source `f965deb160c38f7ba3eab68eec5805d7667c9a11`, version0.2-rc7/code9, builds from the new clean attached aa-rc7-check checkout in2m6s. All42 JVM tests across10 suites, both assemblies and release vital lint pass. Separately42 source-only fixtures and actionlint pass. Build ID `a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8`; installable debug SHA256 `aa6848c57b7ad3c14a2e9a88a5c91c6cf07129f8713e3a6a11568fa828615727`; unsigned release SHA256 `7414be53848208c16041585d2945bd54fac6c36ddcc696c201f5ee20157ee700`. Archive: artifacts/release-candidates/0.2-rc7-f965deb. Debugv2 verifies with the existing local certificate; release remains unsigned. Both verification and main worktrees are clean at this checkpoint.
 

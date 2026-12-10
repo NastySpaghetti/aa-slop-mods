@@ -16,6 +16,7 @@ object Prefs {
     const val PINNED_APPS = "pinned_apps"
     const val START_ON_LAUNCHER = "start_on_launcher"
     const val RECENTS = "recents"
+    const val OPEN_APPS_LAYOUT = "open_apps_layout"
     const val HIDE_NEWS_WEATHER = "hide_news_weather"
     const val MUTE_NOTIFICATIONS = "mute_notifications"
     const val NO_TELEMETRY = "no_telemetry"

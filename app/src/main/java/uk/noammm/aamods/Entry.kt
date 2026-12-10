@@ -99,17 +99,15 @@ class Entry : IXposedHookLoadPackage {
         install("telemetry binds", Prefs.on(prefs, Prefs.NO_TELEMETRY)) { hookTelemetryBinds() }
         install("microG", Prefs.on(prefs, Prefs.MICROG)) { hookMicroG() }
         if (Prefs.on(prefs, Prefs.ANY_APP_LAUNCHER)) {
-            install("launcher tabs") { hookLauncherTabs() }
             install("phone app rail") { keepRailBesidePhoneApps() }
         } else {
-            hookStates["launcher tabs"] = "disabled"
             hookStates["phone app rail"] = "disabled"
         }
         val scale = prefs.getInt(Prefs.PHONE_APP_SCALE, 100)
         install("phone app size", scale != 100) { hookPhoneAppDensity(scale) }
         val pinned = prefs.getString(Prefs.PINNED_APPS, "").orEmpty().split(',').filter { it.isNotEmpty() }
         install("pinned apps", pinned.isNotEmpty()) { hookPinnedApps(pinned) }
-        install("open apps", onlyOpenApps()) { hookOpenApps() }
+        install("open apps", needsOpenAppTracking()) { hookOpenApps() }
         install("start on launcher", Prefs.on(prefs, Prefs.START_ON_LAUNCHER), listOf("open apps")) { hookStartOnLauncher() }
         install("recents", Prefs.on(prefs, Prefs.RECENTS), listOf("open apps")) { hookRecents() }
         install("frame rate", Prefs.on(prefs, Prefs.LIGHTER)) { hookFrameRate() }
@@ -928,8 +926,9 @@ class Entry : IXposedHookLoadPackage {
             { XposedBridge.hookMethod(getString, preferenceHook) })) { it.unhook() }
     }
 
-    // Start on launcher and recents both show only the apps the user opened
-    private fun onlyOpenApps() = Prefs.on(prefs, Prefs.START_ON_LAUNCHER) || Prefs.on(prefs, Prefs.RECENTS)
+    // Recents needs tracking even when the user keeps Android Auto's native layout.
+    private fun needsOpenAppTracking() = Prefs.on(prefs, Prefs.START_ON_LAUNCHER) || Prefs.on(prefs, Prefs.RECENTS)
+    private fun onlyOpenApps() = needsOpenAppTracking() && Prefs.on(prefs, Prefs.OPEN_APPS_LAYOUT)
 
     // The navigation app on the car screen, the music app the user opened, and every app opened this drive with its
     // category, newest last. An app stays open after you switch away (music keeps playing) until it's closed. All of
@@ -962,10 +961,10 @@ class Entry : IXposedHookLoadPackage {
         require(getStarter.returnType == starter && Modifier.isStatic(getStarter.modifiers) && launch.returnType == Void.TYPE)
         val dashboardStart = starter.getDeclaredMethod("k", Intent::class.java, XposedHelpers.findClass(symbols.route, cl))
             .apply { isAccessible = true; require(returnType == Void.TYPE) }
-        val showDashboard = symbols.dashboardControllers.map { owner ->
+        val showDashboard = if (onlyOpenApps()) symbols.dashboardControllers.map { owner ->
             XposedHelpers.findClass(owner, cl).getDeclaredMethod("p", Boolean::class.javaPrimitiveType,
                 XposedHelpers.findClass(ANIMATION_PARAMS, cl)).apply { isAccessible = true; require(returnType == Void.TYPE) }
-        }
+        } else emptyList()
         val trackHook = object : XC_MethodHook() {
             override fun afterHookedMethod(param: MethodHookParam) {
                 if (param.hasThrowable()) return
@@ -1016,7 +1015,7 @@ class Entry : IXposedHookLoadPackage {
         }
         val operations = showDashboard.map { method -> { XposedBridge.hookMethod(method, dashboard) } }.toMutableList()
         operations.add { XposedBridge.hookMethod(track, trackHook) }
-        operations.add { XposedBridge.hookMethod(dashboardStart, startupHook) }
+        if (onlyOpenApps()) operations.add { XposedBridge.hookMethod(dashboardStart, startupHook) }
         Registration.install(operations) { it.unhook() }
     }
 
@@ -1035,7 +1034,7 @@ class Entry : IXposedHookLoadPackage {
             recentsScreen()
             closeReceiver()
             keepClosedMusicAppsClosed()
-            railShowsOpenApps()
+            if (onlyOpenApps()) railShowsOpenApps()
             Registration.install(pending) { it.unhook() }
         } finally { recentsRegistrations = null }
     }
@@ -1543,44 +1542,6 @@ class Entry : IXposedHookLoadPackage {
             }
         }
         Registration.install(constructors.map { constructor -> { XposedBridge.hookMethod(constructor, hook) } }) { it.unhook() }
-    }
-
-    // The Cradle launcher (mqs) splits apps with mcz: case 9 keeps parked-only ones for the Entertainment tab
-    // (Google's games), case 10 the rest for Car Optimized Apps. Put everything in Car Optimized Apps and drop the
-    // then empty Entertainment tab from the template (TabTemplateInternal copies gnc.d, the tab list).
-    private fun hookLauncherTabs() {
-        val symbols = requireNotNull(profile).launcher
-        val partition = XposedHelpers.findClass(symbols.partitionOwner, cl)
-        val invoke = partition.getDeclaredMethod("invoke", Any::class.java).apply { isAccessible = true }
-        require(invoke.returnType == Any::class.java)
-        val branch = partition.getDeclaredField(symbols.partitionField).apply { isAccessible = true }
-        require(branch.type == Int::class.javaPrimitiveType)
-        val builder = XposedHelpers.findClass(symbols.tabBuilder, cl)
-        val tabsField = builder.getDeclaredField("d").apply { isAccessible = true }
-        require(List::class.java.isAssignableFrom(tabsField.type))
-        val constructor = XposedHelpers.findClass("com.android.car.libraries.apphost.internal.model.TabTemplateInternal", cl)
-            .getDeclaredConstructor(builder).apply { isAccessible = true }
-        val partitionHook = object : XC_MethodHook() {
-            override fun beforeHookedMethod(param: MethodHookParam) {
-                when (branch.getInt(param.thisObject)) {
-                    symbols.entertainmentCase -> param.result = ArrayList<Any>()
-                    symbols.optimizedCase -> param.result = ArrayList(param.args[0] as List<*>)
-                }
-            }
-        }
-        val tabsHook = object : XC_MethodHook() {
-                override fun beforeHookedMethod(param: MethodHookParam) {
-                    val tabs = tabsField.get(param.args[0]) as List<*>
-                    tabsField.set(param.args[0], ArrayList(tabs.filter {
-                        XposedHelpers.callMethod(it, "getContentId") != "ENTERTAINMENT_APPS_ID"
-                    }))
-                    logOnce("launcher tabs: entertainment tab removed")
-                }
-            }
-        Registration.install(listOf(
-            { XposedBridge.hookMethod(invoke, partitionHook) },
-            { XposedBridge.hookMethod(constructor, tabsHook) },
-        )) { it.unhook() }
     }
 
     // fyq.e picks the density of phone apps on the car screen from that car's screen size and dpi. Scale it rather than

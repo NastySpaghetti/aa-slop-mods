@@ -1,5 +1,7 @@
 # Compatibility validation record
 
+Latest requirement amendment: retain the old mod's Phone Apps, always-parked and restriction controls while preserving newer native features. The beta now renders Car Optimized Apps, Entertainment Apps and Phone Apps together after removing the historical tab-merging hook; `dhu-beta-entertainment-restored.png` records this. Earlier screenshots with Entertainment removed describe prior behavior and no longer represent the requested outcome. The separate layout-choice change is under validation; no legacy capability/default has been broadly disabled.
+
 Status: implementation in progress; no compatibility release claim.
 
 Current scope also includes the user-supplied 18.3.165004 daily beta, as a separate exact artifact after the stable milestone. See research/android-auto-18.3-beta.md. Do not infer beta support from the stable build results.

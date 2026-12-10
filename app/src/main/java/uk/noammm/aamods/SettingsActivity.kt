@@ -101,6 +101,7 @@ class SettingsActivity : AppCompatActivity() {
             pinnedApps()
             toggle(Prefs.START_ON_LAUNCHER, R.drawable.ic_home, R.string.start_on_launcher, R.string.start_on_launcher_summary)
             toggle(Prefs.RECENTS, R.drawable.ic_recents, R.string.recents, R.string.recents_summary)
+            toggle(Prefs.OPEN_APPS_LAYOUT, R.drawable.ic_home, R.string.open_apps_layout, R.string.open_apps_layout_summary)
             toggle(Prefs.ANY_CAR_APP, R.drawable.ic_install_mobile, R.string.any_car_app, R.string.any_car_app_summary)
             toggle(Prefs.NO_FORCED_APPS, R.drawable.ic_block, R.string.no_forced_apps, R.string.no_forced_apps_summary)
             toggle(Prefs.HIDE_NEWS_WEATHER, R.drawable.ic_visibility_off, R.string.hide_news_weather, R.string.hide_news_weather_summary)

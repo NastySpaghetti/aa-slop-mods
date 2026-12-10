@@ -36,7 +36,7 @@
 
     <string name="section_apps">Apps</string>
     <string name="any_app_launcher">Phone apps on the car screen</string>
-    <string name="any_app_launcher_summary">A Phone Apps tab in the launcher opens any app, and the games move into Car Optimized Apps</string>
+    <string name="any_app_launcher_summary">A Phone Apps tab in the launcher opens any app alongside Car Optimized Apps and Entertainment</string>
     <string name="phone_app_size">Phone app size</string>
     <string name="phone_app_size_default">Android Auto’s size</string>
     <string name="pinned_apps">Pinned apps</string>
@@ -44,6 +44,8 @@
     <string name="start_on_launcher">Start on the app launcher</string>
     <string name="start_on_launcher_summary">Android Auto opens on its app launcher without starting a navigation app or music. Open what you want yourself</string>
     <string name="recents">Recents button</string>
+    <string name="open_apps_layout">Open apps layout</string>
+    <string name="open_apps_layout_summary">Use the mod’s layout and rail shortcuts for apps you opened. Turn off to keep Android Auto’s native dashboard and recommendations. Recents remains available</string>
     <string name="recents_summary">A button above the apps button lists the apps you opened, to switch between them or close them. Closing one of two leaves the other on its own</string>
     <string name="recents_title">Open apps</string>
     <string name="recents_close_all">Close all</string>

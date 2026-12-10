@@ -4297,6 +4297,132 @@
       "context": "Healthy CLI configuration does not prove injection after framework restart",
       "bytes": 240906,
       "sha256": "d71742bae91ae881373addee35b1785bb7e241dad39b850a2929c03ac21a5d69"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-beta-boot25-crash-before.txt",
+      "kind": "rc6-beta-boot25-empty-return",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Fresh rc6 system_server and AA injection after full reboot; microG off; bounded successful empty-list dial return, prior failure retained separately",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-beta-boot25-empty-120s.jsonl",
+      "kind": "rc6-beta-boot25-empty-return",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Fresh rc6 system_server and AA injection after full reboot; microG off; bounded successful empty-list dial return, prior failure retained separately",
+      "bytes": 31271,
+      "sha256": "09268685ced8346170a0ccf0b252c7ded59b13921641c8597c2761bfca03cd31"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-beta-boot25-empty-return-120s.jsonl",
+      "kind": "rc6-beta-boot25-empty-return",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Fresh rc6 system_server and AA injection after full reboot; microG off; bounded successful empty-list dial return, prior failure retained separately",
+      "bytes": 27385,
+      "sha256": "0e318ac759dee44f6b7530baa7616da04f4aceeb95dce1b3c5824b6a0afa7051"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-beta-boot25-empty-return-epoch.txt",
+      "kind": "rc6-beta-boot25-empty-return",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Fresh rc6 system_server and AA injection after full reboot; microG off; bounded successful empty-list dial return, prior failure retained separately",
+      "bytes": 4546060,
+      "sha256": "db32048bf3474e333340e30f339f7be636b814eafb951f18f6c2dcb37d5f160c"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-beta-boot25-first-epoch.txt",
+      "kind": "rc6-beta-boot25-empty-return",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Fresh rc6 system_server and AA injection after full reboot; microG off; bounded successful empty-list dial return, prior failure retained separately",
+      "bytes": 2828205,
+      "sha256": "741cc9af31c3f7844fd92e2039046dd299bb618c146973a8a148b75423f23838"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-beta-boot25-modules.txt",
+      "kind": "rc6-beta-boot25-empty-return",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Fresh rc6 system_server and AA injection after full reboot; microG off; bounded successful empty-list dial return, prior failure retained separately",
+      "bytes": 15665,
+      "sha256": "76ecfdc4e4566c130cb7d592ddce3c57c8c047233f12dde5abf81982bd6294e8"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-beta-boot25-settings.xml",
+      "kind": "rc6-beta-boot25-empty-return",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Fresh rc6 system_server and AA injection after full reboot; microG off; bounded successful empty-list dial return, prior failure retained separately",
+      "bytes": 818,
+      "sha256": "47fcd68f69995b81f4c794c1a11a4b7deb222748a1cc65d16863f7fca9adffda"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-beta-boot25-state.xml",
+      "kind": "rc6-beta-boot25-empty-return",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Fresh rc6 system_server and AA injection after full reboot; microG off; bounded successful empty-list dial return, prior failure retained separately",
+      "bytes": 6544,
+      "sha256": "fd6fd530a169ef7e947d3cf9af29dedee2b218478a115da08003aa0167f2e344"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-beta-boot25-empty.png",
+      "kind": "rc6-beta-boot25-empty-return",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Fresh rc6 system_server and AA injection after full reboot; microG off; bounded successful empty-list dial return, prior failure retained separately",
+      "bytes": 44261,
+      "sha256": "05b800da8247b08191b85ef794d9b17a3ec64c0b8a0ddbe96c22258f7c92c101"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-beta-boot25-focus.png",
+      "kind": "rc6-beta-boot25-empty-return",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Fresh rc6 system_server and AA injection after full reboot; microG off; bounded successful empty-list dial return, prior failure retained separately",
+      "bytes": 49169,
+      "sha256": "394a36040c01f3e98e8b50668af06c7ddf291fd72aac4492a64f4c262e7fa6aa"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-beta-boot25-recents-focus.png",
+      "kind": "rc6-beta-boot25-empty-return",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Fresh rc6 system_server and AA injection after full reboot; microG off; bounded successful empty-list dial return, prior failure retained separately",
+      "bytes": 48822,
+      "sha256": "099a6fe466e528360607de96eb6d44866089ef8e79ae5875a9c17849c7425421"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-beta-boot25-launcher-focus.png",
+      "kind": "rc6-beta-boot25-empty-return",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Fresh rc6 system_server and AA injection after full reboot; microG off; bounded successful empty-list dial return, prior failure retained separately",
+      "bytes": 49322,
+      "sha256": "c4d5f792aea10e6b7dc45437a4134ca12b9cdf327241988eeaa143f04c3bfc1c"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-beta-boot25-return-dashboard.png",
+      "kind": "rc6-beta-boot25-empty-return",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Fresh rc6 system_server and AA injection after full reboot; microG off; bounded successful empty-list dial return, prior failure retained separately",
+      "bytes": 163807,
+      "sha256": "3711e709ca0fcb1b68ce2a12d5ca8277a30e3494cd9f2dbba5d4e7ca25354f5a"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-beta-boot25-return-launcher.png",
+      "kind": "rc6-beta-boot25-empty-return",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Fresh rc6 system_server and AA injection after full reboot; microG off; bounded successful empty-list dial return, prior failure retained separately",
+      "bytes": 167979,
+      "sha256": "a26a5339cf4141ab94111ab0b6283f3c5f5ae40595973c165513d7c2d689d409"
     }
   ]
 }

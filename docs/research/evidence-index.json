@@ -3763,6 +3763,70 @@
       "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
       "bytes": 368,
       "sha256": "e5142640178cbd4e2954421ed1a672154e2d98f3f4e76ba10ce0f5bca8e0df74"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-beta-post-soak-ready.png",
+      "kind": "rc6-beta-completed-soak-and-reconnect",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 454788,
+      "sha256": "a42f4a7cdbf3810161ecc36fe8752438ec19f01939a1cb322b60ebdb12f469f0"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-beta-post-soak-recents.png",
+      "kind": "rc6-beta-completed-soak-and-reconnect",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 159782,
+      "sha256": "40103bb07db2f41ac07991db7fa2635e49497c36fab82849f76be388d8a52a59"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-beta-post-soak-open.png",
+      "kind": "rc6-beta-completed-soak-and-reconnect",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 92223,
+      "sha256": "a440bcdedc7bbcb7a6ced10beabddb018af0addba46ecb7f7a0bdfe3ab5ec0a8"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-beta-15min-soak.jsonl",
+      "kind": "rc6-beta-completed-soak-and-reconnect",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 56631,
+      "sha256": "a4289f8f7dd342dab166559c5f2c73544176dd2594173dc6ca7faad08353514f"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-beta-post-soak-crash.txt",
+      "kind": "rc6-beta-completed-soak-and-reconnect",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 135,
+      "sha256": "ce9c0e6b432ca610cd4adb6464a0cf2c42e400d9c494748bfac308e82a29f6dc"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-beta-post-soak-reconnect-epoch.txt",
+      "kind": "rc6-beta-completed-soak-and-reconnect",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 3055914,
+      "sha256": "a294270e2ae7110193eceef29af51f8a40ce11e9fc743fbc840d8dbfc66fca81"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-beta-post-soak-selection.txt",
+      "kind": "rc6-beta-completed-soak-and-reconnect",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 3083369,
+      "sha256": "aaf9b322c0fc81cb35fa5fa788b5db7fe370a529b5bca10d1ba823c3b4b331f4"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-beta-post-soak-glyphs.json",
+      "kind": "rc6-beta-completed-soak-and-reconnect",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 783,
+      "sha256": "59d014a0bedcba7c16ab449f435056df90de595c2535fe1d1a8b0fa8d5cb819a"
     }
   ]
 }

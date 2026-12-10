@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "e011a30 plus exact rc5 legacy rail and configured recovery",
+  "indexedAtSource": "870a4d1 plus completed exact rc5 beta soak and post-soak checks",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -1834,6 +1834,70 @@
       "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
       "bytes": 599194,
       "sha256": "b92d99c07d5645a608d70329a43e72e24832194a3f2978ab6418f7085e6cf793"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-beta-soak.jsonl",
+      "kind": "session-monitor",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 20119,
+      "sha256": "d3e608c11be00d3076ddacdbf8167140348c7583ff07b5c82ff7f4b606b14465"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-beta-post-soak-crash.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-beta-post-soak-glyphs.json",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 732,
+      "sha256": "e714b7d7199329297c6175b5f4cf636216bf9433ff710353fe16b1585b19b976"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-beta-post-soak-log.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 4433860,
+      "sha256": "6fef553d8c5ff4d93574d57714f7be201fe566a59f6142f1d268949d3bca99a4"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-beta-post-soak-selection.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 4426986,
+      "sha256": "2b873b79101e6a726b3a55cda9b0b36805203d555d6364a7d4c19bddf8d816fa"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-beta-post-soak-touch.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 302730,
+      "sha256": "f5daf9b711458b963ebbe08b3a040bf60d7592a0f2acb38afb4e15de54742c7d"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-beta-post-soak-focus.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 173831,
+      "sha256": "b97808b840ba97b26b325f620fa6653e564f2daf97212237586ae2a67e7efece"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-beta-post-soak-open.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 50457,
+      "sha256": "5e79b937a167590b6b2a44a846ed2304e6fc516414907cfdefdb5a79c9f804c2"
     }
   ]
 }

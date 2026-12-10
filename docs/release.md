@@ -1,8 +1,19 @@
 # Local release candidate and update policy
 
-This branch uses versionCode 5 / versionName 0.2-rc3. A fresh clean-checkout build and exact-candidate runtime acceptance are pending for this revision. It includes the developer-service teardown handshake, verified legacy shutdown-worker mapping and expanded preflight tests. This is an independent local compatibility candidate, not an upstream release. Earlier rc1/rc2 hashes below remain historical checkpoints and do not identify rc3. No push, pull request, release upload or published update channel is authorized.
+This branch uses versionCode 5 / versionName 0.2-rc3. Its fresh clean-checkout build passes; exact-candidate runtime acceptance is pending. It includes the developer-service teardown handshake, verified legacy shutdown-worker mapping and expanded preflight tests. This is an independent local compatibility candidate, not an upstream release. Earlier rc1/rc2 hashes below remain historical checkpoints and do not identify rc3. No push, pull request, release upload or published update channel is authorized.
 
 Archived rc2 has a recorded DHU-to-phone handoff crash and must not be presented as the fixed candidate. Its successful representative flows below remain historical evidence. Development-source lifecycle repairs are recorded in testing.md; final rc3 runtime evidence must identify the newly built APK bytes.
+
+## Clean rc3 build checkpoint
+
+Source `e4be0a875dbca523e5280dabf65e8f97188abe36` built in a fresh detached verification checkout, clean before and after the build. JDK 17.0.21+2 completed `testDebugUnitTest assembleDebug assembleRelease lintVitalRelease --no-watch-fs` in 1m 51s: all 24 tests pass, both APK variants assemble and release vital lint passes. MODULE_BUILD_ID is `2cbeb57921b884dd658b0c667e76b93e9d0ec2a761a8f011d551898cc9fe4227`. The debug manifest reports code 5 / 0.2-rc3, and apksigner verifies its v2 signature with the local debug certificate below.
+
+| Archived rc3 artifact | SHA-256 |
+| --- | --- |
+| `aa-mods-0.2-rc3-debug.apk` | `0d6bac74541be3f09e988fa37c1d22cf5dab2e12d0006b24d4a43f1cc8ef8585` |
+| `aa-mods-0.2-rc3-release-unsigned.apk` | `e0003ee44ecd7750df89c28607f6428b6822124feb618b347ba3ee01a96c612c` |
+
+The task-local archive `artifacts/release-candidates/0.2-rc3-e4be0a8/` contains these APKs, provenance.json, the build log, signature result and 24-test XML. Exact-byte runtime acceptance remains pending; older development-source frames do not substitute for it.
 
 ## Combined rc2 build checkpoint
 

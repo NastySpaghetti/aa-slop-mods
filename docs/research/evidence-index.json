@@ -3579,6 +3579,70 @@
       "context": "rc6 loads in system_server; fresh AA injection not observed",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-beta-after-clock-launcher.png",
+      "kind": "rc6-beta-passenger-feature-preservation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 803375,
+      "sha256": "be9191ef479bd231495e91518f794f9d53d70efa8b13e7c7d9856430f1a803d4"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-beta-library.png",
+      "kind": "rc6-beta-passenger-feature-preservation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 959458,
+      "sha256": "c37869439338053bc8f0f9d3fdea4b0f47b28474d7641c2bf5b54aa865809996"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-beta-diamond-board.png",
+      "kind": "rc6-beta-passenger-feature-preservation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 1552588,
+      "sha256": "8e89de1dcf42d7fc2ea56573b77514926aa120eda6549af667316426ed77f53e"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-beta-diamond-score.png",
+      "kind": "rc6-beta-passenger-feature-preservation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 1558112,
+      "sha256": "ebbf694aec997d226feaf3c636bbc01f0f6a119d85afdf1010f010007abb15b2"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-beta-game-back-selected.png",
+      "kind": "rc6-beta-passenger-feature-preservation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 1460072,
+      "sha256": "31282adf93eb5faa984d80f2efdcc079b0034ac8f65770acaf5b73e75260fb22"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-beta-game-return-library.png",
+      "kind": "rc6-beta-passenger-feature-preservation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 839037,
+      "sha256": "610b61c81e24d9452f50804f247d3f894afbd2bb4efb2d4e09dfe2aa7d32cecf"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-beta-passenger-epoch.txt",
+      "kind": "rc6-beta-passenger-feature-preservation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 2783102,
+      "sha256": "b7ae5015809225e6572760dabf055c3b507dd20abdffe1711349ff363847f878"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-beta-passenger-state.xml",
+      "kind": "rc6-beta-passenger-feature-preservation",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 6548,
+      "sha256": "559aa6268a11f4abc6d4cd4eefdb5d3661038fb8b85b5491c537c4b7e3eace4f"
     }
   ]
 }

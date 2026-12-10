@@ -4531,6 +4531,15 @@
       "context": "Beta API36 boot25; opening settings encountered System UI ANR, Wait recovered; scrollable five-process dialog and saved JSON verified",
       "bytes": 271298,
       "sha256": "a7690ed888f49c653426a70e8a7212f0619dc1c5b1c27021dbc2b665289a8ab9"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/resolution-analysis/beta-cfg/defpackage/kew_graphs/E(I)Z.raw.dot",
+      "kind": "beta-native-resolution-raw-cfg",
+      "moduleBuildId": null,
+      "context": "Exact beta artifact static evidence, not rc6 behavioral verification",
+      "bytes": 31904,
+      "sha256": "a6e02e3f660926e8b3470ccc5caa212176803830751d7f261a8e497432ac7213"
     }
   ]
 }

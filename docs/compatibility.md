@@ -28,7 +28,7 @@ Primary runtime: rooted API 36 Google APIs x86_64 VM with ARM64 translation, Mag
 | Phone head unit | Local socket, pinned TLS, rendered dashboard, touch, repeated start/stop | Physical USB, audio and long-duration stability |
 | Shutdown race | Exact observed worker NPE handled without terminating projection; two classifier tests pass | Other failures remain visible |
 | Frame-rate cap | Callback and AA's 30 fps limit observed | Encoded-stream measurement |
-| Resolution preference | Picker persists 480p; adapters preflight/register | No negotiation override callback observed with default DHU offering; not a behavioral pass |
+| Resolution preference | Picker persists 480p; adapters preflight/register | Developer type-3 path bypasses native preference read; documented DHU supplies one size per display. See resolution-negotiation.md in research; actual cap remains unverified |
 | Driving restrictions | Sensor conversion and fusion callbacks execute in stationary VM | Sensor/moderator scenarios; no physical driving test |
 | Required Google apps | Package-status/assistant callbacks execute | Missing-app scenarios |
 | Assistant tiles | Synthetic Weather removal observed; real Google News media service intentionally remains | Additional layout/toggle checks |

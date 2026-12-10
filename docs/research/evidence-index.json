@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "6de4bb8 plus legacy/stable reconnect and rail regression",
+  "indexedAtSource": "a022cbd plus synthetic timeout and recovery control",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -1250,6 +1250,38 @@
       "moduleBuildId": "f23056b0c2799776aaebae8f5fde01d0acf44a3007ec393d43ec5756c65a8ad7",
       "bytes": 84,
       "sha256": "e1cdc22f067998758c9e93cac97f3b3ffd9aa52d8aaf10440c448cc9530a6d93"
+    },
+    {
+      "root": "checkout",
+      "path": "re/display-guard-timeout-recovered.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "f23056b0c2799776aaebae8f5fde01d0acf44a3007ec393d43ec5756c65a8ad7",
+      "bytes": 179341,
+      "sha256": "8bfdc89bdc523dfffbeda3100587277e66f6c8f6b9d630b41014ddc939161ef7"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/display-guard-timeout-log.txt",
+      "kind": "runtime-log",
+      "moduleBuildId": "f23056b0c2799776aaebae8f5fde01d0acf44a3007ec393d43ec5756c65a8ad7",
+      "bytes": 2796528,
+      "sha256": "b367302cc8dd4cb46a2986c48ede0e09b4c134ce94b9fe63d79ea126a3b2fd99"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/display-guard-timeout-recovered-log.txt",
+      "kind": "runtime-log",
+      "moduleBuildId": "f23056b0c2799776aaebae8f5fde01d0acf44a3007ec393d43ec5756c65a8ad7",
+      "bytes": 2920844,
+      "sha256": "b3bbb0109d840ba550826a510b7b0ef21993e14ba8372f4e7b08911bd694be21"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/display-guard-timeout-crash.txt",
+      "kind": "crash-buffer",
+      "moduleBuildId": "f23056b0c2799776aaebae8f5fde01d0acf44a3007ec393d43ec5756c65a8ad7",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
   ]
 }

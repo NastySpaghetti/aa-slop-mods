@@ -6,6 +6,7 @@ Update ImNoammm/aa-mods from baseline 9c8eceb, preserving Kotlin/Vector architec
 
 ## Native feature preservation
 
+
 The user's clarification on 2026-12-10 makes native feature preservation an acceptance requirement: **the mod adds features; it must not remove Android Auto's native or newly introduced beta features as an incidental compatibility measure.** The 18.3 beta is desired specifically to retain its newer functionality.
 
 - Keep Entertainment alongside Car Optimized Apps and Phone Apps. Do not merge away its content or remove its tab.

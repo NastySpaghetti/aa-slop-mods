@@ -39,3 +39,6 @@ jobs:
       - name: Test rail evidence acceptance and rejection
         shell: pwsh
         run: ./scripts/tests/Test-RailLayout.Tests.ps1
+      - name: Test rendered glyph acceptance and rejection
+        shell: pwsh
+        run: python scripts/tests/test_rail_frame.py

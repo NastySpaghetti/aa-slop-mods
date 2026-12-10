@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "c7b310a plus cross-profile active handoff evidence",
+  "indexedAtSource": "7f0b162 plus rendered-glyph checks",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -545,6 +545,46 @@
       "moduleBuildId": "b8920b81c7ad6ad38ec9336ff1ab1d08dcc6bfb702bb413bc6934bf21a3ec8bb",
       "bytes": 1192,
       "sha256": "aa5df688e3d1f080733424c8f4e10cc41cb2443ca1775b45dd2b29fad9696bf8"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/legacy-current-vertical-open-glyph-check.json",
+      "kind": "rendered-glyph-check",
+      "moduleBuildId": "826f4b819a5cff2eb709d1abca7c813394fe0b89eb8681fe304a5d48530b2583",
+      "bytes": 687,
+      "sha256": "55d915eb5a6127e3e82bd29e97f632bc6083c29153c62d1122bf21172616c823"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/legacy-recents-mic-settled-glyph-check.json",
+      "kind": "rendered-glyph-check",
+      "moduleBuildId": "826f4b819a5cff2eb709d1abca7c813394fe0b89eb8681fe304a5d48530b2583",
+      "bytes": 685,
+      "sha256": "f852c213fab8bbaf71f07010e3d0a2d551c98ef75484a25ba0a81fefbe308650"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/legacy-mic-drawing-probe-recents-glyph-check.json",
+      "kind": "rendered-glyph-check",
+      "moduleBuildId": "8490765c2a6c538826c471104bc8227745f31b76ed2c087beacf3bfa21ce5f0e",
+      "bytes": 691,
+      "sha256": "e170b90900602be51c06330b7ee67b258ccce90f0af420a17eaeae62552c2508"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/legacy-mic-drawing-controller-glyph-check.json",
+      "kind": "rendered-glyph-check",
+      "moduleBuildId": "8490765c2a6c538826c471104bc8227745f31b76ed2c087beacf3bfa21ce5f0e",
+      "bytes": 688,
+      "sha256": "fa1df1ce7bfa208ea5cfc176a5d697119c7b8630c0442f8778ac8892b8509245"
+    },
+    {
+      "root": "checkout",
+      "path": "re/legacy-recents-mic-settled.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "826f4b819a5cff2eb709d1abca7c813394fe0b89eb8681fe304a5d48530b2583",
+      "bytes": 52888,
+      "sha256": "bac96701d620e3dce6357ab0359e9e9cc5d8772450ec9c54cf56dbee4fdcce4c"
     }
   ]
 }

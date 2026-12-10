@@ -4247,6 +4247,56 @@
       "context": "AA processes rc6; beta dying system_server retained earlier rc5 framework hooks from boot 23",
       "bytes": 892691,
       "sha256": "cd571848544bd5041c7f9e459df8c294eecd43a502df1d4423da414818c6f2ad"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-boot24-settings.png",
+      "kind": "boot24-injection-absent-control",
+      "moduleBuildId": null,
+      "installedModuleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Healthy CLI configuration does not prove injection after framework restart",
+      "bytes": 212884,
+      "sha256": "42c2a25d78b372c32201874320d2fe4ba95f562e6c0724d0da229d10597331ce"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-beta-boot24-empty-stream.txt",
+      "kind": "boot24-injection-absent-control",
+      "moduleBuildId": null,
+      "installedModuleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Healthy CLI configuration does not prove injection after framework restart",
+      "bytes": 256222,
+      "sha256": "0ac4d772b8fa466d2bc1e2f8114a006557e8fde2687ece15df09ac2c83b3c133"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-beta-boot24-empty-stream-error.txt",
+      "kind": "boot24-injection-absent-control",
+      "moduleBuildId": null,
+      "installedModuleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Healthy CLI configuration does not prove injection after framework restart",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-boot24-stale-state.xml",
+      "kind": "boot24-injection-absent-control",
+      "moduleBuildId": null,
+      "installedModuleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Healthy CLI configuration does not prove injection after framework restart",
+      "bytes": 6544,
+      "sha256": "452b8f02094e702609da002d21931c7fe6d836a49f17ecf701e3501ec69d2cf1"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-boot24-modules.txt",
+      "kind": "boot24-injection-absent-control",
+      "moduleBuildId": null,
+      "installedModuleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Healthy CLI configuration does not prove injection after framework restart",
+      "bytes": 240906,
+      "sha256": "d71742bae91ae881373addee35b1785bb7e241dad39b850a2929c03ac21a5d69"
     }
   ]
 }

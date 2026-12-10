@@ -20,8 +20,6 @@ BuildConfig.UPDATE_REPOSITORY is empty for this branch. The settings page states
 
 Disable AA Mods in Vector and restart Android Auto; reboot if System Framework was scoped. This removes process hooks. Permission grants already made by the microG system integration persist and are not represented as rolled back automatically. Restore app permissions through Android settings as needed, preserving user choices. Retain the prior module APK and its signer identity; Android may require an explicit downgrade or a preference-preserving migration when versionCode decreases. Revert focused Git commits for source rollback.
 
-## Acceptance
-
 ## Candidate artifact checkpoint
 
 The source at `4d7c13f` builds with JDK 17 / SDK 36. Ten JVM tests pass; debug assembly, unsigned release assembly and release vital lint pass. The debug APK's manifest reports versionCode 3 and versionName 0.2-rc1. apksigner verifies its local debug signature.
@@ -36,5 +34,14 @@ Local debug signer certificate SHA-256: `09944d61610a1ec79fbfdaec958373f4963c36b
 The debug candidate was installed and cold-booted in API 36. DHU completed TLS and rendered the tabbed launcher; all five process reports identify 0.2-rc1 and the exact 18.2 profile with no unavailable enabled groups. The welcome screen reaches Module loaded. This does not turn registration-only cases into behavioral passes.
 
 ## Outstanding acceptance
+
+Later stable checkpoint at source `2c14128` adds source-build and boot identity to diagnostics. JDK unit tests (10), debug/release assembly and release vital lint pass. MODULE_BUILD_ID is `6bd94b4c4046202ed05a6593262a30168da608c4d409ebc7e8353fd469f05214`. After a cold boot, the stored report boot count equals Android's current boot count (10 in this VM), the loaded build ID matches, and DHU again completes TLS and renders at the explicit 1080p offering. A previous same-version process without this build ID leaves the welcome page at Not yet, rather than passing the new installation's check.
+
+| Later artifact | SHA-256 |
+| --- | --- |
+| Debug candidate | `7dc32da4c467670be7d778e74752567fdf47a2c99b064042896172f811c00f20` |
+| Unsigned release | `863e6cc45e373864204b69d8ddb0fc08c98cbd6bf828edf268b273e94c23f600` |
+
+Build ID hashes the app's production source/resources/assets and relevant Gradle configuration bytes. It is an identity check for local rebuilds, not an APK signature or provenance attestation. Reports from a different/missing build ID are ignored; reports from a different Android boot are not reused. Keep artifact SHA-256 and signing verification separate.
 
 An APK build is not sufficient release evidence. See testing.md for observations and remaining cases. Do not label unobserved negotiation, physical USB, real sensor, microG-only ROM or legacy regression behavior as passed. No physical head unit or driving test has been performed.

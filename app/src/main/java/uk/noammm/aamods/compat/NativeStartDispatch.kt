@@ -3,6 +3,7 @@ package uk.noammm.aamods.compat
 import java.util.concurrent.Callable
 import java.util.concurrent.ExecutionException
 import java.util.concurrent.FutureTask
+import java.lang.reflect.InvocationTargetException
 
 // Wait for one posted native command, not the later projection handshake. An
 // interrupted caller must not abandon a command that may already be executing.
@@ -18,7 +19,8 @@ object NativeStartDispatch {
                 } catch (_: InterruptedException) {
                     interrupted = true
                 } catch (failure: ExecutionException) {
-                    throw (failure.cause ?: failure)
+                    val cause = failure.cause ?: failure
+                    throw (if (cause is InvocationTargetException) cause.cause ?: cause else cause)
                 }
             }
         } finally {

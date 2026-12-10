@@ -949,10 +949,16 @@ class Entry : IXposedHookLoadPackage {
                 // a tag. Preserve its native asynchronous path; the developer
                 // service still joins both socket pumps and invokes native stop.
                 val handler = android.os.Handler(main)
-                param.result = uk.noammm.aamods.compat.NativeStartDispatch.run({ task ->
-                    if (!handler.post(task)) throw java.util.concurrent.RejectedExecutionException("AA main looper stopped")
-                }) { XposedBridge.invokeOriginalMethod(duplex, param.thisObject, param.args) }
-                logOnce("phone screen: native developer start dispatched on main")
+                try {
+                    param.result = uk.noammm.aamods.compat.NativeStartDispatch.run({ task ->
+                        if (!handler.post(task)) throw java.util.concurrent.RejectedExecutionException("AA main looper stopped")
+                    }) { XposedBridge.invokeOriginalMethod(duplex, param.thisObject, param.args) }
+                    logOnce("phone screen: native developer start dispatched on main")
+                } catch (failure: Throwable) {
+                    // A callback exception alone is logged/ignored by Xposed,
+                    // which could execute native f a second time on Binder.
+                    param.throwable = failure
+                }
             }
         }) }
         operations.add { XposedBridge.hookMethod(launch, object : XC_MethodHook() {

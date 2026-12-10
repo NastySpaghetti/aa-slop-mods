@@ -8,6 +8,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import org.junit.Assert.*
 import org.junit.Test
+import java.lang.reflect.InvocationTargetException
 
 class NativeStartDispatchTest {
     @Test(timeout = 3000) fun commandRunsOnceOnThePostedThreadAndReturnsItsResult() {
@@ -37,6 +38,14 @@ class NativeStartDispatchTest {
             NativeStartDispatch.run({ throw RejectedExecutionException() }) { called.set(true) }
             fail("Rejected command reported success")
         } catch (_: RejectedExecutionException) { assertFalse(called.get()) }
+    }
+
+    @Test fun reflectiveNativeFailurePreservesItsOriginalCause() {
+        val expected = IllegalStateException("Already connected")
+        try {
+            NativeStartDispatch.run({ it.run() }) { throw InvocationTargetException(expected) }
+            fail("Native failure was hidden")
+        } catch (actual: IllegalStateException) { assertSame(expected, actual) }
     }
 
     @Test(timeout = 3000) fun interruptionDoesNotAbandonOrRepeatAnAlreadyPostedCommand() {

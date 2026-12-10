@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "7f0b162 plus rendered-glyph checks",
+  "indexedAtSource": "2d00a0b plus exact rc4 initial runtime evidence",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -585,6 +585,182 @@
       "moduleBuildId": "826f4b819a5cff2eb709d1abca7c813394fe0b89eb8681fe304a5d48530b2583",
       "bytes": 52888,
       "sha256": "bac96701d620e3dce6357ab0359e9e9cc5d8772450ec9c54cf56dbee4fdcce4c"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc4-6af9547/aa-mods-0.2-rc4-debug.apk",
+      "kind": "candidate-provenance-or-artifact",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 7547023,
+      "sha256": "3bf67641390acbe20c09e148d6ede9bdaee4d5b9df70898c9cc02966515952e4"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc4-6af9547/aa-mods-0.2-rc4-release-unsigned.apk",
+      "kind": "candidate-provenance-or-artifact",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 6118630,
+      "sha256": "2c0024c4ba04e8226bd612c860fc30d912ae4754a98f919249c37f636f22dfec"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc4-6af9547/build.log",
+      "kind": "candidate-provenance-or-artifact",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 9348,
+      "sha256": "96905a119af5605c202288a21b00b35107042b549f06bd3b13127a066ef71994"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc4-6af9547/debug-signature.txt",
+      "kind": "candidate-provenance-or-artifact",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 972,
+      "sha256": "0b928a6d44e4cfa45edca4ee686fa565b325f7ee5c880cd5342c4a0f469268df"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc4-6af9547/provenance.json",
+      "kind": "candidate-provenance-or-artifact",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 1129,
+      "sha256": "47cc48c7009302020bc9842a692d0a3b5f32193efa29fc72425e49902954d6d9"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc4-6af9547/unsigned-verification.txt",
+      "kind": "candidate-provenance-or-artifact",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 54,
+      "sha256": "191c571fdec14ff7a912a66097a6bdbe9dae1fd90930b31d90ff41f759c025dd"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc4-6af9547/unit-tests/TEST-uk.noammm.aamods.compat.CompatibilityTest.xml",
+      "kind": "unit-test-results",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 957,
+      "sha256": "bcda11215574f9186325b028e301e154440850d4da390b5f67d27f2a59d19c45"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc4-6af9547/unit-tests/TEST-uk.noammm.aamods.compat.RailLayoutContractTest.xml",
+      "kind": "unit-test-results",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 869,
+      "sha256": "e48d1e296d739b07f79578b866e89be4bb5fba062e3f483e55de9e66279bf3da"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc4-6af9547/unit-tests/TEST-uk.noammm.aamods.compat.RegistrationPreflightTest.xml",
+      "kind": "unit-test-results",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 923,
+      "sha256": "f27a3e08a75eee45949da06be129cec0341f30f93e70aff0621c2471d42c1a20"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc4-6af9547/unit-tests/TEST-uk.noammm.aamods.compat.ReportIdentityTest.xml",
+      "kind": "unit-test-results",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 1125,
+      "sha256": "53576001e7a4a2f26f421459e8a455bf9dcfbe1292d383f6491e60b40b90d90b"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc4-6af9547/unit-tests/TEST-uk.noammm.aamods.compat.ServerShutdownTest.xml",
+      "kind": "unit-test-results",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 569,
+      "sha256": "179874106c1aca13f0b287ac056b47b3697c1722040404459faef0d898db4c8d"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc4-6af9547/unit-tests/TEST-uk.noammm.aamods.compat.ServerStopRequestTest.xml",
+      "kind": "unit-test-results",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 913,
+      "sha256": "09ab2dbc018fdcc832901be8607ac86354c926b1232d3b62beba173cd57a1a53"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc4-6af9547/unit-tests/TEST-uk.noammm.aamods.compat.ServerTeardownTest.xml",
+      "kind": "unit-test-results",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 1133,
+      "sha256": "98791c6b7aaa91b0c522a61e9af42f62f49b880227e21556b3cc9536ae25b057"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc4-6af9547/unit-tests/TEST-uk.noammm.aamods.PhoneScreenTrustTest.xml",
+      "kind": "unit-test-results",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 714,
+      "sha256": "4ffd9d0db68e29f90a3c7d81ad612eec3ce6fc8dcf058d783bb9917536ca42a0"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc4-emulator-5582-ready.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 569078,
+      "sha256": "4ea7a31bb24bda5298dd559b21609a2db19fef9ef272afcac8d778fa26b2c92d"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc4-stable-launcher.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 857643,
+      "sha256": "7be30d6c273422f9f96b9eb9296b4a46fa5829c2210588e584d1c4ff4fcff3f7"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc4-beta-recents-focus.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 198282,
+      "sha256": "c2b69147464840584fa8d876bb9974c23f105a45e42fbd0c7821ef55d6bc263d"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc4-beta-recents-open.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 47090,
+      "sha256": "a646457328c8a59a682479898c5cfcc36bbc963f4e4db405787c0a0784bcac4d"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc4-beta-glyph-check.json",
+      "kind": "runtime-check-or-registration",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 683,
+      "sha256": "097fe2f41217108ef2abc449045b596a50311954a735faf1e504e18630475993"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc4-beta-480p-controls.json",
+      "kind": "runtime-check-or-registration",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 187,
+      "sha256": "8ae4a27c9dccbb7fdafb964c3b5b6e75adb855f7f4311d790b601c5ae9810c87"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc4-emulator-5582-reports.json",
+      "kind": "runtime-check-or-registration",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 5097,
+      "sha256": "6415a3ebb46390f16d0c3f2f9c1b8f293a5887c2ccf70fd077e813b95bf2b000"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc4-emulator-5584-reports.json",
+      "kind": "runtime-check-or-registration",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 5122,
+      "sha256": "07ad489f92cf5fd09d58fe61576efca8292cc266d320e8dba73a3915049c6c90"
     }
   ]
 }

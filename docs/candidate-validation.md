@@ -29,7 +29,7 @@ Each row identifies an exact analyzed AA artifact, with guest module hash matchi
 | New native tabs / representative passenger apps | Native Phone Apps requires API 35+, so not offered here | Three tabs visible in current vertical launcher | All three tabs visible; Phone Apps → Clock, Entertainment → GameSnacks → Diamond Rush input changes current score 0→200 with DHU restrict all / speed 100 |
 | No hardware Back | Empty Open apps → launcher via controller passes; populated case pending | New mandatory scenario not repeated yet | Visible game Back arrow selected/clicked by controller → library; populated Open apps → launcher by touch or controller. Empty-list case pending |
 
-Diagnostics establish profile/registration status, not behavior. Focus logs establish selection, not visible activation. Glyph checks establish contrast in measured regions, not icon semantics. Rendered destination frames and process/crash observations supplement those tests. The selected [evidence index](research/evidence-index.json) covers 325 immutable local files and passes its byte/hash verifier; indexing is not independent certification.
+Diagnostics establish profile/registration status, not behavior. Focus logs establish selection, not visible activation. Glyph checks establish contrast in measured regions, not icon semantics. Rendered destination frames and process/crash observations supplement those tests. The selected [evidence index](research/evidence-index.json) covers 365 immutable local files and passes its byte/hash verifier; indexing is not independent certification.
 
 ## Separate field build
 
@@ -45,3 +45,5 @@ Latest lab state: recovery boot 23 restores responsive Vector CLI and fresh AA i
 ## New development after rc5
 
 A stable native-layout/stock-GMS scenario passes horizontal rendering, Recents and no-Back return, but its immediate reconnect exposes a residual race: new FirstActivityImpl launches on the already removed 1×1 display after the rc5 guard reports ready. Rc5 does not pass this scenario. Decision 0003 records a narrowly scoped developer-setup display trial. Development build ID 20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65, APK SHA-256 c3066de68431e8c563b60d91b91b2d8956424f062b4409fe84355474674a0d73, retains the development rc5 version label but is not the immutable rc5 archive. It builds with 37 unit tests; runtime validation remains pending. The field APK is unchanged.
+
+Stable development-trial update: the display-anchoring build above passes initial connection plus two immediate orientation reconnects with PID 10836 retained, independent Window Manager placement on display 0, both native-layout rail orientations and representative Phone Apps → Clock on virtual display 51. These results belong to trial 20af..., not frozen rc5. Beta/legacy repetition and replacement-candidate freeze remain required.

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "a1c2b45 plus runtime recovery and stock routing repeat",
+  "indexedAtSource": "3ba24ee plus stable setup-display trial and rc5 counterexample",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -2550,6 +2550,326 @@
       "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
       "bytes": 564486,
       "sha256": "7d76d3bdb4e67c3328af482c66b404231383dcb08aa86c4b2e0f304671f8ea2c"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-stable-native-state.xml",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 6514,
+      "sha256": "f09afd369c1e5b399818ea4ccb1d604f3ffd45c093ac9b292a6ddfc5cc619a62"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-stable-native-horizontal-selection.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 6091419,
+      "sha256": "8eccbcebb3e4cdc76f5d889a36b522f1a83001db79619c4ac8be152dedf91426"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-stable-native-horizontal-return-log.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 6126981,
+      "sha256": "bc975e761de3fa02e709b6ae4b80e29fe4958eee594e14a9d9c268d56f9c3d08"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-stable-native-horizontal-glyphs.json",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 742,
+      "sha256": "2ef2074bdb95cfa1a5430eedf69f2c16838a733f3a6b931f072d544bebe97ac4"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-stable-native-horizontal-crash.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 138,
+      "sha256": "266a50acfe6569da01c0f2b210ff920b804496dd215b0c39d4b85aac73c8b050"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-stable-native-horizontal-after-crash.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 138,
+      "sha256": "266a50acfe6569da01c0f2b210ff920b804496dd215b0c39d4b85aac73c8b050"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-stable-native-reconnect-projection-threads.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 76997,
+      "sha256": "9b39fcb4915671e180dae200babb184e21a79c2f9ca67c5e8226aae67eef93f1"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-stable-native-reconnect-car-threads.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 82956,
+      "sha256": "99e379d0dc9b22f59f53bee04e579f48fcabff072af866586cfe23f7f83952ce"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-stable-native-reconnect-log.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 6249990,
+      "sha256": "6dda03eb06b6497feecf4de016b95f330e02387a092f1eb7d29a4c8f0188b320"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-stable-native-horizontal-ready.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 174424,
+      "sha256": "9d8253c42ca89a0fa6c969f90360a089b444dfb0814f6465248212504119a3a7"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-stable-native-horizontal-focus.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 180193,
+      "sha256": "9b4947abc7ee7bb56bd16b93fa1d5339bc3298ffa1c5029a8ee1796c4cfccf71"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-stable-native-horizontal-open.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 58316,
+      "sha256": "8f00f6567849d3b9d915bccc830173960213560a98cbe988460759fe69b55f2a"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-stable-native-horizontal-exit-focus.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 63249,
+      "sha256": "a0464bcbfc50bf021d4725b682acc34f0d1b8e358de79ac20bb5a154a26ecca7"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-stable-native-horizontal-return.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 150341,
+      "sha256": "24304d7d37c9110959d834478872848708bbfc4ee67a40f7a5d7e26c5a199395"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-stable-native-horizontal-launcher-ready.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 174872,
+      "sha256": "4103a7f8d17cd29c854f1ca2b8cebcc64374c71f8e94e55983fec58446616eca"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-native-settings-off.xml",
+      "kind": "settings-state",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 24382,
+      "sha256": "fba1ed28bdd5198b0cc569e321465c9ee11792c3bc7dd6c3efb8a4ef887926c0"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/setup-trial-stable-first-epoch.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 5241176,
+      "sha256": "3dd73c6cb711a965549eb7e5f84c1f5326f783bb20ae5403779aa7a4ac77dd5e"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/setup-trial-stable-horizontal-selection.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 5158173,
+      "sha256": "cb7e697450fb786657cabb2120118e0ec0d9934456081f7cf71c85ad497c8112"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/setup-trial-stable-horizontal-glyphs.json",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 743,
+      "sha256": "ebab16beb8a70cf9fdf27164d9e0ae937f6bddcd206c5aeb069c0f66f5709341"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/setup-trial-stable-reconnect-epoch.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 3305646,
+      "sha256": "8e59ada0ce55cbac97a680e0a962e6a08c781787e115547e6f6a0e7fc1f8e488"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/setup-trial-stable-vertical-selection.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 3199601,
+      "sha256": "8fc198cf6cd49f42d52508c6eb1ece16d658db2edadbcff12ed2933b896f1381"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/setup-trial-stable-vertical-glyphs.json",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 745,
+      "sha256": "305e314a3c6620a5130331024fa4fdeea456bf30652337ab9fcc15cb00fe7362"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/setup-trial-stable-clock-activities.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 97144,
+      "sha256": "3815740d930fe103106ce577f96c629b212a8ee27a51b71e5e2172a8ff72dfb6"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/setup-trial-stable-after-clock-reconnect-epoch.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 2854781,
+      "sha256": "88a232078c3b32ac0ca39eca3a09badb124d00d47f2aeab61b3daf206fda6e76"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/setup-trial-stable-pre-phone-app-crash.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 138,
+      "sha256": "266a50acfe6569da01c0f2b210ff920b804496dd215b0c39d4b85aac73c8b050"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/setup-trial-stable-final-crash.txt",
+      "kind": "runtime-evidence",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 138,
+      "sha256": "266a50acfe6569da01c0f2b210ff920b804496dd215b0c39d4b85aac73c8b050"
+    },
+    {
+      "root": "checkout",
+      "path": "re/setup-trial-stable-first.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 154970,
+      "sha256": "8cad69d94ebc5be7f1cf428ec8032242dd5a5a6357fa540630adf2c954f29e3e"
+    },
+    {
+      "root": "checkout",
+      "path": "re/setup-trial-stable-horizontal-focus.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 162666,
+      "sha256": "2bd704c956ff79baf45c888e7eda84a78d4e290a56b369f091595c714ac43592"
+    },
+    {
+      "root": "checkout",
+      "path": "re/setup-trial-stable-horizontal-open.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 59067,
+      "sha256": "209b8e0c65ea1a4af340bfbe9302d92469b91a0581968371917f95116471b5c0"
+    },
+    {
+      "root": "checkout",
+      "path": "re/setup-trial-stable-horizontal-return.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 143952,
+      "sha256": "02bf38a505abd86d6500d4bc10f595d37634ee51d598a383cb1340af79ba945e"
+    },
+    {
+      "root": "checkout",
+      "path": "re/setup-trial-stable-horizontal-launcher.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 170618,
+      "sha256": "c7e37c4bc8477a43e2eca58963296bc28a7bdb6b573a5cb13a414f1f8c6e0792"
+    },
+    {
+      "root": "checkout",
+      "path": "re/setup-trial-stable-vertical-initial.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 505093,
+      "sha256": "4c1803bbbc761d76a41da94245efd58a257338ccee0615f516ce26bb12491230"
+    },
+    {
+      "root": "checkout",
+      "path": "re/setup-trial-stable-vertical-focus.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 626799,
+      "sha256": "e8da0902270df9f74b2e30a63d179d4b25a30d6c6f41eab619de620c2b0b677f"
+    },
+    {
+      "root": "checkout",
+      "path": "re/setup-trial-stable-vertical-open-ready.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 433387,
+      "sha256": "d88607aff97d9dde81b21cb945cb182a19fad3032a5b6c65b17471d7d6823551"
+    },
+    {
+      "root": "checkout",
+      "path": "re/setup-trial-stable-vertical-dashboard-ready.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 558084,
+      "sha256": "3c75eb07a196be633f9d1ba648cd062a5c75bb4fe643f4162f18699eff7b3aff"
+    },
+    {
+      "root": "checkout",
+      "path": "re/setup-trial-stable-vertical-launcher.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 647509,
+      "sha256": "82d91e27346cf4eb88856b8a772c94b8dbe1df9a1dd4b3b6253c171772dbabf2"
+    },
+    {
+      "root": "checkout",
+      "path": "re/setup-trial-stable-phone-apps-ready.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 796678,
+      "sha256": "2f983b62f09f5ecd085c41d5837cf93d88ac27b02d96cc8778bedd701979d478"
+    },
+    {
+      "root": "checkout",
+      "path": "re/setup-trial-stable-clock.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 487259,
+      "sha256": "d893efb89ad718f25d147b1b5c81f84f9bf10ca8f946cf39652a622e0e78660e"
+    },
+    {
+      "root": "checkout",
+      "path": "re/setup-trial-stable-after-clock-reconnect.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 157466,
+      "sha256": "9342742c1c75e06bf916687f4033f6815c8fe75461a18e899b1cff7a8fc51558"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/developer-setup-display-3ba24ee/provenance.json",
+      "kind": "build-provenance",
+      "moduleBuildId": "20af7a92078af03ac80918e5a6c6b4418729f60a44624b1782bce10e24ea2a65",
+      "bytes": 394,
+      "sha256": "b3fc18875ee8942a26a42e97826299314abd73fca5633626676c6825c195a324"
     }
   ]
 }

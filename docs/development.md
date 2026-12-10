@@ -71,3 +71,5 @@ Reports are registration evidence, not proof of callback behavior. The welcome s
 ## Current limits
 
 The first 18.2 development profile migrates flag access and keeps the existing telemetry-bind hooks. Other features remain explicitly unsupported pending migration. This is not a finished release candidate. See the research and decision notes for exact evidence and unresolved work.
+
+For the Android 16 lab use `-Name AACompatRoot_API36 -Port 5584 -RamdiskName ramdisk-api36-rootavd.img`. The ramdisk parameter accepts only a filename inside the task-local environments directory.

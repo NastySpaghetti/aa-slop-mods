@@ -32,3 +32,9 @@ DHU 2.0-windows build 2022-03-30-438482292 connects over forwarded TCP 5277 to t
 The real APK initially installed as a user app; adding the automotive projection role failed qualification. A VM-only Magisk module now replaces the development stub with the same verified APK/splits. Package flags confirm SYSTEM/PRIVILEGED and normal role assignment succeeds. Sync the guest filesystem before terminating QEMU: a rapid prior shutdown lost newly staged module files. Verify files and mount state after each restart before attributing failures to the app.
 
 A second isolated AVD, `AACompatRoot_API36` on port 5584, is being provisioned using the installed API 36 Google APIs x86_64 image. Phone Apps has an API 35+ prerequisite in the selected AA build; API 34 is retained as a useful baseline rather than bypassing that prerequisite.
+
+### Android 16 VM follow-up
+
+An isolated `AACompatRoot_API36` AVD on port 5584 uses the installed API 36 Google APIs x86_64 image and private `ramdisk-api36-rootavd.img`. The same Magisk 29/rootavd-updated patch procedure completed. After mounting the exact Android Auto APK, Android 16 rejected four missing privileged-permission allowlist entries during system-server startup: MANAGE_USERS, TETHER_PRIVILEGED, POWER_SAVER, and BIND_APPWIDGET. The task-local Magisk module now includes a package-specific product permissions XML for these four entries. Do not disable platform-wide privileged-permission enforcement.
+
+Magisk's boot-loop protection disabled both lab modules and Zygisk after repeated failed startup. A successful boot in that state did not validate the correction. Re-enable the two specific lab modules and Zygisk, then verify the XML mount, package identity, Vector daemon, and completed boot. Shell quoting initially created a whitespace-padded `zygisk` key; a pushed local shell script corrected the exact key. These are VM provisioning issues and are not changes to the distributed AA Mods app.

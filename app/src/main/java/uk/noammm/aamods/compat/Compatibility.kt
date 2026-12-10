@@ -30,6 +30,7 @@ data class DrivingSymbols(
     val registry: String, val drivingMessage: String, val fusion: String, val parking: String,
     val moderator: String, val moderation: String,
 )
+data class ConnectionSymbols(val keyManager: String, val start: String, val callback: String, val usbState: String)
 data class FlagSymbols(
     val owner: String,
     val read: String,
@@ -48,6 +49,7 @@ data class CompatibilityProfile(
     val video: VideoSymbols,
     val launcher: LauncherSymbols,
     val appUi: AppUiSymbols,
+    val connection: ConnectionSymbols,
     val appValidation: AppValidationSymbols? = null,
     val driving: DrivingSymbols? = null,
 ) {
@@ -66,6 +68,7 @@ object Compatibility {
             LauncherSymbols("mcz", "a", 9, 10, "gnc", "mqj", "mqi", "mqg"),
             AppUiSymbols(MethodSymbol("fyq", "e"), "jkr", "mqs", "mre", "mrd", "mqv", "qsh",
                 "ygw", "qji", "nuz", "nvh"),
+            ConnectionSymbols("rvx", "jqk", "rxr", "shi"),
         ),
         CompatibilityProfile(
             "18.2.664624-arm64-api32", 182664624,
@@ -75,13 +78,15 @@ object Compatibility {
                 TypedFlagAccessor("xhe", "l", true, FlagValueType.LONG),
                 TypedFlagAccessor("xhc", "k", false, FlagValueType.DOUBLE),
             )), setOf("flags", "telemetry binds", "forced apps", "frame rate", "launcher tabs", "phone app rail", "app allowlist",
-                "phone app size", "pinned apps", "assistant tiles", "default apps", "notifications", "lockouts"),
+                "phone app size", "pinned apps", "assistant tiles", "default apps", "notifications", "lockouts",
+                "phone screen", "phone screen on USB changes"),
             ForcedAppsSymbols(listOf(MethodSymbol("mhq", "b"), MethodSymbol("tiz", "a")),
                 MethodSymbol("ksf", "c"), MethodSymbol("ovt", "k")),
             VideoSymbols(MethodSymbol("jtq", "a"), "yrt"),
             LauncherSymbols("nfa", "\$cid", 13, 14, "gwf", "nti", "nth", "ntf"),
             AppUiSymbols(MethodSymbol("com.android.appfunctions.schema.devicestate.v1.\$AdjustNumericDeviceStateItemByPercentageParamsFactory", "v"),
                 "klj", "nts", "nug", "nuf", "ntx", "rvi", "zis", "rmi", "oyf", "oyq"),
+            ConnectionSymbols("szm", "kra", "tbg", "tku"),
             AppValidationSymbols("jwz", "rtb", "zjt", "jwr", "r"),
             DrivingSymbols(listOf(MethodSymbol("rwg", "n"),
                 MethodSymbol("com.android.appfunctions.schema.devicestate.v1.\$AdjustNumericDeviceStateItemByPercentageParamsFactory", "x")),

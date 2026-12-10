@@ -730,16 +730,26 @@ class Entry : IXposedHookLoadPackage {
     // for a charger. The developer server's connections (the phone screen's) aren't USB, and there's one car connection
     // at a time, so USB changes are left alone while that's the latest one (jqk.d starts each).
     private fun keepPhoneScreenOnUsbChanges() {
-        XposedHelpers.findAndHookMethod("jqk", cl, "d", Long::class.javaPrimitiveType, Int::class.javaPrimitiveType, Bundle::class.java, "rxr", object : XC_MethodHook() {
+        val symbols = requireNotNull(profile).connection
+        val start = XposedHelpers.findClass(symbols.start, cl).getDeclaredMethod("d", Long::class.javaPrimitiveType,
+            Int::class.javaPrimitiveType, Bundle::class.java, XposedHelpers.findClass(symbols.callback, cl)).apply { isAccessible = true }
+        val usb = XposedHelpers.findClass(symbols.usbState, cl).getDeclaredMethod("a", Intent::class.java).apply { isAccessible = true }
+        require(start.returnType == Void.TYPE && usb.returnType == Void.TYPE)
+        val startHook = object : XC_MethodHook() {
             override fun beforeHookedMethod(param: MethodHookParam) {
                 connectionType = param.args[1] as Int
+                logOnce("phone screen USB: connection-type callback executed")
             }
-        })
-        XposedHelpers.findAndHookMethod("shi", cl, "a", Intent::class.java, object : XC_MethodHook() {
+        }
+        val usbHook = object : XC_MethodHook() {
             override fun beforeHookedMethod(param: MethodHookParam) {
-                if (connectionType == DEVELOPER_SERVER_CONNECTION) param.result = null
+                if (connectionType == DEVELOPER_SERVER_CONNECTION) {
+                    param.result = null
+                    logOnce("phone screen USB: developer connection preserved")
+                }
             }
-        })
+        }
+        Registration.install(listOf({ XposedBridge.hookMethod(start, startHook) }, { XposedBridge.hookMethod(usb, usbHook) })) { it.unhook() }
     }
 
     @Volatile private var connectionType = 0
@@ -748,31 +758,44 @@ class Entry : IXposedHookLoadPackage {
     // (it listens on port 5277 of every network) on the phone itself, and accept exactly AA Mods' certificate besides
     // the ones chaining to Google's Automotive Link root (the trust manager next to rvx in its car SSLContext).
     private fun hookPhoneScreen() {
-        XposedHelpers.findAndHookMethod(PHONE_SCREEN_SERVER, cl, "onStartCommand", Intent::class.java, Int::class.javaPrimitiveType, Int::class.javaPrimitiveType, object : XC_MethodHook() {
+        val symbols = requireNotNull(profile).connection
+        val keyManager = XposedHelpers.findClass(symbols.keyManager, cl)
+        require(javax.net.ssl.X509KeyManager::class.java.isAssignableFrom(keyManager))
+        val start = XposedHelpers.findClass(PHONE_SCREEN_SERVER, cl).getDeclaredMethod("onStartCommand", Intent::class.java,
+            Int::class.javaPrimitiveType, Int::class.javaPrimitiveType).apply { isAccessible = true }
+        require(start.returnType == Int::class.javaPrimitiveType)
+        val bind = ServerSocket::class.java.getDeclaredMethod("bind", SocketAddress::class.java, Int::class.javaPrimitiveType)
+        val init = SSLContext::class.java.getDeclaredMethod("init", Array<KeyManager>::class.java, Array<TrustManager>::class.java, SecureRandom::class.java)
+        val startHook = object : XC_MethodHook() {
             override fun beforeHookedMethod(param: MethodHookParam) {
                 if ((param.args[0] as? Intent)?.getBooleanExtra(PhoneScreen.EXTRA_LINK, false) != true) return
                 val service = param.thisObject as Context
                 Thread({ linkPhoneScreen(service) }, "AA Mods phone screen link").start()
+                logOnce("phone screen: local link requested")
             }
-        })
-        XposedHelpers.findAndHookMethod(ServerSocket::class.java, "bind", SocketAddress::class.java, Int::class.javaPrimitiveType, object : XC_MethodHook() {
+        }
+        val bindHook = object : XC_MethodHook() {
             override fun beforeHookedMethod(param: MethodHookParam) {
                 if ((param.args[0] as? InetSocketAddress)?.port == PhoneScreen.PORT) {
                     param.args[0] = InetSocketAddress(InetAddress.getByName(PhoneScreen.HOST), PhoneScreen.PORT)
+                    logOnce("phone screen: developer server bound to loopback")
                 }
             }
-        })
-        XposedHelpers.findAndHookMethod(SSLContext::class.java, "init", Array<KeyManager>::class.java, Array<TrustManager>::class.java, SecureRandom::class.java, object : XC_MethodHook() {
+        }
+        val trustHook = object : XC_MethodHook() {
             override fun beforeHookedMethod(param: MethodHookParam) {
-                if ((param.args[0] as? Array<*>)?.firstOrNull()?.javaClass?.name != "rvx") return
+                if (!keyManager.isInstance((param.args[0] as? Array<*>)?.firstOrNull())) return
                 val google = (param.args[1] as? Array<*>)?.firstOrNull() as? X509TrustManager ?: return
                 val context = AndroidAppHelper.currentApplication() ?: return
                 val certificate = moduleContext(context).assets.open("headunit/cert.pem").use {
                     CertificateFactory.getInstance("X.509").generateCertificate(it) as X509Certificate
                 }
                 param.args[1] = arrayOf<TrustManager>(PhoneScreenTrust(google, certificate))
+                logOnce("phone screen: additional pinned certificate configured")
             }
-        })
+        }
+        Registration.install(listOf({ XposedBridge.hookMethod(start, startHook) },
+            { XposedBridge.hookMethod(bind, bindHook) }, { XposedBridge.hookMethod(init, trustHook) })) { it.unhook() }
     }
 
     // ivf.a picks the frame rate for each video mode the car offers: 60 where the car allows it, 30 otherwise. Every
@@ -1405,9 +1428,6 @@ class Entry : IXposedHookLoadPackage {
         val method = XposedHelpers.findClass(symbols.assistant, cl).getDeclaredMethod("e",
             XposedHelpers.findClass(symbols.token, cl), Boolean::class.javaPrimitiveType).apply { isAccessible = true }
         require(method.returnType == list && Modifier.isStatic(method.modifiers))
-        val grid = XposedHelpers.findClass(symbols.grid, cl).getDeclaredMethod("a", List::class.java).apply { isAccessible = true }
-        val status = XposedHelpers.findClass(symbols.itemStatus, cl).getDeclaredField("a").apply { isAccessible = true }
-        require(status.type == appField.declaringClass)
         val producerHook = object : XC_MethodHook() {
                 override fun afterHookedMethod(param: MethodHookParam) {
                     if (param.hasThrowable()) return
@@ -1419,21 +1439,7 @@ class Entry : IXposedHookLoadPackage {
                     logOnce("assistant tiles: producer removed ${tiles.size - filtered.size} shortcuts")
                 }
             }
-        // The tabbed launcher's final grid also covers inlined/cached producer paths.
-        val gridHook = object : XC_MethodHook() {
-            override fun beforeHookedMethod(param: MethodHookParam) {
-                val items = param.args[0] as? List<*> ?: return
-                val filtered = items.filter {
-                    (component.invoke(appField.get(status.get(it))) as ComponentName).packageName !in hidden
-                }
-                param.args[0] = filtered
-                logOnce("assistant tiles: grid removed ${items.size - filtered.size} shortcuts")
-            }
-        }
-        Registration.install(listOf(
-            { XposedBridge.hookMethod(method, producerHook) },
-            { XposedBridge.hookMethod(grid, gridHook) },
-        )) { it.unhook() }
+        Registration.install(listOf({ XposedBridge.hookMethod(method, producerHook) })) { it.unhook() }
     }
 
     // qji is the default app manager; a(mqg) and b(mqg) are what everything asks for the default per category.

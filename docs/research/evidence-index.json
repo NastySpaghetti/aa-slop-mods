@@ -8937,6 +8937,54 @@
       "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
       "bytes": 8539,
       "sha256": "7723cb43b74db38527d6bda66cf7c35521395cad29a5600ef42b953d8661a755"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-stable-startup-abort-marker.txt",
+      "kind": "startup-abort-investigation",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 15,
+      "sha256": "c4c49f3198cc1ac5ce3f439b2abd855862483f3c825fd260cfd7c671efb5beaf"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-stable-startup-abort-epoch.txt",
+      "kind": "startup-abort-investigation",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 5654387,
+      "sha256": "baa62dc9ce62d13df95f1c6106291f5e824df5565a2611ba7cf906714ab68257"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-stable-early-abort-marker.txt",
+      "kind": "startup-abort-investigation",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 15,
+      "sha256": "604dd55ed6bc785f31d5b072c0ca55b1646b975dbc4fba52ad7461409d6ebda2"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-stable-early-abort-dhu.txt",
+      "kind": "startup-abort-investigation",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 602,
+      "sha256": "dd7bfa3682b7cfab46d85eeed77b6d5c75d6b7ae9f980cfdeedb7d4bf716a95f"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-stable-early-abort-events.json",
+      "kind": "startup-abort-investigation",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 160,
+      "sha256": "9fbab5a6cd5a252b70d2701b77ef1c8d29daaf5dde0cd2463229422e8f01c02d"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-stable-early-abort-epoch.txt",
+      "kind": "startup-abort-investigation",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 5739484,
+      "sha256": "bb5a3e1dc1381ec74a1a69c5faa13788dc8d9ccdf6740323b1fc859b9b98afb6"
     }
   ]
 }

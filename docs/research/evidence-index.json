@@ -8653,6 +8653,258 @@
       "context": "Exact archived rc8 legacy H/V/controller/glyph/empty no-Back return/reconnect/active phone handoff and touch. Same2131, empty crash buffer; older rc6 framework remains. See rc8-runtime-validation.md.",
       "bytes": 394867,
       "sha256": "0d3d6b40793aaa49541754cde543465b75db080608123f9f14486f081d8e2d2d"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-stable-after-empty-epoch.txt",
+      "kind": "rc8-stable-rail-interrupted-client-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact rc8 stable H/V/return/reconnect, empty-client71ms and subsequent protocol/Maps/Recents/three-tab input recovery. Same28781; older rc7 framework. Blank/placeholder frames excluded where stated; historical crash bytes retained. See rc8-runtime-validation.md.",
+      "bytes": 2976655,
+      "sha256": "46bd63b7cd6b506cb38a3a1a248f68c7ca838b21791166a5684592f8ecbf75d5"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-stable-after-empty-marker.txt",
+      "kind": "rc8-stable-rail-interrupted-client-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact rc8 stable H/V/return/reconnect, empty-client71ms and subsequent protocol/Maps/Recents/three-tab input recovery. Same28781; older rc7 framework. Blank/placeholder frames excluded where stated; historical crash bytes retained. See rc8-runtime-validation.md.",
+      "bytes": 15,
+      "sha256": "ef50bea096e31eb8cb58921e1f9b26372f22303053148e82d50abefadd0fc025"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-stable-crash.txt",
+      "kind": "rc8-stable-rail-interrupted-client-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact rc8 stable H/V/return/reconnect, empty-client71ms and subsequent protocol/Maps/Recents/three-tab input recovery. Same28781; older rc7 framework. Blank/placeholder frames excluded where stated; historical crash bytes retained. See rc8-runtime-validation.md.",
+      "bytes": 9826,
+      "sha256": "7f038eece7e0d5a3bb5658a2cf42e71683c4d3206c178100298390b5494f80ac"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-stable-empty-marker.txt",
+      "kind": "rc8-stable-rail-interrupted-client-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact rc8 stable H/V/return/reconnect, empty-client71ms and subsequent protocol/Maps/Recents/three-tab input recovery. Same28781; older rc7 framework. Blank/placeholder frames excluded where stated; historical crash bytes retained. See rc8-runtime-validation.md.",
+      "bytes": 15,
+      "sha256": "486938ff823a54031787d2ce3a87d016aa13d1554a0d6eb1a65ae3923ce34698"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-stable-final-epoch.txt",
+      "kind": "rc8-stable-rail-interrupted-client-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact rc8 stable H/V/return/reconnect, empty-client71ms and subsequent protocol/Maps/Recents/three-tab input recovery. Same28781; older rc7 framework. Blank/placeholder frames excluded where stated; historical crash bytes retained. See rc8-runtime-validation.md.",
+      "bytes": 2989260,
+      "sha256": "d8920c5893863504e9bbe677add9f05695636e6c013c791c9f612d20aa779c35"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-stable-first-epoch.txt",
+      "kind": "rc8-stable-rail-interrupted-client-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact rc8 stable H/V/return/reconnect, empty-client71ms and subsequent protocol/Maps/Recents/three-tab input recovery. Same28781; older rc7 framework. Blank/placeholder frames excluded where stated; historical crash bytes retained. See rc8-runtime-validation.md.",
+      "bytes": 2936281,
+      "sha256": "d9df34e6550953c614679c3c401102f5c57369af6e45094198cbd79bab1932bb"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-stable-first-marker.txt",
+      "kind": "rc8-stable-rail-interrupted-client-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact rc8 stable H/V/return/reconnect, empty-client71ms and subsequent protocol/Maps/Recents/three-tab input recovery. Same28781; older rc7 framework. Blank/placeholder frames excluded where stated; historical crash bytes retained. See rc8-runtime-validation.md.",
+      "bytes": 15,
+      "sha256": "98946c342f706dc60ef3cc636713c1635095f2bbc460bc2b40452eef9bda1d93"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-stable-horizontal-epoch.txt",
+      "kind": "rc8-stable-rail-interrupted-client-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact rc8 stable H/V/return/reconnect, empty-client71ms and subsequent protocol/Maps/Recents/three-tab input recovery. Same28781; older rc7 framework. Blank/placeholder frames excluded where stated; historical crash bytes retained. See rc8-runtime-validation.md.",
+      "bytes": 2930170,
+      "sha256": "87d16447eeacfc691a532cf5f490fa12c4e1a3b2e4875ba35de0bf7cc6c240af"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-stable-horizontal-final-epoch.txt",
+      "kind": "rc8-stable-rail-interrupted-client-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact rc8 stable H/V/return/reconnect, empty-client71ms and subsequent protocol/Maps/Recents/three-tab input recovery. Same28781; older rc7 framework. Blank/placeholder frames excluded where stated; historical crash bytes retained. See rc8-runtime-validation.md.",
+      "bytes": 3002551,
+      "sha256": "2710d3d43b640c26b0576aa8eae058537af0b60ae72c50eb0b6c9057292979d1"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-stable-horizontal-glyphs.json",
+      "kind": "rc8-stable-rail-interrupted-client-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact rc8 stable H/V/return/reconnect, empty-client71ms and subsequent protocol/Maps/Recents/three-tab input recovery. Same28781; older rc7 framework. Blank/placeholder frames excluded where stated; historical crash bytes retained. See rc8-runtime-validation.md.",
+      "bytes": 784,
+      "sha256": "7b2e8cdf4dfc8ebf29a35b80cdacd49a7dbf12406c1603989d419c935f7f5105"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-stable-rail-final-epoch.txt",
+      "kind": "rc8-stable-rail-interrupted-client-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact rc8 stable H/V/return/reconnect, empty-client71ms and subsequent protocol/Maps/Recents/three-tab input recovery. Same28781; older rc7 framework. Blank/placeholder frames excluded where stated; historical crash bytes retained. See rc8-runtime-validation.md.",
+      "bytes": 2999877,
+      "sha256": "69aa08c1e23a1b75e38c8c5f25d495c8837831046e431b68f1f3f09552609eb3"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-stable-recovered-epoch.txt",
+      "kind": "rc8-stable-rail-interrupted-client-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact rc8 stable H/V/return/reconnect, empty-client71ms and subsequent protocol/Maps/Recents/three-tab input recovery. Same28781; older rc7 framework. Blank/placeholder frames excluded where stated; historical crash bytes retained. See rc8-runtime-validation.md.",
+      "bytes": 3151994,
+      "sha256": "0d43e428edee19ba0b585a07ed2aca59e3bdafd8f746dc2c339c1011774f6621"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-stable-state.xml",
+      "kind": "rc8-stable-rail-interrupted-client-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact rc8 stable H/V/return/reconnect, empty-client71ms and subsequent protocol/Maps/Recents/three-tab input recovery. Same28781; older rc7 framework. Blank/placeholder frames excluded where stated; historical crash bytes retained. See rc8-runtime-validation.md.",
+      "bytes": 6519,
+      "sha256": "cba21ff17b05877dcc3aa8bd7846d2dc62704ce537cf993b731a5dbc5f8ebd46"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-stable-vertical-focus-epoch.txt",
+      "kind": "rc8-stable-rail-interrupted-client-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact rc8 stable H/V/return/reconnect, empty-client71ms and subsequent protocol/Maps/Recents/three-tab input recovery. Same28781; older rc7 framework. Blank/placeholder frames excluded where stated; historical crash bytes retained. See rc8-runtime-validation.md.",
+      "bytes": 2888518,
+      "sha256": "832af8410b2e7807b0f31ba96c0c9040645dbe2db26ae3c1c53f37a81a6d3f2e"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-stable-vertical-glyphs.json",
+      "kind": "rc8-stable-rail-interrupted-client-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact rc8 stable H/V/return/reconnect, empty-client71ms and subsequent protocol/Maps/Recents/three-tab input recovery. Same28781; older rc7 framework. Blank/placeholder frames excluded where stated; historical crash bytes retained. See rc8-runtime-validation.md.",
+      "bytes": 780,
+      "sha256": "9ddd98176a07a5bdd1d3fc832d4a3bcbbe1127f204043e8e7d4e992412224d32"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-stable-vertical-initial-epoch.txt",
+      "kind": "rc8-stable-rail-interrupted-client-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact rc8 stable H/V/return/reconnect, empty-client71ms and subsequent protocol/Maps/Recents/three-tab input recovery. Same28781; older rc7 framework. Blank/placeholder frames excluded where stated; historical crash bytes retained. See rc8-runtime-validation.md.",
+      "bytes": 2847226,
+      "sha256": "bf7966c812915201234c5859eeb38b9c69db3d0d3ff010de6627735fe8836913"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-stable-vertical-marker.txt",
+      "kind": "rc8-stable-rail-interrupted-client-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact rc8 stable H/V/return/reconnect, empty-client71ms and subsequent protocol/Maps/Recents/three-tab input recovery. Same28781; older rc7 framework. Blank/placeholder frames excluded where stated; historical crash bytes retained. See rc8-runtime-validation.md.",
+      "bytes": 15,
+      "sha256": "2bb4fdb10664930487b05896ffed5557ba4ed27b1f800a7df1ea335e195b9ab2"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc8-stable-first.png",
+      "kind": "rc8-stable-rail-interrupted-client-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact rc8 stable H/V/return/reconnect, empty-client71ms and subsequent protocol/Maps/Recents/three-tab input recovery. Same28781; older rc7 framework. Blank/placeholder frames excluded where stated; historical crash bytes retained. See rc8-runtime-validation.md.",
+      "bytes": 155796,
+      "sha256": "7687712fb39a6db183ad5a42ba21f58ec84c7c1519560f3723ab50660a083fd8"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc8-stable-horizontal-focus.png",
+      "kind": "rc8-stable-rail-interrupted-client-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact rc8 stable H/V/return/reconnect, empty-client71ms and subsequent protocol/Maps/Recents/three-tab input recovery. Same28781; older rc7 framework. Blank/placeholder frames excluded where stated; historical crash bytes retained. See rc8-runtime-validation.md.",
+      "bytes": 178559,
+      "sha256": "4be5d42a5a3d1b9f8fddf304a3466410e6f2841aa275c519f159bf982e54a87e"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc8-stable-horizontal-open.png",
+      "kind": "rc8-stable-rail-interrupted-client-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact rc8 stable H/V/return/reconnect, empty-client71ms and subsequent protocol/Maps/Recents/three-tab input recovery. Same28781; older rc7 framework. Blank/placeholder frames excluded where stated; historical crash bytes retained. See rc8-runtime-validation.md.",
+      "bytes": 58528,
+      "sha256": "95e9a87e2e11fafff9e5dfe1dbc6541100f81d1131806e7fb4bd11a512008608"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc8-stable-horizontal-return.png",
+      "kind": "rc8-stable-rail-interrupted-client-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact rc8 stable H/V/return/reconnect, empty-client71ms and subsequent protocol/Maps/Recents/three-tab input recovery. Same28781; older rc7 framework. Blank/placeholder frames excluded where stated; historical crash bytes retained. See rc8-runtime-validation.md.",
+      "bytes": 153361,
+      "sha256": "f276260b8c1bcb721cc801dc5e49dc124a9a49be379b11c2a9acfe469874a06c"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc8-stable-recovered-launcher.png",
+      "kind": "rc8-stable-rail-interrupted-client-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact rc8 stable H/V/return/reconnect, empty-client71ms and subsequent protocol/Maps/Recents/three-tab input recovery. Same28781; older rc7 framework. Blank/placeholder frames excluded where stated; historical crash bytes retained. See rc8-runtime-validation.md.",
+      "bytes": 166275,
+      "sha256": "9b10959d668caad08d7ba17d25f1a149ef5811a6e54643d04c535582bdbbc875"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc8-stable-recovered-touch.png",
+      "kind": "rc8-stable-rail-interrupted-client-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact rc8 stable H/V/return/reconnect, empty-client71ms and subsequent protocol/Maps/Recents/three-tab input recovery. Same28781; older rc7 framework. Blank/placeholder frames excluded where stated; historical crash bytes retained. See rc8-runtime-validation.md.",
+      "bytes": 56957,
+      "sha256": "cb480519855985b1c98ed8e78d0870b260534a2adb5ca3601fe432e3bf5b783a"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc8-stable-recovered.png",
+      "kind": "rc8-stable-rail-interrupted-client-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact rc8 stable H/V/return/reconnect, empty-client71ms and subsequent protocol/Maps/Recents/three-tab input recovery. Same28781; older rc7 framework. Blank/placeholder frames excluded where stated; historical crash bytes retained. See rc8-runtime-validation.md.",
+      "bytes": 119383,
+      "sha256": "6f088f0113cde17aacfb8be52096155fb1466b69ca3cd8ef75e7abc3531d6434"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc8-stable-vertical-focus.png",
+      "kind": "rc8-stable-rail-interrupted-client-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact rc8 stable H/V/return/reconnect, empty-client71ms and subsequent protocol/Maps/Recents/three-tab input recovery. Same28781; older rc7 framework. Blank/placeholder frames excluded where stated; historical crash bytes retained. See rc8-runtime-validation.md.",
+      "bytes": 635390,
+      "sha256": "ae9f719a761d10c28b21427f4a54c9127273eff8ba795befbcb3a47df6d61f4a"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc8-stable-vertical-initial.png",
+      "kind": "rc8-stable-rail-interrupted-client-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact rc8 stable H/V/return/reconnect, empty-client71ms and subsequent protocol/Maps/Recents/three-tab input recovery. Same28781; older rc7 framework. Blank/placeholder frames excluded where stated; historical crash bytes retained. See rc8-runtime-validation.md.",
+      "bytes": 573594,
+      "sha256": "6ec8e6fbbca6a1dfc8cf8e237851683a9b3d2bd1d27178df82068bddd89b880a"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc8-stable-vertical-launcher.png",
+      "kind": "rc8-stable-rail-interrupted-client-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact rc8 stable H/V/return/reconnect, empty-client71ms and subsequent protocol/Maps/Recents/three-tab input recovery. Same28781; older rc7 framework. Blank/placeholder frames excluded where stated; historical crash bytes retained. See rc8-runtime-validation.md.",
+      "bytes": 354085,
+      "sha256": "c31de5879d8be4b64e64120983252b93966aa9b74fbd0e6b1d07b85fa64deeff"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc8-stable-vertical-open.png",
+      "kind": "rc8-stable-rail-interrupted-client-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "context": "Exact rc8 stable H/V/return/reconnect, empty-client71ms and subsequent protocol/Maps/Recents/three-tab input recovery. Same28781; older rc7 framework. Blank/placeholder frames excluded where stated; historical crash bytes retained. See rc8-runtime-validation.md.",
+      "bytes": 434839,
+      "sha256": "8fb33dac84aa4083239d63000800aa18164a49ca188bedc66ab0fcd760ef95f9"
     }
   ]
 }

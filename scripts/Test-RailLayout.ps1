@@ -7,6 +7,7 @@ param(
     [Parameter(Mandatory)][long]$SinceUnixMs,
     [ValidateSet('horizontal','vertical')][string[]]$Orientations = @('horizontal','vertical'),
     [switch]$Controller,
+    [switch]$ControllerRoundTrip,
     [string]$Adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
 )
 $ErrorActionPreference = 'Stop'
@@ -32,7 +33,7 @@ foreach ($orientation in $Orientations) {
     }
     Write-Output "PASS $Profile $orientation measured rail geometry ($($latest.at))"
 }
-if ($Controller) {
+if ($Controller -or $ControllerRoundTrip) {
     $focus = @($lines | ForEach-Object {
         $marker = 'rail-focus-test: '
         $offset = $_.IndexOf($marker, [StringComparison]::Ordinal)
@@ -51,6 +52,13 @@ if ($Controller) {
             throw "Latest fresh $orientation controller focus is '$($latestFocus.role)', expected Recents"
         }
         Write-Output "PASS $Profile $orientation latest controller focus is Recents"
+        if ($ControllerRoundTrip) {
+            $roles = @($focus | Where-Object orientation -eq $orientation | Select-Object -Last 4 | ForEach-Object role)
+            if (($roles -join ',') -cne 'microphone,recents,launcher,recents') {
+                throw "Missing fresh $orientation controller round trip: expected microphone,recents,launcher,recents; received $($roles -join ',')"
+            }
+            Write-Output "PASS $Profile $orientation controller round trip through microphone, Recents, launcher and back"
+        }
     }
 }
 Write-Output 'Geometry passed. Screenshot review, separate hit targets, rotary activation and process/crash checks remain required.'

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "00dcd25 plus headless controller comparison",
+  "indexedAtSource": "fcffe00 plus exact-rc4 round-trip and reconnect evidence",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -898,6 +898,70 @@
       "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
       "bytes": 7505,
       "sha256": "05b42c57ca5ac11df3159b7cb476df33781d4e850b538be28a93b6d6e4e7175e"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc4-beta-roundtrip-focus.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 845346,
+      "sha256": "98903ef1177fd57a255462114476663216830f1c7b37c52f8782ad7e34a68d71"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc4-beta-roundtrip-open.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 88905,
+      "sha256": "e6903db371813e8c42da88d67e9481b45269cc7e67bea121938f452a38458d32"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc4-beta-headless-reconnect-focus.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 189165,
+      "sha256": "1cd0fb84275ea79303f70dd79c0386b481f5a3154fddb4899c6b6b2b8fc1d091"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc4-beta-headless-reconnect-open.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 51248,
+      "sha256": "c7532cbd79d692cbb1e268d0c56c83ffee22d07dbc7916df8bc55da425532c90"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc4-beta-roundtrip-probes.txt",
+      "kind": "runtime-log",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 3153599,
+      "sha256": "232c1e1fc4f09461443864db0c54a290d2dce9d4bc76574a1630fc64b8446a65"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc4-beta-roundtrip-reconnect-probes.txt",
+      "kind": "runtime-log",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 3190131,
+      "sha256": "52d1f0f3eb3db14572fcce549cb41539677d5c3547710505a9995c07fd0d6978"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc4-beta-roundtrip-reconnect-crash.txt",
+      "kind": "crash-buffer",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 7505,
+      "sha256": "05b42c57ca5ac11df3159b7cb476df33781d4e850b538be28a93b6d6e4e7175e"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc4-beta-headless-after-native-click-threads.txt",
+      "kind": "thread-dump",
+      "moduleBuildId": "6ae6ee627d9941ddb4b03f429cb8d09607dd7378f8519ee8fa9356a1bc8d0688",
+      "bytes": 96192,
+      "sha256": "ce99ac7bcae4da64c7e00a5e4b787ac04cb083d9136d6e00679265e5ee1b35b1"
     }
   ]
 }

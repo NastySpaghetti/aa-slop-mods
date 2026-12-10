@@ -10,10 +10,10 @@ function Layout($orientation, $at = 200, $violations = @(), $source = $build) {
 function Focus($orientation, $role = 'recents', $at = 210) {
     'rail-focus-test: ' + (@{moduleBuildId=$build;profile='fixture-exact';at=$at;orientation=$orientation;role=$role} | ConvertTo-Json -Compress)
 }
-function Check($name, $lines, $expectedError, $orientations = @('horizontal'), $controller = $false) {
+function Check($name, $lines, $expectedError, $orientations = @('horizontal'), $controller = $false, $roundTrip = $false) {
     [IO.File]::WriteAllLines($log, [string[]]$lines)
     $failure = $null
-    try { $null = & $checker @arguments -Orientations $orientations -Controller:$controller }
+    try { $null = & $checker @arguments -Orientations $orientations -Controller:$controller -ControllerRoundTrip:$roundTrip }
     catch { $failure = $_.Exception.Message }
     if ($expectedError) {
         if (!$failure -or $failure -notlike $expectedError) { throw "$name expected '$expectedError', received '$failure'" }
@@ -35,4 +35,16 @@ try {
         "Latest fresh horizontal controller focus is 'other', expected Recents" @('horizontal') $true
     Check 'returning to Recents restores current focus evidence' @((Layout 'horizontal'), (Focus 'horizontal' 'other'), (Focus 'horizontal' 'recents' 220)) `
         $null @('horizontal') $true
+    $trip = @((Focus 'horizontal' 'microphone' 210), (Focus 'horizontal' 'recents' 220),
+        (Focus 'horizontal' 'launcher' 230), (Focus 'horizontal' 'recents' 240))
+    Check 'complete round trip' (@((Layout 'horizontal')) + $trip) $null @('horizontal') $false $true
+    Check 'single selection cannot certify round trip' @((Layout 'horizontal'), (Focus 'horizontal')) `
+        'Missing fresh horizontal controller round trip*' @('horizontal') $false $true
+    Check 'round trip must return from launcher' @((Layout 'horizontal'), (Focus 'horizontal' 'microphone'),
+        (Focus 'horizontal'), (Focus 'horizontal' 'microphone'), (Focus 'horizontal')) `
+        'Missing fresh horizontal controller round trip*' @('horizontal') $false $true
+    Check 'later focus loss invalidates round trip' (@((Layout 'horizontal')) + $trip + (Focus 'horizontal' 'other' 250)) `
+        "Latest fresh horizontal controller focus is 'other', expected Recents" @('horizontal') $false $true
+    Check 'round trip cannot certify another orientation' (@((Layout 'horizontal'), (Layout 'vertical')) + $trip + (Focus 'vertical')) `
+        'Missing fresh vertical controller round trip*' @('horizontal','vertical') $false $true
 } finally { Remove-Item -LiteralPath $log }

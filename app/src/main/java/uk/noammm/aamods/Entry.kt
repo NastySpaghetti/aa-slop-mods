@@ -1335,6 +1335,7 @@ class Entry : IXposedHookLoadPackage {
     // and phone apps and a recent one). njv.m binds each slot; nkj.k builds the item for any app, phone apps included,
     // whose tap starts it the usual way (mpk.i), and an empty item (kfn.h) hides the slot.
     @Volatile private var rail: Any? = null
+    @Volatile private var railViewGeneration = 0L
 
     private fun railShowsOpenApps() {
         val symbols = requireNotNull(profile).recents
@@ -1342,13 +1343,17 @@ class Entry : IXposedHookLoadPackage {
             override fun afterHookedMethod(param: MethodHookParam) {
                 if (param.hasThrowable()) return
                 val owner = param.thisObject
+                val generation = ++railViewGeneration
                 rail = owner
                 (param.args[0] as View).addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
-                    override fun onViewAttachedToWindow(view: View) = Unit
+                    override fun onViewAttachedToWindow(view: View) {
+                        // Native layouts may detach and reattach the same view.
+                        // A replaced generation must never reclaim ownership.
+                        if (railViewGeneration == generation) rail = owner
+                    }
                     override fun onViewDetachedFromWindow(view: View) {
                         // An old view can detach after its replacement was created.
                         if (rail === owner) rail = null
-                        view.removeOnAttachStateChangeListener(this)
                     }
                 })
             }

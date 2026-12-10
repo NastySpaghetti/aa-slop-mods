@@ -231,9 +231,77 @@ class Entry : IXposedHookLoadPackage {
     // sensor (a bitmask, 0 = unrestricted), liu's parked/moving guess from real speed and gear, and the speed-bump rate
     // limiter.
     private fun hookDrivingStatus() {
+        profile?.driving?.let { hookRefactoredDrivingStatus(it); return }
         hookDrivingStatusSensor()
         hookParkedFusion()
         hookSpeedBump()
+    }
+
+    private fun hookRefactoredDrivingStatus(symbols: uk.noammm.aamods.compat.DrivingSymbols) {
+        val sensor = XposedHelpers.findClass(symbols.sensorMessage, cl)
+        val event = XposedHelpers.findClass("com.google.android.gms.car.CarSensorEvent", cl)
+        val eventBytes = event.getDeclaredField("e").apply { isAccessible = true }
+        require(eventBytes.type == ByteArray::class.java)
+        val converters = symbols.converters.map { symbol ->
+            XposedHelpers.findClass(symbol.owner, cl).getDeclaredMethod(symbol.method, Int::class.javaPrimitiveType, sensor)
+                .apply { isAccessible = true; require(returnType == event && Modifier.isStatic(modifiers)) }
+        }
+        val proto = XposedHelpers.findClass(symbols.protoBase, cl)
+        val parse = proto.getDeclaredMethod("B", proto, ByteArray::class.java, XposedHelpers.findClass(symbols.registry, cl))
+            .apply { isAccessible = true; require(returnType == proto && Modifier.isStatic(modifiers)) }
+        val driving = XposedHelpers.findClass(symbols.drivingMessage, cl)
+        require(proto.isAssignableFrom(driving))
+        val mask = driving.getDeclaredField("b").apply { isAccessible = true }
+        require(mask.type == Int::class.javaPrimitiveType)
+        val fusion = XposedHelpers.findClass(symbols.fusion, cl)
+        val update = fusion.getDeclaredMethod("a").apply { isAccessible = true; require(returnType == Void.TYPE) }
+        val parking = XposedHelpers.findClass(symbols.parking, cl)
+        val parked = parking.getDeclaredField("b").apply { isAccessible = true }.get(null)
+        require((parked as Enum<*>).name == "CAR_PARKED")
+        val speed = fusion.getDeclaredField("h").apply { isAccessible = true }
+        val enabled = fusion.getDeclaredField("i").apply { isAccessible = true }
+        val gear = fusion.getDeclaredField("j").apply { isAccessible = true }
+        require(speed.type == parking && enabled.type == Boolean::class.javaPrimitiveType && gear.type == Int::class.javaPrimitiveType)
+        val moderation = XposedHelpers.findClass(symbols.moderation, cl)
+        val unlimited = moderation.getDeclaredField("d").apply { isAccessible = true }.get(null)
+        require((unlimited as Enum<*>).name == "UNLIMITED")
+        val moderate = XposedHelpers.findClass(symbols.moderator, cl).getDeclaredMethod("j", moderation)
+            .apply { isAccessible = true; require(returnType == Void.TYPE) }
+        val toEvent = object : XC_MethodHook() {
+            override fun afterHookedMethod(param: MethodHookParam) {
+                if (param.hasThrowable() || param.args[0] != SENSOR_DRIVING_STATUS) return
+                val result = param.result ?: return
+                val bytes = eventBytes.get(result) as ByteArray
+                if (bytes.isNotEmpty()) {
+                    bytes[0] = 0
+                    logOnce("lockouts: driving-status event adapter executed")
+                }
+            }
+        }
+        val operations = converters.map { method -> { XposedBridge.hookMethod(method, toEvent) } }.toMutableList()
+        operations.add { XposedBridge.hookMethod(parse, object : XC_MethodHook() {
+            override fun afterHookedMethod(param: MethodHookParam) {
+                if (!param.hasThrowable() && driving.isInstance(param.result)) {
+                    mask.setInt(param.result, 0)
+                    logOnce("lockouts: driving-status message adapter executed")
+                }
+            }
+        }) }
+        operations.add { XposedBridge.hookMethod(update, object : XC_MethodHook() {
+            override fun beforeHookedMethod(param: MethodHookParam) {
+                speed.set(param.thisObject, parked)
+                enabled.setBoolean(param.thisObject, true)
+                gear.setInt(param.thisObject, 101)
+                logOnce("lockouts: parking fusion adapter executed")
+            }
+        }) }
+        operations.add { XposedBridge.hookMethod(moderate, object : XC_MethodHook() {
+            override fun beforeHookedMethod(param: MethodHookParam) {
+                param.args[0] = unlimited
+                logOnce("lockouts: moderation adapter executed")
+            }
+        }) }
+        Registration.install(operations) { it.unhook() }
     }
 
     // The car reports driving status as sensor 11, a bitmask where 0 means unrestricted.

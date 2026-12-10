@@ -25,6 +25,11 @@ data class AppUiSymbols(
     val itemStatus: String, val item: String, val assistant: String, val token: String,
     val immutableList: String, val defaultApps: String, val notifications: String, val notification: String,
 )
+data class DrivingSymbols(
+    val converters: List<MethodSymbol>, val sensorMessage: String, val protoBase: String,
+    val registry: String, val drivingMessage: String, val fusion: String, val parking: String,
+    val moderator: String, val moderation: String,
+)
 data class FlagSymbols(
     val owner: String,
     val read: String,
@@ -44,6 +49,7 @@ data class CompatibilityProfile(
     val launcher: LauncherSymbols,
     val appUi: AppUiSymbols,
     val appValidation: AppValidationSymbols? = null,
+    val driving: DrivingSymbols? = null,
 ) {
     fun supports(feature: String) = migratedFeatures == null || feature in migratedFeatures
 }
@@ -69,7 +75,7 @@ object Compatibility {
                 TypedFlagAccessor("xhe", "l", true, FlagValueType.LONG),
                 TypedFlagAccessor("xhc", "k", false, FlagValueType.DOUBLE),
             )), setOf("flags", "telemetry binds", "forced apps", "frame rate", "launcher tabs", "phone app rail", "app allowlist",
-                "phone app size", "pinned apps", "assistant tiles", "default apps", "notifications"),
+                "phone app size", "pinned apps", "assistant tiles", "default apps", "notifications", "lockouts"),
             ForcedAppsSymbols(listOf(MethodSymbol("mhq", "b"), MethodSymbol("tiz", "a")),
                 MethodSymbol("ksf", "c"), MethodSymbol("ovt", "k")),
             VideoSymbols(MethodSymbol("jtq", "a"), "yrt"),
@@ -77,6 +83,9 @@ object Compatibility {
             AppUiSymbols(MethodSymbol("com.android.appfunctions.schema.devicestate.v1.\$AdjustNumericDeviceStateItemByPercentageParamsFactory", "v"),
                 "klj", "nts", "nug", "nuf", "ntx", "rvi", "zis", "rmi", "oyf", "oyq"),
             AppValidationSymbols("jwz", "rtb", "zjt", "jwr", "r"),
+            DrivingSymbols(listOf(MethodSymbol("rwg", "n"),
+                MethodSymbol("com.android.appfunctions.schema.devicestate.v1.\$AdjustNumericDeviceStateItemByPercentageParamsFactory", "x")),
+                "acqn", "acpm", "acpa", "yls", "mkx", "mlb", "nbp", "nbo"),
         ),
     )
 

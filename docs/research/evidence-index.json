@@ -4801,6 +4801,159 @@
       "context": "Stable boot27 previously working; empty client EOF reproduces indefinite native start wait; traces09/10 induced via SIGQUIT, not ANRs; capture stream explicitly stopped",
       "bytes": 85699,
       "sha256": "d3af166545d21f7ae67d1fdee19c3331d376faf7ca02ff95055f8321565e2301"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/dispatch-trial-stable-1080-epoch.txt",
+      "kind": "developer-start-dispatch-stable-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Stable boot27 fresh trial AA6861; earlier rc6 framework remains, microG off; empty-client forwarding returns91ms and next DHU renders without restart; not final candidate",
+      "bytes": 4582719,
+      "sha256": "1ce23202ca9d16246b407f0d0d21ce2ba05a0564e89375aeda932b04734fc05d"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/dispatch-trial-stable-1080-marker.txt",
+      "kind": "developer-start-dispatch-stable-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Stable boot27 fresh trial AA6861; earlier rc6 framework remains, microG off; empty-client forwarding returns91ms and next DHU renders without restart; not final candidate",
+      "bytes": 15,
+      "sha256": "9d5aca675a07ba2e1952c50e1f4e4f17199eb7ca71b1e7c2842e47a74f7f147b"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/dispatch-trial-stable-1080-recents-glyphs.json",
+      "kind": "developer-start-dispatch-stable-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Stable boot27 fresh trial AA6861; earlier rc6 framework remains, microG off; empty-client forwarding returns91ms and next DHU renders without restart; not final candidate",
+      "bytes": 789,
+      "sha256": "f65b234bb3928844908dc5f82e71ed55c89aadc8ee65c66ecd06cbe1b1b19e95"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/dispatch-trial-stable-after-empty-epoch.txt",
+      "kind": "developer-start-dispatch-stable-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Stable boot27 fresh trial AA6861; earlier rc6 framework remains, microG off; empty-client forwarding returns91ms and next DHU renders without restart; not final candidate",
+      "bytes": 4590641,
+      "sha256": "426bfdfe5fc54ce18c242264982e61e886de7378ae29ce8f95d6860a0babd5b9"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/dispatch-trial-stable-after-empty-marker.txt",
+      "kind": "developer-start-dispatch-stable-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Stable boot27 fresh trial AA6861; earlier rc6 framework remains, microG off; empty-client forwarding returns91ms and next DHU renders without restart; not final candidate",
+      "bytes": 15,
+      "sha256": "9831349f0733e3b2a1048943105ca948187372f87a8db549260f35f3045570fb"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/dispatch-trial-stable-crash.txt",
+      "kind": "developer-start-dispatch-stable-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Stable boot27 fresh trial AA6861; earlier rc6 framework remains, microG off; empty-client forwarding returns91ms and next DHU renders without restart; not final candidate",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/dispatch-trial-stable-empty-marker.txt",
+      "kind": "developer-start-dispatch-stable-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Stable boot27 fresh trial AA6861; earlier rc6 framework remains, microG off; empty-client forwarding returns91ms and next DHU renders without restart; not final candidate",
+      "bytes": 15,
+      "sha256": "f6f05cbf156c63063c126cdc5b8bb4fcb15030409a65e0888c9f7e16f8d8fc5c"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/dispatch-trial-stable-final-epoch.txt",
+      "kind": "developer-start-dispatch-stable-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Stable boot27 fresh trial AA6861; earlier rc6 framework remains, microG off; empty-client forwarding returns91ms and next DHU renders without restart; not final candidate",
+      "bytes": 4413543,
+      "sha256": "a4eba6b701b5857939528fe7a651df1a81002dc81ae18e5dd804747af3abbb08"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/dispatch-trial-stable-first-epoch.txt",
+      "kind": "developer-start-dispatch-stable-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Stable boot27 fresh trial AA6861; earlier rc6 framework remains, microG off; empty-client forwarding returns91ms and next DHU renders without restart; not final candidate",
+      "bytes": 4428048,
+      "sha256": "a6e10508b523534a57424d5f5e7570dfd666a3bcc3e775581b9858fcfdcaa297"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/dispatch-trial-stable-first-marker.txt",
+      "kind": "developer-start-dispatch-stable-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Stable boot27 fresh trial AA6861; earlier rc6 framework remains, microG off; empty-client forwarding returns91ms and next DHU renders without restart; not final candidate",
+      "bytes": 15,
+      "sha256": "9211ad5c8818f8b74d988776e5f9ebadf675913cad275d8dc10d231315619712"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/dispatch-trial-stable-state.xml",
+      "kind": "developer-start-dispatch-stable-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Stable boot27 fresh trial AA6861; earlier rc6 framework remains, microG off; empty-client forwarding returns91ms and next DHU renders without restart; not final candidate",
+      "bytes": 6514,
+      "sha256": "4c2f636193e53cb1a1831b10dac7e2ea17a155aae2a44b0b1ac8a44ea06ac2c6"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/dispatch-trial-stable-stream.txt",
+      "kind": "developer-start-dispatch-stable-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Stable boot27 fresh trial AA6861; earlier rc6 framework remains, microG off; empty-client forwarding returns91ms and next DHU renders without restart; not final candidate",
+      "bytes": 305429,
+      "sha256": "0bb4d25ef286bee466c20fa8722db09fecaf73d386ab0015b5208f795e907e79"
+    },
+    {
+      "root": "checkout",
+      "path": "re/dispatch-trial-stable-1080-recents.png",
+      "kind": "developer-start-dispatch-stable-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Stable boot27 fresh trial AA6861; earlier rc6 framework remains, microG off; empty-client forwarding returns91ms and next DHU renders without restart; not final candidate",
+      "bytes": 375772,
+      "sha256": "781aed21038b61bd3681ffd0ecbd99cf07d7134077731443d6d3ab1d1de8bd64"
+    },
+    {
+      "root": "checkout",
+      "path": "re/dispatch-trial-stable-1080.png",
+      "kind": "developer-start-dispatch-stable-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Stable boot27 fresh trial AA6861; earlier rc6 framework remains, microG off; empty-client forwarding returns91ms and next DHU renders without restart; not final candidate",
+      "bytes": 550484,
+      "sha256": "84581426ee50c6a3857e9b9b0221ec87da1ec41086700ab7e61e21719d92d0a7"
+    },
+    {
+      "root": "checkout",
+      "path": "re/dispatch-trial-stable-after-empty.png",
+      "kind": "developer-start-dispatch-stable-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Stable boot27 fresh trial AA6861; earlier rc6 framework remains, microG off; empty-client forwarding returns91ms and next DHU renders without restart; not final candidate",
+      "bytes": 163309,
+      "sha256": "1e1c5254ef36ab53cc6b841b368a41cb731025f9c6683e15e5258742e1173119"
+    },
+    {
+      "root": "checkout",
+      "path": "re/dispatch-trial-stable-first.png",
+      "kind": "developer-start-dispatch-stable-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Stable boot27 fresh trial AA6861; earlier rc6 framework remains, microG off; empty-client forwarding returns91ms and next DHU renders without restart; not final candidate",
+      "bytes": 168148,
+      "sha256": "b6148877363fc46c5a50ee50fd2e2afbe5f45952fb29a78eb8f4d6484ac7b8f6"
+    },
+    {
+      "root": "checkout",
+      "path": "re/dispatch-trial-stable-recents.png",
+      "kind": "developer-start-dispatch-stable-trial",
+      "moduleBuildId": "ae631f27eb849e94b628be1659d84d5de1ebfe9a863330da3b951912f0b9141f",
+      "context": "Stable boot27 fresh trial AA6861; earlier rc6 framework remains, microG off; empty-client forwarding returns91ms and next DHU renders without restart; not final candidate",
+      "bytes": 58520,
+      "sha256": "a54fe91e5b4e89eb22640f171a75340d713b8926982e999956c7331d602356a7"
     }
   ]
 }

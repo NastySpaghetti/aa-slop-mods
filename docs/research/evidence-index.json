@@ -3715,6 +3715,54 @@
       "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-legacy-snapshot-restored.png",
+      "kind": "rc6-legacy-configured-snapshot",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 560203,
+      "sha256": "b223306457ba6ec217f36cb99311b96eb225c8a0dc1ecb93ecd9532937edef2f"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-legacy-snapshot-save.txt",
+      "kind": "rc6-legacy-configured-snapshot",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 6,
+      "sha256": "fc9607f1d21e708f842ff6763a234492c9168740d7a9c66631ed1b0abc2bbfcb"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-legacy-snapshot-load.txt",
+      "kind": "rc6-legacy-configured-snapshot",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 6,
+      "sha256": "fc9607f1d21e708f842ff6763a234492c9168740d7a9c66631ed1b0abc2bbfcb"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-legacy-snapshot-restored-epoch.txt",
+      "kind": "rc6-legacy-configured-snapshot",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 2668228,
+      "sha256": "469eb1b201ff4fae3bc6369e273f5dd8739a3f6b63db1fa3427a108d613ec07b"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-legacy-snapshot-identity.txt",
+      "kind": "rc6-legacy-configured-snapshot",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 427,
+      "sha256": "4747e6f6f10b8e660dca210b5fc1ce3e6bef4479dfa404a6ff7783bdce798d71"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-legacy-snapshot-exit.txt",
+      "kind": "rc6-legacy-configured-snapshot",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "bytes": 368,
+      "sha256": "e5142640178cbd4e2954421ed1a672154e2d98f3f4e76ba10ce0f5bca8e0df74"
     }
   ]
 }

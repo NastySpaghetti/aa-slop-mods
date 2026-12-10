@@ -99,14 +99,20 @@ class WelcomeActivity : AppCompatActivity() {
             val deadline = SystemClock.elapsedRealtime() + REPORT_WAIT_MS
             while (!loaded() && SystemClock.elapsedRealtime() < deadline) Thread.sleep(250)
             val ok = loaded()
-            runOnUiThread { status(androidAuto, ok, R.string.status_working, R.string.status_restart_aa) }
+            val unavailable = ok && state.getBoolean(AppState.HOOKS_UNAVAILABLE, false)
+            runOnUiThread {
+                status(androidAuto, ok && !unavailable, R.string.status_working,
+                    if (unavailable) R.string.status_hooks_unavailable else R.string.status_restart_aa)
+            }
         }
     }
 
     private fun loaded(): Boolean {
         val installed = packageManager.getPackageInfo(packageName, 0).lastUpdateTime
+        val aaUpdated = runCatching { packageManager.getPackageInfo(Entry.GEARHEAD, 0).lastUpdateTime }.getOrNull() ?: return false
         return state.getString(AppState.LOADED_VERSION, null) == BuildConfig.VERSION_NAME &&
-            state.getLong(AppState.LOADED_AT, 0) > installed
+            state.getLong(AppState.LOADED_AT, 0) > installed &&
+            state.getLong(AppState.LOADED_AA_UPDATED_AT, 0) == aaUpdated
     }
 
     private fun explainVector() {

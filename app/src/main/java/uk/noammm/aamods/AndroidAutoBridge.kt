@@ -7,6 +7,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.os.ParcelFileDescriptor
 import java.io.FileNotFoundException
+import org.json.JSONObject
 
 // What the module asks of AA Mods from inside Android Auto, and only Android Auto may: the phone screen's link
 // (see PhoneScreen), stopping an app closed from the recents screen, and reporting it runs there (WelcomeActivity)
@@ -24,10 +25,52 @@ class AndroidAutoBridge : ContentProvider() {
         checkCaller()
         // Written before returning, since AA Mods is often started just for this call
         if (method == LOADED) {
-            context!!.getSharedPreferences(AppState.FILE, Context.MODE_PRIVATE).edit()
+            val app = context!!
+            val state = app.getSharedPreferences(AppState.FILE, Context.MODE_PRIVATE)
+            val aaUpdated = app.packageManager.getPackageInfo(Entry.GEARHEAD, 0).lastUpdateTime
+            val moduleUpdated = app.packageManager.getPackageInfo(app.packageName, 0).lastUpdateTime
+            val edit = state.edit()
                 .putString(AppState.LOADED_VERSION, arg)
                 .putLong(AppState.LOADED_AT, System.currentTimeMillis())
-                .commit()
+                .putLong(AppState.LOADED_AA_UPDATED_AT, aaUpdated)
+            if (extras != null) {
+                val process = requireNotNull(extras.getString(PROCESS))
+                require(process == Entry.GEARHEAD || process.startsWith("${Entry.GEARHEAD}:"))
+                require(process.length <= 160)
+                val digest = requireNotNull(extras.getString(BASE_SHA256))
+                require(digest == "unknown" || digest.matches(Regex("[0-9a-f]{64}")))
+                val profile = requireNotNull(extras.getString(PROFILE))
+                require(profile.length <= 100)
+                val encoded = requireNotNull(extras.getString(HOOKS))
+                require(encoded.length <= 16_384)
+                val hooks = JSONObject(encoded)
+                require(hooks.length() <= 64)
+                hooks.keys().forEach { key ->
+                    require(key.length <= 100 && hooks.get(key) is String && hooks.getString(key).length <= 500)
+                }
+                // Keep process reports separate. A provider report cannot erase a projection failure.
+                val sameGeneration = state.getLong(AppState.LOADED_AA_UPDATED_AT, 0) == aaUpdated &&
+                    state.getLong(AppState.REPORT_MODULE_UPDATED_AT, 0) == moduleUpdated
+                val reports = if (sameGeneration) JSONObject(state.getString(AppState.HOOK_REPORTS, "{}").orEmpty()) else JSONObject()
+                reports.put(process, JSONObject().apply {
+                    put("baseSha256", digest)
+                    put("profile", profile)
+                    put("at", System.currentTimeMillis())
+                    put("pid", extras.getInt("pid"))
+                    put("hooks", hooks)
+                })
+                val unavailable = reports.keys().asSequence().map { reports.getJSONObject(it) }
+                    .filter { it.optString("baseSha256") == digest }
+                    .any { report ->
+                        val states = report.getJSONObject("hooks")
+                        states.keys().asSequence().map { states.getString(it) }
+                            .any { it == "unsupported" || it.startsWith("failed:") }
+                    }
+                edit.putString(AppState.HOOK_REPORTS, reports.toString())
+                    .putBoolean(AppState.HOOKS_UNAVAILABLE, unavailable)
+                    .putLong(AppState.REPORT_MODULE_UPDATED_AT, moduleUpdated)
+            }
+            edit.commit()
         }
         if (method == STOP_APP && arg != null && arg.matches(PACKAGE_NAME) && arg != Entry.GEARHEAD && arg != BuildConfig.APPLICATION_ID) {
             Thread { runAsRoot("am stop-app $arg || am kill $arg") }.start()
@@ -50,6 +93,10 @@ class AndroidAutoBridge : ContentProvider() {
         val URI: Uri = Uri.parse("content://uk.noammm.aamods.bridge")
         const val STOP_APP = "stop_app"
         const val LOADED = "loaded"
+        const val PROCESS = "process"
+        const val BASE_SHA256 = "base_sha256"
+        const val PROFILE = "profile"
+        const val HOOKS = "hooks"
         private val PACKAGE_NAME = Regex("[A-Za-z0-9_.]+")
     }
 }

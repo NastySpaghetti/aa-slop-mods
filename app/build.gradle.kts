@@ -36,6 +36,7 @@ dependencies {
     compileOnly("de.robv.android.xposed:api:82")
     implementation("com.google.android.material:material:1.14.0")
     implementation("com.google.protobuf:protobuf-javalite:3.25.5")
+    testImplementation("junit:junit:4.13.2")
 }
 
 // The Android Auto protocol messages of the phone screen head unit, from Headunit Revived's .proto files

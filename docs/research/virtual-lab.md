@@ -25,4 +25,8 @@ avdroot v0.1.1 cannot read Magisk 31.1's archive because it expects `assets/stub
 
 ## Remaining validation
 
-Vector injection into Android Auto, the baseline hook failures, DHU projection, Android Auto setup/privileged access, ARM64 native-library execution, and module feature behavior are still unverified. A running Vector daemon alone is insufficient.
+Vector injection into Android Auto is now observed in `:projection`, `:car`, and `:shared` with the untouched v0.1 module. The baseline reproduces exact-method errors across the original features and a flag-filter field-type error (`absk.c` is now an object field). Logs are retained locally as `vm-aa18-upstream-hooks.log`.
+
+DHU 2.0-windows build 2022-03-30-438482292 connects over forwarded TCP 5277 to the developer head-unit service. Connection alone is not projection: `screenshot` reports no video focus. Android Auto setup/privileged access, successful projection, ARM64 native-library execution, and updated module feature behavior remain unverified.
+
+The real APK is initially installed as a user app; adding the automotive projection role fails qualification. A VM-only Magisk module that replaces the development stub with the same verified APK/splits is being evaluated to reproduce the preinstalled-system-app environment. Sync the guest filesystem before terminating QEMU: a rapid prior shutdown lost newly staged module files. Verify files and mount state after each restart before attributing failures to the app.

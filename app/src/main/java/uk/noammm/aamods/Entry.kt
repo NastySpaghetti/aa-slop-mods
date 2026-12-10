@@ -52,11 +52,20 @@ import javax.net.ssl.X509TrustManager
 import java.lang.reflect.Modifier
 import java.util.concurrent.Executor
 import java.util.function.Consumer
+import uk.noammm.aamods.compat.Compatibility
+import uk.noammm.aamods.compat.CompatibilityProfile
+import uk.noammm.aamods.compat.Registration
+import org.json.JSONObject
+import java.io.File
 
 // Class and member names are the obfuscated ones from Android Auto 17.6 and change between versions
 class Entry : IXposedHookLoadPackage {
     private lateinit var prefs: XSharedPreferences
     private lateinit var cl: ClassLoader
+    private var profile: CompatibilityProfile? = null
+    private var baseSha256 = "unknown"
+    private var processName = ""
+    private val hookStates = LinkedHashMap<String, String>()
 
     override fun handleLoadPackage(lpparam: XC_LoadPackage.LoadPackageParam) {
         if (lpparam.packageName == SYSTEM_FRAMEWORK) {
@@ -68,64 +77,95 @@ class Entry : IXposedHookLoadPackage {
         if (lpparam.packageName != GEARHEAD) return
         cl = lpparam.classLoader
         prefs = XSharedPreferences(BuildConfig.APPLICATION_ID, Prefs.FILE)
+        processName = lpparam.processName
+        safely("identify build") {
+            baseSha256 = Compatibility.sha256(File(lpparam.appInfo.sourceDir))
+            profile = Compatibility.select(baseSha256)
+        }
         log("loaded into ${lpparam.processName}")
+        log("compatibility profile: ${profile?.id ?: "unsupported"}; base SHA-256: $baseSha256")
 
-        safely("flags") { hookFlags() }
-        safely("phone screen") { hookPhoneScreen() }
-        if (lpparam.processName.endsWith(":provider")) safely("report") { reportLoaded() }
-        safely("phone screen on USB changes") { keepPhoneScreenOnUsbChanges() }
-        if (Prefs.on(prefs, Prefs.NO_LOCKOUTS)) safely("lockouts") { hookDrivingStatus() }
-        if (Prefs.on(prefs, Prefs.NO_FORCED_APPS)) safely("forced apps") { hookForcedApps() }
-        if (Prefs.on(prefs, Prefs.ANY_CAR_APP)) safely("app allowlist") { hookAppAllowlist() }
-        if (Prefs.on(prefs, Prefs.NO_TELEMETRY)) safely("telemetry binds") { hookTelemetryBinds() }
-        if (Prefs.on(prefs, Prefs.MICROG)) safely("microG") { hookMicroG() }
+        install("flags") { hookFlags() }
+        install("phone screen") { hookPhoneScreen() }
+        install("phone screen on USB changes") { keepPhoneScreenOnUsbChanges() }
+        install("lockouts", Prefs.on(prefs, Prefs.NO_LOCKOUTS)) { hookDrivingStatus() }
+        install("forced apps", Prefs.on(prefs, Prefs.NO_FORCED_APPS)) { hookForcedApps() }
+        install("app allowlist", Prefs.on(prefs, Prefs.ANY_CAR_APP)) { hookAppAllowlist() }
+        install("telemetry binds", Prefs.on(prefs, Prefs.NO_TELEMETRY)) { hookTelemetryBinds() }
+        install("microG", Prefs.on(prefs, Prefs.MICROG)) { hookMicroG() }
         if (Prefs.on(prefs, Prefs.ANY_APP_LAUNCHER)) {
-            safely("launcher tabs") { hookLauncherTabs() }
-            safely("phone app rail") { keepRailBesidePhoneApps() }
+            install("launcher tabs") { hookLauncherTabs() }
+            install("phone app rail") { keepRailBesidePhoneApps() }
+        } else {
+            hookStates["launcher tabs"] = "disabled"
+            hookStates["phone app rail"] = "disabled"
         }
         val scale = prefs.getInt(Prefs.PHONE_APP_SCALE, 100)
-        if (scale != 100) safely("phone app size") { hookPhoneAppDensity(scale) }
+        install("phone app size", scale != 100) { hookPhoneAppDensity(scale) }
         val pinned = prefs.getString(Prefs.PINNED_APPS, "").orEmpty().split(',').filter { it.isNotEmpty() }
-        if (pinned.isNotEmpty()) safely("pinned apps") { hookPinnedApps(pinned) }
-        if (onlyOpenApps()) safely("open apps") {
+        install("pinned apps", pinned.isNotEmpty()) { hookPinnedApps(pinned) }
+        install("open apps", onlyOpenApps()) {
             trackOpenApps()
             dashboardShowsOnlyOpenApps()
         }
-        if (Prefs.on(prefs, Prefs.START_ON_LAUNCHER)) safely("start on launcher") { hookStartOnLauncher() }
-        if (Prefs.on(prefs, Prefs.RECENTS)) safely("recents") { hookRecents() }
-        if (Prefs.on(prefs, Prefs.LIGHTER)) safely("frame rate") { hookFrameRate() }
+        install("start on launcher", Prefs.on(prefs, Prefs.START_ON_LAUNCHER)) { hookStartOnLauncher() }
+        install("recents", Prefs.on(prefs, Prefs.RECENTS)) { hookRecents() }
+        install("frame rate", Prefs.on(prefs, Prefs.LIGHTER)) { hookFrameRate() }
         val resolution = prefs.getString(Prefs.VIDEO_RESOLUTION, "").orEmpty()
-        if (resolution.isNotEmpty()) safely("resolution") { hookResolution(resolution) }
-        if (Prefs.on(prefs, Prefs.HIDE_NEWS_WEATHER)) safely("assistant tiles") { hookAssistantTiles() }
-        safely("default apps") { hookDefaultApps() }
-        if (Prefs.on(prefs, Prefs.MUTE_NOTIFICATIONS)) safely("notifications") { hookNotifications() }
+        install("resolution", resolution.isNotEmpty()) { hookResolution(resolution) }
+        install("assistant tiles", Prefs.on(prefs, Prefs.HIDE_NEWS_WEATHER)) { hookAssistantTiles() }
+        install("default apps") { hookDefaultApps() }
+        install("notifications", Prefs.on(prefs, Prefs.MUTE_NOTIFICATIONS)) { hookNotifications() }
+        safely("report") { reportLoaded() }
     }
 
     // Every Phenotype flag is read through wck.fE() / wck.fF(Context); field b holds the flag name
     private fun hookFlags() {
+        val symbols = requireNotNull(profile).flags
         val overrides = flagOverrides()
         val allowAll = if (Prefs.on(prefs, Prefs.ANY_APP_LAUNCHER)) setOf(PHONE_APPS_FILTER) else emptySet()
-        if (overrides.isEmpty() && allowAll.isEmpty()) return
+        if (overrides.isEmpty() && allowAll.isEmpty()) {
+            hookStates["flags"] = "disabled"
+            return
+        }
+        // Resolve both exact methods and all accessed fields before installing either hook.
+        val owner = XposedHelpers.findClass(symbols.owner, cl)
+        val read = owner.getDeclaredMethod(symbols.read).apply { isAccessible = true }
+        val readWithContext = owner.getDeclaredMethod(symbols.readWithContext, Context::class.java).apply { isAccessible = true }
+        for (method in listOf(read, readWithContext)) {
+            require(method.returnType == Any::class.java && !Modifier.isStatic(method.modifiers) &&
+                !Modifier.isAbstract(method.modifiers)) { "Unexpected flag accessor: $method" }
+        }
+        val name = owner.getDeclaredField("b").apply { isAccessible = true }
+        require(name.type == String::class.java) { "Unexpected flag-name field type" }
         // Package filter proto: b is the has-bits, c the mode
-        val allowAllFilter = if (allowAll.isEmpty()) null else XposedHelpers.newInstance(XposedHelpers.findClass("absk", cl)).also {
-            XposedHelpers.setIntField(it, "b", 1)
-            XposedHelpers.setIntField(it, "c", FILTER_ALLOW_ALL)
+        val allowAllFilter = if (allowAll.isEmpty()) null else {
+            val filter = XposedHelpers.findClass(symbols.packageFilter, cl)
+            val bits = filter.getDeclaredField("b").apply { isAccessible = true }
+            val mode = filter.getDeclaredField("c").apply { isAccessible = true }
+            require(bits.type == Int::class.javaPrimitiveType && mode.type == Int::class.javaPrimitiveType) {
+                "Unexpected package-filter fields"
+            }
+            filter.getDeclaredConstructor().apply { isAccessible = true }.newInstance().also {
+                bits.setInt(it, 1)
+                mode.setInt(it, FILTER_ALLOW_ALL)
+            }
         }
         val hook = object : XC_MethodHook() {
             override fun afterHookedMethod(param: MethodHookParam) {
-                val name = XposedHelpers.getObjectField(param.thisObject, "b") as? String ?: return
-                if (allowAllFilter != null && name in allowAll) {
+                val flagName = name.get(param.thisObject) as? String ?: return
+                if (allowAllFilter != null && flagName in allowAll) {
                     param.result = allowAllFilter
                     return
                 }
-                val value = overrides[name] ?: return
+                val value = overrides[flagName] ?: return
                 convert(param.result, value)?.let { param.result = it }
             }
         }
-        val wck = XposedHelpers.findClass("wck", cl)
-        XposedBridge.hookAllMethods(wck, "fE", hook)
-        XposedBridge.hookAllMethods(wck, "fF", hook)
-        log("overriding ${overrides.size + allowAll.size} flags")
+        Registration.install(
+            listOf({ XposedBridge.hookMethod(read, hook) }, { XposedBridge.hookMethod(readWithContext, hook) }),
+        ) { it.unhook() }
+        log("installed 2 flag accessors for ${overrides.size + allowAll.size} overrides")
     }
 
     private fun flagOverrides(): Map<String, String> {
@@ -1019,7 +1059,16 @@ class Entry : IXposedHookLoadPackage {
             Thread.sleep(100)
             app = AndroidAppHelper.currentApplication()
         }
-        app?.let { safely("report") { it.contentResolver.call(AndroidAutoBridge.URI, AndroidAutoBridge.LOADED, BuildConfig.VERSION_NAME, null) } }
+        app?.let { context -> safely("report") {
+            val report = Bundle().apply {
+                putString(AndroidAutoBridge.PROCESS, processName)
+                putString(AndroidAutoBridge.BASE_SHA256, baseSha256)
+                putString(AndroidAutoBridge.PROFILE, profile?.id ?: "unsupported")
+                putString(AndroidAutoBridge.HOOKS, JSONObject(hookStates.toMap()).toString())
+                putInt("pid", Process.myPid())
+            }
+            context.contentResolver.call(AndroidAutoBridge.URI, AndroidAutoBridge.LOADED, BuildConfig.VERSION_NAME, report)
+        } }
     }.start()
 
     // Takes the phone screen's end of its link from AA Mods and pipes it to the head unit server. The server starts a
@@ -1254,6 +1303,25 @@ class Entry : IXposedHookLoadPackage {
             } catch (_: Throwable) {
                 // Not installed for this user, or a permission this version doesn't request
             }
+        }
+    }
+
+    private fun install(what: String, enabled: Boolean = true, block: () -> Unit) {
+        if (!enabled) {
+            hookStates[what] = "disabled"
+            return
+        }
+        if (profile?.supports(what) != true) {
+            hookStates[what] = "unsupported"
+            log("$what: unavailable for this build/profile")
+            return
+        }
+        try {
+            block()
+            hookStates.putIfAbsent(what, "installed")
+        } catch (failure: Throwable) {
+            hookStates[what] = "failed: ${failure.javaClass.simpleName}: ${failure.message}".take(500)
+            log("$what hook failed: $failure")
         }
     }
 

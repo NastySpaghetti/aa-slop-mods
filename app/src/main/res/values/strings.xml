@@ -23,7 +23,8 @@
     <string name="status_allow_root">Not allowed</string>
     <string name="status_enabled">Enabled</string>
     <string name="status_not_enabled">Not enabled</string>
-    <string name="status_working">Working</string>
+    <string name="status_working">Module loaded</string>
+    <string name="status_hooks_unavailable">Some hooks unavailable</string>
     <string name="status_restart_aa">Not yet</string>
     <string name="vector_help_title">Enable AA Mods in Vector</string>
     <string name="vector_help_message">Open Vector from its notification or from its module in your root manager. Turn on AA Mods, tick Android Auto in its scope (and System Framework if Android Auto didn’t come preinstalled), then come back here.</string>

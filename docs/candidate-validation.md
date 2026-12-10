@@ -1,12 +1,12 @@
 # Current local candidate validation
 
-## Replacement rc8 — clean build archived; exact-byte runtime pending
+## Replacement rc8 — clean build archived; core runtime checks pass on all three profiles
 
-Runtime is now in progress: [exact archived rc8 beta18.3 H/V rail and reconnect evidence](rc8-runtime-validation.md) passes with the same projection process, native return and preserved three-tab launcher. Other final-byte profiles/acceptance remain pending; trial evidence is not substituted.
+[Exact archived rc8 runtime evidence](rc8-runtime-validation.md) now passes H/V rail geometry, glyphs, ordered controller activation, representative native return and actual reconnect on all three exact supported profiles. Legacy additionally passes active phone handoff/touch; stable passes empty-client cleanup and actual recovered input. Framework hooks remain from earlier frozen candidates; cold startup and full acceptance remain open. Trial evidence is not substituted.
 
 Source7010277/version0.2-rc8/code10 builds in a new clean attached checkout in2m24s:42 JVM tests across10 suites, zero failures/errors, debug/release assembly and release vital lint pass. Separately42 source-only fixtures and actionlint pass. Build ID `87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7`; debug SHA256 `4dd60534ca668e34ce9f4cf87f5bd7fb0a0c507e647ec1647ff900a4c01a6310`; unsigned release SHA256 `033348c42b50ecd6060fe3af80b0069cf3d43a076cd964c7791168b74118cf0b`. Archive artifacts/release-candidates/0.2-rc8-7010277 contains17 immutable files. Debugv2 signing verifies; release remains unsigned.
 
-The production delta from rc7 is rail-owner lifetime/attachment guarding plus version metadata. [Rail refinement runtime evidence](rail-ownership-validation.md) covers the changed path across all three exact profiles, but remains separate trial bytes. Exact rc8 runtime and final acceptance remain pending. The native cold initialization crash and VM failures are not claimed fixed. Earlier rc7/rc6 sections below remain historical.
+The production delta from rc7 is rail-owner lifetime/attachment guarding plus version metadata. [Rail refinement runtime evidence](rail-ownership-validation.md) covers the changed path across all three exact profiles, but remains separate trial bytes. The exact rc8 core checks above are complete; broader runtime and final acceptance remain open. The native cold initialization crash and VM failures are not claimed fixed. Earlier rc7/rc6 sections below remain historical.
 
 ## Replacement rc7 — clean build passed, runtime acceptance in progress
 

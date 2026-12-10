@@ -14,9 +14,9 @@ Five process registration reports in `rc8-beta-first-state.xml` identify exact b
 
 The crash buffer still contains the historical4065 native initialization failure; it is retained rather than cleared or described as empty. This bounded case establishes the surviving projection PID and observed flows; it is not continuous crash/ANR monitoring, a clean cold-start pass, or an exhaustive feature matrix.
 
-## Remaining exact-byte checks
+## Acceptance scope
 
-Legacy17.6 and stable18.2 rc8 projection checks, final diagnostics/release reconciliation, and any required lifecycle/native-app cases still need their own evidence. The archived trial's all-profile rail ownership result is not reassigned to rc8 bytes. Cold-start, resolution, hardware/audio and other acceptance gaps remain in [release assessment](release-assessment.md) and [the acceptance audit](acceptance-audit.md).
+Legacy17.6 and stable18.2 core projection checks are now recorded below. Final diagnostics UI/export on rc8 and broader required lifecycle/native-app/optional-feature cases remain open. The archived trial's all-profile rail ownership result is not reassigned to rc8 bytes. Cold-start, resolution, hardware/audio and other acceptance gaps remain in [release assessment](release-assessment.md) and [the acceptance audit](acceptance-audit.md).
 
 ## Legacy17.6 rails, empty return and active phone handoff
 

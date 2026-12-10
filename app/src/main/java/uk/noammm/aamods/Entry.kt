@@ -1217,17 +1217,22 @@ class Entry : IXposedHookLoadPackage {
     private fun keepRailBesidePhoneApps() {
         val symbols = requireNotNull(profile).launcher
         val bool = Boolean::class.javaPrimitiveType
-        val constructor = XposedHelpers.findClass(symbols.projectionApp, cl).getDeclaredConstructor(
-            XposedHelpers.findClass(symbols.appKey, cl), XposedHelpers.findClass(symbols.category, cl), bool, bool, bool,
-        ).apply { isAccessible = true }
-        Registration.install(listOf({ XposedBridge.hookMethod(constructor, object : XC_MethodHook() {
+        val owner = XposedHelpers.findClass(symbols.projectionApp, cl)
+        val category = XposedHelpers.findClass(symbols.category, cl)
+        val constructors = listOf(XposedHelpers.findClass(symbols.appKey, cl), ComponentName::class.java).map {
+            owner.getDeclaredConstructor(it, category, bool, bool, bool).apply { isAccessible = true }
+        }
+        // The native-app finder calls the ComponentName overload. Hook it directly
+        // as well as the key overload, so an inlined delegation cannot bypass this.
+        val hook = object : XC_MethodHook() {
             override fun beforeHookedMethod(param: MethodHookParam) {
                 if (param.args[4] == true) {
                     param.args[3] = false // isNativeApp -> not isImmersiveApp
                     logOnce("phone app rail: native app made non-immersive")
                 }
             }
-        }) })) { it.unhook() }
+        }
+        Registration.install(constructors.map { constructor -> { XposedBridge.hookMethod(constructor, hook) } }) { it.unhook() }
     }
 
     // The Cradle launcher (mqs) splits apps with mcz: case 9 keeps parked-only ones for the Entertainment tab

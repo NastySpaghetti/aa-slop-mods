@@ -54,3 +54,22 @@ Frames remain in the checkout's ignored `re/` directory; they are test artifacts
 ## Remaining acceptance work
 
 Validate user flag behavior and Phone Apps on API 35+, exercise unknown-build rejection and stale-report paths in the VM, migrate all remaining feature groups with preflight/dependencies/rollback, perform legacy regression, measure overhead/stability, and finish release signing/update-channel/rollback documentation. A current development APK is not a completed release candidate.
+
+## Android 16 development checkpoint
+
+Root/Magisk 29, Vector 2.2-3080, exact AA 18.2 base and selected splits, DHU 2.0: completed boot and rendered map/media dashboard verified. VM package-specific permission allowlist and correct SELinux file labeling were required; see virtual-lab notes.
+
+| Feature/check | Observed result | Remaining limit |
+| --- | --- | --- |
+| Phone Apps enable flag and filter | Callbacks execute; Phone Apps tab visible | Prerequisite satisfied on API 36 |
+| Required-app package status and assistant availability | Callbacks execute; projection continues | Missing-app scenarios and Maps customization still to exercise |
+| Launcher tab arrangement | Entertainment tab removed; GameSnacks appears in optimized grid | Other layouts still to exercise |
+| Refactored native-app validation | Native override executes; Phone Apps grid populates with installed apps | More app/category coverage needed |
+| Car declaration validation | Check executes and fails closed on exception | Positive/negative fixture apps still needed |
+| Native app launch | Google Clock launches and renders in DHU; activity on projection display confirmed | Other apps and input still to test |
+| Native app rail | Constructor callback executes, but Clock frame lacks launcher/rail controls | Not a pass; investigating constructor delegation/inlining |
+| Frame-rate cap | Builds and unit tests pass | Preference-enabled DHU negotiation still pending |
+
+A DHU connection attempted immediately after restarting the network service connected without completing protocol negotiation. Reconnecting once the service was running completed TLS and projection. Do not treat TCP connected as equivalent to a usable session.
+
+Frame-rate runtime check: enabling the existing `lighter` preference in the empty API 36 VM exercised `jtq.a(yrt)`, logged the cap callback, and Android Auto's `CAR.WM.FrameRateLimit` reported a 30 fps limit (and a lower 20 fps idle state). Virtual Android display metadata still advertises 60 Hz and is not the encoded transport rate. Full negotiated-stream/capture verification remains separate. The task-local settings XML was staged only in this test VM; early processes briefly retained the prior settings, so preference-change testing must restart and inspect every relevant process after propagation.

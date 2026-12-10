@@ -3534,6 +3534,51 @@
       "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-legacy-cold-first.png",
+      "kind": "rc6-legacy-cold-injection-failure",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "rc6 loads in system_server; fresh AA injection not observed",
+      "bytes": 12635,
+      "sha256": "385bb969c2f5ea235cafa6bd0dfc3bc95fea7c8d4bcdd76f354500106142274a"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-legacy-boot14-modules.txt",
+      "kind": "rc6-legacy-cold-injection-failure",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "rc6 loads in system_server; fresh AA injection not observed",
+      "bytes": 612,
+      "sha256": "c36a579c4d2a3141c42589d796a4f599d4cdf62e7505d791bd12970785b70717"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-legacy-boot14-vector.txt",
+      "kind": "rc6-legacy-cold-injection-failure",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "rc6 loads in system_server; fresh AA injection not observed",
+      "bytes": 22651,
+      "sha256": "df60db11a5ab32de32b3a1a162fa0d2eb3272b4158bc90111023c988aabee1dc"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-legacy-boot14-final-epoch.txt",
+      "kind": "rc6-legacy-cold-injection-failure",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "rc6 loads in system_server; fresh AA injection not observed",
+      "bytes": 2508863,
+      "sha256": "5527c1979b49deaa0780377b5b149c290f214b2a8a0fb4d811a3b10924e13319"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-legacy-boot14-crash.txt",
+      "kind": "rc6-legacy-cold-injection-failure",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "rc6 loads in system_server; fresh AA injection not observed",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
   ]
 }

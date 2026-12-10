@@ -17,6 +17,6 @@ For each offered layout, check native dashboard, launcher and Phone Apps where s
 | --- | --- | --- | --- | --- | --- |
 | 17.6.663454 | Pending current repair | Pending | Pending | Pending | Open |
 | 18.2.664624 | Pending current repair | Pending | Pending | Pending | Open |
-| 18.3.165004 daily | Horizontal controller-session touch targets/layout pass on dd4064 build | Crash not reproduced after repair; full traversal pending | Pending repair | Native layout checked; Open apps layout pending | Open |
+| 18.3.165004 daily | Horizontal controller-session touch targets/layout pass on dd4064 build | Native launcher focus/Exit activation pass; added Recents rotary activation pending | Native dashboard/Clock rail spacing and Recents touch pass at 1080p | Native layout checked; Open apps layout pending | Open |
 
 Current failures and repair evidence are recorded in [testing.md](testing.md). Release acceptance requires resolving failed supported scenarios, not suppressing the native exception. Visual review is required alongside runtime checks; this procedure does not claim an automated pixel assertion.

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "e50278d plus display-release guard validation",
+  "indexedAtSource": "6de4bb8 plus legacy/stable reconnect and rail regression",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -1074,6 +1074,182 @@
       "moduleBuildId": "f23056b0c2799776aaebae8f5fde01d0acf44a3007ec393d43ec5756c65a8ad7",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/display-guard-legacy-horizontal-selection.txt",
+      "kind": "runtime-log",
+      "moduleBuildId": "f23056b0c2799776aaebae8f5fde01d0acf44a3007ec393d43ec5756c65a8ad7",
+      "bytes": 9509791,
+      "sha256": "be41d63306d703ec1051c4ae4c61ab046c517df01eab083bae9a064173ce48dd"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/display-guard-legacy-horizontal-glyphs.json",
+      "kind": "rendered-glyph-result",
+      "moduleBuildId": "f23056b0c2799776aaebae8f5fde01d0acf44a3007ec393d43ec5756c65a8ad7",
+      "bytes": 745,
+      "sha256": "c1f991de8ef96412394931597e6cfc10602ec087ab968ced4a565c22f8be6b68"
+    },
+    {
+      "root": "checkout",
+      "path": "re/display-guard-legacy-horizontal-focus.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "f23056b0c2799776aaebae8f5fde01d0acf44a3007ec393d43ec5756c65a8ad7",
+      "bytes": 164696,
+      "sha256": "167596c631123709e4fe910e547275db3f6425748711500c7cbab33a8aeb9880"
+    },
+    {
+      "root": "checkout",
+      "path": "re/display-guard-legacy-horizontal-open.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "f23056b0c2799776aaebae8f5fde01d0acf44a3007ec393d43ec5756c65a8ad7",
+      "bytes": 28638,
+      "sha256": "dff2ef179879ea9dc5dbea90538d70ed4685fc70e291828a3cf97855879eccdf"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/display-guard-legacy-vertical-selection.txt",
+      "kind": "runtime-log",
+      "moduleBuildId": "f23056b0c2799776aaebae8f5fde01d0acf44a3007ec393d43ec5756c65a8ad7",
+      "bytes": 9307118,
+      "sha256": "8f6df78a3f6bf75400d497bad7be8cef167d52ac625e34bbf0d9bc4ddf6056f2"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/display-guard-legacy-vertical-glyphs.json",
+      "kind": "rendered-glyph-result",
+      "moduleBuildId": "f23056b0c2799776aaebae8f5fde01d0acf44a3007ec393d43ec5756c65a8ad7",
+      "bytes": 741,
+      "sha256": "03a628875d2ec36af77fb1e281911f36d8193f5f07c00e6f907cb2b0c55c5999"
+    },
+    {
+      "root": "checkout",
+      "path": "re/display-guard-legacy-vertical-focus.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "f23056b0c2799776aaebae8f5fde01d0acf44a3007ec393d43ec5756c65a8ad7",
+      "bytes": 420381,
+      "sha256": "c9fcc137ba773e81da0645cc31e1f5c7ba3e05dca10615f0c422beb577652d6f"
+    },
+    {
+      "root": "checkout",
+      "path": "re/display-guard-legacy-vertical-open.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "f23056b0c2799776aaebae8f5fde01d0acf44a3007ec393d43ec5756c65a8ad7",
+      "bytes": 48620,
+      "sha256": "25b01f443a8eb1eacf9851c15b3a9a5cb314e57d85bb223517348173d3aec599"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/display-guard-legacy-crash.txt",
+      "kind": "crash-buffer",
+      "moduleBuildId": "f23056b0c2799776aaebae8f5fde01d0acf44a3007ec393d43ec5756c65a8ad7",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/display-guard-legacy-rendered-log.txt",
+      "kind": "runtime-log",
+      "moduleBuildId": "f23056b0c2799776aaebae8f5fde01d0acf44a3007ec393d43ec5756c65a8ad7",
+      "bytes": 9314725,
+      "sha256": "e1fd169e3b5f908b6962f2d3030402fa2b5967402eda203cd922bf0533be0e0b"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/display-guard-stable-horizontal-selection.txt",
+      "kind": "runtime-log",
+      "moduleBuildId": "f23056b0c2799776aaebae8f5fde01d0acf44a3007ec393d43ec5756c65a8ad7",
+      "bytes": 2833397,
+      "sha256": "bf5ea57817e96cd8715376dd011872dd1f211c88944fb459492a08227e39f045"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/display-guard-stable-horizontal-glyphs.json",
+      "kind": "rendered-glyph-result",
+      "moduleBuildId": "f23056b0c2799776aaebae8f5fde01d0acf44a3007ec393d43ec5756c65a8ad7",
+      "bytes": 745,
+      "sha256": "5ab87acf1ab416955566e003d6857a1e1d8a1b9859316a4ebd0ec5b3019af2a2"
+    },
+    {
+      "root": "checkout",
+      "path": "re/display-guard-stable-horizontal-focus.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "f23056b0c2799776aaebae8f5fde01d0acf44a3007ec393d43ec5756c65a8ad7",
+      "bytes": 164695,
+      "sha256": "3275a006cea1e3179e082a6210b579c29709b1c97c44c9be762197bdc88ddf32"
+    },
+    {
+      "root": "checkout",
+      "path": "re/display-guard-stable-horizontal-open.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "f23056b0c2799776aaebae8f5fde01d0acf44a3007ec393d43ec5756c65a8ad7",
+      "bytes": 48207,
+      "sha256": "262779d1ed3864b5b7e2a5a3aed061eeceac9c906a0d43e6d59f13aba63bc297"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/display-guard-stable-vertical-selection.txt",
+      "kind": "runtime-log",
+      "moduleBuildId": "f23056b0c2799776aaebae8f5fde01d0acf44a3007ec393d43ec5756c65a8ad7",
+      "bytes": 2877078,
+      "sha256": "ea29ca93936412de080a292900f1c74240cdc07a2b6f87886cf5ebb58cec163d"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/display-guard-stable-vertical-glyphs.json",
+      "kind": "rendered-glyph-result",
+      "moduleBuildId": "f23056b0c2799776aaebae8f5fde01d0acf44a3007ec393d43ec5756c65a8ad7",
+      "bytes": 741,
+      "sha256": "00388cb15ccf63ae852a80d23403098ab3b6aa6cbe9e9296875bd5226d6e3132"
+    },
+    {
+      "root": "checkout",
+      "path": "re/display-guard-stable-vertical-focus.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "f23056b0c2799776aaebae8f5fde01d0acf44a3007ec393d43ec5756c65a8ad7",
+      "bytes": 340602,
+      "sha256": "25b53f1a7e0bb5369c6f7e7d926be7b2d46c2dd19e09faf95d6a85dffbbaf128"
+    },
+    {
+      "root": "checkout",
+      "path": "re/display-guard-stable-vertical-open.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "f23056b0c2799776aaebae8f5fde01d0acf44a3007ec393d43ec5756c65a8ad7",
+      "bytes": 83620,
+      "sha256": "dd2ff1f7b912a651ab3e3f894c9d0b0f4f548c1584934beebfa21c48fcccbf2b"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/display-guard-stable-crash.txt",
+      "kind": "crash-buffer",
+      "moduleBuildId": "f23056b0c2799776aaebae8f5fde01d0acf44a3007ec393d43ec5756c65a8ad7",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/display-guard-stable-rendered-log.txt",
+      "kind": "runtime-log",
+      "moduleBuildId": "f23056b0c2799776aaebae8f5fde01d0acf44a3007ec393d43ec5756c65a8ad7",
+      "bytes": 2878979,
+      "sha256": "52ca78dce54a7e71cb4288985bb26ae8792bff821e1a3fcbf89393d69a26bbd0"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/display-guard-horizontal-controls.json",
+      "kind": "frame-coordinate-contract",
+      "moduleBuildId": "f23056b0c2799776aaebae8f5fde01d0acf44a3007ec393d43ec5756c65a8ad7",
+      "bytes": 86,
+      "sha256": "4c593aa2b46cecf671cb0accab58a4baf3abadeeaaa887649fa4fa1aea46683f"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/display-guard-vertical-controls.json",
+      "kind": "frame-coordinate-contract",
+      "moduleBuildId": "f23056b0c2799776aaebae8f5fde01d0acf44a3007ec393d43ec5756c65a8ad7",
+      "bytes": 84,
+      "sha256": "e1cdc22f067998758c9e93cac97f3b3ffd9aa52d8aaf10440c448cc9530a6d93"
     }
   ]
 }

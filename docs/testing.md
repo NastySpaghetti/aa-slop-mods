@@ -14,6 +14,8 @@ Beta on-phone projection now renders the native Maps/media dashboard (`beta-phon
 
 Status: implementation in progress; no compatibility release claim.
 
+Beta phone-head-unit lifecycle follow-up: the existing session was stopped with Back, then HeadUnitActivity was started again and allowed to render the complete native Maps/media dashboard (`beta-lifecycle-restart-ready.png`). After each stop, a later socket query found no listener on 5277. The same AA projection PID, 6219, survived both stops and the restart. The crash buffer was empty before and after the sequence. Vector logged `phone screen: handled developer-server shutdown race` at 13:18:58 during this check. The runtime state contains source build ID `9d922c6379eeb7d72ad1779cdf99cd0612f7e00cae8841ac9de182df2f71eed7`. This validates short repeated lifecycle handling on the exact beta in this VM; it does not establish long-duration, audio or physical USB stability.
+
 Current scope also includes the user-supplied 18.3.165004 daily beta, as a separate exact artifact after the stable milestone. See research/android-auto-18.3-beta.md. Do not infer beta support from the stable build results.
 
 ## Environment and artifacts

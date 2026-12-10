@@ -1,5 +1,11 @@
 # Local release candidate and update policy
 
+## Replacement rc6 freeze
+
+VersionCode 8 / versionName 0.2-rc6 freezes the developer-setup display repair. A clean-checkout build and exact-byte runtime acceptance are pending; prior development observations must not be attributed to these new bytes. The field APK and earlier candidate archives remain unchanged. No publication is authorized.
+
+## Previous rc5 checkpoint
+
 VersionCode 7 / versionName 0.2-rc5 is the last immutable local candidate checkpoint. Clean-checkout build and signing provenance pass. Its successful exact-byte rail/reconnect scenarios use the Open apps layout; a later stable native-layout reconnect fails because setup launches on a removed display. Rc5 is therefore not the final accepted candidate. Development repair `3ba24ee` anchors the exact developer setup request to display 0 and has separate cross-profile trial evidence. It retains the rc5 label during development but has different bytes and build ID. See [current candidate validation](candidate-validation.md). A replacement freeze and acceptance remain required. No push, pull request, release upload or published update channel is authorized.
 
 Archived rc2 has a recorded DHU-to-phone handoff crash and must not be presented as the fixed candidate. Its successful representative flows below remain historical evidence. Development-source lifecycle repairs are recorded in testing.md; final rc3 runtime evidence must identify the newly built APK bytes.

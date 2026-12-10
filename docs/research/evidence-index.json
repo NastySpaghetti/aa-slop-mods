@@ -4423,6 +4423,114 @@
       "context": "Fresh rc6 system_server and AA injection after full reboot; microG off; bounded successful empty-list dial return, prior failure retained separately",
       "bytes": 167979,
       "sha256": "a26a5339cf4141ab94111ab0b6283f3c5f5ae40595973c165513d7c2d689d409"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-diagnostics-dialog-top.xml",
+      "kind": "rc6-readable-diagnostics-export",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Beta API36 boot25; opening settings encountered System UI ANR, Wait recovered; scrollable five-process dialog and saved JSON verified",
+      "bytes": 8574,
+      "sha256": "fd8b840158fd86788a13808e0ea79e88b8d378deed37f31c3efa8b2773254acb"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-diagnostics-export.json",
+      "kind": "rc6-readable-diagnostics-export",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Beta API36 boot25; opening settings encountered System UI ANR, Wait recovered; scrollable five-process dialog and saved JSON verified",
+      "bytes": 5311,
+      "sha256": "fb7416c73f9f51f79c164731c7bf8ba1265282192a740ac41d8124eb83700bc3"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-diagnostics-picker.xml",
+      "kind": "rc6-readable-diagnostics-export",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Beta API36 boot25; opening settings encountered System UI ANR, Wait recovered; scrollable five-process dialog and saved JSON verified",
+      "bytes": 32275,
+      "sha256": "746ef19f6aa90ca58e5d1a15904e539d7048fcaae95467c252207d5480d82b79"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-diagnostics-save-result.xml",
+      "kind": "rc6-readable-diagnostics-export",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Beta API36 boot25; opening settings encountered System UI ANR, Wait recovered; scrollable five-process dialog and saved JSON verified",
+      "bytes": 21677,
+      "sha256": "65629266ba5eda16751ee2293a6c64fac6e8373029ba9ee43af5b6f6fde2d242"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-diagnostics-save.xml",
+      "kind": "rc6-readable-diagnostics-export",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Beta API36 boot25; opening settings encountered System UI ANR, Wait recovered; scrollable five-process dialog and saved JSON verified",
+      "bytes": 20555,
+      "sha256": "b0f4bae0ac95b9639a33214ddf476474c73c24bdc732dc112dbe2f769c4a449b"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-diagnostics-settings-about.xml",
+      "kind": "rc6-readable-diagnostics-export",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Beta API36 boot25; opening settings encountered System UI ANR, Wait recovered; scrollable five-process dialog and saved JSON verified",
+      "bytes": 20555,
+      "sha256": "b0f4bae0ac95b9639a33214ddf476474c73c24bdc732dc112dbe2f769c4a449b"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-diagnostics-settings-after-wait.xml",
+      "kind": "rc6-readable-diagnostics-export",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Beta API36 boot25; opening settings encountered System UI ANR, Wait recovered; scrollable five-process dialog and saved JSON verified",
+      "bytes": 22373,
+      "sha256": "52a9329c199deb0c4600ae7ecc1b82e9746e0ebccf8c32c597ffbc59a92d2fa3"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-diagnostics-settings-bottom.xml",
+      "kind": "rc6-readable-diagnostics-export",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Beta API36 boot25; opening settings encountered System UI ANR, Wait recovered; scrollable five-process dialog and saved JSON verified",
+      "bytes": 25058,
+      "sha256": "84888ca91601e9147ba84e9ea356935541f0ede791fe0c5b8c18448785d99c05"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-diagnostics-settings-ui.xml",
+      "kind": "rc6-readable-diagnostics-export",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Beta API36 boot25; opening settings encountered System UI ANR, Wait recovered; scrollable five-process dialog and saved JSON verified",
+      "bytes": 4458,
+      "sha256": "ddaf27a74dfcbea5bb897bb25942f0a48bc1a7061d3592dbe2d2e35bdd671867"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-diagnostics-bottom.png",
+      "kind": "rc6-readable-diagnostics-export",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Beta API36 boot25; opening settings encountered System UI ANR, Wait recovered; scrollable five-process dialog and saved JSON verified",
+      "bytes": 256300,
+      "sha256": "a7c95a261ce633216d2fb4dedf8b58bd697a2924734645c9726f6332ff43f4a3"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-diagnostics-last.png",
+      "kind": "rc6-readable-diagnostics-export",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Beta API36 boot25; opening settings encountered System UI ANR, Wait recovered; scrollable five-process dialog and saved JSON verified",
+      "bytes": 427162,
+      "sha256": "3516aba7bf4cf2c15110b3dfe82d381b10d9e763b6ff89e9cd627b8ec1b7038a"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-diagnostics-top.png",
+      "kind": "rc6-readable-diagnostics-export",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Beta API36 boot25; opening settings encountered System UI ANR, Wait recovered; scrollable five-process dialog and saved JSON verified",
+      "bytes": 271298,
+      "sha256": "a7690ed888f49c653426a70e8a7212f0619dc1c5b1c27021dbc2b665289a8ab9"
     }
   ]
 }

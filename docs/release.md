@@ -4,6 +4,8 @@ This branch uses versionCode 5 / versionName 0.2-rc3. Its fresh clean-checkout b
 
 Archived rc2 has a recorded DHU-to-phone handoff crash and must not be presented as the fixed candidate. Its successful representative flows below remain historical evidence. Development-source lifecycle repairs are recorded in testing.md; final rc3 runtime evidence must identify the newly built APK bytes.
 
+Current source is newer than the immutable rc3 archive below. Later changes include readable compatibility diagnostics, repaired native Recents focus/layout contracts, component-label fallback and measured geometry/controller regression gates. They require a new clean-checkout candidate and exact-byte acceptance. The archived rc3 hashes do not identify these newer changes.
+
 ## Clean rc3 build checkpoint
 
 Source `e4be0a875dbca523e5280dabf65e8f97188abe36` built in a fresh detached verification checkout, clean before and after the build. JDK 17.0.21+2 completed `testDebugUnitTest assembleDebug assembleRelease lintVitalRelease --no-watch-fs` in 1m 51s: all 24 tests pass, both APK variants assemble and release vital lint passes. MODULE_BUILD_ID is `2cbeb57921b884dd658b0c667e76b93e9d0ec2a761a8f011d551898cc9fe4227`. The debug manifest reports code 5 / 0.2-rc3, and apksigner verifies its v2 signature with the local debug certificate below.

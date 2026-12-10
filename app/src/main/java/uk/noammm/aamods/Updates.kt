@@ -14,7 +14,7 @@ import java.net.URL
 // Updates from GitHub releases, the way Kav does it: the latest release's tag against versionName, then its APK
 // downloaded to the cache and handed to the system installer
 object Updates {
-    private const val REPO = "ImNoammm/aa-mods"
+    val enabled: Boolean get() = BuildConfig.UPDATE_REPOSITORY.isNotBlank()
     private const val USER_AGENT = "AA Mods"
 
     class Release(val version: String, val notes: String, val apkUrl: String?, val apkBytes: Long)
@@ -23,6 +23,8 @@ object Updates {
         runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() ?: "0"
 
     fun latest(): Release {
+        check(enabled) { "No update channel configured for this local build" }
+        val REPO = BuildConfig.UPDATE_REPOSITORY
         val connection = (URL("https://api.github.com/repos/$REPO/releases/latest").openConnection() as HttpURLConnection).apply {
             connectTimeout = 10_000
             readTimeout = 15_000

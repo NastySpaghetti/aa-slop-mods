@@ -147,6 +147,10 @@ class SettingsActivity : AppCompatActivity() {
     // Each time AA Mods opens, like Kav: a newer release on GitHub is offered right away
     private fun checkForUpdates(offer: Boolean) {
         val summary = version.findViewById<TextView>(R.id.summary)
+        if (!Updates.enabled) {
+            summary.setText(R.string.update_local)
+            return
+        }
         summary.setText(R.string.update_checking)
         network.execute {
             val latest = runCatching { Updates.latest() }.getOrNull()

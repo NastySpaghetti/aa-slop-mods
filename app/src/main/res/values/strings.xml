@@ -1,4 +1,5 @@
 <resources>
+    <string name="update_local">Local compatibility build · updates installed manually</string>
     <string name="app_name">AA Mods</string>
     <string name="description">Tweaks for Android Auto</string>
     <string-array name="scope">

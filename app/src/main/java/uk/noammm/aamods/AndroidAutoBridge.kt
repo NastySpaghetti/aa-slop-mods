@@ -67,7 +67,7 @@ class AndroidAutoBridge : ContentProvider() {
                     .any { report ->
                         val states = report.getJSONObject("hooks")
                         states.keys().asSequence().map { states.getString(it) }
-                            .any { it == "unsupported" || it.startsWith("failed:") }
+                            .any { it !in setOf("installed", "disabled") }
                     }
                 edit.putString(AppState.HOOK_REPORTS, reports.toString())
                     .putBoolean(AppState.HOOKS_UNAVAILABLE, unavailable)

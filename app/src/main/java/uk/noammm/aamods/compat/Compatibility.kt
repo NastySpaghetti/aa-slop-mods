@@ -31,6 +31,11 @@ data class DrivingSymbols(
     val moderator: String, val moderation: String,
 )
 data class ConnectionSymbols(val keyManager: String, val start: String, val callback: String, val usbState: String)
+data class NavigationSymbols(
+    val state: String, val starter: String, val route: String, val token: String,
+    val dashboardControllers: List<String>, val mapStartup: String, val appStartup: String,
+    val autoplay: String, val autoplayDecision: String, val autoplayResult: String,
+)
 data class FlagSymbols(
     val owner: String,
     val read: String,
@@ -50,6 +55,7 @@ data class CompatibilityProfile(
     val launcher: LauncherSymbols,
     val appUi: AppUiSymbols,
     val connection: ConnectionSymbols,
+    val navigation: NavigationSymbols,
     val appValidation: AppValidationSymbols? = null,
     val driving: DrivingSymbols? = null,
 ) {
@@ -69,6 +75,7 @@ object Compatibility {
             AppUiSymbols(MethodSymbol("fyq", "e"), "jkr", "mqs", "mre", "mrd", "mqv", "qsh",
                 "ygw", "qji", "nuz", "nvh"),
             ConnectionSymbols("rvx", "jqk", "rxr", "shi"),
+            NavigationSymbols("mpj", "mpk", "qrh", "qsh", listOf("mun", "muc"), "mqb", "mqe", "lqn", "lqj", "lqk"),
         ),
         CompatibilityProfile(
             "18.2.664624-arm64-api32", 182664624,
@@ -79,7 +86,7 @@ object Compatibility {
                 TypedFlagAccessor("xhc", "k", false, FlagValueType.DOUBLE),
             )), setOf("flags", "telemetry binds", "forced apps", "frame rate", "launcher tabs", "phone app rail", "app allowlist",
                 "phone app size", "pinned apps", "assistant tiles", "default apps", "notifications", "lockouts",
-                "phone screen", "phone screen on USB changes", "resolution"),
+                "phone screen", "phone screen on USB changes", "resolution", "open apps", "start on launcher"),
             ForcedAppsSymbols(listOf(MethodSymbol("mhq", "b"), MethodSymbol("tiz", "a")),
                 MethodSymbol("ksf", "c"), MethodSymbol("ovt", "k")),
             VideoSymbols(MethodSymbol("jtq", "a"), "yrt", MethodSymbol("jty", "E")),
@@ -87,6 +94,7 @@ object Compatibility {
             AppUiSymbols(MethodSymbol("com.android.appfunctions.schema.devicestate.v1.\$AdjustNumericDeviceStateItemByPercentageParamsFactory", "v"),
                 "klj", "nts", "nug", "nuf", "ntx", "rvi", "zis", "rmi", "oyf", "oyq"),
             ConnectionSymbols("szm", "kra", "tbg", "tku"),
+            NavigationSymbols("nsj", "nsk", "rue", "rvi", listOf("nxu", "nxk"), "nta", "ntd", "msg", "msc", "msd"),
             AppValidationSymbols("jwz", "rtb", "zjt", "jwr", "r"),
             DrivingSymbols(listOf(MethodSymbol("rwg", "n"),
                 MethodSymbol("com.android.appfunctions.schema.devicestate.v1.\$AdjustNumericDeviceStateItemByPercentageParamsFactory", "x")),

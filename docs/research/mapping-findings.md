@@ -86,3 +86,9 @@ The developer network service keeps its named `onStartCommand(Intent,int,int)`. 
 ## Resolution adapter
 
 The video configuration predicate moved from `ivn.B(int): boolean` to `jty.E(int): boolean`; `jty.B(yrm)` now performs an unrelated UI update. The offered-configuration list remains `i`, and each `yrt.c` holds the resolution code. Codes 1/2/6 retain 800x480, 1280x720, and 720x1280 meanings. The adapter preserves the user's existing 480p/720p options and only answers `car_video_resolution` inside the configuration check when the head unit offers an allowed size. It now resolves both hooks/list/size fields before registration and uses a thread-local stack so nested checks restore the previous context. Unrecognized preference values fail explicitly rather than reporting an empty successful registration. Runtime negotiation/fallback checks remain pending.
+
+## Startup and open-app tracking migration
+
+State tracking maps to `nsj.k(CarRegionId,nti,long)`, with `nsj.b()/f()` for current app state, and launching to `nsk.a()/i(Intent)` plus dashboard-marked launch `nsk.k(Intent,rue)`. Dashboard controllers `nxu`/`nxk` retain `p(boolean,ProjectionWindowAnimationParams)`. Both controllers and all accessed state/category methods are preflighted before the complete four-hook group is registered. Category names are read as enum names rather than ordinal guesses.
+
+Startup providers map to `nta.b(rvi)` (navigation-region startup) and `ntd.b(rvi)` (application-region startup); autoplay uses `msg.get()` and `msd(msc,ComponentName)`, with `msc.e` verified as NO_AUTOPLAY_USER_OPTED_OUT. The three startup hooks are registered atomically. Startup and recents now require installed open-app tracking; a missing dependency is reported blocked and contributes to the unavailable status. The debug build and eight unit tests pass. Runtime startup/default-toggle behavior remains to check.

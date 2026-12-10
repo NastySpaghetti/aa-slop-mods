@@ -109,12 +109,9 @@ class Entry : IXposedHookLoadPackage {
         install("phone app size", scale != 100) { hookPhoneAppDensity(scale) }
         val pinned = prefs.getString(Prefs.PINNED_APPS, "").orEmpty().split(',').filter { it.isNotEmpty() }
         install("pinned apps", pinned.isNotEmpty()) { hookPinnedApps(pinned) }
-        install("open apps", onlyOpenApps()) {
-            trackOpenApps()
-            dashboardShowsOnlyOpenApps()
-        }
-        install("start on launcher", Prefs.on(prefs, Prefs.START_ON_LAUNCHER)) { hookStartOnLauncher() }
-        install("recents", Prefs.on(prefs, Prefs.RECENTS)) { hookRecents() }
+        install("open apps", onlyOpenApps()) { hookOpenApps() }
+        install("start on launcher", Prefs.on(prefs, Prefs.START_ON_LAUNCHER), listOf("open apps")) { hookStartOnLauncher() }
+        install("recents", Prefs.on(prefs, Prefs.RECENTS), listOf("open apps")) { hookRecents() }
         install("frame rate", Prefs.on(prefs, Prefs.LIGHTER)) { hookFrameRate() }
         val resolution = prefs.getString(Prefs.VIDEO_RESOLUTION, "").orEmpty()
         install("resolution", resolution.isNotEmpty()) { hookResolution(resolution) }
@@ -708,22 +705,40 @@ class Entry : IXposedHookLoadPackage {
     // navigation app, mqe (the app region) with nothing, and an empty app region makes oyp open the dashboard. Swap the
     // two. lqn decides music autoplay once per drive; lqj.e is its "user turned autoplay off".
     private fun hookStartOnLauncher() {
-        XposedHelpers.findAndHookMethod("mqb", cl, "b", "qsh", object : XC_MethodReplacement() {
-            override fun replaceHookedMethod(param: MethodHookParam) = Intent()
-        })
-        XposedHelpers.findAndHookMethod("mqe", cl, "b", "qsh", object : XC_MethodReplacement() {
-            override fun replaceHookedMethod(param: MethodHookParam) = Intent().setComponent(ComponentName(GEARHEAD, APP_LAUNCHER))
-        })
-        val decision = XposedHelpers.findClass("lqj", cl)
-        val result = XposedHelpers.findClass("lqk", cl)
-        XposedHelpers.findAndHookMethod("lqn", cl, "get", object : XC_MethodHook() {
-            override fun afterHookedMethod(param: MethodHookParam) {
-                val app = XposedHelpers.getObjectField(param.result ?: return, "b")
-                param.result = XposedHelpers.newInstance(
-                    result, arrayOf(decision, ComponentName::class.java), XposedHelpers.getStaticObjectField(decision, "e"), app,
-                )
+        val symbols = requireNotNull(profile).navigation
+        val token = XposedHelpers.findClass(symbols.token, cl)
+        val startup = listOf(symbols.mapStartup, symbols.appStartup).map { owner ->
+            XposedHelpers.findClass(owner, cl).getDeclaredMethod("b", token).apply {
+                isAccessible = true; require(returnType == Intent::class.java)
             }
-        })
+        }
+        val decision = XposedHelpers.findClass(symbols.autoplayDecision, cl)
+        val optedOut = decision.getDeclaredField("e").apply { isAccessible = true }.get(null)
+        require((optedOut as Enum<*>).name == "NO_AUTOPLAY_USER_OPTED_OUT")
+        val result = XposedHelpers.findClass(symbols.autoplayResult, cl)
+        val constructor = result.getDeclaredConstructor(decision, ComponentName::class.java).apply { isAccessible = true }
+        val target = result.getDeclaredField("b").apply { isAccessible = true }
+        require(target.type == ComponentName::class.java)
+        val get = XposedHelpers.findClass(symbols.autoplay, cl).getDeclaredMethod("get").apply {
+            isAccessible = true; require(returnType == Any::class.java)
+        }
+        val operations = startup.mapIndexed { index, method ->
+            { XposedBridge.hookMethod(method, object : XC_MethodReplacement() {
+                override fun replaceHookedMethod(param: MethodHookParam): Any {
+                    logOnce("start on launcher: startup-region override applied")
+                    return if (index == 0) Intent() else Intent().setComponent(ComponentName(GEARHEAD, APP_LAUNCHER))
+                }
+            }) }
+        }.toMutableList()
+        operations.add { XposedBridge.hookMethod(get, object : XC_MethodHook() {
+            override fun afterHookedMethod(param: MethodHookParam) {
+                if (param.hasThrowable()) return
+                val value = param.result ?: return
+                param.result = constructor.newInstance(optedOut, target.get(value))
+                logOnce("start on launcher: autoplay opted out")
+            }
+        }) }
+        Registration.install(operations) { it.unhook() }
     }
 
     // Android Auto counts every wired connection as USB and closes them all when the USB state changes (shi.a), even
@@ -868,18 +883,44 @@ class Entry : IXposedHookLoadPackage {
 
     // mpj.k(region, app, time) records the app now showing in a region, or null when it went away; mqj.b is the app's
     // category (mqg: NAVIGATION, MEDIA, ...)
-    private fun trackOpenApps() {
-        XposedHelpers.findAndHookMethod("mpj", cl, "k", CAR_REGION_ID, "mqj", Long::class.javaPrimitiveType, object : XC_MethodHook() {
+    private fun hookOpenApps() {
+        val symbols = requireNotNull(profile).navigation
+        val state = XposedHelpers.findClass(symbols.state, cl)
+        val app = XposedHelpers.findClass(requireNotNull(profile).launcher.projectionApp, cl)
+        val componentMethod = app.getDeclaredMethod("a").apply { isAccessible = true }
+        require(componentMethod.returnType == ComponentName::class.java)
+        val categoryField = app.getDeclaredField("b").apply { isAccessible = true }
+        require(categoryField.type.isEnum)
+        val categories = requireNotNull(categoryField.type.enumConstants).map { (it as Enum<*>).name }
+        require(categories.containsAll(listOf("NAVIGATION", "MEDIA")))
+        val track = state.getDeclaredMethod("k", XposedHelpers.findClass(CAR_REGION_ID, cl), app, Long::class.javaPrimitiveType)
+            .apply { isAccessible = true; require(returnType == Void.TYPE) }
+        val getState = state.getDeclaredMethod("b").apply { isAccessible = true }
+        val getShowing = state.getDeclaredMethod("f").apply { isAccessible = true }
+        require(getState.returnType == state && Modifier.isStatic(getState.modifiers) && getShowing.returnType == app)
+        val starter = XposedHelpers.findClass(symbols.starter, cl)
+        val getStarter = starter.getDeclaredMethod("a").apply { isAccessible = true }
+        val launch = starter.getDeclaredMethod("i", Intent::class.java).apply { isAccessible = true }
+        require(getStarter.returnType == starter && Modifier.isStatic(getStarter.modifiers) && launch.returnType == Void.TYPE)
+        val dashboardStart = starter.getDeclaredMethod("k", Intent::class.java, XposedHelpers.findClass(symbols.route, cl))
+            .apply { isAccessible = true; require(returnType == Void.TYPE) }
+        val showDashboard = symbols.dashboardControllers.map { owner ->
+            XposedHelpers.findClass(owner, cl).getDeclaredMethod("p", Boolean::class.javaPrimitiveType,
+                XposedHelpers.findClass(ANIMATION_PARAMS, cl)).apply { isAccessible = true; require(returnType == Void.TYPE) }
+        }
+        val trackHook = object : XC_MethodHook() {
             override fun afterHookedMethod(param: MethodHookParam) {
+                if (param.hasThrowable()) return
                 val region = param.args[0]
                 val app = param.args[1]
-                val component = app?.let { XposedHelpers.callMethod(it, "a") as ComponentName }
-                val category = app?.let { XposedHelpers.getObjectField(it, "b").toString() }
+                val component = app?.let { componentMethod.invoke(it) as ComponentName }
+                val category = app?.let { (categoryField.get(it) as Enum<*>).name }
                 if (component != null && category != null && component.className !in NOT_APPS) {
                     openApps.remove(component)
                     openApps[component] = category
                     reconnectMusicApp(component.packageName)
                     refreshRail()
+                    logOnce("open apps: app-region tracking callback executed")
                 }
                 when (category) {
                     "NAVIGATION" -> {
@@ -893,21 +934,15 @@ class Entry : IXposedHookLoadPackage {
                     }
                 }
             }
-        })
-    }
-
-    // mun.p shows the dashboard (map and cards) and first starts the default navigation app if none runs. Show it only
-    // when navigation and music are both open; otherwise the rail button switches between the launcher and the one open
-    // app. mpj.f() is the app now showing.
-    private fun dashboardShowsOnlyOpenApps() {
+        }
         // Android Auto has two dashboard controllers (mun, muc) and uses one per layout; both start the default
         // navigation app to fill the dashboard's map, marking that start for the dashboard, which only opening a
         // navigation app may do here
-        XposedHelpers.findAndHookMethod("mpk", cl, "k", Intent::class.java, "qrh", object : XC_MethodHook() {
+        val startupHook = object : XC_MethodHook() {
             override fun beforeHookedMethod(param: MethodHookParam) {
                 if ((param.args[0] as Intent).getBooleanExtra(EXTRA_FOR_DASHBOARD, false)) param.result = null
             }
-        })
+        }
         val dashboard = object : XC_MethodHook() {
             override fun beforeHookedMethod(param: MethodHookParam) {
                 val nav = openNav
@@ -915,20 +950,21 @@ class Entry : IXposedHookLoadPackage {
                 if (nav != null && media != null) return
                 param.result = null
                 val launcher = ComponentName(GEARHEAD, APP_LAUNCHER)
-                val showing = XposedHelpers.callMethod(XposedHelpers.callStaticMethod(XposedHelpers.findClass("mpj", cl), "b"), "f")
-                    ?.let { XposedHelpers.callMethod(it, "a") }
+                val showing = getShowing.invoke(getState.invoke(null))?.let { componentMethod.invoke(it) }
                 // Starting the open app again is what its launcher icon does: it comes to the front on its own
-                startCarApp(if (showing == launcher) nav ?: media ?: launcher else launcher)
+                launch.invoke(getStarter.invoke(null), Intent().setComponent(if (showing == launcher) nav ?: media ?: launcher else launcher))
+                logOnce("open apps: dashboard toggle adapter executed")
             }
         }
-        for (controller in listOf("mun", "muc")) {
-            XposedHelpers.findAndHookMethod(controller, cl, "p", Boolean::class.javaPrimitiveType, ANIMATION_PARAMS, dashboard)
-        }
+        val operations = showDashboard.map { method -> { XposedBridge.hookMethod(method, dashboard) } }.toMutableList()
+        operations.add { XposedBridge.hookMethod(track, trackHook) }
+        operations.add { XposedBridge.hookMethod(dashboardStart, startupHook) }
+        Registration.install(operations) { it.unhook() }
     }
 
     // Android Auto's own way to start an app on the car screen (mpk.i, which picks its region)
     private fun startCarApp(component: ComponentName, intent: Intent = Intent()) {
-        val starter = XposedHelpers.callStaticMethod(XposedHelpers.findClass("mpk", cl), "a")
+        val starter = XposedHelpers.callStaticMethod(XposedHelpers.findClass(requireNotNull(profile).navigation.starter, cl), "a")
         XposedHelpers.callMethod(starter, "i", intent.setComponent(component))
     }
 
@@ -1597,9 +1633,15 @@ class Entry : IXposedHookLoadPackage {
         }
     }
 
-    private fun install(what: String, enabled: Boolean = true, block: () -> Unit) {
+    private fun install(what: String, enabled: Boolean = true, dependencies: List<String> = emptyList(), block: () -> Unit) {
         if (!enabled) {
             hookStates[what] = "disabled"
+            return
+        }
+        val unavailable = dependencies.filter { hookStates[it] != "installed" }
+        if (unavailable.isNotEmpty()) {
+            hookStates[what] = "blocked: ${unavailable.joinToString()}"
+            log("$what: unavailable dependencies: ${unavailable.joinToString()}")
             return
         }
         if (profile?.supports(what) != true) {

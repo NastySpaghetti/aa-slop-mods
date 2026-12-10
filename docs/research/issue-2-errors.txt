@@ -1,0 +1,12 @@
+app allowlist hook failed: java.lang.NoSuchMethodError: iyh#A(java.lang.String)#exact
+assistant tiles hook failed: java.lang.NoSuchMethodError: mqv#e(qsh,boolean)#exact
+default apps hook failed: java.lang.NoSuchMethodError: qji#a(mqg)#exact
+forced apps hook failed: java.lang.NoSuchMethodError: lfp#b(android.content.Context)#exact
+frame rate hook failed: java.lang.NoSuchMethodError: ivf#a(xqe)#exact
+launcher tabs hook failed: java.lang.NoSuchMethodError: mcz#invoke(java.lang.Object)#exact
+lockouts hook failed: java.lang.NoSuchMethodError: qtd#n(int,abpy)#exact
+open apps hook failed: java.lang.NoSuchMethodError: mpj#k(com.google.android.gms.car.display.CarRegionId,mqj,long)#exact
+phone app rail hook failed: java.lang.NoSuchMethodError: mqj(mqi,mqg,boolean,boolean,boolean)#exact
+phone screen on USB changes hook failed: java.lang.NoSuchMethodError: jqk#d(long,int,android.os.Bundle,rxr)#exact
+recents hook failed: java.lang.NoSuchMethodError: njv#onViewCreated(android.view.View,android.os.Bundle)#exact
+start on launcher hook failed: java.lang.NoSuchMethodError: mqb#b(qsh)#exact

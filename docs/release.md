@@ -35,6 +35,10 @@ The debug candidate was installed and cold-booted in API 36. DHU completed TLS a
 
 ## Outstanding acceptance
 
+Combined-source build checkpoint at `1c9c1e4` (production source unchanged from `b414e61`): ten JVM tests pass, debug and unsigned release assemblies pass, and release vital lint passes. MODULE_BUILD_ID is `9d922c6379eeb7d72ad1779cdf99cd0612f7e00cae8841ac9de182df2f71eed7`. Debug SHA-256 is `854878ba991267d01eb8f207bda2f47df1e6d10d7c8cb1a8eb80c18310e195aa`; unsigned release SHA-256 is `a5ffdb5d8e1e52fead6c14b9e20ec2df8b636f0b8ee94b37521dfa06174a52ed`. These are build checks, not final combined runtime acceptance. Version metadata remains 0.2-rc1 / 3.
+
+The first attempt stalled before configuration in Gradle's native filesystem detection (`PosixFileSystemFunctions.listFileSystems`), confirmed by a local thread dump. After stopping only that build's Java processes, the same tasks completed with `--no-watch-fs`. Logs and the diagnostic dump remain in the task-local evidence directory outside Git. No application-source change was needed.
+
 Later stable checkpoint at source `2c14128` adds source-build and boot identity to diagnostics. JDK unit tests (10), debug/release assembly and release vital lint pass. MODULE_BUILD_ID is `6bd94b4c4046202ed05a6593262a30168da608c4d409ebc7e8353fd469f05214`. After a cold boot, the stored report boot count equals Android's current boot count (10 in this VM), the loaded build ID matches, and DHU again completes TLS and renders at the explicit 1080p offering. A previous same-version process without this build ID leaves the welcome page at Not yet, rather than passing the new installation's check.
 
 | Later artifact | SHA-256 |

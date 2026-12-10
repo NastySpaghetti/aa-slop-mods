@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "f935d7f plus exact rc5 legacy empty-list return",
+  "indexedAtSource": "62d124f plus restored runtime qualification",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -2398,6 +2398,46 @@
       "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-restored22-cli-failure.json",
+      "kind": "runtime-environment-failure",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 102,
+      "sha256": "42b889114cd234d226d142f5f4c9995249df4085c30a60ba3c468ba902cf0d4f"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-restored22-modules.txt",
+      "kind": "runtime-environment-failure",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 612,
+      "sha256": "af0d5ae03a4750801b2bfa2fbe7e22a1b5dc4b60f80e24962902aa8767183ce1"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-restored22-after-wait-log.txt",
+      "kind": "runtime-environment-failure",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 3391296,
+      "sha256": "2e25a81c16200fca3e24f79ac0000dc79b4800f5627bb8d5a36854586e48d2e6"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-restored22-vector-verbose.txt",
+      "kind": "runtime-environment-failure",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 49797,
+      "sha256": "62fa79981242f1c663eefca12aa2dc70d34a5bfffaebc5eec3d4c1429d5c77dc"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-restored22-initial.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 41631,
+      "sha256": "9cc9b3e7b4d0693baa5ddf70a4e770a33f80bc66e6c170a501260993c92f49af"
     }
   ]
 }

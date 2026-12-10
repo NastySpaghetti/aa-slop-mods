@@ -13,7 +13,7 @@ data class ForcedAppsSymbols(
     val assistantAvailable: MethodSymbol,
     val launcherCustomizable: MethodSymbol,
 )
-data class VideoSymbols(val frameRate: MethodSymbol, val configuration: String)
+data class VideoSymbols(val frameRate: MethodSymbol, val configuration: String, val configurationCheck: MethodSymbol)
 data class LauncherSymbols(
     val partitionOwner: String, val partitionField: String, val entertainmentCase: Int, val optimizedCase: Int,
     val tabBuilder: String, val projectionApp: String, val appKey: String, val category: String,
@@ -64,7 +64,7 @@ object Compatibility {
             FlagSymbols("wck", "fE", "fF", "absk"), null,
             ForcedAppsSymbols(listOf(MethodSymbol("lfp", "b"), MethodSymbol("sfo", "a")),
                 MethodSymbol("jrl", "b"), MethodSymbol("nsn", "k")),
-            VideoSymbols(MethodSymbol("ivf", "a"), "xqe"),
+            VideoSymbols(MethodSymbol("ivf", "a"), "xqe", MethodSymbol("ivn", "B")),
             LauncherSymbols("mcz", "a", 9, 10, "gnc", "mqj", "mqi", "mqg"),
             AppUiSymbols(MethodSymbol("fyq", "e"), "jkr", "mqs", "mre", "mrd", "mqv", "qsh",
                 "ygw", "qji", "nuz", "nvh"),
@@ -79,10 +79,10 @@ object Compatibility {
                 TypedFlagAccessor("xhc", "k", false, FlagValueType.DOUBLE),
             )), setOf("flags", "telemetry binds", "forced apps", "frame rate", "launcher tabs", "phone app rail", "app allowlist",
                 "phone app size", "pinned apps", "assistant tiles", "default apps", "notifications", "lockouts",
-                "phone screen", "phone screen on USB changes"),
+                "phone screen", "phone screen on USB changes", "resolution"),
             ForcedAppsSymbols(listOf(MethodSymbol("mhq", "b"), MethodSymbol("tiz", "a")),
                 MethodSymbol("ksf", "c"), MethodSymbol("ovt", "k")),
-            VideoSymbols(MethodSymbol("jtq", "a"), "yrt"),
+            VideoSymbols(MethodSymbol("jtq", "a"), "yrt", MethodSymbol("jty", "E")),
             LauncherSymbols("nfa", "\$cid", 13, 14, "gwf", "nti", "nth", "ntf"),
             AppUiSymbols(MethodSymbol("com.android.appfunctions.schema.devicestate.v1.\$AdjustNumericDeviceStateItemByPercentageParamsFactory", "v"),
                 "klj", "nts", "nug", "nuf", "ntx", "rvi", "zis", "rmi", "oyf", "oyq"),

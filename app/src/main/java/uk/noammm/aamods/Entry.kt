@@ -819,21 +819,40 @@ class Entry : IXposedHookLoadPackage {
     // which of the car's video sizes it accepts. It's answered with the user's choice while Android Auto checks the
     // car's sizes (ivn.B), and only when the car offers one within it: otherwise the car's own size is kept.
     private fun hookResolution(resolution: String) {
-        val allowed = RESOLUTION_SIZES[resolution] ?: return
-        val limiting = ThreadLocal<Boolean>()
-        XposedHelpers.findAndHookMethod("ivn", cl, "B", Int::class.javaPrimitiveType, object : XC_MethodHook() {
+        val allowed = requireNotNull(RESOLUTION_SIZES[resolution]) { "Unknown resolution setting" }
+        val symbols = requireNotNull(profile).video
+        val owner = XposedHelpers.findClass(symbols.configurationCheck.owner, cl)
+        val check = owner.getDeclaredMethod(symbols.configurationCheck.method, Int::class.javaPrimitiveType)
+            .apply { isAccessible = true; require(returnType == Boolean::class.javaPrimitiveType) }
+        val configurations = owner.getDeclaredField("i").apply { isAccessible = true }
+        require(List::class.java.isAssignableFrom(configurations.type))
+        val size = XposedHelpers.findClass(symbols.configuration, cl).getDeclaredField("c").apply { isAccessible = true }
+        require(size.type == Int::class.javaPrimitiveType)
+        val getString = XposedHelpers.findClass("android.app.SharedPreferencesImpl", cl).getDeclaredMethod("getString",
+            String::class.java, String::class.java).apply { isAccessible = true }
+        require(getString.returnType == String::class.java)
+        val limiting = ThreadLocal<java.util.ArrayDeque<Boolean>>()
+        val checkHook = object : XC_MethodHook() {
             override fun beforeHookedMethod(param: MethodHookParam) {
-                val configs = XposedHelpers.getObjectField(param.thisObject, "i") as List<*>
-                limiting.set(configs.any { XposedHelpers.getIntField(it, "c") in allowed })
+                val configs = configurations.get(param.thisObject) as List<*>
+                val stack = limiting.get() ?: java.util.ArrayDeque<Boolean>().also { limiting.set(it) }
+                stack.addLast(configs.any { size.getInt(it) in allowed })
             }
 
-            override fun afterHookedMethod(param: MethodHookParam) = limiting.remove()
-        })
-        XposedHelpers.findAndHookMethod("android.app.SharedPreferencesImpl", cl, "getString", String::class.java, String::class.java, object : XC_MethodHook() {
-            override fun beforeHookedMethod(param: MethodHookParam) {
-                if (param.args[0] == "car_video_resolution" && limiting.get() == true) param.result = resolution
+            override fun afterHookedMethod(param: MethodHookParam) {
+                limiting.get()?.let { stack -> stack.pollLast(); if (stack.isEmpty()) limiting.remove() }
             }
-        })
+        }
+        val preferenceHook = object : XC_MethodHook() {
+            override fun beforeHookedMethod(param: MethodHookParam) {
+                if (param.args[0] == "car_video_resolution" && limiting.get()?.peekLast() == true) {
+                    param.result = resolution
+                    logOnce("resolution: requested limit applied to offered video configuration")
+                }
+            }
+        }
+        Registration.install(listOf({ XposedBridge.hookMethod(check, checkHook) },
+            { XposedBridge.hookMethod(getString, preferenceHook) })) { it.unhook() }
     }
 
     // Start on launcher and recents both show only the apps the user opened

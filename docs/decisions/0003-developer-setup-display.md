@@ -1,6 +1,6 @@
 # Developer setup display anchoring
 
-Status: development trial; runtime acceptance pending. This change is outside the immutable rc5 archive.
+Status: implemented in frozen rc6 and retained in rc7 and the rc8 follow-up. Exact source-specific placement/rendering results are in [candidate validation](../candidate-validation.md) and [rc7 runtime validation](../rc7-runtime-validation.md). The original investigation below predates those freezes; it is outside immutable rc5. Later native initialization and VM startup failures remain separate open issues.
 
 ## Observed failure
 

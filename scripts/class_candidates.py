@@ -18,6 +18,10 @@ LEX = re.compile(r'"(?:\\.|[^"\\])*"|/\*.*?\*/|//[^\n]*|[\w$]+|[^\s]', re.S)
 
 
 def features(text, class_names):
+    # JADX may render the DEX default package as a synthetic "defpackage".
+    # This display alias is not a class correspondence or runtime name.
+    text = re.sub(r"(?m)^package defpackage;\s*", "", text)
+    text = re.sub(r"\bdefpackage\.", "", text)
     tokens = []
     result = set()
     for token in LEX.findall(text):

@@ -29,8 +29,8 @@ android {
         applicationId = "uk.noammm.aamods"
         minSdk = 26
         targetSdk = 35
-        versionCode = 4
-        versionName = "0.2-rc2"
+        versionCode = 5
+        versionName = "0.2-rc3"
         // This local compatibility branch has no published update channel.
         buildConfigField("String", "UPDATE_REPOSITORY", "\"\"")
         buildConfigField("String", "MODULE_BUILD_ID", "\"$moduleBuildId\"")

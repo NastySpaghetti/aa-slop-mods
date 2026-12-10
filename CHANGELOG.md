@@ -2,7 +2,7 @@
 
 ## Local compatibility work — unreleased
 
-This branch continues upstream `9c8eceb`. The combined candidate is `0.2-rc2` / 4 and is undergoing clean-checkout acceptance. Earlier `0.2-rc1` / 3 builds are historical checkpoints. A label alone does not identify a local rebuild; use MODULE_BUILD_ID and APK SHA-256 from the relevant checkpoint. No release has been published.
+This branch continues upstream `9c8eceb`. The current candidate is `0.2-rc3` / 5 and is undergoing clean-checkout acceptance. Earlier rc1/rc2 builds are historical checkpoints; rc2 has a recorded DHU-to-phone handoff failure. A label alone does not identify a local rebuild; use MODULE_BUILD_ID and APK SHA-256 from the relevant checkpoint. No release has been published.
 
 - Added independent exact-artifact profiles for Android Auto 17.6.663454, 18.2.664624 stable and the supplied 18.3.165004 daily beta. Unknown base APK digests are rejected instead of matched by version family.
 - Added reviewed adapters for changed flag readers, app validation, startup, recents, application UI, connection handling and framework integration. Mappings and their semantic evidence are recorded in the research notes.
@@ -11,11 +11,11 @@ This branch continues upstream `9c8eceb`. The combined candidate is `0.2-rc2` / 
 - Added a separate, default-off control to retain an exact supported AA build when setup's delivered minimum-version configuration blocks it. Keeps real package-version checks and unknown-artifact rejection; beta projection was restored after the observed minimum 2100000000 gate.
 - Added per-process registration reports, source-build and boot identity, package-update invalidation and framework re-evaluation after AA package changes. Welcome status distinguishes loaded state from unavailable hooks; it does not certify feature behavior.
 - Added a sanitized compatibility report saved through Android's document picker. Welcome and export now share a tested freshness predicate.
-- Added transactional registration rollback for migrated groups, pinned phone-screen client-certificate handling and a targeted guard for the observed developer-server shutdown race.
+- Added transactional registration rollback for migrated groups, pinned phone-screen client-certificate handling, teardown acknowledgement before local projection and targeted guards for verified developer-server shutdown races in all three profiles.
 - Kept original Kotlin/Vector architecture, application identity, preference keys, AGPL license, credits and upstream history.
 - Made release assembly unsigned and disabled the local branch's automatic update channel. Debug signing remains for local development only.
 - Added source-only CI with pinned actions/JDK and SDK packages, plus build/lint/unit checks that do not require proprietary APKs. Hosted CI has not run while the branch remains local.
-- Documented rooted VM/Vector/DHU provisioning, actual rendered projection, positive/negative controls and limitations. The current unit suite has 16 passing tests; runtime observations identify their own source checkpoint.
+- Documented rooted VM/Vector/DHU provisioning, actual rendered projection, positive/negative controls and limitations. The current unit suite has 24 passing tests, including signature/dependency preflight and teardown cancellation; runtime observations identify their own source checkpoint.
 
 This is not a full compatibility release claim. Resolution negotiation, active audio, physical USB/head-unit behavior, microG-only environments, broader setting combinations and other outstanding acceptance items remain qualified in the [compatibility matrix](docs/compatibility.md) and [acceptance audit](docs/acceptance-audit.md).
 

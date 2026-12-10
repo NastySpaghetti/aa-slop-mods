@@ -1,6 +1,8 @@
 # Local release candidate and update policy
 
-This branch uses versionCode 4 / versionName 0.2-rc2. Its clean-checkout build passes; exact-candidate runtime acceptance remains in progress. This is an independent local compatibility candidate, not an upstream release. Earlier 0.2-rc1 hashes below remain historical checkpoints and do not identify rc2. No push, pull request, release upload or published update channel is authorized.
+This branch uses versionCode 5 / versionName 0.2-rc3. A fresh clean-checkout build and exact-candidate runtime acceptance are pending for this revision. It includes the developer-service teardown handshake, verified legacy shutdown-worker mapping and expanded preflight tests. This is an independent local compatibility candidate, not an upstream release. Earlier rc1/rc2 hashes below remain historical checkpoints and do not identify rc3. No push, pull request, release upload or published update channel is authorized.
+
+Archived rc2 has a recorded DHU-to-phone handoff crash and must not be presented as the fixed candidate. Its successful representative flows below remain historical evidence. Development-source lifecycle repairs are recorded in testing.md; final rc3 runtime evidence must identify the newly built APK bytes.
 
 ## Combined rc2 build checkpoint
 

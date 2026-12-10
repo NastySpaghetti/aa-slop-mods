@@ -670,6 +670,17 @@ class Entry : IXposedHookLoadPackage {
     // reporting and client telemetry services. A refused bind reads as "service not found" and the client libraries
     // drop the logs. Hooked before the microG switch, so these never get redirected.
     private fun hookTelemetryBinds() {
+        val methods = listOf("android.content.ContextWrapper", "android.app.ContextImpl").flatMap { klass ->
+            val owner = XposedHelpers.findClass(klass, cl)
+            listOf("bindService", "startService", "startForegroundService").flatMap { name ->
+                owner.declaredMethods.filter { it.name == name && !Modifier.isAbstract(it.modifiers) && !Modifier.isStatic(it.modifiers) }
+                    .also { candidates ->
+                        require(candidates.isNotEmpty()) { "No concrete telemetry target $klass.$name" }
+                        require(candidates.all { it.parameterTypes.contains(Intent::class.java) })
+                        require(candidates.all { it.returnType == if (name == "bindService") Boolean::class.javaPrimitiveType else ComponentName::class.java })
+                    }
+            }
+        }
         val block = object : XC_MethodHook(XCallback.PRIORITY_HIGHEST) {
             override fun beforeHookedMethod(param: MethodHookParam) {
                 val intent = param.args.firstOrNull { it is Intent } as? Intent ?: return
@@ -679,12 +690,7 @@ class Entry : IXposedHookLoadPackage {
                 logOnce("telemetry: blocked $name")
             }
         }
-        for (klass in listOf("android.content.ContextWrapper", "android.app.ContextImpl")) {
-            val c = XposedHelpers.findClass(klass, cl)
-            XposedBridge.hookAllMethods(c, "bindService", block)
-            XposedBridge.hookAllMethods(c, "startService", block)
-            XposedBridge.hookAllMethods(c, "startForegroundService", block)
-        }
+        Registration.install(methods.map { method -> { XposedBridge.hookMethod(method, block) } }) { it.unhook() }
     }
 
     @Volatile private var microGChecked = false

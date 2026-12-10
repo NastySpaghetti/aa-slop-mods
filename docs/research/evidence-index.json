@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "7010277 rc8 clean archive; exact runtime pending; earlier source-bound results retained",
+  "indexedAtSource": "7010277 rc8 clean archive; all-profile core runtime and stable diagnostics; broader acceptance open",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -8905,6 +8905,38 @@
       "context": "Exact rc8 stable H/V/return/reconnect, empty-client71ms and subsequent protocol/Maps/Recents/three-tab input recovery. Same28781; older rc7 framework. Blank/placeholder frames excluded where stated; historical crash bytes retained. See rc8-runtime-validation.md.",
       "bytes": 434839,
       "sha256": "8fb33dac84aa4083239d63000800aa18164a49ca188bedc66ab0fcd760ef95f9"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-stable-diagnostics-export.json",
+      "kind": "diagnostics-export",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 5275,
+      "sha256": "f0c26e8368e6a75cbe4d96dfee77f2350839d62b2c2eda220d2b1fc2f2ae75e2"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc8-diagnostics-dialog-top.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 252036,
+      "sha256": "621f8f1f96e907ef0cfe8cb61f9817275eccc2a0d7aa01a49c3b29f0d5d14a55"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc8-diagnostics-dialog-end.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 386472,
+      "sha256": "15ac6d83c04f530e464e00df0c5a8040a11323627f0f2aa2cb611c5a81add09a"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc8-diagnostics-dialog-top.xml",
+      "kind": "ui-hierarchy",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 8539,
+      "sha256": "7723cb43b74db38527d6bda66cf7c35521395cad29a5600ef42b953d8661a755"
     }
   ]
 }

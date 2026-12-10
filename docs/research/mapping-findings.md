@@ -40,3 +40,7 @@ REA 18.2 typed Boolean accessor inventory: `ev_1001f6f825a6117f5fa1d4f9974da8342
 JADX 1.5.7 full offline exports finished with 238 errors for 17.6 and 263 for 18.2; output is partial and specific method bodies may require REA smali fallback. Decompiled display owners can differ from raw DEX names. Do not copy these exports into Git or assume an unresolved text search establishes absence.
 
 The script, sanitized mapping findings, and exact artifact identities are tracked. Full decompilation and generated candidate lists remain local outside Git.
+
+## Required-app checks: 18.2 migration
+
+The package requirement status checks map to `mhq.b(Context): int` and `tiz.a(Context): int`, each with package-name field `a: String`. In `mhq`, method `a(Context)` returns the installed version code and must not be used as the status check merely because its signature matches. Assistant availability moved from `jrl.b(Context)` to static `ksf.c(Context): boolean`; launcher customization remains static `ovt.k(ComponentName): boolean` (old `nsn.k`). Offline bodies preserve the package-manager checks and Maps exclusion semantics. All four exact methods and both package fields are resolved before registration, with reverse-order rollback on registration failure. Runtime behavior remains pending; successful compilation and unit tests do not establish feature behavior.

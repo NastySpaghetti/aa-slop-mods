@@ -6,6 +6,13 @@ import java.security.MessageDigest
 // Profiles bind to the exact analyzed base APK. A version family is not a code identity.
 enum class FlagValueType { BOOLEAN, LONG, DOUBLE }
 data class TypedFlagAccessor(val owner: String, val method: String, val withContext: Boolean, val type: FlagValueType)
+
+data class MethodSymbol(val owner: String, val method: String)
+data class ForcedAppsSymbols(
+    val packageChecks: List<MethodSymbol>,
+    val assistantAvailable: MethodSymbol,
+    val launcherCustomizable: MethodSymbol,
+)
 data class FlagSymbols(
     val owner: String,
     val read: String,
@@ -20,6 +27,7 @@ data class CompatibilityProfile(
     val baseSha256: String,
     val flags: FlagSymbols,
     val migratedFeatures: Set<String>?,
+    val forcedApps: ForcedAppsSymbols,
 ) {
     fun supports(feature: String) = migratedFeatures == null || feature in migratedFeatures
 }
@@ -30,6 +38,8 @@ object Compatibility {
             "17.6.663454-arm64-api32", 176663454,
             "fc9109c7c174da43576b60113cfeb72245fd10d4410f7271564c1d7f5daed4fc",
             FlagSymbols("wck", "fE", "fF", "absk"), null,
+            ForcedAppsSymbols(listOf(MethodSymbol("lfp", "b"), MethodSymbol("sfo", "a")),
+                MethodSymbol("jrl", "b"), MethodSymbol("nsn", "k")),
         ),
         CompatibilityProfile(
             "18.2.664624-arm64-api32", 182664624,
@@ -38,7 +48,9 @@ object Compatibility {
                 TypedFlagAccessor("xgy", "l", true, FlagValueType.BOOLEAN),
                 TypedFlagAccessor("xhe", "l", true, FlagValueType.LONG),
                 TypedFlagAccessor("xhc", "k", false, FlagValueType.DOUBLE),
-            )), setOf("flags", "telemetry binds"),
+            )), setOf("flags", "telemetry binds", "forced apps"),
+            ForcedAppsSymbols(listOf(MethodSymbol("mhq", "b"), MethodSymbol("tiz", "a")),
+                MethodSymbol("ksf", "c"), MethodSymbol("ovt", "k")),
         ),
     )
 

@@ -288,17 +288,45 @@ class Entry : IXposedHookLoadPackage {
     // Setup refuses to project until the Google app, Maps and Speech Services are installed and up to date.
     // lfp (Android Auto side) and sfo (car setup side) each check one required package: 1 means OK.
     private fun hookForcedApps() {
-        val ok = object : XC_MethodHook() {
-            override fun afterHookedMethod(param: MethodHookParam) {
-                if (XposedHelpers.getObjectField(param.thisObject, "a") != GEARHEAD) param.result = 1
-            }
+        val symbols = requireNotNull(profile).forcedApps
+        // Resolve the complete feature before registering anything. The version getter
+        // next to the package check has the same signature but different semantics.
+        val checks = symbols.packageChecks.map { symbol ->
+            val owner = XposedHelpers.findClass(symbol.owner, cl)
+            val method = owner.getDeclaredMethod(symbol.method, Context::class.java).apply { isAccessible = true }
+            require(method.returnType == Int::class.javaPrimitiveType && !Modifier.isStatic(method.modifiers))
+            val field = owner.getDeclaredField("a").apply { isAccessible = true }
+            require(field.type == String::class.java && !Modifier.isStatic(field.modifiers))
+            method to field
         }
-        XposedHelpers.findAndHookMethod("lfp", cl, "b", Context::class.java, ok)
-        XposedHelpers.findAndHookMethod("sfo", cl, "a", Context::class.java, ok)
+        fun booleanMethod(symbol: uk.noammm.aamods.compat.MethodSymbol, argument: Class<*>): Method =
+            XposedHelpers.findClass(symbol.owner, cl).getDeclaredMethod(symbol.method, argument).apply {
+                isAccessible = true
+                require(returnType == Boolean::class.javaPrimitiveType && Modifier.isStatic(modifiers))
+            }
+        val assistant = booleanMethod(symbols.assistantAvailable, Context::class.java)
+        val customizable = booleanMethod(symbols.launcherCustomizable, ComponentName::class.java)
+        val operations = checks.map { (method, field) ->
+            { XposedBridge.hookMethod(method, object : XC_MethodHook() {
+                override fun afterHookedMethod(param: MethodHookParam) {
+                    if (!param.hasThrowable() && field.get(param.thisObject) != GEARHEAD) {
+                        param.result = 1
+                        logOnce("forced apps: package check override applied")
+                    }
+                }
+            }) }
+        }.toMutableList()
         // Without the Google app Android Auto hides every messaging app; keep them
-        XposedHelpers.findAndHookMethod("jrl", cl, "b", Context::class.java, XC_MethodReplacement.returnConstant(true))
         // Lets Maps be hidden in the launcher customisation like any other app
-        XposedHelpers.findAndHookMethod("nsn", cl, "k", ComponentName::class.java, XC_MethodReplacement.returnConstant(true))
+        for ((method, label) in listOf(assistant to "assistant availability", customizable to "launcher customization")) {
+            operations.add { XposedBridge.hookMethod(method, object : XC_MethodReplacement() {
+                override fun replaceHookedMethod(param: MethodHookParam): Any {
+                    logOnce("forced apps: $label override applied")
+                    return true
+                }
+            }) }
+        }
+        Registration.install(operations) { it.unhook() }
     }
 
     // iyh.z(pkg, category, _, checkUses, _, _) is where every car app check ends up: a blocklist, the manifest check M

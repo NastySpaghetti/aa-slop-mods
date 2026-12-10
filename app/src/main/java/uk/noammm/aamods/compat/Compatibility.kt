@@ -32,7 +32,7 @@ data class DrivingSymbols(
 )
 data class ShutdownWorker(val owner: String, val contextField: String, val branchField: String, val branch: Int)
 data class ConnectionSymbols(val keyManager: String, val start: String, val callback: String, val usbState: String,
-    val shutdownWorker: ShutdownWorker? = null)
+    val shutdownWorker: ShutdownWorker? = null, val duplexController: String, val descriptorBinder: String)
 data class NavigationSymbols(
     val state: String, val starter: String, val route: String, val token: String,
     val dashboardControllers: List<String>, val mapStartup: String, val appStartup: String,
@@ -91,7 +91,7 @@ object Compatibility {
             LauncherSymbols("mqj", "mqi", "mqg"),
             AppUiSymbols(MethodSymbol("fyq", "e"), "jkr", "mqs", "mre", "mrd", "mqv", "qsh",
                 "ygw", "qji", "nuz", "nvh"),
-            ConnectionSymbols("rvx", "jqk", "rxr", "shi", ShutdownWorker("wuj", "a", "b", 13)),
+            ConnectionSymbols("rvx", "jqk", "rxr", "shi", ShutdownWorker("wuj", "a", "b", 13), "rad", "ral"),
             NavigationSymbols("mpj", "mpk", "qrh", "qsh", listOf("mun", "muc"), "mqb", "mqe", "lqn", "lqj", "lqk"),
             RecentsSymbols("njv", "nkj", "nne", "nkf", "g", "k", MethodSymbol("kfn", "h"),
                 "lgu", "qsk", "q", "w", "ew", "ioh", "inu", "inn", "lns", false, "lnp", "lor", iconPaddingField = "u"),
@@ -113,7 +113,7 @@ object Compatibility {
             LauncherSymbols("nti", "nth", "ntf"),
             AppUiSymbols(MethodSymbol("com.android.appfunctions.schema.devicestate.v1.\$AdjustNumericDeviceStateItemByPercentageParamsFactory", "v"),
                 "klj", "nts", "nug", "nuf", "ntx", "rvi", "zis", "rmi", "oyf", "oyq"),
-            ConnectionSymbols("szm", "kra", "tbg", "tku", ShutdownWorker("xzi", "a", "\$cid", 7)),
+            ConnectionSymbols("szm", "kra", "tbg", "tku", ShutdownWorker("xzi", "a", "\$cid", 7), "sdh", "sdp"),
             NavigationSymbols("nsj", "nsk", "rue", "rvi", listOf("nxu", "nxk"), "nta", "ntd", "msg", "msc", "msd"),
             RecentsSymbols("onm", "ona", "oqj", "omw", "f", "m", MethodSymbol("dro", "s"),
                 "miu", "rvl", "s", "x", "di", "jmd", "jlp", "jlj", "mpl", true, "mpi", "mql"),
@@ -144,7 +144,7 @@ object Compatibility {
             launcher = LauncherSymbols("off", "ofe", "ofc"),
             appUi = AppUiSymbols(MethodSymbol("ktp", "p"), "kwr", "ofo", "ogc", "ogb", "oft", "siw",
                 "zws", "rzv", "plt", "pme"),
-            connection = ConnectionSymbols("tng", "lco", "tpb", "tyn", ShutdownWorker("ynp", "a", "\$cid", 2)),
+            connection = ConnectionSymbols("tng", "lco", "tpb", "tyn", ShutdownWorker("ynp", "a", "\$cid", 2), "sqt", "srb"),
             navigation = NavigationSymbols("oeg", "oeh", "shu", "siw", listOf("okm", "ojz"),
                 "oex", "ofa", "neb", "ndx", "ndy", "c", false),
             recents = RecentsSymbols("pba", "paq", "pdz", "pal", "f", "m", MethodSymbol("pdx", "e"),

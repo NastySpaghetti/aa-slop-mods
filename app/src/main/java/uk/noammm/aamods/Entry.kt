@@ -834,6 +834,11 @@ class Entry : IXposedHookLoadPackage {
             Registration.requireConcreteMethod(this, ActivityOptions::class.java, isStatic = true)
         }
         val serviceClass = start.declaringClass
+        val duplex = XposedHelpers.findClass(symbols.duplexController, cl).getDeclaredMethod("f",
+            XposedHelpers.findClass(symbols.descriptorBinder, cl), Int::class.javaPrimitiveType,
+            Boolean::class.javaPrimitiveType, Boolean::class.javaPrimitiveType).apply {
+            Registration.requireConcreteMethod(this, Void.TYPE)
+        }
         // Verified on all three exact artifacts: this call owns accepted-socket
         // forwarding and invokes the remote stop operation before returning.
         val forwarding = serviceClass.getDeclaredMethod("a", java.net.Socket::class.java).apply {
@@ -934,6 +939,22 @@ class Entry : IXposedHookLoadPackage {
         val operations = mutableListOf({ XposedBridge.hookMethod(start, startHook) },
             { XposedBridge.hookMethod(destroy, destroyHook) },
             { XposedBridge.hookMethod(bind, bindHook) }, { XposedBridge.hookMethod(init, trustHook) })
+        operations.add { XposedBridge.hookMethod(duplex, object : XC_MethodHook() {
+            override fun beforeHookedMethod(param: MethodHookParam) {
+                if (param.args[1] != DEVELOPER_SERVER_CONNECTION || param.args[0] == null) return
+                val main = android.os.Looper.getMainLooper()
+                if (Thread.currentThread() == main.thread) return
+                // Native f explicitly skips its connection-tag wait on main.
+                // Off-main that wait never ends if setup aborts before assigning
+                // a tag. Preserve its native asynchronous path; the developer
+                // service still joins both socket pumps and invokes native stop.
+                val handler = android.os.Handler(main)
+                param.result = uk.noammm.aamods.compat.NativeStartDispatch.run({ task ->
+                    if (!handler.post(task)) throw java.util.concurrent.RejectedExecutionException("AA main looper stopped")
+                }) { XposedBridge.invokeOriginalMethod(duplex, param.thisObject, param.args) }
+                logOnce("phone screen: native developer start dispatched on main")
+            }
+        }) }
         operations.add { XposedBridge.hookMethod(launch, object : XC_MethodHook() {
             override fun beforeHookedMethod(param: MethodHookParam) {
                 val intent = param.args[0] as? Intent ?: return

@@ -2,7 +2,7 @@
 
 ## Frozen rc6 identity
 
-Current candidate: **0.2-rc6 / version code 8**, source `51fb05b593a950c176aff719abe3f5833c1341c1`. Later commits update documentation/evidence only. No push, pull request or publication has occurred.
+Current candidate: **0.2-rc6 / version code 8**, source `51fb05b593a950c176aff719abe3f5833c1341c1`. Documentation/evidence commits retain this artifact unchanged. A subsequent developer-start dispatch trial changes source separately and is not accepted replacement bytes; see decision 0004. No push, pull request or publication has occurred.
 
 | Identity | Value |
 | --- | --- |

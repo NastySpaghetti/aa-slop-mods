@@ -4765,6 +4765,42 @@
       "context": "Boot27 fresh system_server760/AA1734; first interactive protocol/TLS passes; System UI ANR requires Wait; early clipped geometry later settles; accepted dashboard/touch Recents, not clean unattended startup",
       "bytes": 162211,
       "sha256": "3263c1c1ff8620ee57ad430128241edeba610b8cff32a6ece09aa9903a1497ae"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-stable-interrupted-replay-marker.txt",
+      "kind": "rc6-controlled-interrupted-client-failure",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Stable boot27 previously working; empty client EOF reproduces indefinite native start wait; traces09/10 induced via SIGQUIT, not ANRs; capture stream explicitly stopped",
+      "bytes": 15,
+      "sha256": "cd63ee759c90d2f56490f01b7da439c2609dd3c85e986bf4cdd2f2fd03d036b3"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-stable-interrupted-replay-stream.txt",
+      "kind": "rc6-controlled-interrupted-client-failure",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Stable boot27 previously working; empty client EOF reproduces indefinite native start wait; traces09/10 induced via SIGQUIT, not ANRs; capture stream explicitly stopped",
+      "bytes": 171743,
+      "sha256": "e46f77dcfffdec88134bb1eb926fb0d16e48857378febc38c590ab39e657402c"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-stable-interrupted-replay-trace09.txt",
+      "kind": "rc6-controlled-interrupted-client-failure",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Stable boot27 previously working; empty client EOF reproduces indefinite native start wait; traces09/10 induced via SIGQUIT, not ANRs; capture stream explicitly stopped",
+      "bytes": 68380,
+      "sha256": "6e503acb6942e6a3b271bb937a6fa778459acaf64d5c609d48b483020f7782c6"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-stable-interrupted-replay-trace10.txt",
+      "kind": "rc6-controlled-interrupted-client-failure",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Stable boot27 previously working; empty client EOF reproduces indefinite native start wait; traces09/10 induced via SIGQUIT, not ANRs; capture stream explicitly stopped",
+      "bytes": 85699,
+      "sha256": "d3af166545d21f7ae67d1fdee19c3331d376faf7ca02ff95055f8321565e2301"
     }
   ]
 }

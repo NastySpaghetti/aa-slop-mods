@@ -1,0 +1,38 @@
+name: Build and unit checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install JDK
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17.0.21+2'
+      - name: Install Android SDK packages
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & "$env:ANDROID_HOME\cmdline-tools\latest\bin\sdkmanager.bat" 'platforms;android-36' 'build-tools;36.0.0'
+          if ($LASTEXITCODE -ne 0) { throw 'SDK package installation failed' }
+      - name: Test, assemble and check release lint
+        shell: pwsh
+        run: |
+          ./scripts/Invoke-Build.ps1 -JdkHome $env:JAVA_HOME -SdkRoot $env:ANDROID_HOME -Tasks @('--no-watch-fs', 'testDebugUnitTest', 'assembleDebug', 'assembleRelease', 'lintVitalRelease')

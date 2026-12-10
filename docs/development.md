@@ -72,6 +72,14 @@ Reports are registration evidence, not proof of callback behavior. The welcome s
 
 `scripts/android/UiAction.java` is a local shell-owned Android accessibility helper for the VM, not an app feature. Compile with JDK 17 against the SDK android.jar, convert with D8 min API 34, package classes.dex in a JAR, and push it under `/data/local/tmp`. The command takes `inspect|click PACKAGE EXACT_TEXT`, searches accessible windows on all displays, and rejects ambiguous or non-clickable matches. Always specify the observed target package; text alone can match another app's setup button.
 
+## Build checks in CI
+
+`.github/workflows/build.yml` defines source-only build checks for push, pull request and manual dispatch, using a Windows 2022 hosted runner, Temurin 17.0.21+2, SDK platform 36 and build-tools package 36.0.0. It runs the same scoped `Invoke-Build.ps1` helper as the local lab with `testDebugUnitTest assembleDebug assembleRelease lintVitalRelease --no-watch-fs`. The Gradle wrapper distribution checksum and plugin versions remain pinned in source. Hosted runner contents and SDK platform revisions can change; this is not a bit-for-bit reproducible environment claim.
+
+Checkout v7.0.1 and setup-java v6.3.0 are pinned to full commit IDs resolved from their official release tags. Review action updates against [checkout](https://github.com/actions/checkout) and [setup-java](https://github.com/actions/setup-java) before changing these pins. The workflow has read-only contents permission, disables persisted checkout credentials, and contains no artifact upload, signing, release publication or deployment step. It does not need Android Auto APKs, a rooted VM or local evidence files. Passing CI would establish source checks only, not Android Auto runtime compatibility.
+
+Local validation uses actionlint v1.7.12 from its official GitHub release; Windows AMD64 archive SHA-256 `6e7241b51e6817ea6a047693d8e6fed13b31819c9a0dd6c5a726e1592d22f6e9` was checked against the release checksum file. The workflow passes actionlint with shellcheck/pyflakes disabled (its run steps are PowerShell). No hosted CI run has been performed because this branch remains local.
+
 ## Current limits
 
 Exact profiles exist for 17.6.663454, 18.2.664624 and 18.3.165004 daily beta. The beta has independent mappings, including its typed flag caches, tokenless startup provider and changed recents ABI. The obsolete Entertainment tab-merging hook has been removed. Open apps layout independently controls the legacy layout while keeping recents tracking available with the native dashboard. A current-source 17.6 DHU smoke test is recorded; it does not establish full legacy regression coverage. This is not a finished release candidate. See `testing.md` and the research/decision notes for callback evidence and unresolved work; registration alone does not certify behavior.

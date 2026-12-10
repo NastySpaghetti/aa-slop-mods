@@ -16,7 +16,7 @@ This branch continues upstream `9c8eceb`. Development builds still carry `0.2-rc
 - Kept original Kotlin/Vector architecture, application identity, preference keys, AGPL license, credits and upstream history.
 - Made release assembly unsigned and disabled the local branch's automatic update channel. Debug signing remains for local development only.
 - Added source-only CI with pinned actions/JDK and SDK packages, plus build/lint/unit checks that do not require proprietary APKs. Hosted CI has not run while the branch remains local.
-- Documented rooted VM/Vector/DHU provisioning, actual rendered projection, positive/negative controls and limitations. The current unit suite has 28 passing tests, including signature/dependency preflight, teardown cancellation and rail geometry; eight source-only evidence-runner checks also pass; runtime observations identify their own source checkpoint.
+- Documented rooted VM/Vector/DHU provisioning, actual rendered projection, positive/negative controls and limitations. The current unit suite has 34 passing tests, including signature/dependency preflight, teardown cancellation, accepted-connection completion and rail geometry; eight source-only evidence-runner checks also pass; runtime observations identify their own source checkpoint.
 
 This is not a full compatibility release claim. Resolution negotiation, active audio, physical USB/head-unit behavior, microG-only environments, broader setting combinations and other outstanding acceptance items remain qualified in the [compatibility matrix](docs/compatibility.md) and [acceptance audit](docs/acceptance-audit.md).
 

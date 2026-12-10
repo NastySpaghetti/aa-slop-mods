@@ -26,6 +26,10 @@ class AndroidAutoBridge : ContentProvider() {
     @Synchronized
     override fun call(method: String, arg: String?, extras: Bundle?): Bundle? {
         checkCaller()
+        if (method == SERVER_STOPPED) {
+            if (arg?.length == 36) PhoneScreen.serverStopped(arg)
+            return null
+        }
         // Written before returning, since AA Mods is often started just for this call
         if (method == LOADED) {
             // Vector can retain the previous module APK after an in-place update.
@@ -103,6 +107,7 @@ class AndroidAutoBridge : ContentProvider() {
     companion object {
         val URI: Uri = Uri.parse("content://uk.noammm.aamods.bridge")
         const val STOP_APP = "stop_app"
+        const val SERVER_STOPPED = "server_stopped"
         const val LOADED = "loaded"
         const val PROCESS = "process"
         const val BASE_SHA256 = "base_sha256"

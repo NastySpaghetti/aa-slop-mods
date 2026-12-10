@@ -825,7 +825,10 @@ class Entry : IXposedHookLoadPackage {
         val bind = ServerSocket::class.java.getDeclaredMethod("bind", SocketAddress::class.java, Int::class.javaPrimitiveType)
         val init = SSLContext::class.java.getDeclaredMethod("init", Array<KeyManager>::class.java, Array<TrustManager>::class.java, SecureRandom::class.java)
         val serviceClass = start.declaringClass
+        val destroy = serviceClass.getDeclaredMethod("onDestroy").apply { isAccessible = true }
+        require(destroy.returnType == Void.TYPE && !Modifier.isStatic(destroy.modifiers))
         val shutdowns = java.util.Collections.synchronizedMap(java.util.WeakHashMap<Any, Boolean>())
+        val stopRequests = java.util.Collections.synchronizedMap(java.util.WeakHashMap<Any, String>())
         val worker = symbols.shutdownWorker?.let { worker ->
             val owner = XposedHelpers.findClass(worker.owner, cl)
             require(Runnable::class.java.isAssignableFrom(owner))
@@ -850,11 +853,26 @@ class Entry : IXposedHookLoadPackage {
         val startHook = object : XC_MethodHook() {
             override fun beforeHookedMethod(param: MethodHookParam) {
                 val intent = param.args[0] as? Intent
-                if (intent?.action == "shutdown") shutdowns[param.thisObject] = true
+                if (intent?.action == "shutdown") {
+                    shutdowns[param.thisObject] = true
+                    intent.getStringExtra(PhoneScreen.EXTRA_STOP_REQUEST)?.takeIf { it.matches(Regex("[0-9a-f-]{36}")) }
+                        ?.let { stopRequests[param.thisObject] = it }
+                }
                 if (intent?.getBooleanExtra(PhoneScreen.EXTRA_LINK, false) != true) return
                 val service = param.thisObject as Context
                 Thread({ linkPhoneScreen(service) }, "AA Mods phone screen link").start()
                 logOnce("phone screen: local link requested")
+            }
+        }
+        val destroyHook = object : XC_MethodHook() {
+            override fun afterHookedMethod(param: MethodHookParam) {
+                val request = stopRequests.remove(param.thisObject) ?: return
+                if (param.hasThrowable()) return
+                val context = param.thisObject as Context
+                runCatching {
+                    context.contentResolver.call(AndroidAutoBridge.URI, AndroidAutoBridge.SERVER_STOPPED, request, null)
+                    logOnce("phone screen: prior server teardown acknowledged")
+                }.onFailure { log("phone screen teardown acknowledgement: ${it.javaClass.simpleName}") }
             }
         }
         val bindHook = object : XC_MethodHook() {
@@ -878,6 +896,7 @@ class Entry : IXposedHookLoadPackage {
             }
         }
         val operations = mutableListOf({ XposedBridge.hookMethod(start, startHook) },
+            { XposedBridge.hookMethod(destroy, destroyHook) },
             { XposedBridge.hookMethod(bind, bindHook) }, { XposedBridge.hookMethod(init, trustHook) })
         worker?.let { (method, hook) -> operations.add { XposedBridge.hookMethod(method, hook) } }
         Registration.install(operations) { it.unhook() }

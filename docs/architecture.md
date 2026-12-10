@@ -22,6 +22,8 @@ Framework integration waits for system readiness and evaluates the installed AA 
 
 ## Diagnostics and trust boundaries
 
+On-phone startup now sends a generation-specific shutdown nonce to AA's developer server and waits up to eight seconds for its successful `onDestroy` callback before requesting a replacement service. Root commands run serially off the UI thread. The existing AA-only bridge delivers the acknowledgement; stale nonces cannot release a newer request, and cancellation closes the pending socket pair. This avoids reusing the stale car Binder observed after a DHU session. The service destruction method is preflighted and registered atomically with the other phone-screen hooks. Failure to acknowledge cancels startup rather than suppressing AA connection exceptions.
+
 `AndroidAutoBridge` retains the caller-package restriction to Android Auto for reports, the phone link and app-stop requests. Report input has limits on process names, digests, profile identifiers, feature counts and encoded sizes. App-stop requests validate package syntax and exclude AA and the module itself. Concurrent Binder report updates are serialized.
 
 Private module state retains reports separately per process. Each report records digest, selected profile, timestamp, PID and registration status by feature. Reports from an old or missing module source-build ID are rejected. AA/module update times and Android boot count invalidate older generations. A retained report is not proof that its process is still alive.

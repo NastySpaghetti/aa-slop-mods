@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "040b9f4 plus immutable clean rc5 archive",
+  "indexedAtSource": "7e954c8 plus exact archived rc5 legacy/stable startup",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -1394,6 +1394,86 @@
       "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
       "bytes": 714,
       "sha256": "dc759735a943bdccce9a08c53efd889ca8674ca868623c40bd644f357cffb50a"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-emulator-5582-initial.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 579115,
+      "sha256": "c1194dd75456d9c2d025593f19d8b249a4cce74641d72523d50bea9614711d46"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-emulator-5582-microphone-touch.png",
+      "kind": "late-touch-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 613529,
+      "sha256": "8c4d4ffe5080a914fb478fbc86161b07fa9a0d3cd536ae3bb5db5de902f1ec68"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-emulator-5582-state.xml",
+      "kind": "runtime-state",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 6529,
+      "sha256": "d3ea0630e0f3e024216669832f1733264aa0affd7371fa0170e607cae52a5b2e"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-emulator-5582-start-stop-log.txt",
+      "kind": "runtime-log",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 10009968,
+      "sha256": "65dce4c14a7ec1af1592b92eefb95032af759470ae624aed96a412bef773ba3b"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-emulator-5582-crash.txt",
+      "kind": "crash-buffer",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-emulator-5584-initial.png",
+      "kind": "rendered-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 709742,
+      "sha256": "bc3f05a457ab126171eadb0eb2ca232128233a10c74c1662174e1fdf37ffd9c5"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc5-emulator-5584-microphone-touch.png",
+      "kind": "late-touch-frame",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 477818,
+      "sha256": "8153d6c5b398edccdbb17aa9fa9e26d55ea09f535705162c1d74d2e14bc68095"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-emulator-5584-state.xml",
+      "kind": "runtime-state",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 6524,
+      "sha256": "bc8387ca55c80ee5fbe42cde109bc70048ff10ec3ce9d82882c34e522c54abc5"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-emulator-5584-start-stop-log.txt",
+      "kind": "runtime-log",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 2623345,
+      "sha256": "6319b5ab0625254b5f1ef39c6ba06ed9ce8a26bba75730e53e7425bf51d430ee"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc5-emulator-5584-crash.txt",
+      "kind": "crash-buffer",
+      "moduleBuildId": "41ad42267315ac38dfaf5b2fcf84302053023cde4e9419ac3975c4c465cca4b2",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
   ]
 }

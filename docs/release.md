@@ -13,7 +13,7 @@ Source `e4be0a875dbca523e5280dabf65e8f97188abe36` built in a fresh detached veri
 | `aa-mods-0.2-rc3-debug.apk` | `0d6bac74541be3f09e988fa37c1d22cf5dab2e12d0006b24d4a43f1cc8ef8585` |
 | `aa-mods-0.2-rc3-release-unsigned.apk` | `e0003ee44ecd7750df89c28607f6428b6822124feb618b347ba3ee01a96c612c` |
 
-The task-local archive `artifacts/release-candidates/0.2-rc3-e4be0a8/` contains these APKs, provenance.json, the build log, signature result and 24-test XML. Exact-byte runtime acceptance remains pending; older development-source frames do not substitute for it.
+The task-local archive `artifacts/release-candidates/0.2-rc3-e4be0a8/` contains these APKs, provenance.json, the build log, signature result and 24-test XML. Exact-byte representative checks now cover 17.6/18.2 on-phone projection and cleanup, stable cold boot/framework injection, and beta DHU projection, retained native tabs, scored gameplay under simulated restrictions and DHU-to-phone handoff with touch/cleanup. Full acceptance remains open; these checks do not certify every feature or physical hardware. See testing.md for observations and limits.
 
 ## Combined rc2 build checkpoint
 

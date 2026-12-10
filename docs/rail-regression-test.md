@@ -16,6 +16,8 @@ Before opening a fresh projection session, record `$since = [DateTimeOffset]::No
 
 Missing fresh evidence or any reported violation fails the command. Do not waive a failure because the screenshot looks close. Repeat per layout/setting/connection scenario; a geometry pass does not replace separate activation, focus, crash and screenshot checks below. Keep the output with each version's test evidence. The first live negative control caught a six-pixel recents offset (`icon-alignment`) after matching its icon size, demonstrating the check can reject the actual developing UI.
 
+For controller sessions also pass `-Controller`; it requires a fresh debug focus event identifying the added Recents wrapper on the same profile/source. Rotate in both directions and inspect the focus ring before pressing. In the verified left-hand horizontal arrangement, Recents is immediately **left** of the microphone: rotation left selects it. Rotation right from the microphone goes toward native shortcuts and does not prove that Recents is unreachable. Controller click must then visibly open Open apps; retain that frame and input trace. A focus-event assertion alone does not certify activation.
+
 Record the exact AA base digest/profile, Android/Vector versions, module source-build ID and APK hash. Capture the initial crash buffer and projection PID. Use separate DHU sessions with `scripts/dhu/480p-sensors.ini` (touch) and `scripts/dhu/480p-controller.ini` (touch plus controller). Also exercise a vertical rail using the 1080p offering; record actual negotiated layout rather than assuming resolution guarantees orientation.
 
 For each offered layout, check native dashboard, launcher and Phone Apps where supported, with Recents enabled. Repeat with Open apps layout both off and on. Retain all native categories available on the target.
@@ -30,7 +32,7 @@ For each offered layout, check native dashboard, launcher and Phone Apps where s
 | Exact artifact | Touch horizontal | Controller horizontal | Vertical | Native/Open apps layouts | Result |
 | --- | --- | --- | --- | --- | --- |
 | 17.6.663454 | Pending current repair | Pending | 494aa6 measured geometry and rendered spacing pass on API 34 phone head unit | Other combinations pending | Open |
-| 18.2.664624 | 494aa6 controller-session geometry, centered-icon review and Recents touch pass | Added Recents rotary activation pending | Pending current revision | Native layout checked; Open apps layout pending | Open |
+| 18.2.664624 | 494aa6 spacing/touch pass; c4fb32 measured horizontal geometry pass | c4fb32 focus trace, visible Recents ring and controller click → Open apps pass | Pending current revision | Native layout checked; Open apps layout pending | Open |
 | 18.3.165004 daily | Earlier dd4064 spacing/touch pass; repeat native-control revision | Native launcher focus/Exit activation pass; added Recents rotary activation pending | Native-control revision 494aa6 passes measured geometry and centered-icon review; earlier Clock/Recents touch checks recorded separately | Native layout checked; Open apps layout pending | Open |
 
 Current failures and repair evidence are recorded in [testing.md](testing.md). Release acceptance requires resolving failed supported scenarios, not suppressing the native exception. Visual review is required alongside runtime checks; this procedure does not claim an automated pixel assertion.

@@ -1174,6 +1174,26 @@ class Entry : IXposedHookLoadPackage {
                 if (BuildConfig.DEBUG) root.viewTreeObserver.addOnGlobalLayoutListener {
                     root.post { reportRailLayoutForTest(root, rows, root.findViewById(id("assistant_icon_container"))) }
                 }
+                if (BuildConfig.DEBUG) root.viewTreeObserver.addOnGlobalFocusChangeListener { _, focused ->
+                    fun inside(view: View?, container: View): Boolean {
+                        var current = view
+                        while (current != null) {
+                            if (current === container) return true
+                            current = current.parent as? View
+                        }
+                        return false
+                    }
+                    val role = when {
+                        rows.any { inside(focused, it.recents) } -> "recents"
+                        rows.any { inside(focused, it.next) } -> "launcher"
+                        root.findViewById<View>(id("assistant_icon_container"))?.let { inside(focused, it) } == true -> "microphone"
+                        else -> "other"
+                    }
+                    log("rail-focus-test: " + JSONObject().put("moduleBuildId", BuildConfig.MODULE_BUILD_ID)
+                        .put("profile", profile?.id).put("role", role).put("type", focused?.javaClass?.name)
+                        .put("at", System.currentTimeMillis()))
+                    root.post { reportRailLayoutForTest(root, rows, root.findViewById(id("assistant_icon_container"))) }
+                }
             }
         })
     }
@@ -1272,6 +1292,11 @@ class Entry : IXposedHookLoadPackage {
                 put("controls", org.json.JSONArray(controls.map { listOf(it.left, it.top, it.right, it.bottom) }))
                 put("nativeIcon", nativeIcon?.toString())
                 put("recentsIcon", recentsIcon?.toString())
+                put("nativeFocusable", row.next.isFocusable)
+                put("recentsFocusable", row.recents.isFocusable)
+                put("nativeFocusableInTouchMode", row.next.isFocusableInTouchMode)
+                put("recentsFocusableInTouchMode", row.recents.isFocusableInTouchMode)
+                put("inTouchMode", root.isInTouchMode)
                 put("violations", org.json.JSONArray(uk.noammm.aamods.compat.RailLayoutContract.violations(rail, controls, nativeIcon, recentsIcon)))
             })
         }
@@ -1280,6 +1305,18 @@ class Entry : IXposedHookLoadPackage {
             put("moduleBuildId", BuildConfig.MODULE_BUILD_ID)
             put("profile", profile?.id)
             put("orientation", if (root.height > root.width) "vertical" else "horizontal")
+            if (BuildConfig.DEBUG) put("focusOrder", org.json.JSONArray(runCatching {
+                root.getFocusables(View.FOCUS_FORWARD).map { view ->
+                    fun resourceName(id: Int) = if (id == View.NO_ID) "none" else
+                        runCatching { root.resources.getResourceEntryName(id) }.getOrDefault("generated")
+                    JSONObject().put("type", view.javaClass.simpleName).put("id", resourceName(view.id))
+                        .put("forward", resourceName(view.nextFocusForwardId))
+                        .put("recents", rows.any { it.recents === view })
+                }
+            }.getOrElse { failure ->
+                put("focusOrderError", failure.javaClass.simpleName)
+                emptyList()
+            }))
             put("checks", checks)
         }
         val signature = report.toString()
@@ -1354,7 +1391,11 @@ class Entry : IXposedHookLoadPackage {
         // Own the wrapper explicitly: CoolwalkButton's attach callback must not replace
         // a child later behind RecentsRow's back when its orientation is rearranged.
         val focusButton = (XposedHelpers.findClass(NATIVE_FOCUS_WRAPPER, cl).getDeclaredConstructor(Context::class.java)
-            .newInstance(context) as ViewGroup).apply { addView(button, ViewGroup.LayoutParams(size, height)) }
+            .newInstance(context) as ViewGroup).apply {
+                isFocusableInTouchMode = adjacent.isFocusableInTouchMode
+                isFocusable = adjacent.isFocusable
+                addView(button, ViewGroup.LayoutParams(size, height))
+            }
         container.removeView(adjacent)
         val row = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL

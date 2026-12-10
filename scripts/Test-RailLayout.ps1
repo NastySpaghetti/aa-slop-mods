@@ -4,6 +4,7 @@ param(
     [Parameter(Mandatory)][ValidatePattern('^[0-9a-f]{64}$')][string]$ModuleBuildId,
     [Parameter(Mandatory)][long]$SinceUnixMs,
     [ValidateSet('horizontal','vertical')][string[]]$Orientations = @('horizontal','vertical'),
+    [switch]$Controller,
     [string]$Adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
 )
 $ErrorActionPreference = 'Stop'
@@ -24,5 +25,18 @@ foreach ($orientation in $Orientations) {
         if (@($check.violations).Count -ne 0) { throw "$orientation rail failed: $($check.violations -join ', ')" }
     }
     Write-Output "PASS $Profile $orientation measured rail geometry ($($latest.at))"
+}
+if ($Controller) {
+    $focus = @($lines | ForEach-Object {
+        $marker = 'rail-focus-test: '
+        $offset = $_.IndexOf($marker, [StringComparison]::Ordinal)
+        if ($offset -ge 0) {
+            $event = $_.Substring($offset + $marker.Length) | ConvertFrom-Json
+            if ($event.profile -ceq $Profile -and $event.moduleBuildId -ceq $ModuleBuildId -and
+                $event.at -ge $SinceUnixMs -and $event.role -eq 'recents') { $event }
+        }
+    })
+    if ($focus.Count -eq 0) { throw 'Missing fresh controller focus evidence for Recents' }
+    Write-Output "PASS $Profile Recents received controller focus"
 }
 Write-Output 'Geometry passed. Screenshot review, separate hit targets, rotary activation and process/crash checks remain required.'

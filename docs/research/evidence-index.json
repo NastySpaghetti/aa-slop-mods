@@ -7069,6 +7069,294 @@
       "context": "rc7 installed/system hooks retained, AA scope temporarily removed. Native9212 partial startup/quit, handled lifecycle warning/no new crash; not pristine OS or full projection pass. Scope restored. See stable-startup-disconnect.md.",
       "bytes": 132713,
       "sha256": "3cbab302e03bf8eb90fd0fad98551fb9cb9c2f174ed2a647bb5c1a11823d8f95"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-owner-trial-8715a6a/aa-mods-rail-owner-trial.apk",
+      "kind": "rail-owner-development-trial",
+      "moduleBuildId": "f975ecf87bb6dc562b7ed7311606477c81aa46e1e96694ad84dae5f37762a185",
+      "context": "Separate development trials, not frozen rc7. Initial8715a6a renders stable and quits normally; reattach refinement2a6eaf1 build/unit pass, runtime pending. See testing.md.",
+      "bytes": 7551851,
+      "sha256": "7aca97068bc7a3d9d6dc521e46681d06cbed461f73550e4e6d9c2e3e43dd1b1a"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-owner-trial-8715a6a/build.log",
+      "kind": "rail-owner-development-trial",
+      "moduleBuildId": "f975ecf87bb6dc562b7ed7311606477c81aa46e1e96694ad84dae5f37762a185",
+      "context": "Separate development trials, not frozen rc7. Initial8715a6a renders stable and quits normally; reattach refinement2a6eaf1 build/unit pass, runtime pending. See testing.md.",
+      "bytes": 4058,
+      "sha256": "49e85552a73bc8a6da2055726aeb4fea52e2d7efaba58cd5f35292d002d1e068"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-owner-trial-8715a6a/provenance.json",
+      "kind": "rail-owner-development-trial",
+      "moduleBuildId": "f975ecf87bb6dc562b7ed7311606477c81aa46e1e96694ad84dae5f37762a185",
+      "context": "Separate development trials, not frozen rc7. Initial8715a6a renders stable and quits normally; reattach refinement2a6eaf1 build/unit pass, runtime pending. See testing.md.",
+      "bytes": 483,
+      "sha256": "2d2d6d08e1b2f07cab191793ba00207889c523897a76b6603c079eeae24b6a1d"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-owner-trial-8715a6a/TEST-uk.noammm.aamods.compat.CompatibilityTest.xml",
+      "kind": "rail-owner-development-trial",
+      "moduleBuildId": "f975ecf87bb6dc562b7ed7311606477c81aa46e1e96694ad84dae5f37762a185",
+      "context": "Separate development trials, not frozen rc7. Initial8715a6a renders stable and quits normally; reattach refinement2a6eaf1 build/unit pass, runtime pending. See testing.md.",
+      "bytes": 957,
+      "sha256": "df12dfbb58d83a991d1bf36b1c385ebb0b1f0d9b4ec4ab9d3a639f9f3c6464b5"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-owner-trial-8715a6a/TEST-uk.noammm.aamods.compat.DeveloperSetupLaunchTest.xml",
+      "kind": "rail-owner-development-trial",
+      "moduleBuildId": "f975ecf87bb6dc562b7ed7311606477c81aa46e1e96694ad84dae5f37762a185",
+      "context": "Separate development trials, not frozen rc7. Initial8715a6a renders stable and quits normally; reattach refinement2a6eaf1 build/unit pass, runtime pending. See testing.md.",
+      "bytes": 754,
+      "sha256": "5407838563389ad304d30e3fdc73954790c21d8b0fd10c7c6e3af08df336bc81"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-owner-trial-8715a6a/TEST-uk.noammm.aamods.compat.NativeStartDispatchTest.xml",
+      "kind": "rail-owner-development-trial",
+      "moduleBuildId": "f975ecf87bb6dc562b7ed7311606477c81aa46e1e96694ad84dae5f37762a185",
+      "context": "Separate development trials, not frozen rc7. Initial8715a6a renders stable and quits normally; reattach refinement2a6eaf1 build/unit pass, runtime pending. See testing.md.",
+      "bytes": 1055,
+      "sha256": "0ff1df12b01bc78157b848b3105344c3754c66de8b18099a483ff4dd122a07b3"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-owner-trial-8715a6a/TEST-uk.noammm.aamods.compat.RailLayoutContractTest.xml",
+      "kind": "rail-owner-development-trial",
+      "moduleBuildId": "f975ecf87bb6dc562b7ed7311606477c81aa46e1e96694ad84dae5f37762a185",
+      "context": "Separate development trials, not frozen rc7. Initial8715a6a renders stable and quits normally; reattach refinement2a6eaf1 build/unit pass, runtime pending. See testing.md.",
+      "bytes": 870,
+      "sha256": "39c24528b0633d55f23511eee3fd91f0c8f792f119010c15ee551a2140781fb4"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-owner-trial-8715a6a/TEST-uk.noammm.aamods.compat.RegistrationPreflightTest.xml",
+      "kind": "rail-owner-development-trial",
+      "moduleBuildId": "f975ecf87bb6dc562b7ed7311606477c81aa46e1e96694ad84dae5f37762a185",
+      "context": "Separate development trials, not frozen rc7. Initial8715a6a renders stable and quits normally; reattach refinement2a6eaf1 build/unit pass, runtime pending. See testing.md.",
+      "bytes": 923,
+      "sha256": "b7ccfef0d2fec4318bf50868d1927269788c3fb34f58b88744ce2390d44d76ce"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-owner-trial-8715a6a/TEST-uk.noammm.aamods.compat.ReportIdentityTest.xml",
+      "kind": "rail-owner-development-trial",
+      "moduleBuildId": "f975ecf87bb6dc562b7ed7311606477c81aa46e1e96694ad84dae5f37762a185",
+      "context": "Separate development trials, not frozen rc7. Initial8715a6a renders stable and quits normally; reattach refinement2a6eaf1 build/unit pass, runtime pending. See testing.md.",
+      "bytes": 1125,
+      "sha256": "efe9854b71acb4205bb7865e940e7e03af1f574b17a6e6f472d62040442a0abc"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-owner-trial-8715a6a/TEST-uk.noammm.aamods.compat.ServerShutdownTest.xml",
+      "kind": "rail-owner-development-trial",
+      "moduleBuildId": "f975ecf87bb6dc562b7ed7311606477c81aa46e1e96694ad84dae5f37762a185",
+      "context": "Separate development trials, not frozen rc7. Initial8715a6a renders stable and quits normally; reattach refinement2a6eaf1 build/unit pass, runtime pending. See testing.md.",
+      "bytes": 569,
+      "sha256": "bea3aa8629461f300832aa29b499fd8ad3e011daab5816e67c77b637db6c11f3"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-owner-trial-8715a6a/TEST-uk.noammm.aamods.compat.ServerStopRequestTest.xml",
+      "kind": "rail-owner-development-trial",
+      "moduleBuildId": "f975ecf87bb6dc562b7ed7311606477c81aa46e1e96694ad84dae5f37762a185",
+      "context": "Separate development trials, not frozen rc7. Initial8715a6a renders stable and quits normally; reattach refinement2a6eaf1 build/unit pass, runtime pending. See testing.md.",
+      "bytes": 913,
+      "sha256": "3a578222539fca6af949378438afe364aac8d431c823e0f2e7b7eb99b69d81fe"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-owner-trial-8715a6a/TEST-uk.noammm.aamods.compat.ServerTeardownTest.xml",
+      "kind": "rail-owner-development-trial",
+      "moduleBuildId": "f975ecf87bb6dc562b7ed7311606477c81aa46e1e96694ad84dae5f37762a185",
+      "context": "Separate development trials, not frozen rc7. Initial8715a6a renders stable and quits normally; reattach refinement2a6eaf1 build/unit pass, runtime pending. See testing.md.",
+      "bytes": 1135,
+      "sha256": "bf356474cf4f2cbc7c7bde5f5d8417f5d17d13b274200b6d102b61b7a24d7435"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-owner-trial-8715a6a/TEST-uk.noammm.aamods.PhoneScreenTrustTest.xml",
+      "kind": "rail-owner-development-trial",
+      "moduleBuildId": "f975ecf87bb6dc562b7ed7311606477c81aa46e1e96694ad84dae5f37762a185",
+      "context": "Separate development trials, not frozen rc7. Initial8715a6a renders stable and quits normally; reattach refinement2a6eaf1 build/unit pass, runtime pending. See testing.md.",
+      "bytes": 714,
+      "sha256": "bad5af5fbb8ebd98b074737a9945d837b6013553a3fb84e23cb813ffe6a2c3aa"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-owner-reattach-trial-2a6eaf1/aa-mods-rail-owner-reattach-trial.apk",
+      "kind": "rail-owner-development-trial",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Separate development trials, not frozen rc7. Initial8715a6a renders stable and quits normally; reattach refinement2a6eaf1 build/unit pass, runtime pending. See testing.md.",
+      "bytes": 7745941,
+      "sha256": "6adb4665f8841ffa7a6db7df30bd0689c7c1024d16272b1c886337b2d112df06"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-owner-reattach-trial-2a6eaf1/build.log",
+      "kind": "rail-owner-development-trial",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Separate development trials, not frozen rc7. Initial8715a6a renders stable and quits normally; reattach refinement2a6eaf1 build/unit pass, runtime pending. See testing.md.",
+      "bytes": 4066,
+      "sha256": "ecc4630ccb3d47f42736f0a51112b2799e48e52c0fd9ae2bc55745c836dc8f45"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-owner-reattach-trial-2a6eaf1/provenance.json",
+      "kind": "rail-owner-development-trial",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Separate development trials, not frozen rc7. Initial8715a6a renders stable and quits normally; reattach refinement2a6eaf1 build/unit pass, runtime pending. See testing.md.",
+      "bytes": 498,
+      "sha256": "48ecc96353c3dccc47e4faef7303939f9cdc3efa48c148e291ab7993d63cd8b1"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-owner-reattach-trial-2a6eaf1/TEST-uk.noammm.aamods.compat.CompatibilityTest.xml",
+      "kind": "rail-owner-development-trial",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Separate development trials, not frozen rc7. Initial8715a6a renders stable and quits normally; reattach refinement2a6eaf1 build/unit pass, runtime pending. See testing.md.",
+      "bytes": 959,
+      "sha256": "a022970699d9575f08035c2537f932f10fe0f2f7cf7aaec58ed21bf633f0b9bc"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-owner-reattach-trial-2a6eaf1/TEST-uk.noammm.aamods.compat.DeveloperSetupLaunchTest.xml",
+      "kind": "rail-owner-development-trial",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Separate development trials, not frozen rc7. Initial8715a6a renders stable and quits normally; reattach refinement2a6eaf1 build/unit pass, runtime pending. See testing.md.",
+      "bytes": 754,
+      "sha256": "9c7ccd0a243ae168703f0979f19062414bd2a747e6c2ed645c11201ffd902dbb"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-owner-reattach-trial-2a6eaf1/TEST-uk.noammm.aamods.compat.NativeStartDispatchTest.xml",
+      "kind": "rail-owner-development-trial",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Separate development trials, not frozen rc7. Initial8715a6a renders stable and quits normally; reattach refinement2a6eaf1 build/unit pass, runtime pending. See testing.md.",
+      "bytes": 1052,
+      "sha256": "cf9f13afbc388c3bfe862332beccbdb21d1a598f8228c6e7dbccf35c0c66aeed"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-owner-reattach-trial-2a6eaf1/TEST-uk.noammm.aamods.compat.RailLayoutContractTest.xml",
+      "kind": "rail-owner-development-trial",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Separate development trials, not frozen rc7. Initial8715a6a renders stable and quits normally; reattach refinement2a6eaf1 build/unit pass, runtime pending. See testing.md.",
+      "bytes": 870,
+      "sha256": "796f6abb8b2ef32f430b452cb429d9a0844afce592b5a805fd02ee55ad9d2a85"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-owner-reattach-trial-2a6eaf1/TEST-uk.noammm.aamods.compat.RegistrationPreflightTest.xml",
+      "kind": "rail-owner-development-trial",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Separate development trials, not frozen rc7. Initial8715a6a renders stable and quits normally; reattach refinement2a6eaf1 build/unit pass, runtime pending. See testing.md.",
+      "bytes": 921,
+      "sha256": "ff90a4a13f961b202bbb19ecf7d36961ef354d17606f567675e59bdc7cd17876"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-owner-reattach-trial-2a6eaf1/TEST-uk.noammm.aamods.compat.ReportIdentityTest.xml",
+      "kind": "rail-owner-development-trial",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Separate development trials, not frozen rc7. Initial8715a6a renders stable and quits normally; reattach refinement2a6eaf1 build/unit pass, runtime pending. See testing.md.",
+      "bytes": 1127,
+      "sha256": "3607b6b72dd538c810d1118d473688da468b96fd11b96bddb69edc61225d81a0"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-owner-reattach-trial-2a6eaf1/TEST-uk.noammm.aamods.compat.ServerShutdownTest.xml",
+      "kind": "rail-owner-development-trial",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Separate development trials, not frozen rc7. Initial8715a6a renders stable and quits normally; reattach refinement2a6eaf1 build/unit pass, runtime pending. See testing.md.",
+      "bytes": 569,
+      "sha256": "6b0df98793725e61ecf305a982181889ba821404ecef36314a18b564fd08f752"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-owner-reattach-trial-2a6eaf1/TEST-uk.noammm.aamods.compat.ServerStopRequestTest.xml",
+      "kind": "rail-owner-development-trial",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Separate development trials, not frozen rc7. Initial8715a6a renders stable and quits normally; reattach refinement2a6eaf1 build/unit pass, runtime pending. See testing.md.",
+      "bytes": 909,
+      "sha256": "1695218e18ea32556789d1db0cb75d804d4464d59bff0b0136e7d29a6aa2526a"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-owner-reattach-trial-2a6eaf1/TEST-uk.noammm.aamods.compat.ServerTeardownTest.xml",
+      "kind": "rail-owner-development-trial",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Separate development trials, not frozen rc7. Initial8715a6a renders stable and quits normally; reattach refinement2a6eaf1 build/unit pass, runtime pending. See testing.md.",
+      "bytes": 1133,
+      "sha256": "02969a93031fd74040741f8da542632e964fab10ab752bbc14b29037040b25c4"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-owner-reattach-trial-2a6eaf1/TEST-uk.noammm.aamods.PhoneScreenTrustTest.xml",
+      "kind": "rail-owner-development-trial",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Separate development trials, not frozen rc7. Initial8715a6a renders stable and quits normally; reattach refinement2a6eaf1 build/unit pass, runtime pending. See testing.md.",
+      "bytes": 713,
+      "sha256": "e0cc09a3beb2875f76eb0dcb15356bb809e3f4ba03a7a46a622c738c38049799"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-owner-reattach-build.log",
+      "kind": "rail-owner-development-trial",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Separate development trials, not frozen rc7. Initial8715a6a renders stable and quits normally; reattach refinement2a6eaf1 build/unit pass, runtime pending. See testing.md.",
+      "bytes": 4066,
+      "sha256": "ecc4630ccb3d47f42736f0a51112b2799e48e52c0fd9ae2bc55745c836dc8f45"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-owner-trial-build.log",
+      "kind": "rail-owner-development-trial",
+      "moduleBuildId": "f975ecf87bb6dc562b7ed7311606477c81aa46e1e96694ad84dae5f37762a185",
+      "context": "Separate development trials, not frozen rc7. Initial8715a6a renders stable and quits normally; reattach refinement2a6eaf1 build/unit pass, runtime pending. See testing.md.",
+      "bytes": 4058,
+      "sha256": "49e85552a73bc8a6da2055726aeb4fea52e2d7efaba58cd5f35292d002d1e068"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-owner-trial-stable-first-epoch.txt",
+      "kind": "rail-owner-development-trial",
+      "moduleBuildId": "f975ecf87bb6dc562b7ed7311606477c81aa46e1e96694ad84dae5f37762a185",
+      "context": "Separate development trials, not frozen rc7. Initial8715a6a renders stable and quits normally; reattach refinement2a6eaf1 build/unit pass, runtime pending. See testing.md.",
+      "bytes": 2679005,
+      "sha256": "21774f020beb7eae623a7255b84f8f4240c1f51ee4fbf5989474518c88bc6913"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-owner-trial-stable-first-marker.txt",
+      "kind": "rail-owner-development-trial",
+      "moduleBuildId": "f975ecf87bb6dc562b7ed7311606477c81aa46e1e96694ad84dae5f37762a185",
+      "context": "Separate development trials, not frozen rc7. Initial8715a6a renders stable and quits normally; reattach refinement2a6eaf1 build/unit pass, runtime pending. See testing.md.",
+      "bytes": 15,
+      "sha256": "b650fdc4be2f13c4f9ae4a6d58794de0b7c552380defe4a39c5ae2aa42fa8abc"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-owner-trial-stable-quit-epoch.txt",
+      "kind": "rail-owner-development-trial",
+      "moduleBuildId": "f975ecf87bb6dc562b7ed7311606477c81aa46e1e96694ad84dae5f37762a185",
+      "context": "Separate development trials, not frozen rc7. Initial8715a6a renders stable and quits normally; reattach refinement2a6eaf1 build/unit pass, runtime pending. See testing.md.",
+      "bytes": 2784902,
+      "sha256": "0db39bea470d6483f598b43677ace7f2a91b28ca0d1e8fb752003508c63d55f1"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rail-owner-trial-stable-first.png",
+      "kind": "rail-owner-development-trial",
+      "moduleBuildId": "f975ecf87bb6dc562b7ed7311606477c81aa46e1e96694ad84dae5f37762a185",
+      "context": "Separate development trials, not frozen rc7. Initial8715a6a renders stable and quits normally; reattach refinement2a6eaf1 build/unit pass, runtime pending. See testing.md.",
+      "bytes": 168317,
+      "sha256": "2728d4ee163c6d9a986224aeb5ed9f8b502435c706f64e64463947aded19b5fb"
     }
   ]
 }

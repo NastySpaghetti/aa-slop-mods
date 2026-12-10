@@ -50,9 +50,11 @@ object AppState {
     const val WELCOME_DONE = "welcome_done"
     // The AA Mods version the module last reported running inside Android Auto with, and when
     const val LOADED_VERSION = "loaded_version"
+    const val LOADED_BUILD_ID = "loaded_build_id"
     const val LOADED_AT = "loaded_at"
     const val LOADED_AA_UPDATED_AT = "loaded_aa_updated_at"
     const val REPORT_MODULE_UPDATED_AT = "report_module_updated_at"
+    const val REPORT_BOOT_COUNT = "report_boot_count"
     const val HOOK_REPORTS = "hook_reports"
     const val HOOKS_UNAVAILABLE = "hooks_unavailable"
 }

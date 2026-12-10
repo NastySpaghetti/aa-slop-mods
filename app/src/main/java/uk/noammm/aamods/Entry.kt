@@ -1459,6 +1459,7 @@ class Entry : IXposedHookLoadPackage {
                 putString(AndroidAutoBridge.BASE_SHA256, baseSha256)
                 putString(AndroidAutoBridge.PROFILE, profile?.id ?: "unsupported")
                 putString(AndroidAutoBridge.HOOKS, JSONObject(hookStates.toMap()).toString())
+                putString(AndroidAutoBridge.BUILD_ID, BuildConfig.MODULE_BUILD_ID)
                 putInt("pid", Process.myPid())
             }
             context.contentResolver.call(AndroidAutoBridge.URI, AndroidAutoBridge.LOADED, BuildConfig.VERSION_NAME, report)

@@ -1,8 +1,25 @@
+import java.security.MessageDigest
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("com.google.protobuf")
 }
+
+// Identify the loaded code independently of versionName, including local rebuilds.
+val moduleSourceDigest = MessageDigest.getInstance("SHA-256")
+val moduleInputs = fileTree("src/main").files + listOf(
+    buildFile, rootProject.file("build.gradle.kts"), rootProject.file("settings.gradle.kts"),
+    rootProject.file("gradle.properties"), rootProject.file("gradle/libs.versions.toml"),
+    rootProject.file("gradle/wrapper/gradle-wrapper.properties"),
+).filter { it.isFile }
+moduleInputs.sortedBy { it.relativeTo(rootDir).invariantSeparatorsPath }.forEach { input ->
+    moduleSourceDigest.update(input.relativeTo(rootDir).invariantSeparatorsPath.toByteArray(Charsets.UTF_8))
+    moduleSourceDigest.update(0.toByte())
+    moduleSourceDigest.update(input.readBytes())
+    moduleSourceDigest.update(0.toByte())
+}
+val moduleBuildId = moduleSourceDigest.digest().joinToString("") { "%02x".format(it.toInt() and 0xff) }
 
 android {
     namespace = "uk.noammm.aamods"
@@ -16,6 +33,7 @@ android {
         versionName = "0.2-rc1"
         // This local compatibility branch has no published update channel.
         buildConfigField("String", "UPDATE_REPOSITORY", "\"\"")
+        buildConfigField("String", "MODULE_BUILD_ID", "\"$moduleBuildId\"")
     }
 
     buildTypes {

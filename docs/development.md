@@ -70,7 +70,7 @@ Reports are registration evidence, not proof of callback behavior. The welcome s
 
 ## Current limits
 
-The 18.2 development profile now includes flag access, required-app checks, refactored app validation, launcher tabs/rail, frame rate, and the preference controls under validation. Unmigrated groups remain explicitly unsupported. This is not a finished release candidate. See `testing.md` and the research/decision notes for exact evidence and unresolved work; a registration report does not certify callback behavior.
+Exact profiles exist for 17.6.663454, 18.2.664624 and 18.3.165004 daily beta. The beta has independent mappings, including its typed flag caches, tokenless startup provider and changed recents ABI. The obsolete Entertainment tab-merging hook has been removed. Open apps layout independently controls the legacy layout while keeping recents tracking available with the native dashboard. A current-source 17.6 DHU smoke test is recorded; it does not establish full legacy regression coverage. This is not a finished release candidate. See `testing.md` and the research/decision notes for callback evidence and unresolved work; registration alone does not certify behavior.
 
 For the Android 16 lab use `-Name AACompatRoot_API36 -Port 5584 -RamdiskName ramdisk-api36-rootavd.img`. The ramdisk parameter accepts only a filename inside the task-local environments directory.
 

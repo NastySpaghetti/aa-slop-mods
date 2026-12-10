@@ -4621,6 +4621,150 @@
       "context": "Boot26 initial DHU stdin EOF; native READER_CLOSE and forwarding Binder pending; induced SIGQUIT capture, not spontaneous ANR; no render pass",
       "bytes": 1379181,
       "sha256": "dfb65713bdc4b2feb31ee3c20427e9a4b6e1394921309dfdb55c6127613f5841"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-stable-boot27-after-wait-epoch.txt",
+      "kind": "rc6-stable-fresh-framework-startup-recovery",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Boot27 fresh system_server760/AA1734; first interactive protocol/TLS passes; System UI ANR requires Wait; early clipped geometry later settles; accepted dashboard/touch Recents, not clean unattended startup",
+      "bytes": 2571183,
+      "sha256": "cb3ef89c8c6d525ad9c3d7bf70667bde92bb55e6b938b4d548d8bbf469e81662"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-stable-boot27-crash.txt",
+      "kind": "rc6-stable-fresh-framework-startup-recovery",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Boot27 fresh system_server760/AA1734; first interactive protocol/TLS passes; System UI ANR requires Wait; early clipped geometry later settles; accepted dashboard/touch Recents, not clean unattended startup",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-stable-boot27-first-epoch.txt",
+      "kind": "rc6-stable-fresh-framework-startup-recovery",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Boot27 fresh system_server760/AA1734; first interactive protocol/TLS passes; System UI ANR requires Wait; early clipped geometry later settles; accepted dashboard/touch Recents, not clean unattended startup",
+      "bytes": 2359448,
+      "sha256": "2fef81a8c8538385f06e94b76735fb589b79224d311498720144c56361be5b49"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-stable-boot27-first-marker.txt",
+      "kind": "rc6-stable-fresh-framework-startup-recovery",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Boot27 fresh system_server760/AA1734; first interactive protocol/TLS passes; System UI ANR requires Wait; early clipped geometry later settles; accepted dashboard/touch Recents, not clean unattended startup",
+      "bytes": 15,
+      "sha256": "dcfdb0cc9c24af3e0717e09c1924e046429c3d824cb97e71e434b93bfa947232"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-stable-boot27-modules.txt",
+      "kind": "rc6-stable-fresh-framework-startup-recovery",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Boot27 fresh system_server760/AA1734; first interactive protocol/TLS passes; System UI ANR requires Wait; early clipped geometry later settles; accepted dashboard/touch Recents, not clean unattended startup",
+      "bytes": 15463,
+      "sha256": "e4078d2cc45101bbc46f490d5312f2160777a00f810685a39fa8f8b0d40d5015"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-stable-boot27-original-state.xml",
+      "kind": "rc6-stable-fresh-framework-startup-recovery",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Boot27 fresh system_server760/AA1734; first interactive protocol/TLS passes; System UI ANR requires Wait; early clipped geometry later settles; accepted dashboard/touch Recents, not clean unattended startup",
+      "bytes": 123,
+      "sha256": "03687dd3da228dd2d3b366722367ba310e0c381744f6656f4130b9d54a3bd2b4"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-stable-boot27-reboot-host.txt",
+      "kind": "rc6-stable-fresh-framework-startup-recovery",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Boot27 fresh system_server760/AA1734; first interactive protocol/TLS passes; System UI ANR requires Wait; early clipped geometry later settles; accepted dashboard/touch Recents, not clean unattended startup",
+      "bytes": 30,
+      "sha256": "c64fea01b1ae8b1d8a571074eff7f8b954ed06b6c171e67fb4d6de0b9561c46c"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-stable-boot27-settings.xml",
+      "kind": "rc6-stable-fresh-framework-startup-recovery",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Boot27 fresh system_server760/AA1734; first interactive protocol/TLS passes; System UI ANR requires Wait; early clipped geometry later settles; accepted dashboard/touch Recents, not clean unattended startup",
+      "bytes": 818,
+      "sha256": "47fcd68f69995b81f4c794c1a11a4b7deb222748a1cc65d16863f7fca9adffda"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-stable-boot27-state.xml",
+      "kind": "rc6-stable-fresh-framework-startup-recovery",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Boot27 fresh system_server760/AA1734; first interactive protocol/TLS passes; System UI ANR requires Wait; early clipped geometry later settles; accepted dashboard/touch Recents, not clean unattended startup",
+      "bytes": 6514,
+      "sha256": "e6d75a63dc6fafd71472506c1822d193aaf322847b485c5cfd9e755a6d327e21"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc6-stable-boot27-systemui-anr.txt",
+      "kind": "rc6-stable-fresh-framework-startup-recovery",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Boot27 fresh system_server760/AA1734; first interactive protocol/TLS passes; System UI ANR requires Wait; early clipped geometry later settles; accepted dashboard/touch Recents, not clean unattended startup",
+      "bytes": 99998,
+      "sha256": "587ed391128a17e34641db4aed58abf77b75de88a25531acbe2a72c3aae6b2f6"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-stable-boot27-after-wait.png",
+      "kind": "rc6-stable-fresh-framework-startup-recovery",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Boot27 fresh system_server760/AA1734; first interactive protocol/TLS passes; System UI ANR requires Wait; early clipped geometry later settles; accepted dashboard/touch Recents, not clean unattended startup",
+      "bytes": 122213,
+      "sha256": "b7b990035b9aa7bc030d1b9466718bdbe51ea3bbad7ceec56530e4acaeb476d6"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-stable-boot27-first.png",
+      "kind": "rc6-stable-fresh-framework-startup-recovery",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Boot27 fresh system_server760/AA1734; first interactive protocol/TLS passes; System UI ANR requires Wait; early clipped geometry later settles; accepted dashboard/touch Recents, not clean unattended startup",
+      "bytes": 12565,
+      "sha256": "a98962b9a9ccd0fc328c5fa965963107d6bd75315b583245d2469f17fe08d022"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-stable-boot27-phone.png",
+      "kind": "rc6-stable-fresh-framework-startup-recovery",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Boot27 fresh system_server760/AA1734; first interactive protocol/TLS passes; System UI ANR requires Wait; early clipped geometry later settles; accepted dashboard/touch Recents, not clean unattended startup",
+      "bytes": 548283,
+      "sha256": "7e9520f7c6b4c514702d7f4edbf070fa9d52efc9f4d36025afad50914754b56c"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-stable-boot27-ready.png",
+      "kind": "rc6-stable-fresh-framework-startup-recovery",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Boot27 fresh system_server760/AA1734; first interactive protocol/TLS passes; System UI ANR requires Wait; early clipped geometry later settles; accepted dashboard/touch Recents, not clean unattended startup",
+      "bytes": 160871,
+      "sha256": "034e9b3d8a85511b4209ace8d6c21e50024adda9e9ecdb426efcb68158d805c7"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-stable-boot27-recents.png",
+      "kind": "rc6-stable-fresh-framework-startup-recovery",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Boot27 fresh system_server760/AA1734; first interactive protocol/TLS passes; System UI ANR requires Wait; early clipped geometry later settles; accepted dashboard/touch Recents, not clean unattended startup",
+      "bytes": 58072,
+      "sha256": "0b1ad25d290311aee9798e34fe544b814a1fb466b40691cbba1bf6928448b7f9"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc6-stable-boot27-settled.png",
+      "kind": "rc6-stable-fresh-framework-startup-recovery",
+      "moduleBuildId": "b4b206d344c678cc264fe50c9fb7f243e39a5d9b54c52546ae8a2dd4bd8cb2b1",
+      "context": "Boot27 fresh system_server760/AA1734; first interactive protocol/TLS passes; System UI ANR requires Wait; early clipped geometry later settles; accepted dashboard/touch Recents, not clean unattended startup",
+      "bytes": 162211,
+      "sha256": "3263c1c1ff8620ee57ad430128241edeba610b8cff32a6ece09aa9903a1497ae"
     }
   ]
 }

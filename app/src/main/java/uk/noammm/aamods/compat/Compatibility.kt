@@ -45,6 +45,8 @@ data class RecentsSymbols(
     val activityManager: String, val displayManager: String, val activity: String,
     val mediaConnection: String, val mediaBundle: Boolean, val mediaState: String, val mediaStatus: String,
 )
+data class MicroGSymbols(val availability: String, val verify: MethodSymbol, val verifierContext: String,
+    val contextIsObject: Boolean, val result: String)
 data class FlagSymbols(
     val owner: String,
     val read: String,
@@ -66,6 +68,7 @@ data class CompatibilityProfile(
     val connection: ConnectionSymbols,
     val navigation: NavigationSymbols,
     val recents: RecentsSymbols,
+    val microG: MicroGSymbols,
     val appValidation: AppValidationSymbols? = null,
     val driving: DrivingSymbols? = null,
 ) {
@@ -88,6 +91,7 @@ object Compatibility {
             NavigationSymbols("mpj", "mpk", "qrh", "qsh", listOf("mun", "muc"), "mqb", "mqe", "lqn", "lqj", "lqk"),
             RecentsSymbols("njv", "nkj", "nne", "nkf", "g", "k", MethodSymbol("kfn", "h"),
                 "lgu", "qsk", "q", "w", "ew", "ioh", "inu", "inn", "lns", false, "lnp", "lor"),
+            MicroGSymbols("sli", MethodSymbol("slj", "f"), "d", false, "slf"),
         ),
         CompatibilityProfile(
             "18.2.664624-arm64-api32", 182664624,
@@ -98,7 +102,7 @@ object Compatibility {
                 TypedFlagAccessor("xhc", "k", false, FlagValueType.DOUBLE),
             )), setOf("flags", "telemetry binds", "forced apps", "frame rate", "launcher tabs", "phone app rail", "app allowlist",
                 "phone app size", "pinned apps", "assistant tiles", "default apps", "notifications", "lockouts",
-                "phone screen", "phone screen on USB changes", "resolution", "open apps", "start on launcher", "recents"),
+                "phone screen", "phone screen on USB changes", "resolution", "open apps", "start on launcher", "recents", "microG"),
             ForcedAppsSymbols(listOf(MethodSymbol("mhq", "b"), MethodSymbol("tiz", "a")),
                 MethodSymbol("ksf", "c"), MethodSymbol("ovt", "k")),
             VideoSymbols(MethodSymbol("jtq", "a"), "yrt", MethodSymbol("jty", "E")),
@@ -109,6 +113,7 @@ object Compatibility {
             NavigationSymbols("nsj", "nsk", "rue", "rvi", listOf("nxu", "nxk"), "nta", "ntd", "msg", "msc", "msd"),
             RecentsSymbols("onm", "ona", "oqj", "omw", "f", "m", MethodSymbol("dro", "s"),
                 "miu", "rvl", "s", "x", "di", "jmd", "jlp", "jlj", "mpl", true, "mpi", "mql"),
+            MicroGSymbols("toy", MethodSymbol("toz", "d"), "c", true, "tov"),
             AppValidationSymbols("jwz", "rtb", "zjt", "jwr", "r"),
             DrivingSymbols(listOf(MethodSymbol("rwg", "n"),
                 MethodSymbol("com.android.appfunctions.schema.devicestate.v1.\$AdjustNumericDeviceStateItemByPercentageParamsFactory", "x")),

@@ -72,7 +72,7 @@ class Entry : IXposedHookLoadPackage {
     override fun handleLoadPackage(lpparam: XC_LoadPackage.LoadPackageParam) {
         if (lpparam.packageName == SYSTEM_FRAMEWORK) {
             if (Prefs.on(XSharedPreferences(BuildConfig.APPLICATION_ID, Prefs.FILE), Prefs.MICROG)) {
-                safely("system access") { hookSystemAccess(lpparam.classLoader) }
+                safely("system access lifecycle") { scheduleSystemAccess(lpparam.classLoader) }
             }
             return
         }
@@ -478,6 +478,27 @@ class Entry : IXposedHookLoadPackage {
     // never reaches Play Services itself. It only gets there through framework calls, all hooked here: service binds,
     // content providers, code loaded with createPackageContext. What microG lacks is refused, as without Play Services.
     private fun hookMicroG() {
+        val symbols = requireNotNull(profile).microG
+        val operations = ArrayList<() -> XC_MethodHook.Unhook>()
+        val available = XposedHelpers.findClass(symbols.availability, cl).getDeclaredMethod("b", Context::class.java, Int::class.javaPrimitiveType)
+            .apply { isAccessible = true; require(returnType == Int::class.javaPrimitiveType && Modifier.isStatic(modifiers)) }
+        val dynamite = XposedHelpers.findClass("com.google.android.gms.dynamite.DynamiteModule", cl)
+        val permitted = dynamite.getDeclaredMethod("h", Context::class.java).apply { isAccessible = true }
+        require(permitted.returnType == Boolean::class.javaPrimitiveType && Modifier.isStatic(permitted.modifiers))
+        val legacyLoader = dynamite.getDeclaredField("f").apply { isAccessible = true }
+        require(legacyLoader.type == Boolean::class.javaPrimitiveType && Modifier.isStatic(legacyLoader.modifiers))
+        val verifier = XposedHelpers.findClass(symbols.verify.owner, cl)
+        val result = XposedHelpers.findClass(symbols.result, cl)
+        val verify = verifier.getDeclaredMethod(symbols.verify.method, String::class.java).apply { isAccessible = true }
+        require(verify.returnType == result)
+        val verifierContext = verifier.getDeclaredField(symbols.verifierContext).apply { isAccessible = true }
+        require(verifierContext.type == if (symbols.contextIsObject) Any::class.java else Context::class.java)
+        val accepted = result.getDeclaredField("b").apply { isAccessible = true }
+        require(accepted.type == Boolean::class.javaPrimitiveType)
+        val allowed = result.getDeclaredField("a").apply { isAccessible = true; require(type == result && Modifier.isStatic(modifiers)) }.get(null)
+        require(accepted.getBoolean(allowed))
+        require(ContentResolver::class.java.getDeclaredField("mContext").type == Context::class.java)
+        require(ContentProviderClient::class.java.getDeclaredField("mContentResolver").type == ContentResolver::class.java)
         val binds = object : XC_MethodHook() {
             override fun beforeHookedMethod(param: MethodHookParam) {
                 val intent = param.args.firstOrNull { it is Intent } as? Intent ?: return
@@ -500,11 +521,12 @@ class Entry : IXposedHookLoadPackage {
         // idempotent because a rewritten call no longer names Play Services, so the second hook is a no-op.
         for (klass in listOf("android.content.ContextWrapper", "android.app.ContextImpl")) {
             val c = XposedHelpers.findClass(klass, cl)
-            XposedBridge.hookAllMethods(c, "bindService", binds)
-            XposedBridge.hookAllMethods(c, "startService", binds)
-            XposedBridge.hookAllMethods(c, "startForegroundService", binds)
-            XposedBridge.hookAllMethods(c, "createPackageContext", code)
-            XposedBridge.hookAllMethods(c, "createPackageContextAsUser", code)
+            for ((name, hook) in listOf("bindService" to binds, "startService" to binds, "startForegroundService" to binds,
+                    "createPackageContext" to code, "createPackageContextAsUser" to code)) {
+                val methods = c.declaredMethods.filter { it.name == name && !Modifier.isAbstract(it.modifiers) && !Modifier.isStatic(it.modifiers) }
+                require(methods.isNotEmpty()) { "No concrete microG framework target $klass.$name" }
+                for (method in methods) operations.add { XposedBridge.hookMethod(method, hook) }
+            }
         }
 
         // Every Play Services and Services Framework authority becomes microG's (com.google.android.gms.phenotype ->
@@ -528,43 +550,45 @@ class Entry : IXposedHookLoadPackage {
             }
         }
         for (c in listOf(ContentResolver::class.java, ContentProviderClient::class.java)) {
-            c.declaredMethods
+            val methods = c.declaredMethods
                 .filter { !Modifier.isAbstract(it.modifiers) && !Modifier.isStatic(it.modifiers) }
                 .filter { m -> m.parameterTypes.any { it == Uri::class.java } || namesAuthority(m) }
-                .forEach { XposedBridge.hookMethod(it, providers) }
+            require(methods.isNotEmpty()) { "No concrete microG provider targets in $c" }
+            methods.forEach { method -> operations.add { XposedBridge.hookMethod(method, providers) } }
         }
 
         // sli.b is isGooglePlayServicesAvailable, which sks (GoogleApiAvailability) also goes through. Every client
         // asks it before connecting, and without Play Services it answers "missing", so microG would never be asked.
-        XposedHelpers.findAndHookMethod("sli", cl, "b", Context::class.java, Int::class.javaPrimitiveType, object : XC_MethodHook() {
+        operations.add { XposedBridge.hookMethod(available, object : XC_MethodHook() {
             override fun beforeHookedMethod(param: MethodHookParam) {
                 if (microGPackage(param.args[0] as Context) != null) param.result = 0
             }
-        })
+        }) }
 
         // DynamiteModule.h loads Play Services modules only when com.google.android.gms.chimera belongs to
         // com.google.android.gms, which turns away a renamed microG and makes the car service refuse Android Auto's car
         // screens (CAR.AUTH). Accept microG on the V1 path (f); its loader comes from the createPackageContext hook.
-        XposedHelpers.findAndHookMethod("com.google.android.gms.dynamite.DynamiteModule", cl, "h", Context::class.java, object : XC_MethodHook() {
+        operations.add { XposedBridge.hookMethod(permitted, object : XC_MethodHook() {
             override fun beforeHookedMethod(param: MethodHookParam) {
                 if (microGPackage(param.args[0] as Context) == null) return
-                XposedHelpers.setStaticBooleanField(param.method.declaringClass, "f", true)
+                legacyLoader.setBoolean(null, true)
                 param.result = true
             }
-        })
+        }) }
 
         // Android Auto lets only Google-signed apps such as Maps use its privileged car APIs (slj.f), which asks microG
         // with this switch on. microG lacks some keys Google signs its car apps with, so Android Auto refuses Maps
         // ("Wrong signature") and Maps crashes. Accept those keys too; slf.a is the verifier's own "allowed".
-        XposedHelpers.findAndHookMethod("slj", cl, "f", String::class.java, object : XC_MethodHook() {
+        operations.add { XposedBridge.hookMethod(verify, object : XC_MethodHook() {
             override fun afterHookedMethod(param: MethodHookParam) {
-                if (XposedHelpers.getBooleanField(param.result ?: return, "b")) return
-                val context = XposedHelpers.getObjectField(param.thisObject, "d") as Context
+                if (param.hasThrowable() || accepted.getBoolean(param.result ?: return)) return
+                val context = verifierContext.get(param.thisObject) as? Context ?: return
                 if (microGPackage(context) == null || !signedWithKeyMicroGMisses(context, param.args[0] as String)) return
-                param.result = XposedHelpers.getStaticObjectField(param.result.javaClass, "a")
+                param.result = allowed
                 logOnce("microG: ${param.args[0]} is Google-signed")
             }
-        })
+        }) }
+        Registration.install(operations) { it.unhook() }
     }
 
     private fun signedWithKeyMicroGMisses(context: Context, pkg: String): Boolean = try {
@@ -1660,8 +1684,8 @@ class Entry : IXposedHookLoadPackage {
                     val category = type.get(param.args[2]) as Enum<*>
                     if (category.name !in keep) {
                         param.result = null
-                        logOnce("notifications: nonessential category suppressed")
-                    }
+                        logOnce("notifications: suppressed ${category.name}")
+                    } else logOnce("notifications: allowed ${category.name}")
                 }
             }) })) { it.unhook() }
     }
@@ -1669,17 +1693,88 @@ class Entry : IXposedHookLoadPackage {
     // Runs in system_server. A preinstalled Android Auto has Google's privileged allowlist and the car projection role,
     // but microG ROMs ship none, and a Play Store copy's projection dies at its car setup's blocked background start.
     // Every permission check ends in one of these two methods, so they answer for what a preinstalled copy gets.
-    private fun hookSystemAccess(cl: ClassLoader) {
+    private fun scheduleSystemAccess(loader: ClassLoader) {
+        val ams = XposedHelpers.findClass("com.android.server.am.ActivityManagerService", loader)
+        val contextField = XposedHelpers.findField(ams, "mContext").apply { isAccessible = true }
+        require(contextField.type == Context::class.java)
+        val ready = ams.declaredMethods.filter { it.name == "systemReady" && !Modifier.isAbstract(it.modifiers) }
+        require(ready.isNotEmpty())
+        require(ready.all { it.returnType == Void.TYPE && !Modifier.isStatic(it.modifiers) })
+        val started = java.util.concurrent.atomic.AtomicBoolean(false)
+        val hook = object : XC_MethodHook() {
+            override fun afterHookedMethod(param: MethodHookParam) {
+                if (param.hasThrowable() || !started.compareAndSet(false, true)) return
+                safely("system access readiness") {
+                    val context = contextField.get(param.thisObject) as Context
+                    val lock = Any()
+                    var activeDigest: String? = null
+                    var handles = emptyList<XC_MethodHook.Unhook>()
+                    fun update(user: UserHandle) = synchronized(lock) {
+                        val digest = try {
+                            Compatibility.sha256(File(context.packageManager.getApplicationInfo(GEARHEAD, 0).sourceDir))
+                        } catch (failure: Exception) {
+                            log("microG system access: APK identity unavailable (${failure.javaClass.simpleName})")
+                            null
+                        }
+                        val supported = digest?.let { Compatibility.select(it)?.supports("microG") } == true
+                        if (!supported || digest != activeDigest) {
+                            handles.asReversed().forEach { handle ->
+                                runCatching { handle.unhook() }.onFailure { log("microG system access: unhook failed: $it") }
+                            }
+                            handles = emptyList()
+                            activeDigest = null
+                        }
+                        if (!supported) {
+                            log("microG system access: unsupported or absent Android Auto APK; no permission hooks")
+                            return@synchronized
+                        }
+                        if (handles.isEmpty()) {
+                            handles = hookSystemAccess(loader)
+                            activeDigest = digest
+                            log("microG system access: exact Android Auto profile accepted")
+                        }
+                        grantRolePermissions(context, user)
+                    }
+                    val receiver = object : BroadcastReceiver() {
+                        override fun onReceive(c: Context, intent: Intent) {
+                            safely("system access package update") {
+                                update(UserHandle.getUserHandleForUid(intent.getIntExtra(Intent.EXTRA_UID, 0)))
+                            }
+                        }
+                    }
+                    val filter = IntentFilter(Intent.ACTION_PACKAGE_ADDED).apply {
+                        addAction(Intent.ACTION_PACKAGE_REPLACED)
+                        addAction(Intent.ACTION_PACKAGE_REMOVED)
+                        addDataScheme("package")
+                        addDataSchemeSpecificPart(GEARHEAD, PatternMatcher.PATTERN_LITERAL)
+                    }
+                    inheritedMethod(context.javaClass, "registerReceiverForAllUsers", BroadcastReceiver::class.java,
+                        IntentFilter::class.java, String::class.java, android.os.Handler::class.java)
+                        .invoke(context, receiver, filter, null, null)
+                    update(Process.myUserHandle())
+                }
+            }
+        }
+        Registration.install(ready.map { method -> { XposedBridge.hookMethod(method, hook) } }) { it.unhook() }
+    }
+
+    private fun hookSystemAccess(cl: ClassLoader): List<XC_MethodHook.Unhook> {
+        val operations = ArrayList<() -> XC_MethodHook.Unhook>()
         val localServices = XposedHelpers.findClass("com.android.server.LocalServices", cl)
         val pmiClass = XposedHelpers.findClass("android.content.pm.PackageManagerInternal", cl)
         val packageForUid = XposedHelpers.findMethodExact(pmiClass, "getPackage", Int::class.javaPrimitiveType)
+        val packageName = inheritedMethod(packageForUid.returnType, "getPackageName")
+        require(packageName.returnType == String::class.java)
+        val service = inheritedMethod(localServices, "getService", Class::class.java)
+        require(Modifier.isStatic(service.modifiers))
         fun isGearhead(uid: Int): Boolean {
-            val pmi = XposedHelpers.callStaticMethod(localServices, "getService", pmiClass) ?: return false
+            val pmi = service.invoke(null, pmiClass) ?: return false
             val pkg = packageForUid.invoke(pmi, uid) ?: return false
-            return XposedHelpers.callMethod(pkg, "getPackageName") == GEARHEAD
+            return packageName.invoke(pkg) == GEARHEAD
         }
         val grant = object : XC_MethodHook() {
             override fun afterHookedMethod(param: MethodHookParam) {
+                if (param.hasThrowable()) return
                 if (param.result == PackageManager.PERMISSION_GRANTED) return
                 if (param.args.none { it is String && it in SYSTEM_GRANTS }) return
                 val uid = param.args[0] as? Int
@@ -1689,20 +1784,31 @@ class Entry : IXposedHookLoadPackage {
             }
         }
         val pms = XposedHelpers.findClass("com.android.server.pm.permission.PermissionManagerService", cl)
-        XposedBridge.hookAllMethods(pms, "checkPermission", grant)
-        XposedBridge.hookAllMethods(pms, "checkUidPermission", grant)
+        for (name in listOf("checkPermission", "checkUidPermission")) {
+            val methods = pms.declaredMethods.filter { it.name == name && !Modifier.isAbstract(it.modifiers) }
+            require(methods.isNotEmpty()) { "Missing system permission target $name" }
+            for (method in methods) {
+                require(method.returnType == Int::class.javaPrimitiveType)
+                operations.add { XposedBridge.hookMethod(method, grant) }
+            }
+        }
 
         // The car connection registers the car with CompanionDeviceManager, which skips its confirmation dialog only
         // for a holder of the car projection role and then adds the app to that role. The role controller refuses
         // any app that isn't a system app, so make system_server see Android Auto as holder and the add succeed.
         val roleManager = XposedHelpers.findClass("android.app.role.RoleManager", cl)
-        XposedBridge.hookAllMethods(roleManager, "getRoleHoldersAsUser", object : XC_MethodHook() {
+        val getHolders = inheritedMethod(roleManager, "getRoleHoldersAsUser", String::class.java, UserHandle::class.java)
+        require(List::class.java.isAssignableFrom(getHolders.returnType))
+        operations.add { XposedBridge.hookMethod(getHolders, object : XC_MethodHook() {
             override fun afterHookedMethod(param: MethodHookParam) {
                 val holders = param.result as? List<*> ?: return
                 if (param.args[0] == PROJECTION_ROLE && GEARHEAD !in holders) param.result = holders + GEARHEAD
             }
-        })
-        XposedBridge.hookAllMethods(roleManager, "addRoleHolderAsUser", object : XC_MethodHook() {
+        }) }
+        val addHolder = inheritedMethod(roleManager, "addRoleHolderAsUser", String::class.java, String::class.java,
+            Int::class.javaPrimitiveType!!, UserHandle::class.java, Executor::class.java, Consumer::class.java)
+        require(addHolder.returnType == Void.TYPE)
+        operations.add { XposedBridge.hookMethod(addHolder, object : XC_MethodHook() {
             override fun beforeHookedMethod(param: MethodHookParam) {
                 if (param.args[0] != PROJECTION_ROLE || param.args[1] != GEARHEAD) return
                 @Suppress("UNCHECKED_CAST")
@@ -1710,30 +1816,9 @@ class Entry : IXposedHookLoadPackage {
                 (param.args[4] as Executor).execute { callback.accept(true) }
                 param.result = null
             }
-        })
-
-        // The role also grants its runtime permissions (phone, SMS, contacts, mic, location...) by default, so Android
-        // Auto never asks for them and runs half broken without them. Grant them the same way after boot and whenever
-        // it's installed or updated, leaving alone any the user already allowed or denied.
-        XposedBridge.hookAllMethods(
-            XposedHelpers.findClass("com.android.server.am.ActivityManagerService", cl), "systemReady",
-            object : XC_MethodHook() {
-                override fun afterHookedMethod(param: MethodHookParam) {
-                    val context = XposedHelpers.getObjectField(param.thisObject, "mContext") as Context
-                    grantRolePermissions(context, Process.myUserHandle())
-                    val installed = IntentFilter(Intent.ACTION_PACKAGE_ADDED).apply {
-                        addDataScheme("package")
-                        addDataSchemeSpecificPart(GEARHEAD, PatternMatcher.PATTERN_LITERAL)
-                    }
-                    val receiver = object : BroadcastReceiver() {
-                        override fun onReceive(c: Context, intent: Intent) = grantRolePermissions(
-                            context, UserHandle.getUserHandleForUid(intent.getIntExtra(Intent.EXTRA_UID, 0))
-                        )
-                    }
-                    XposedHelpers.callMethod(context, "registerReceiverForAllUsers", receiver, installed, null, null)
-                }
-            })
+        }) }
         log("granting Android Auto its preinstalled system access")
+        return Registration.install(operations) { it.unhook() }
     }
 
     private fun grantRolePermissions(context: Context, user: UserHandle) {

@@ -1,0 +1,28 @@
+param(
+    [Parameter(Mandatory)][string]$Serial,
+    [Parameter(Mandatory)][string]$Profile,
+    [Parameter(Mandatory)][ValidatePattern('^[0-9a-f]{64}$')][string]$ModuleBuildId,
+    [Parameter(Mandatory)][long]$SinceUnixMs,
+    [ValidateSet('horizontal','vertical')][string[]]$Orientations = @('horizontal','vertical'),
+    [string]$Adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
+)
+$ErrorActionPreference = 'Stop'
+$lines = & $Adb -s $Serial logcat -d
+if ($LASTEXITCODE -ne 0) { throw 'Cannot read runtime test evidence' }
+$reports = @($lines | ForEach-Object {
+    $marker = 'rail-layout-test: '
+    $offset = $_.IndexOf($marker, [StringComparison]::Ordinal)
+    if ($offset -ge 0) {
+        $report = $_.Substring($offset + $marker.Length) | ConvertFrom-Json
+        if ($report.profile -ceq $Profile -and $report.moduleBuildId -ceq $ModuleBuildId -and $report.at -ge $SinceUnixMs) { $report }
+    }
+})
+foreach ($orientation in $Orientations) {
+    $latest = $reports | Where-Object orientation -eq $orientation | Select-Object -Last 1
+    if (!$latest -or !$latest.checks -or @($latest.checks).Count -eq 0) { throw "Missing fresh $orientation geometry evidence" }
+    foreach ($check in $latest.checks) {
+        if (@($check.violations).Count -ne 0) { throw "$orientation rail failed: $($check.violations -join ', ')" }
+    }
+    Write-Output "PASS $Profile $orientation measured rail geometry ($($latest.at))"
+}
+Write-Output 'Geometry passed. Screenshot review, separate hit targets, rotary activation and process/crash checks remain required.'

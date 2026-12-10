@@ -2,6 +2,20 @@
 
 Run this gate for **every newly supported exact Android Auto artifact**, and repeat it for existing profiles whenever rail, recents, focus, density or layout code changes. A successful build, hook report or screenshot from another version cannot pass this gate.
 
+## Automated geometry checks
+
+Debug builds emit bounded `rail-layout-test` measurements after real layout. `RailLayoutContract` rejects overlapping/clipped/missing controls and a recents icon whose measured dimensions, offset, gravity or padding differ from the native button. JVM fixtures explicitly reject the observed stacking, tiny-icon and left-alignment regressions and accept separate horizontal/vertical controls. Release builds do not run the measurement listener.
+
+Before opening a fresh projection session, record `$since = [DateTimeOffset]::Now.ToUnixTimeMilliseconds()`. After the offered layouts settle, run this from the checkout with the **actual current** source-build ID and exact profile:
+
+```powershell
+./scripts/Test-RailLayout.ps1 -Serial emulator-5584 `
+  -Profile 18.3.165004-daily-arm64-api32 -ModuleBuildId <64-character-source-build-id> `
+  -SinceUnixMs $since -Orientations horizontal,vertical
+```
+
+Missing fresh evidence or any reported violation fails the command. Do not waive a failure because the screenshot looks close. Repeat per layout/setting/connection scenario; a geometry pass does not replace separate activation, focus, crash and screenshot checks below. Keep the output with each version's test evidence. The first live negative control caught a six-pixel recents offset (`icon-alignment`) after matching its icon size, demonstrating the check can reject the actual developing UI.
+
 Record the exact AA base digest/profile, Android/Vector versions, module source-build ID and APK hash. Capture the initial crash buffer and projection PID. Use separate DHU sessions with `scripts/dhu/480p-sensors.ini` (touch) and `scripts/dhu/480p-controller.ini` (touch plus controller). Also exercise a vertical rail using the 1080p offering; record actual negotiated layout rather than assuming resolution guarantees orientation.
 
 For each offered layout, check native dashboard, launcher and Phone Apps where supported, with Recents enabled. Repeat with Open apps layout both off and on. Retain all native categories available on the target.
@@ -17,6 +31,6 @@ For each offered layout, check native dashboard, launcher and Phone Apps where s
 | --- | --- | --- | --- | --- | --- |
 | 17.6.663454 | Pending current repair | Pending | Pending | Pending | Open |
 | 18.2.664624 | Pending current repair | Pending | Pending | Pending | Open |
-| 18.3.165004 daily | Horizontal controller-session touch targets/layout pass on dd4064 build | Native launcher focus/Exit activation pass; added Recents rotary activation pending | Native dashboard/Clock rail spacing and Recents touch pass at 1080p | Native layout checked; Open apps layout pending | Open |
+| 18.3.165004 daily | Earlier dd4064 spacing/touch pass; repeat native-control revision | Native launcher focus/Exit activation pass; added Recents rotary activation pending | Native-control revision 494aa6 passes measured geometry and centered-icon review; earlier Clock/Recents touch checks recorded separately | Native layout checked; Open apps layout pending | Open |
 
 Current failures and repair evidence are recorded in [testing.md](testing.md). Release acceptance requires resolving failed supported scenarios, not suppressing the native exception. Visual review is required alongside runtime checks; this procedure does not claim an automated pixel assertion.

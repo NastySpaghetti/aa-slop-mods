@@ -1087,6 +1087,16 @@ class Entry : IXposedHookLoadPackage {
     }
 
     private fun preflightRecents() {
+        val button = XposedHelpers.findClass(NATIVE_RAIL_BUTTON, cl)
+        require(android.widget.TextView::class.java.isAssignableFrom(button))
+        button.getDeclaredConstructor(Context::class.java)
+        Registration.requireConcreteMethod(inheritedMethod(button, "i", android.graphics.drawable.Drawable::class.java), Void.TYPE)
+        Registration.requireConcreteMethod(inheritedMethod(button, "k", android.content.res.ColorStateList::class.java), Void.TYPE)
+        for (name in listOf("h", "z", requireNotNull(profile).recents.iconPaddingField))
+            require(button.superclass.getDeclaredField(name).type == Int::class.javaPrimitiveType)
+        val focus = XposedHelpers.findClass(NATIVE_FOCUS_WRAPPER, cl)
+        require(ViewGroup::class.java.isAssignableFrom(focus))
+        focus.getDeclaredConstructor(Context::class.java)
         val symbols = requireNotNull(profile).recents
         fun type(name: String) = XposedHelpers.findClass(name, cl)
         fun field(owner: Class<*>, name: String, expected: Class<*>) {
@@ -1161,6 +1171,9 @@ class Entry : IXposedHookLoadPackage {
                 }
                 root.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> arrange() }
                 arrange()
+                if (BuildConfig.DEBUG) root.viewTreeObserver.addOnGlobalLayoutListener {
+                    root.post { reportRailLayoutForTest(root, rows, root.findViewById(id("assistant_icon_container"))) }
+                }
             }
         })
     }
@@ -1229,6 +1242,53 @@ class Entry : IXposedHookLoadPackage {
         }
     }
 
+    private val railTestSnapshots = java.util.WeakHashMap<View, String>()
+
+    // Debug-only geometry evidence for the mandatory per-artifact regression gate.
+    // No labels, app lists, preferences or raw user content enter this probe.
+    private fun reportRailLayoutForTest(root: View, rows: List<RecentsRow>, microphone: View?) {
+        if (!BuildConfig.DEBUG || !root.isShown || root.width <= 0 || root.height <= 0) return
+        fun bounds(view: View): uk.noammm.aamods.compat.RailBounds {
+            val location = IntArray(2).also { view.getLocationInWindow(it) }
+            return uk.noammm.aamods.compat.RailBounds(location[0], location[1], location[0] + view.width, location[1] + view.height)
+        }
+        fun icon(view: View): uk.noammm.aamods.compat.RailIcon? {
+            if (view is android.widget.TextView) {
+                val drawable = view.compoundDrawablesRelative.firstOrNull { it != null }
+                if (drawable != null) return uk.noammm.aamods.compat.RailIcon(drawable.bounds.width(), drawable.bounds.height(),
+                    drawable.bounds.left, drawable.bounds.top, view.gravity,
+                    listOf(view.paddingLeft, view.paddingTop, view.paddingRight, view.paddingBottom))
+            }
+            if (view is ViewGroup) for (index in 0 until view.childCount) icon(view.getChildAt(index))?.let { return it }
+            return null
+        }
+        val rail = bounds(root)
+        val checks = org.json.JSONArray()
+        for (row in rows.filter { it.recents.isShown && it.next.isShown }) {
+            val controls = listOfNotNull(row.next, row.recents, microphone?.takeIf { it.isShown }).map(::bounds)
+            val nativeIcon = icon(row.next)
+            val recentsIcon = icon(row.recents)
+            checks.put(JSONObject().apply {
+                put("controls", org.json.JSONArray(controls.map { listOf(it.left, it.top, it.right, it.bottom) }))
+                put("nativeIcon", nativeIcon?.toString())
+                put("recentsIcon", recentsIcon?.toString())
+                put("violations", org.json.JSONArray(uk.noammm.aamods.compat.RailLayoutContract.violations(rail, controls, nativeIcon, recentsIcon)))
+            })
+        }
+        if (checks.length() == 0) return
+        val report = JSONObject().apply {
+            put("moduleBuildId", BuildConfig.MODULE_BUILD_ID)
+            put("profile", profile?.id)
+            put("orientation", if (root.height > root.width) "vertical" else "horizontal")
+            put("checks", checks)
+        }
+        val signature = report.toString()
+        if (railTestSnapshots[root] == signature) return
+        railTestSnapshots[root] = signature
+        report.put("at", System.currentTimeMillis())
+        log("rail-layout-test: $report")
+    }
+
     // The shortcut column (dock_container) is centred on the whole rail, so the recents button's taller stack would
     // push shortcuts into the mic. Fit them between the status bar and the mic, scaled down as needed but not below a
     // rail button's icon size; any that still don't fit are collapsed.
@@ -1262,7 +1322,7 @@ class Entry : IXposedHookLoadPackage {
         // Controller-enabled AA wraps its native button in a FocusInterceptor.
         // Its only child must remain the original FocusRingHolder, not our row.
         val adjacent = (next.parent as? View)?.takeIf {
-            it.javaClass.name == "com.google.android.apps.auto.components.coolwalk.focusring.FocusInterceptor"
+            it.javaClass.name == NATIVE_FOCUS_WRAPPER
         } ?: next
         val container = adjacent.parent as? ViewGroup ?: return null
         val context = next.context
@@ -1270,23 +1330,35 @@ class Entry : IXposedHookLoadPackage {
         val size = next.layoutParams.width
         val height = next.layoutParams.height
         if (size <= 0 || height <= 0) return null
-        val button = ImageView(context).apply {
+        val button = XposedHelpers.findClass(NATIVE_RAIL_BUTTON, cl).getDeclaredConstructor(Context::class.java)
+            .newInstance(context) as android.widget.TextView
+        button.apply {
             val module = moduleContext(context)
-            setImageDrawable(module.getDrawable(R.drawable.ic_recents)?.mutate()?.apply { setTint(RAIL_ICON) })
-            val padding = size * 11 / 40
-            setPadding(padding, padding, padding, padding)
-            val ripple = TypedValue()
-            if (context.theme.resolveAttribute(android.R.attr.selectableItemBackgroundBorderless, ripple, true)) {
-                setBackgroundResource(ripple.resourceId)
-            }
+            text = ""
+            minimumWidth = 0
+            minimumHeight = 0
+            gravity = (next as android.widget.TextView).gravity
+            setPadding(next.paddingLeft, next.paddingTop, next.paddingRight, next.paddingBottom)
+            XposedHelpers.setIntField(this, "h", XposedHelpers.getIntField(next, "h"))
+            XposedHelpers.setIntField(this, "z", XposedHelpers.getIntField(next, "z"))
+            val iconPaddingField = requireNotNull(profile).recents.iconPaddingField
+            XposedHelpers.setIntField(this, iconPaddingField, XposedHelpers.getIntField(next, iconPaddingField))
+            compoundDrawablePadding = next.compoundDrawablePadding
+            backgroundTintList = android.content.res.ColorStateList.valueOf(android.graphics.Color.TRANSPARENT)
+            XposedHelpers.callMethod(this, "i", module.getDrawable(R.drawable.ic_recents)?.mutate())
+            XposedHelpers.callMethod(this, "k", android.content.res.ColorStateList.valueOf(RAIL_ICON))
             contentDescription = module.getString(R.string.recents_title)
             isFocusable = true
             setOnClickListener { startCarApp(ComponentName(GEARHEAD, RECENTS_HOST), Intent().putExtra(EXTRA_RECENTS, true)) }
         }
+        // Own the wrapper explicitly: CoolwalkButton's attach callback must not replace
+        // a child later behind RecentsRow's back when its orientation is rearranged.
+        val focusButton = (XposedHelpers.findClass(NATIVE_FOCUS_WRAPPER, cl).getDeclaredConstructor(Context::class.java)
+            .newInstance(context) as ViewGroup).apply { addView(button, ViewGroup.LayoutParams(size, height)) }
         container.removeView(adjacent)
         val row = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
-            addView(button, LinearLayout.LayoutParams(size, height))
+            addView(focusButton, LinearLayout.LayoutParams(size, height))
             addView(adjacent, LinearLayout.LayoutParams(size, height))
         }
         // Sibling constraints (including the microphone) target this container ID.
@@ -1299,7 +1371,7 @@ class Entry : IXposedHookLoadPackage {
             addView(row)
         }
         container.addView(anchor, placement)
-        return RecentsRow(row, button, adjacent)
+        return RecentsRow(row, focusButton, adjacent)
     }
 
     // The recents screen borrows the climate control screen (HvacCarActivityService, car activity lgu), which only cars
@@ -1905,6 +1977,8 @@ class Entry : IXposedHookLoadPackage {
         const val PHONE_SCREEN_START_MS = 15_000L
         const val DEVELOPER_SERVER_CONNECTION = 3
         const val RAIL_SLOT = "com.google.android.apps.auto.components.system.facetbar.hotseat.RailHotseatItemView"
+        private const val NATIVE_RAIL_BUTTON = "com.google.android.apps.auto.components.coolwalk.button.CoolwalkButton"
+        private const val NATIVE_FOCUS_WRAPPER = "com.google.android.apps.auto.components.coolwalk.focusring.FocusInterceptor"
         val RAIL_SLOTS = listOf("hotseat_one", "hotseat_two", "hotseat_three", "hotseat_four")
         const val EXTRA_FOR_DASHBOARD = "com.google.android.apps.auto.components.system.dashboard.EXTRA_FOR_DASHBOARD"
         const val APP_LAUNCHER = "com.google.android.projection.gearhead.system.applauncher.GhAppLauncherService"

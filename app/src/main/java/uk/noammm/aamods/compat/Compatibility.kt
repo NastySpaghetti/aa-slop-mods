@@ -47,6 +47,7 @@ data class RecentsSymbols(
     val mediaConnection: String, val mediaBundle: Boolean, val mediaState: String, val mediaStatus: String,
     val railBind: String = "m", val railViews: List<String> = listOf("H", "I", "J", "K"),
     val railKeyFactory: MethodSymbol? = null, val railFactoryFlags: Int = 3,
+    val iconPaddingField: String = "i",
 )
 data class MicroGSymbols(val availability: String, val verify: MethodSymbol, val verifierContext: String,
     val contextIsObject: Boolean, val result: String, val dynamitePermission: String = "h")
@@ -93,7 +94,7 @@ object Compatibility {
             ConnectionSymbols("rvx", "jqk", "rxr", "shi", ShutdownWorker("wuj", "a", "b", 13)),
             NavigationSymbols("mpj", "mpk", "qrh", "qsh", listOf("mun", "muc"), "mqb", "mqe", "lqn", "lqj", "lqk"),
             RecentsSymbols("njv", "nkj", "nne", "nkf", "g", "k", MethodSymbol("kfn", "h"),
-                "lgu", "qsk", "q", "w", "ew", "ioh", "inu", "inn", "lns", false, "lnp", "lor"),
+                "lgu", "qsk", "q", "w", "ew", "ioh", "inu", "inn", "lns", false, "lnp", "lor", iconPaddingField = "u"),
             MicroGSymbols("sli", MethodSymbol("slj", "f"), "d", false, "slf"),
         ),
         CompatibilityProfile(

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "f965deb rc7 exact-byte beta and legacy runtime checkpoint; stable rc7 pending",
+  "indexedAtSource": "f965deb rc7 beta/legacy runtime; stable warm run interrupted by system watchdog",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -6322,6 +6322,258 @@
       "context": "Exact rc7 beta recovery/handoff, older rc6 framework remains loaded. Transitional rail/media-loading and immediate dial frames excluded from destination acceptance. See docs/rc7-runtime-validation.md.",
       "bytes": 135409,
       "sha256": "4b60c265388f6f93599629aa1a0be907de9400012c58b3a855f44264a9d13f91"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-clock-crash.txt",
+      "kind": "rc7-stable-warm-run",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA, earlier rc6 framework. Rail/controller partial passes, then GNSS HAL stop watchdog kills system_server and AA. Blank horizontal launcher and transitional frames excluded. See rc7-runtime-validation.md.",
+      "bytes": 3617,
+      "sha256": "c7136a497c90d253c468ff210387486abe6bdd2c91e2d0a77884929c936715e6"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-clock-epoch.txt",
+      "kind": "rc7-stable-warm-run",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA, earlier rc6 framework. Rail/controller partial passes, then GNSS HAL stop watchdog kills system_server and AA. Blank horizontal launcher and transitional frames excluded. See rc7-runtime-validation.md.",
+      "bytes": 2871470,
+      "sha256": "a93f77e6231bceff0b2f204cb4da21c7c8434c288deb25ddb22a82e31135e64c"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-dhu-marker.txt",
+      "kind": "rc7-stable-warm-run",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA, earlier rc6 framework. Rail/controller partial passes, then GNSS HAL stop watchdog kills system_server and AA. Blank horizontal launcher and transitional frames excluded. See rc7-runtime-validation.md.",
+      "bytes": 15,
+      "sha256": "f0ef316d0dcde58289f9e93b2311630caa3abaa92e7b08c6932f081089d35868"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-first-epoch.txt",
+      "kind": "rc7-stable-warm-run",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA, earlier rc6 framework. Rail/controller partial passes, then GNSS HAL stop watchdog kills system_server and AA. Blank horizontal launcher and transitional frames excluded. See rc7-runtime-validation.md.",
+      "bytes": 2886013,
+      "sha256": "94ee033af3051d1b50c115e6a2d9a1649c9868ce0c1ac872703bf49bc5fe7128"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-first-marker.txt",
+      "kind": "rc7-stable-warm-run",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA, earlier rc6 framework. Rail/controller partial passes, then GNSS HAL stop watchdog kills system_server and AA. Blank horizontal launcher and transitional frames excluded. See rc7-runtime-validation.md.",
+      "bytes": 15,
+      "sha256": "fe1ce73ad3c637b370ab7a7871cd9004624851d0d9a22359eacc9cddee5668f5"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-horizontal-epoch.txt",
+      "kind": "rc7-stable-warm-run",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA, earlier rc6 framework. Rail/controller partial passes, then GNSS HAL stop watchdog kills system_server and AA. Blank horizontal launcher and transitional frames excluded. See rc7-runtime-validation.md.",
+      "bytes": 2925264,
+      "sha256": "3f63f931b278b1e887518ca86af9093f29076b376c80ed6bd5591695df565194"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-horizontal-final-epoch.txt",
+      "kind": "rc7-stable-warm-run",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA, earlier rc6 framework. Rail/controller partial passes, then GNSS HAL stop watchdog kills system_server and AA. Blank horizontal launcher and transitional frames excluded. See rc7-runtime-validation.md.",
+      "bytes": 2874883,
+      "sha256": "b22b81f5c78561396fe512f9ab84c2a0931eb4256134b8df56e31586e4b35b2e"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-horizontal-glyphs.json",
+      "kind": "rc7-stable-warm-run",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA, earlier rc6 framework. Rail/controller partial passes, then GNSS HAL stop watchdog kills system_server and AA. Blank horizontal launcher and transitional frames excluded. See rc7-runtime-validation.md.",
+      "bytes": 784,
+      "sha256": "5ac8893fe85b0e4ee424fb639acfa0977cd2d1b723d037fb994984f24cf6daf6"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-prewatchdog-anr.txt",
+      "kind": "rc7-stable-warm-run",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA, earlier rc6 framework. Rail/controller partial passes, then GNSS HAL stop watchdog kills system_server and AA. Blank horizontal launcher and transitional frames excluded. See rc7-runtime-validation.md.",
+      "bytes": 595016,
+      "sha256": "7db654bd0ef08cce39d785111f67c341c6566dec59ca5788e9e159c93a646b40"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-state.xml",
+      "kind": "rc7-stable-warm-run",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA, earlier rc6 framework. Rail/controller partial passes, then GNSS HAL stop watchdog kills system_server and AA. Blank horizontal launcher and transitional frames excluded. See rc7-runtime-validation.md.",
+      "bytes": 6516,
+      "sha256": "60b014c6c9ed499ec84ec1f6ff1c182655089bd68b16fc4e1db03ed83a9a0254"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-system-death-epoch.txt",
+      "kind": "rc7-stable-warm-run",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA, earlier rc6 framework. Rail/controller partial passes, then GNSS HAL stop watchdog kills system_server and AA. Blank horizontal launcher and transitional frames excluded. See rc7-runtime-validation.md.",
+      "bytes": 2893232,
+      "sha256": "80abef707a330fcf74221162f6f2d5827bbf0ac4d1add8fe5750cd127895444a"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-vertical-focus-epoch.txt",
+      "kind": "rc7-stable-warm-run",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA, earlier rc6 framework. Rail/controller partial passes, then GNSS HAL stop watchdog kills system_server and AA. Blank horizontal launcher and transitional frames excluded. See rc7-runtime-validation.md.",
+      "bytes": 2933615,
+      "sha256": "a5b9fcace4f3ae096675830da5667c3b02bfc6388222c0f1639c065e9cb187f5"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-vertical-glyphs.json",
+      "kind": "rc7-stable-warm-run",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA, earlier rc6 framework. Rail/controller partial passes, then GNSS HAL stop watchdog kills system_server and AA. Blank horizontal launcher and transitional frames excluded. See rc7-runtime-validation.md.",
+      "bytes": 780,
+      "sha256": "ab96bcb9ff1c9ccdf2fca8a5053d25e9e9f819a518b62e1ab1d8fe4ad6c80f1d"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-vertical-initial-epoch.txt",
+      "kind": "rc7-stable-warm-run",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA, earlier rc6 framework. Rail/controller partial passes, then GNSS HAL stop watchdog kills system_server and AA. Blank horizontal launcher and transitional frames excluded. See rc7-runtime-validation.md.",
+      "bytes": 2901964,
+      "sha256": "11f91452362ea57c383b5b287a99d3e56e3db8d411d8b4ada992ec8a072dece5"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-vertical-marker.txt",
+      "kind": "rc7-stable-warm-run",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA, earlier rc6 framework. Rail/controller partial passes, then GNSS HAL stop watchdog kills system_server and AA. Blank horizontal launcher and transitional frames excluded. See rc7-runtime-validation.md.",
+      "bytes": 15,
+      "sha256": "39c162d487f6bbd84e7dd07705f7f69619c7f75a2421276098d9593977cdf2bd"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc7-stable-watchdog-anr.txt",
+      "kind": "rc7-stable-warm-run",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA, earlier rc6 framework. Rail/controller partial passes, then GNSS HAL stop watchdog kills system_server and AA. Blank horizontal launcher and transitional frames excluded. See rc7-runtime-validation.md.",
+      "bytes": 633867,
+      "sha256": "42bc84cc91f14d92d61b1b906c00571d26f943132e7681c8239c757371071082"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-stable-clock.png",
+      "kind": "rc7-stable-warm-run",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA, earlier rc6 framework. Rail/controller partial passes, then GNSS HAL stop watchdog kills system_server and AA. Blank horizontal launcher and transitional frames excluded. See rc7-runtime-validation.md.",
+      "bytes": 300006,
+      "sha256": "bf2379d986f9047be7ac1364e5558ec74c4b95e3d3647f6030cf44058c6a09bb"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-stable-first.png",
+      "kind": "rc7-stable-warm-run",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA, earlier rc6 framework. Rail/controller partial passes, then GNSS HAL stop watchdog kills system_server and AA. Blank horizontal launcher and transitional frames excluded. See rc7-runtime-validation.md.",
+      "bytes": 158679,
+      "sha256": "33f628a5ccd9bb7e268ee876b8b49874fe847244be4739fe9f6776a6ae94a752"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-stable-horizontal-focus.png",
+      "kind": "rc7-stable-warm-run",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA, earlier rc6 framework. Rail/controller partial passes, then GNSS HAL stop watchdog kills system_server and AA. Blank horizontal launcher and transitional frames excluded. See rc7-runtime-validation.md.",
+      "bytes": 166233,
+      "sha256": "a90394a8409fada12a40928399bd5ecf94b25434b7b6def4531d18ebb801b262"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-stable-horizontal-open.png",
+      "kind": "rc7-stable-warm-run",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA, earlier rc6 framework. Rail/controller partial passes, then GNSS HAL stop watchdog kills system_server and AA. Blank horizontal launcher and transitional frames excluded. See rc7-runtime-validation.md.",
+      "bytes": 57278,
+      "sha256": "c936fb7e085775c60034183af0229b6e0a9173bacff20340860e3c74802b0440"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-stable-horizontal-return-dashboard.png",
+      "kind": "rc7-stable-warm-run",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA, earlier rc6 framework. Rail/controller partial passes, then GNSS HAL stop watchdog kills system_server and AA. Blank horizontal launcher and transitional frames excluded. See rc7-runtime-validation.md.",
+      "bytes": 144328,
+      "sha256": "eee05fa2fc0e5d329e111fdbfe48896bbe3d6e9fc6bbe730d51caa89a1bdee68"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-stable-horizontal-return-launcher.png",
+      "kind": "rc7-stable-warm-run",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA, earlier rc6 framework. Rail/controller partial passes, then GNSS HAL stop watchdog kills system_server and AA. Blank horizontal launcher and transitional frames excluded. See rc7-runtime-validation.md.",
+      "bytes": 32794,
+      "sha256": "797fb4e556381f60611eba671ec41901860a92918413649a5cdfb34bf88ca878"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-stable-phone-apps.png",
+      "kind": "rc7-stable-warm-run",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA, earlier rc6 framework. Rail/controller partial passes, then GNSS HAL stop watchdog kills system_server and AA. Blank horizontal launcher and transitional frames excluded. See rc7-runtime-validation.md.",
+      "bytes": 640819,
+      "sha256": "09d082edad570e7cd2b0f514a5d0eb42999bfa2250b2c5f91bf1221b4850666f"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-stable-vertical-focus.png",
+      "kind": "rc7-stable-warm-run",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA, earlier rc6 framework. Rail/controller partial passes, then GNSS HAL stop watchdog kills system_server and AA. Blank horizontal launcher and transitional frames excluded. See rc7-runtime-validation.md.",
+      "bytes": 495574,
+      "sha256": "405d15d483779ca23b31fed580cc0ccbb49b311b9e04398ae6aaf129f4e260ef"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-stable-vertical-initial.png",
+      "kind": "rc7-stable-warm-run",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA, earlier rc6 framework. Rail/controller partial passes, then GNSS HAL stop watchdog kills system_server and AA. Blank horizontal launcher and transitional frames excluded. See rc7-runtime-validation.md.",
+      "bytes": 459927,
+      "sha256": "651baa8c64d5f94b8b1843cd55fa828f9555d14b72b877711213b06ea4c3b429"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-stable-vertical-open.png",
+      "kind": "rc7-stable-warm-run",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA, earlier rc6 framework. Rail/controller partial passes, then GNSS HAL stop watchdog kills system_server and AA. Blank horizontal launcher and transitional frames excluded. See rc7-runtime-validation.md.",
+      "bytes": 225909,
+      "sha256": "e90e4782214091212495533d65c5c5462224cda97dd6f0e3788233158e4f8fb1"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-stable-vertical-return-dashboard.png",
+      "kind": "rc7-stable-warm-run",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA, earlier rc6 framework. Rail/controller partial passes, then GNSS HAL stop watchdog kills system_server and AA. Blank horizontal launcher and transitional frames excluded. See rc7-runtime-validation.md.",
+      "bytes": 493755,
+      "sha256": "2059781b252b5dcd84b6ee3c7540181e9b9819c03ab2fbe583659a2b8a7bd83d"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc7-stable-vertical-return-launcher.png",
+      "kind": "rc7-stable-warm-run",
+      "moduleBuildId": "a681858cfc927a4f9588f80498ed3974b7b37f8db821b73ce2adb855b009bac8",
+      "context": "Exact rc7 AA, earlier rc6 framework. Rail/controller partial passes, then GNSS HAL stop watchdog kills system_server and AA. Blank horizontal launcher and transitional frames excluded. See rc7-runtime-validation.md.",
+      "bytes": 490840,
+      "sha256": "81de30e5398186f71b23ac7977dcea75bb1de440d9911fc8a5e583ae96d42e20"
     }
   ]
 }

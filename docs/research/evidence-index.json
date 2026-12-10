@@ -7357,6 +7357,339 @@
       "context": "Separate development trials, not frozen rc7. Initial8715a6a renders stable and quits normally; reattach refinement2a6eaf1 build/unit pass, runtime pending. See testing.md.",
       "bytes": 168317,
       "sha256": "2728d4ee163c6d9a986224aeb5ed9f8b502435c706f64e64463947aded19b5fb"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-open-layout-clock-epoch.txt",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 2686160,
+      "sha256": "d4d091989cd48ad31d23c2f6d9be4468df6ce27307cae62384e3eb890091f87c"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-open-layout-final-epoch.txt",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 2753832,
+      "sha256": "96fad743122068b239fba782a4fe5d10c70f92a04ea86e115a6280d2b4e4264b"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-open-layout-first-epoch.txt",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 2702412,
+      "sha256": "aba253923f10965ab7eee6b62fdab916421de3d00fcbfe9b7b45af9b34f08dc4"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-open-layout-first-marker.txt",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 15,
+      "sha256": "fa83a6f286f5c2953095e80bed7262ddf8d877d67c56b66280ecced633f9fdc5"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-open-layout-reconnect-epoch.txt",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 2783852,
+      "sha256": "ac49fee50dde81555caea43a4e39a6206f93c5176bc646bbb17fd603b77de984"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-open-layout-reconnect-marker.txt",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 15,
+      "sha256": "5ee1b7c9d41d786455adc2bdc98a99ed12cadc12e5569a1996fb7305b93388fd"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-restored-final-epoch.txt",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 2771484,
+      "sha256": "81119cb5d94cf16cd942a3622a2d104da33c373842afc5df166dfd93613820ce"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-settings-before.xml",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 818,
+      "sha256": "47fcd68f69995b81f4c794c1a11a4b7deb222748a1cc65d16863f7fca9adffda"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-settings-enabled-confirmed.xml",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 817,
+      "sha256": "757fe3889a2638081c571d4b3309140f4acb1e23ab15000895b96a0510344a42"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-settings-enabled.xml",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 818,
+      "sha256": "47fcd68f69995b81f4c794c1a11a4b7deb222748a1cc65d16863f7fca9adffda"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-settings-restored.xml",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 818,
+      "sha256": "47fcd68f69995b81f4c794c1a11a4b7deb222748a1cc65d16863f7fca9adffda"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-stable-before-reconnect-epoch.txt",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 2702901,
+      "sha256": "c9f56f884ea6e97fa472681b6b887b6208bbe8374586b5a3f711e52a33a5a1c6"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-stable-clock-epoch.txt",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 2485830,
+      "sha256": "4dbc7bcfda70ceec06e7640eba948c8e1f03ddfa85e34d1611f9087bddd5e0dd"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-stable-first-epoch.txt",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 2686738,
+      "sha256": "922156b1564cdcc75522daa3ac7b8686dbca0b2fd5616b57c29a834a8d3aa9a6"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-stable-first-marker.txt",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 15,
+      "sha256": "c4a0d419915ea78fd4b596297eb05345d0975d351921f6224f1783db1a23bfb5"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-stable-horizontal-epoch.txt",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 2671246,
+      "sha256": "9aa7b91bbfa1e2f78d69bc799adf8cab34c97701bcac419817b92d8a15a2909b"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-stable-horizontal-glyphs.json",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 794,
+      "sha256": "0c791a4ded9b34fbe1b7969d8a3c047461799aa42e32986dab13e0799560775b"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-stable-reconnect-marker.txt",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 15,
+      "sha256": "eb4ac0022db0ece64c27ba5be6570749c8222cc931df940e429c33df47b1744e"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-stable-vertical-focus-epoch.txt",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 2735891,
+      "sha256": "cccc55756ed0a584218b20c884d085300b4852d90d054f73685bbe4bdb55428a"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-stable-vertical-glyphs.json",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 790,
+      "sha256": "f8475452a6c46d18aab77bd34e8f57a8e4e7c1e0092e0b93702d8438df02366c"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rail-reattach-stable-vertical-initial-epoch.txt",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 2795237,
+      "sha256": "4127758dd327a991fa4d3d0902b2677ce830be57512c6d03019183960cb0396e"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rail-reattach-open-layout-clock-closed.png",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 177311,
+      "sha256": "f6f25b522bdcd54cb7c263533ea9f591aae192f882f097ad5d99cdbc006c2ec3"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rail-reattach-open-layout-clock.png",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 65479,
+      "sha256": "4e3df457dcfacf64b9a0f64eb4ff7cdc29a03cc049b4fb97cdfa85ae5e6e5551"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rail-reattach-open-layout-first.png",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 153681,
+      "sha256": "214b3729bcfeae25411d14875714d85ffffaa47976d1964badfa8c066b1e8620"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rail-reattach-open-layout-recents.png",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 67045,
+      "sha256": "2e155c17162cda8c6c47fcfa5f163aff485ba0c47681cd0cbfb53a7552d36280"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rail-reattach-open-layout-reconnected.png",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 163329,
+      "sha256": "7e71a715e813f8bf5a319152625555900d25b83a9cda2c0231dbe16db5e533b4"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rail-reattach-settings-layout.xml",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 25189,
+      "sha256": "2f9b3e81eb959b6963f5f2f5ae46e568c4b00ee23832fc6c48889cd1e4dfc2f1"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rail-reattach-settings-restore.xml",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 25188,
+      "sha256": "e4a47f13b3a94291194d78c041acb51818277085bbad98db083713d9abbf72fb"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rail-reattach-settings-retry.xml",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 22376,
+      "sha256": "ca96438bf88eb3901f6495688363279970a95189a9c061698e02534f7d5005d6"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rail-reattach-settings-toggle-check.xml",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 25188,
+      "sha256": "e4a47f13b3a94291194d78c041acb51818277085bbad98db083713d9abbf72fb"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rail-reattach-stable-clock.png",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 490084,
+      "sha256": "552f9f8fb80ccd032e0c898ca8b75f8cb6763dc245d1df8ae35daf0fc08404cb"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rail-reattach-stable-first.png",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 154268,
+      "sha256": "dfdbb0bcc988b6c403ef6e1a12687a8c6eed7fedabea82fba4e6ec7fc4fa0ab7"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rail-reattach-stable-horizontal-focus.png",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 179849,
+      "sha256": "494cd8595bb0e84c2064aeae54794e4e8ee0bb0aa25b3042fe434ad42828610e"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rail-reattach-stable-horizontal-open.png",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 177002,
+      "sha256": "68e06af6a69b34b7d4fc16e5ecac78547c09a4cccbf3a67b765089c04006117f"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rail-reattach-stable-launcher.png",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 634221,
+      "sha256": "e28cf97a259cc089827ea2d0eface3cdd074ebfb18dd8771520291b8ba67aff7"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rail-reattach-stable-vertical-focus.png",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 532068,
+      "sha256": "a4c2d34a7e9e075f0670c5ecfdafb903c6ebc7699186adcf825955da6ce19274"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rail-reattach-stable-vertical-open.png",
+      "kind": "rail-owner-refinement-stable-runtime",
+      "moduleBuildId": "898fc65877998a07a091887299c3e02b133ecc3f3b0317e3d662303988184aaf",
+      "context": "Stable native-layout smoke and separate Open apps layout ON replacement-rail shortcut refresh. Temporary setting restored exactly. Partial/early frames excluded; see rail-ownership-validation.md. Not frozen rc7.",
+      "bytes": 437704,
+      "sha256": "3182c47c546d06abf6efd768cef0bb0768720f81fb55378f5018d9b8abf45208"
     }
   ]
 }

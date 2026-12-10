@@ -40,4 +40,9 @@ A local debug APK has a different signing identity from the maintainer's release
 
 Use [testing](testing.md) for chronological source-specific observations and [acceptance audit](acceptance-audit.md) for open requirements. A setting that persists or an adapter that registers does not establish negotiation behavior: the resolution preference still lacks an observed override in the DHU developer connection. Likewise, stock GMS/microG coexistence is not a microG-only ROM certification, and a synthetic paused media fixture does not establish active audio or all service reconnect behavior.
 
-For rollback, disable the module and restart affected processes, including a reboot for framework scope. Permission grants already made are not automatically undone by removing hooks. No physical driving or real head-unit test is claimed.
+
+## Slow startup or System UI ANR in the API 36 lab
+
+The rc5 stable boot-20 run records System UI/Phone/other-service failures, a missed twenty-second teardown acknowledgement and later an Android-killed AA shared provider. A fully rebooted AA-Mods-disabled control (boot 21) also records system_server pre-watchdog, System UI/Phone/GMS/Bluetooth service failures. These broad boot symptoms do not require module injection, but the control does not measure additional AA/module startup cost or establish a precise environment cause. A warm retry renders; neither that retry nor an empty earlier crash buffer converts the cold failure into a pass.
+
+Preserve the device boot count, Vector enable/scope state, ANR subjects/stacks and timestamped startup stages. Wait for framework and UI readiness before an app-start attempt; ADB becoming online or sys.boot_completed alone may precede usable System UI in this VM. Do not mask failures by broadly suppressing exceptions or increasing every timeout. The [candidate validation](candidate-validation.md) retains the current qualified result.

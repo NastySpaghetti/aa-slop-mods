@@ -1,5 +1,13 @@
 # Current local candidate validation
 
+## Current rc9 — clean archive and source-specific runtime evidence
+
+Frozen source `3aae746e1fbce8b000316d3698ed84489b2b9968`, version 0.2-rc9/code 11, module build `244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16`. A new attached clean checkout passes 46 JVM tests, both assemblies and release vital lint in 1m53s; 42 source-only fixtures and actionlint also pass. The 18-file archive contains logs, 11 test reports, signatures and provenance. Debug SHA-256 `1b2dd55206720991dacfcbb7f7621ed30ffbec86c0ebc65dd3d82cb59f3b9b3f`; unsigned release SHA-256 `9a4e61946c1a27ff1a8a464bc307680b0acc63735c1971ca916a0a0c53c26745`.
+
+[Current rc9 runtime validation](rc9-runtime-validation.md) records all-profile core H/V/controller/glyph/no-Back/reconnect, current-framework stable/beta host-GPU startup, beta newer tabs/Clock/restricted gameplay and stable synthetic media/notification/call tests. Diagnostics UI and independently saved beta report pass. Four deterministic view-ownership regressions cover the same-fragment callback gap; separate trial evidence remains labeled separately. Older-framework qualifications still apply to the earlier core H/V runs; later fresh-framework runs have their own narrower scope.
+
+Acceptance is open: native game controller-only return is not established, intentional startup-abort native failures remain, optional combinations and hardware-dependent behaviors are not all verified, and the requested hardware-limit decision is pending. The rc8 stable 15-minute monitor remains an rc8 result. No old test is relabeled rc9 and no feature is removed to avoid testing. Historical candidate records follow.
+
 ## Replacement rc8 — clean build archived; core runtime checks pass on all three profiles
 
 [Exact archived rc8 runtime evidence](rc8-runtime-validation.md) now passes H/V rail geometry, glyphs, ordered controller activation, representative native return and actual reconnect on all three exact supported profiles. Legacy additionally passes active phone handoff/touch; stable passes empty-client cleanup and actual recovered input. Framework hooks remain from earlier frozen candidates; cold startup and full acceptance remain open. Trial evidence is not substituted.

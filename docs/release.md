@@ -1,6 +1,8 @@
 # Local release candidate and update policy
 
-Current candidate is **0.2-rc8/code10**, frozen source `7010277`; see [release assessment](release-assessment.md) for exact identities and open acceptance. Its clean-checkout42 JVM tests, both assemblies/release vital lint,42 source-only fixtures and actionlint pass. The17-file archive is `artifacts/release-candidates/0.2-rc8-7010277`. Debugv2 uses the existing local certificate; release is unsigned. Exact freeze-byte core rail/input/reconnect checks pass on all three supported profiles, with warm-runtime/older-framework qualifications. Full runtime acceptance remains open; see [the source-specific record](rc8-runtime-validation.md). Earlier sections below are historical; no publication is authorized.
+Current candidate is **0.2-rc9 / code 11**, frozen source `3aae746`. The [release assessment](release-assessment.md) gives exact identities and open acceptance. Its clean checkout passes 46 JVM tests across 11 suites, debug/release assembly and release vital lint; 42 source-only fixtures and actionlint pass separately. The immutable 18-file archive is `artifacts/release-candidates/0.2-rc9-3aae746`. The installable debug APK uses the same local certificate as the field build; the release APK remains unsigned.
+
+[Exact rc9 runtime evidence](rc9-runtime-validation.md) covers core H/V rail/input/no-Back return/reconnect on all three supported profiles; current-framework stable and beta host-GPU startup; beta native tabs, Phone Apps/Clock and restricted-sensor gameplay; stable synthetic media controls/close/reopen and notification muting with simulated-call preservation. These are bounded observations, not hardware certification or universal feature acceptance. The game's controller-only return, native initialization-abort failure, remaining optional combinations and hardware limits stay open. Earlier sections below are historical. No push, PR or publication is authorized.
 
 ## Replacement rc6 freeze
 

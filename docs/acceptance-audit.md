@@ -35,3 +35,6 @@ These entries preserve the original requirements. Broader combinations are not p
 | Final handoff | Current handoff source/APK/lineage checks pass; release/README/development summaries are reconciled. Final acceptance still depends on the open rows | Focused review of final source diff, current docs/provenance, Git state and acceptance rows; no repeat of already-passing runtime matrices without a relevant change |
 
 Await the requested hardware-limit decision without treating elapsed time as approval. Keep the goal active while independent local work remains. Do not mark complete based on build, snapshots, handshake, registration or historical successes alone.
+
+## External validation handoff
+

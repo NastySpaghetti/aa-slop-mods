@@ -9081,6 +9081,142 @@
       "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
       "bytes": 235,
       "sha256": "fa9e5cd7856088358b0202fd6d512a55279f94c856a46b3817b15fe4bf33acd8"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-freshboot-before-id.txt",
+      "kind": "fresh-rc8-framework-qualified-recovery",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 38,
+      "sha256": "05fde2bdbb1813603a7bb8e0f9d365e88ec893209b651f9fe936558fac1a35f9"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-freshboot-current-id.txt",
+      "kind": "fresh-rc8-framework-qualified-recovery",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 38,
+      "sha256": "89608efe328a6c3be02d38653fba8d7012b186c9c8c0eb9159993a3774ecac71"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-freshboot-early-anr.txt",
+      "kind": "fresh-rc8-framework-qualified-recovery",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 483906,
+      "sha256": "9f7c6f300503e4c6c111382e131a1ccc2ce0702d9b04476a4e075901de38e8cd"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-freshboot-final-epoch.txt",
+      "kind": "fresh-rc8-framework-qualified-recovery",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 7970647,
+      "sha256": "1d04c9cd80b588bd71035c5bedb7d881e973ee4708c99d5cdee4da8db78e8a3c"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-freshboot-initial-epoch.txt",
+      "kind": "fresh-rc8-framework-qualified-recovery",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 6183062,
+      "sha256": "f2ded373218eb58bb78a7f97c55fa135ded7cbb47e9ce9d8f602d6a56008221e"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-freshboot-later-epoch.txt",
+      "kind": "fresh-rc8-framework-qualified-recovery",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 7969234,
+      "sha256": "804a1e9c71fc007a934121d832d21585c1a6ad5c21f7be31a3836da8c37dba52"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-freshboot-module-sha.txt",
+      "kind": "fresh-rc8-framework-qualified-recovery",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 155,
+      "sha256": "6de985e861f15001e6a9c1902ebf05523319d285b9eae90fe380f0c787b9078c"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-freshboot-phone-startup-anr.txt",
+      "kind": "fresh-rc8-framework-qualified-recovery",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 59952,
+      "sha256": "ee4622b7464f03c450cc51466a982f6ff868f8443d0cfae93ce0778f0a2124fb"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-freshboot-projection-epoch.txt",
+      "kind": "fresh-rc8-framework-qualified-recovery",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 7704451,
+      "sha256": "7be2c4032977c3dc612c788b0e26e74b9a10aeef14aed1fd4b9deca36e38f435"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-freshboot-projection-marker.txt",
+      "kind": "fresh-rc8-framework-qualified-recovery",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 15,
+      "sha256": "4d935fcacb87f273d38ec92a44fa840d7b0fec709a38b2ca0e94f6278e80e20a"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-freshboot-scope.json",
+      "kind": "fresh-rc8-framework-qualified-recovery",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 235,
+      "sha256": "fa9e5cd7856088358b0202fd6d512a55279f94c856a46b3817b15fe4bf33acd8"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-freshboot-vector-modules.txt",
+      "kind": "fresh-rc8-framework-qualified-recovery",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 6427,
+      "sha256": "41c32e33a78e387796a639ccd76a926cbb884e1460c2cb1570776226e36383f6"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc8-freshboot-first.png",
+      "kind": "fresh-rc8-framework-qualified-recovery",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 11940,
+      "sha256": "74de8b0c56bcd7bc919f079ea6f062ed8b37abd0f0057969ecc36bbf0e017c2c"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc8-freshboot-open.png",
+      "kind": "fresh-rc8-framework-qualified-recovery",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 57523,
+      "sha256": "95fe75906f6ee5780edd3c84d99844e10487d67c40266b30cd32b9b6a5dec2c3"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc8-freshboot-ready.png",
+      "kind": "fresh-rc8-framework-qualified-recovery",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 139900,
+      "sha256": "be9925ac3a2b74b6f3e15cc4a312c4a1b0f69c5f5d3ac1176f617684ef65e9ed"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc8-freshboot-settled.png",
+      "kind": "fresh-rc8-framework-qualified-recovery",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 153856,
+      "sha256": "85cd83d5f44dc665b8527f8ec1b9b27ec3a8c6080bee8e8ee75c02b3f06dd294"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc8-freshboot-touch.png",
+      "kind": "fresh-rc8-framework-qualified-recovery",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 155351,
+      "sha256": "5e3816ffadbf8870e3890f286c5b3ad14ef5225f39a63f1c55909a083345f038"
     }
   ]
 }

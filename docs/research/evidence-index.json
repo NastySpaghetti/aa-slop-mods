@@ -12288,6 +12288,166 @@
       "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
       "bytes": 100353,
       "sha256": "14fff1e7d3f174e8317e2cffd5c5d8be1ef81b4cf38a2bfa08a721f63878b501"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-microg-disabled-gms-aa-pid.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 6,
+      "sha256": "65bf6277d0cebeca5ebd0bc7bcd4589d779105d6948f53fc7ca5042237d43ae2"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-microg-disabled-gms-boot-id.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 38,
+      "sha256": "838795ad9ed523e2014ed0ee96630b2aa8be149ccd067371381aeadb7a08433d"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-microg-disabled-gms-boot-log.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 2766383,
+      "sha256": "e570a423a9d224df7cdbeb38f9593836e2d78d1df327870391cb7f56dc84d910"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-microg-disabled-gms-enabled.xml",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 783,
+      "sha256": "4c5d177ac11a4657a5407709517925a29fbcdda5542b9aad497e780697cec0b8"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-microg-disabled-gms-original-state.json",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 73,
+      "sha256": "f939658b697533c83b8429b9d70e413eb876f28dfedfbe1fe694e429d4a1e196"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-microg-disabled-gms-original.xml",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 803,
+      "sha256": "685047280679aa8cc7c5740d3f5a0fa732f574c14ccd6260d1c42b5b8bff793e"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-microg-disabled-gms-package.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 1830181,
+      "sha256": "e9e6d47ebae082a78831b7cbfc8e49196635b7549e7068b6de08497cf30b893a"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-microg-disabled-gms-process.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 6,
+      "sha256": "b9bfc7df3515d2c4cdafb616affc744132f3c7d62acf92b6b5eec544ea2d1dc1"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-microg-disabled-gms-projection-log.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 3509318,
+      "sha256": "cd9f990617bf61a4af35dec7fc429ae92ecc78d260afc588f5fcf8913a861431"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-microg-disabled-gms-restoration.json",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 96,
+      "sha256": "7c642b9349a4f9ee9c1b2218edd3dfac182caf893b7163125d9399bfa4cf58f7"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-microg-disabled-gms-restored.xml",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 803,
+      "sha256": "685047280679aa8cc7c5740d3f5a0fa732f574c14ccd6260d1c42b5b8bff793e"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-microg-disabled-gms-scope.json",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 235,
+      "sha256": "fa9e5cd7856088358b0202fd6d512a55279f94c856a46b3817b15fe4bf33acd8"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-microg-disabled-gms-startup-log.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 2843172,
+      "sha256": "3dc353f9cb9ba6379da26f99da825dc91b0e5756e242297e041fd1a8ff7ffcea"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-microg-postboot-disabled-after-package.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 1830142,
+      "sha256": "9daaa8c8a192de030717c67ce7063db1549f63fe50187534209fa4eec2b31a4a"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-microg-postboot-disabled-before-package.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 1830218,
+      "sha256": "f113765582d062afb2de47ce6f3be210a0920e07846a50b2bf9ec08611cbefed"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-microg-postboot-disabled-gms-process.json",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 57,
+      "sha256": "86562e8c5e2209dcf8020210822ff359e8da6326ab72937b97326bfa115395ce"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-microg-postboot-disabled-log.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 3597048,
+      "sha256": "0c0d7a9fe2db78ca6160dcba4db10e39fc01e706e55679357c58680d55f5d034"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-microg-postboot-disabled-marker.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 15,
+      "sha256": "51d4a2b8cb94a03d2d41486b335702a16a9b55c89fca11c327c29dcbcdffd985"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc9-microg-disabled-gms.png",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 190241,
+      "sha256": "f64818fb90200e4268fa45cce9d4f08688892ba81dd13419fc3d3bd01f0a104f"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc9-microg-postboot-disabled.png",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 176291,
+      "sha256": "ec3f37055693da8e562bef80a48f6803e023742f71f3b049d1cdf6cb1ec6b5cd"
     }
   ]
 }

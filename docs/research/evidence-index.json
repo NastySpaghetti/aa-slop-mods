@@ -12224,6 +12224,70 @@
       "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
       "bytes": 178962,
       "sha256": "4aeba3389e6ce3c1731aa8e7b8023b3107edd71f507ce819be28ea73e6716c26"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-custom-tile-enabled.xml",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 1213,
+      "sha256": "04ac3e629c4c36ce3a4e56c71263d8b5e2b70f7c40818e02d7055523c5d77e51"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-custom-tile-fixture.html",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 241,
+      "sha256": "1d5d1431fede6880b067b9ed7008f044faab6337626243ef0ddc66c9a44ac414"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-custom-tile-log.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 4829235,
+      "sha256": "4578d249bcc9777f96633094ae67b3a9055dd0dbfb291c4eb96b77838e2aaddb"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-custom-tile-original.xml",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 803,
+      "sha256": "685047280679aa8cc7c5740d3f5a0fa732f574c14ccd6260d1c42b5b8bff793e"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-custom-tile-restored.xml",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 803,
+      "sha256": "685047280679aa8cc7c5740d3f5a0fa732f574c14ccd6260d1c42b5b8bff793e"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc9-custom-grid.png",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 660090,
+      "sha256": "c37071d2a72a4d99fd3b40fbf7096ecb69852074b3dd1c191a2be15a125bfa57"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc9-custom-open.png",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 94134,
+      "sha256": "ccccc95ecaad1c36f3c7854cdc25283567191fbe8cfd47963463c937134732db"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc9-custom-touch.png",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 100353,
+      "sha256": "14fff1e7d3f174e8317e2cffd5c5d8be1ef81b4cf38a2bfa08a721f63878b501"
     }
   ]
 }

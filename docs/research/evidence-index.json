@@ -10857,6 +10857,190 @@
       "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
       "bytes": 8574,
       "sha256": "ddc1aadf53b5f5058dfdfb466f7dd5dff3794b3811dcea0777e4712e9d4c0465"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-stable-media-after-close-state.txt",
+      "kind": "rc9-stable-cold-start-and-synthetic-media",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 2604,
+      "sha256": "1bb77abcda53e283d59a79c48609a59e2354f3c452e8f2c1512004b1b5224fab"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-stable-media-before-close-state.txt",
+      "kind": "rc9-stable-cold-start-and-synthetic-media",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 3388,
+      "sha256": "188cee7e6f2dccb166424e7256a9331aa32c3a0b58ae820bdd52dcf53a3581f9"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-stable-media-close-marker.txt",
+      "kind": "rc9-stable-cold-start-and-synthetic-media",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 15,
+      "sha256": "2543344478ce68406d6daec653c3ca2658517ab6871a23c76e58351e92e75148"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-stable-media-close-observation.json",
+      "kind": "rc9-stable-cold-start-and-synthetic-media",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 786,
+      "sha256": "aeef8cf02453215053368a9d4e7c7e3336841e1472747bf1b1f7ddd1021f5c48"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-stable-media-fixture-provenance.json",
+      "kind": "rc9-stable-cold-start-and-synthetic-media",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 611,
+      "sha256": "acce588ec30255bbc7e41e6f901ba1d896208285a9eb6ec73320b02c20cf2070"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-stable-media-paused-again-state.txt",
+      "kind": "rc9-stable-cold-start-and-synthetic-media",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 3387,
+      "sha256": "7e6e181a4779667f18dce63f7da5b2563a5fce06eb753424a2157802d7337f19"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-stable-media-paused-state.txt",
+      "kind": "rc9-stable-cold-start-and-synthetic-media",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 3386,
+      "sha256": "7b428653d7dd3f90d0750f49cadf5fa476ecee8ada4ffe029c5420ee2037dfbf"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-stable-media-playing-state.txt",
+      "kind": "rc9-stable-cold-start-and-synthetic-media",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 3388,
+      "sha256": "135d0a0a451e5bfb085e8a8f9b370acc605e88408b5c62bd4bf1d28363087592"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-stable-media-reopened-state.txt",
+      "kind": "rc9-stable-cold-start-and-synthetic-media",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 3387,
+      "sha256": "fce92279f8d235bf4eb98f4b5f0b3d53b0d38cf31b8aedde89c26272eb6c891b"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-stable-freshboot-final-epoch.txt",
+      "kind": "rc9-stable-cold-start-and-synthetic-media",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 5476808,
+      "sha256": "350c404d5bbd63a45d8e0863834c6fe1632a599134097a7dbcf2e6fd06d4c4e7"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-stable-freshboot-first-epoch.txt",
+      "kind": "rc9-stable-cold-start-and-synthetic-media",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 3506067,
+      "sha256": "69fe23dfed68765e271329501f99d4ba2d42d61f61b06c9fc3fba0065e50da54"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-stable-freshboot-id.txt",
+      "kind": "rc9-stable-cold-start-and-synthetic-media",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 38,
+      "sha256": "8b20de74e0fbd869e8e4bd55eaa2ca8b279992e82b39b44ae04d1f1cbcfb6c1e"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-stable-freshboot-projection-marker.txt",
+      "kind": "rc9-stable-cold-start-and-synthetic-media",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 15,
+      "sha256": "baa92d49b4c8d6563fe1ccd40f5161ee7da959fcfad3f941d8d1fc01cf5567c3"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-stable-freshboot-vector-modules.txt",
+      "kind": "rc9-stable-cold-start-and-synthetic-media",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 15385,
+      "sha256": "fa8b438bab7f91b5631ac89a5db9292119b790098f8d4b19036bf0ee75bfb2d8"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/fixture-review-rc9/declared-fixture.apk",
+      "kind": "rc9-stable-cold-start-and-synthetic-media",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 6118362,
+      "sha256": "bc4abe6635d982a69836e44d2953e4fcbd34ed6c0cdd45d2119841f1adad1436"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/fixture-review-rc9/decompiled/sources/uk/noammm/aamods/fixture/FixtureMediaService.java",
+      "kind": "rc9-stable-cold-start-and-synthetic-media",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 2676,
+      "sha256": "5667ae287979ecce9021f7576043c859a7fc414694949cc854608b8df5b316db"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/fixture-review-rc9/jadx.log",
+      "kind": "rc9-stable-cold-start-and-synthetic-media",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 664,
+      "sha256": "c5b122ffacbb34cf2a2b345ce04e9667c153761174cef959e1b5eb50a5ce752e"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc9-stable-media-closed.png",
+      "kind": "rc9-stable-cold-start-and-synthetic-media",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 210795,
+      "sha256": "d2d7edf7da5eb4e8460f6b9f350176a8bea916bc471b04486615e3b709da2e67"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc9-stable-media-paused.png",
+      "kind": "rc9-stable-cold-start-and-synthetic-media",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 71547,
+      "sha256": "d155a8ffa1154602794b890f2085d87febc66729a49ac53bff7b00994ff27533"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc9-stable-media-playing.png",
+      "kind": "rc9-stable-cold-start-and-synthetic-media",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 72663,
+      "sha256": "639ddfd5ec432fba646737b7bc1a57dd3181806249526a5c0cdff64daf661a0c"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc9-stable-media-recents.png",
+      "kind": "rc9-stable-cold-start-and-synthetic-media",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 93691,
+      "sha256": "c3955661f1c7cd32737bee29d53c9a6683ec6eedf04dbb7fee8f97e211e9d260"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc9-stable-media-reopened.png",
+      "kind": "rc9-stable-cold-start-and-synthetic-media",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 72791,
+      "sha256": "eeb43efc592e82b723ce7c055c203ed9f775a4ecef13273bcbdaf248ddf4b099"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc9-stable-freshboot-launcher.png",
+      "kind": "rc9-stable-cold-start-and-synthetic-media",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 189034,
+      "sha256": "e1483e1a3a56c0f144fd033d9788b6265105f4a25de53e153957d0c91a3b3e55"
     }
   ]
 }

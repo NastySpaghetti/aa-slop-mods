@@ -6,6 +6,11 @@ The change fixes same-fragment replacement-view callback ownership, with four de
 
 Current rc9 additionally passes a full host-GPU API36 beta boot with fresh framework loading, restricted-sensor Diamond Rush input and touch return to its library. A later current-byte beta run passes directional Up/native Back focus/controller click return from both title and active gameplay. Rotation-only access remains unverified; see [the precise record](rc9-runtime-validation.md).
 
+Later exact rc9 results in the same runtime record cover all-profile interrupted empty-client recovery, stable active DHU-to-phone handoff/cleanup, notification on/off with simulated-call preservation, default-media dashboard contrast, disabled Google-app projection,60/30 encoder configuration contrast, real News preservation with synthetic tile filtering, and local custom web-tile JavaScript/touch. Fresh-framework microG routing also projects with stock GMS disabled after boot; it remains a configured-VM case, not microG-only firmware certification. Preferences/package states were independently restored, including persisted GMS state after a reboot restoration discrepancy.
+
+The immutable archive's provenance.json retains its build-time runtime-pending field. Later acceptance evidence lives in rc9-runtime-validation.md and the indexed retained files; the archive is not rewritten. Current app source remains byte-identical in Git to the3aae746 freeze. The delivery-boundary check independently verifies APK hashes,46/0/0 archived JVM totals, baseline constant preservation, unchanged production dependencies and retained lineage/configuration blobs. That check does not prove full semantic/hardware acceptance.
+
+
 ## Prior rc8 assessment
 
 Current candidate: **0.2-rc8/code10**, source `7010277a7c4e8571917cd1325452a5a224ba91a5`, module build ID `87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7`. The new attached clean checkout passes42 JVM tests across10 suites, both assemblies and release vital lint in2m24s; separately42 source-only fixtures and actionlint pass. Hosted CI has not run.

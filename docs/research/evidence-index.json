@@ -12496,6 +12496,13 @@
       "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
       "bytes": 245,
       "sha256": "496929d8db7f641fd2e34372c0de20b5e117a6e660e2105145478ceaed873252"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-final-delivery-boundary.json",
+      "kind": "delivery-boundary-review",
+      "bytes": 973,
+      "sha256": "402ef3fcbef6b6ce419b65fe549fc8d692fe129b2477e06f92ba59f977f62ac0"
     }
   ]
 }

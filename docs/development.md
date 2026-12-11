@@ -16,11 +16,11 @@ On Windows:
 ./scripts/Invoke-Build.ps1 -JdkHome 'ABSOLUTE_PATH_TO_JDK_17'
 ```
 
-The default tasks run unit tests and assemble the debug APK. Pass `-Tasks @('assembleRelease')` for a local release build. The upstream release signing configuration uses the local debug key; it does not provide the maintainer's original signing identity or guarantee in-place updates over their release.
+The default tasks run unit tests and assemble the debug APK. Pass `-Tasks @('assembleRelease')` for a local release build. The upstream baseline signed its release build with the local debug configuration. This branch leaves release assembly unsigned; only the local debug APK is installable with the recorded development key. Neither supplies the maintainer's signing key or guarantees in-place updates over upstream releases.
 
 The script scopes JAVA_HOME/ANDROID_HOME/PATH to the invocation and restores them on exit. A host PATH containing quoted/space-bearing entries caused a Gradle test JVM to interpret part of a path as its main class. A minimal task-local PATH and a fresh single-use daemon resolved that environmental failure; no global environment or Java installation was replaced.
 
-Initial compatibility tests cover exact identity rejection, unknown-feature rejection, SHA-256 behavior, reverse-order hook rollback with preserved primary failure, and empty-registration rejection. Five tests pass. Tests do not certify Android Auto runtime behavior.
+Initial compatibility tests cover exact identity rejection, unknown-feature rejection, SHA-256 behavior, reverse-order hook rollback with preserved primary failure, and empty-registration rejection. Five tests passed at that initial checkpoint. Current rc9 clean-archive results are46 JVM tests across11 suites and42 source-only fixtures; see candidate-validation.md for tasks, signatures and identities. Tests do not certify Android Auto runtime behavior.
 
 ## REA and offline analysis
 

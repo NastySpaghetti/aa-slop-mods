@@ -11265,6 +11265,102 @@
       "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
       "bytes": 150295,
       "sha256": "f54c9c297e1c03187ad535f8a82ba6b4e6b67bd5efe74084b160619a9fe62c25"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-stable-phone-before-pid.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 7,
+      "sha256": "2e4c301c63cba59d875b5bf51405573eb24b7e617be91161a7175280e07ff54f"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-stable-phone-cleaned-listeners.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 268,
+      "sha256": "9454e456abad971e99dd56b45839b999ac5a72ea6ba8f37ed1f8d55a1ca40766"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-stable-phone-cleaned-log.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 5836481,
+      "sha256": "1e1fa912a49989b7d60101ffdd8b0c435b844662623c65ca67bd061fc21ac732"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-stable-phone-final-listeners.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 362,
+      "sha256": "cd65111ad6e580e6e397aa1e8b1ccfffedcbfc6b03632999584a659b35f38464"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-stable-phone-final-log.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 4503538,
+      "sha256": "05aa9d1d05f21c0f498148b06c363424d00aad6b33492bb2720bae34f7639a34"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-stable-phone-final-pid.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 7,
+      "sha256": "2e4c301c63cba59d875b5bf51405573eb24b7e617be91161a7175280e07ff54f"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-stable-phone-marker.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 15,
+      "sha256": "41c72d1dc19e6d670be1e8610d970eb930c5cbe50ee6e0dfab8b17944943f182"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-stable-phone-open-activities.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 66287,
+      "sha256": "d635b64272e501abc5c87134c39e44b1dec7644dc57fcf907f94142b01acf61c"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-stable-phone-open-log.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 4643346,
+      "sha256": "4f3cc630ddb740528f77753caf5952f173b9f49a09ac0884d38e64236c8b156e"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc9-stable-phone-open.png",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 958534,
+      "sha256": "bda923c31a9cf407c11a31401fbcb2f0acf639d07188cf650c282a6c2456c172"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc9-stable-phone-recents.png",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 813897,
+      "sha256": "cabea3ea0de66021514cd3f61c1e5da0b7b96e4dbbf73ee8b94ad538a0efc103"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc9-stable-phone-recents2.png",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 195765,
+      "sha256": "8e16f8651950a0838c6b2a975b99994f1e92c29265d4228cab5f1729a4a58147"
     }
   ]
 }

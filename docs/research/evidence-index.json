@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexedAtSource": "7010277 rc8 clean archive; all-profile core runtime and stable diagnostics; broader acceptance open",
+  "indexedAtSource": "3aae746 rc9 clean archive; exact rc9 runtime pending; earlier source-bound evidence retained",
   "description": "Selected local evidence only. Hashes identify retained bytes, not independent validation or broad compatibility. See testing.md for observations and limits.",
   "roots": {
     "lab": "Task-local lab outside source Git",
@@ -9953,6 +9953,198 @@
       "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
       "bytes": 201120,
       "sha256": "16463ada13fe328824b1d4f7fb568549014974becb68c54e5141e2eab370d0b6"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-api36-hostgpu-final-epoch.txt",
+      "kind": "rc8-stable-monitor-completion",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 5977402,
+      "sha256": "53e8586801b245a6fbdc15c0bd3b499fb59cab5b0c7baa91bc6fec7138b87e32"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-api36-hostgpu-postmonitor-epoch.txt",
+      "kind": "rc8-stable-monitor-completion",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 6072896,
+      "sha256": "d331fe31723af412e4c35d6a0aef6e96393f59bab7fccd6cde2190a24993e3d7"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-api36-hostgpu-postmonitor-reconnect-epoch.txt",
+      "kind": "rc8-stable-monitor-completion",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 5934733,
+      "sha256": "091c937e1f18ab65b747cf925ed3d491856048283c24f93ceedf8ad466f4ed00"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-api36-hostgpu-stable-monitor.jsonl",
+      "kind": "rc8-stable-monitor-completion",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 67138,
+      "sha256": "52199ac08b5abe47b1b9c9220e81fb59b6c6f3b0c7c1349461cdd9483d898e3e"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc8-api36-hostgpu-postmonitor-reconnect.png",
+      "kind": "rc8-stable-monitor-completion",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 170911,
+      "sha256": "6d7060413c405710efd86c358bcf3b861fa69579f51583d39a39506dd9f26739"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc8-api36-hostgpu-postmonitor.png",
+      "kind": "rc8-stable-monitor-completion",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 87765,
+      "sha256": "6180ff9429e132e227e2c0a01b4e8f4f1922a54dd7f7f796bcf8be526add3707"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc9-3aae746/aa-mods-0.2-rc9-debug.apk",
+      "kind": "rc9-clean-archive",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 7553159,
+      "sha256": "1b2dd55206720991dacfcbb7f7621ed30ffbec86c0ebc65dd3d82cb59f3b9b3f"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc9-3aae746/aa-mods-0.2-rc9-release-unsigned.apk",
+      "kind": "rc9-clean-archive",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 6123794,
+      "sha256": "9a4e61946c1a27ff1a8a464bc307680b0acc63735c1971ca916a0a0c53c26745"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc9-3aae746/build.log",
+      "kind": "rc9-clean-archive",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 9381,
+      "sha256": "bfb116d4a907b32d07b5bcf691768762fcb98ef9a74ad782b8b40bbc5125a48e"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc9-3aae746/debug-signature.txt",
+      "kind": "rc9-clean-archive",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 972,
+      "sha256": "0b928a6d44e4cfa45edca4ee686fa565b325f7ee5c880cd5342c4a0f469268df"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc9-3aae746/fixtures.log",
+      "kind": "rc9-clean-archive",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 1194,
+      "sha256": "52149618edbc0ce6372e8c54d60ffd26f462c3d86372a077cc39ad0aeb5dbcb8"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc9-3aae746/provenance.json",
+      "kind": "rc9-clean-archive",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 741,
+      "sha256": "d4500a1f177c6f0de0eff365d35570a0a15796841d8f5afd5cd9055b948b2b80"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc9-3aae746/TEST-uk.noammm.aamods.compat.CompatibilityTest.xml",
+      "kind": "rc9-clean-archive",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 957,
+      "sha256": "f0dfe95f8b3de56f3c3f69b4690e15826c2d89122c95ffef28fec417f8918923"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc9-3aae746/TEST-uk.noammm.aamods.compat.DeveloperSetupLaunchTest.xml",
+      "kind": "rc9-clean-archive",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 750,
+      "sha256": "82f71e45b2adb5b628f1f489962ef94dfd6b373172ec8f360dcb79fde27d589a"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc9-3aae746/TEST-uk.noammm.aamods.compat.NativeStartDispatchTest.xml",
+      "kind": "rc9-clean-archive",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 1055,
+      "sha256": "e42bf6a3bcc297ef042298fbb4981f012e1333c73a579179e59542ce2506115b"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc9-3aae746/TEST-uk.noammm.aamods.compat.RailLayoutContractTest.xml",
+      "kind": "rc9-clean-archive",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 868,
+      "sha256": "a7f2412e8ea745db729d93a364248e7f127607c8ed00cdbb9c92c2903c058fa3"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc9-3aae746/TEST-uk.noammm.aamods.compat.RailViewOwnershipTest.xml",
+      "kind": "rc9-clean-archive",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 892,
+      "sha256": "686204f03e2b886142f5104929872ee31f2467590db90a06825594377f191455"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc9-3aae746/TEST-uk.noammm.aamods.compat.RegistrationPreflightTest.xml",
+      "kind": "rc9-clean-archive",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 921,
+      "sha256": "5f6e7b579ecc39c70078de9210f06362b540c4b2ccb2220bddf71dbb3f0691dd"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc9-3aae746/TEST-uk.noammm.aamods.compat.ReportIdentityTest.xml",
+      "kind": "rc9-clean-archive",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 1123,
+      "sha256": "2d7243c8a60584996f8ab770526b201ed9f62b34da4ff877af6250eedee60751"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc9-3aae746/TEST-uk.noammm.aamods.compat.ServerShutdownTest.xml",
+      "kind": "rc9-clean-archive",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 569,
+      "sha256": "00c4e2eb7dd8dd7574f104bce10a0d19b73d82fa57f875d158c922dfd1077341"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc9-3aae746/TEST-uk.noammm.aamods.compat.ServerStopRequestTest.xml",
+      "kind": "rc9-clean-archive",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 913,
+      "sha256": "a01d83ff6decc8acb0a033959eda8c681bc714970496e39511b6307e68af6860"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc9-3aae746/TEST-uk.noammm.aamods.compat.ServerTeardownTest.xml",
+      "kind": "rc9-clean-archive",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 1135,
+      "sha256": "224015a739e13fd0299939389e05fa70af2fc07a7d543404f485c7b7c0b94cb7"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc9-3aae746/TEST-uk.noammm.aamods.PhoneScreenTrustTest.xml",
+      "kind": "rc9-clean-archive",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 714,
+      "sha256": "1ace2375c1088d6a69a66c739981249aed9666f80579d86b05fc2a5617ced331"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/release-candidates/0.2-rc9-3aae746/unsigned-verification.txt",
+      "kind": "rc9-clean-archive",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 54,
+      "sha256": "191c571fdec14ff7a912a66097a6bdbe9dae1fd90930b31d90ff41f759c025dd"
     }
   ]
 }

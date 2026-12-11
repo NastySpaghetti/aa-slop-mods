@@ -1,4 +1,10 @@
-# rc8 local release assessment
+# rc9 local release assessment
+
+Current source freeze: **0.2-rc9/code11**, commit3aae746e1fbce8b000316d3698ed84489b2b9968, build `244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16`. Clean attached checkout passes46 JVM tests across11 suites, debug/release assembly and release vital lint in1m53s;42 source-only fixtures and actionlint pass. Archive `artifacts/release-candidates/0.2-rc9-3aae746` contains18 immutable files. Debug SHA256 `1b2dd55206720991dacfcbb7f7621ed30ffbec86c0ebc65dd3d82cb59f3b9b3f`, existing local debug signing verifies; unsigned release SHA256 `9a4e61946c1a27ff1a8a464bc307680b0acc63735c1971ca916a0a0c53c26745`.
+
+The change fixes same-fragment replacement-view callback ownership, with four deterministic JVM regressions and separate all-profile development runtime evidence. Exact archived rc9 runtime acceptance remains pending. Earlier rc8 now additionally has a completed host-GPU stable15-minute monitor and post-monitor Recents/reconnect evidence with current framework hooks; see [rc8 record](rc8-runtime-validation.md). Those results remain rc8-specific. Native early-abort, optional-feature, resolution and hardware/signing limits remain open. No feature removal, push, PR or publication.
+
+## Prior rc8 assessment
 
 Current candidate: **0.2-rc8/code10**, source `7010277a7c4e8571917cd1325452a5a224ba91a5`, module build ID `87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7`. The new attached clean checkout passes42 JVM tests across10 suites, both assemblies and release vital lint in2m24s; separately42 source-only fixtures and actionlint pass. Hosted CI has not run.
 

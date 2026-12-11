@@ -9561,6 +9561,222 @@
       "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
       "bytes": 201196,
       "sha256": "024a7fe2a3fc44b1bd12a599e32b3d2d062039bc04fc93f7bf8629feb6c2805c"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/lease-trial-stable-final-epoch.txt",
+      "kind": "rail-view-lease-trial",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 3410914,
+      "sha256": "b61c853b4b3e066f7c64fcad4981c673b5e742716587f8cdc0266a3b4b42fbb2"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/lease-trial-stable-first-epoch.txt",
+      "kind": "rail-view-lease-trial",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 3284466,
+      "sha256": "6e2dea17c030b54ec0f1287f28b580d31cb36f9854110480d54924049ae027ce"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/lease-trial-stable-first-marker.txt",
+      "kind": "rail-view-lease-trial",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 15,
+      "sha256": "41f5a4b503d39c51744a4db23b2c028cab64660af2eea8bf01a6bf170aa1b721"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/lease-trial-stable-quit-epoch.txt",
+      "kind": "rail-view-lease-trial",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 3420642,
+      "sha256": "33a2e6954209ccc2d54e20bd0361a074d78b45f517ecddc76c8c430fb746a2bb"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/lease-trial-stable-reconnect-epoch.txt",
+      "kind": "rail-view-lease-trial",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 3449128,
+      "sha256": "68527ce8aac0f334c7397b29d1ec53717555037b481997077cbea1f72dacac7d"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/lease-trial-stable-settings-after.xml",
+      "kind": "rail-view-lease-trial",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 652,
+      "sha256": "ea06d39ea141a22cc01f161b69c81a82b1faa055d4fb8bc505fae02fa1241d4e"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/lease-trial-stable-settings-before.xml",
+      "kind": "rail-view-lease-trial",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 652,
+      "sha256": "ea06d39ea141a22cc01f161b69c81a82b1faa055d4fb8bc505fae02fa1241d4e"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-view-lease-trial-8b8aeb5/aa-mods-rail-view-lease-debug.apk",
+      "kind": "rail-view-lease-trial",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 7553175,
+      "sha256": "21a0025ec637957cfe734e7f715ad6981e0683897e994e3e1a0adadc796d7a96"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-view-lease-trial-8b8aeb5/build.log",
+      "kind": "rail-view-lease-trial",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 4058,
+      "sha256": "19ba4af732336683c6b72c1a017660e4708015bb09cab9fa2e182689c7fa799a"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-view-lease-trial-8b8aeb5/provenance.json",
+      "kind": "rail-view-lease-trial",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 398,
+      "sha256": "38a6859159436ce62f25ebb08dcc9b52281804a5651fdd5dbf654bad07d94f41"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-view-lease-trial-8b8aeb5/TEST-uk.noammm.aamods.compat.CompatibilityTest.xml",
+      "kind": "rail-view-lease-trial",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 956,
+      "sha256": "ae3b491afa29afa21f302f11617505cb4787519eb1b2da08c94ac753239456ed"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-view-lease-trial-8b8aeb5/TEST-uk.noammm.aamods.compat.DeveloperSetupLaunchTest.xml",
+      "kind": "rail-view-lease-trial",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 754,
+      "sha256": "3f8a8e46b7e3477b5d71fcb30bd12cb91fcef0ec04f7fc101e6736d59b6c656b"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-view-lease-trial-8b8aeb5/TEST-uk.noammm.aamods.compat.NativeStartDispatchTest.xml",
+      "kind": "rail-view-lease-trial",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 1054,
+      "sha256": "cefc0808b149d5b09e0620665639ced7b55f3fc358cfe36ea7a94dd925e08684"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-view-lease-trial-8b8aeb5/TEST-uk.noammm.aamods.compat.RailLayoutContractTest.xml",
+      "kind": "rail-view-lease-trial",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 870,
+      "sha256": "426089e2f1bec3143a1b85275149f5920bd6ca5c00c3d5f775531b69ef631c42"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-view-lease-trial-8b8aeb5/TEST-uk.noammm.aamods.compat.RailViewOwnershipTest.xml",
+      "kind": "rail-view-lease-trial",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 894,
+      "sha256": "652f9b2a4a2cf8c964045ae7e104ecf9d741a145d9e199f5e0ef933fc17e0bd9"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-view-lease-trial-8b8aeb5/TEST-uk.noammm.aamods.compat.RegistrationPreflightTest.xml",
+      "kind": "rail-view-lease-trial",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 921,
+      "sha256": "1f3eb489f5ed2045f5cc401a43cd3f6038a5ae630aa8296b5295b84f4dc49dc1"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-view-lease-trial-8b8aeb5/TEST-uk.noammm.aamods.compat.ReportIdentityTest.xml",
+      "kind": "rail-view-lease-trial",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 1125,
+      "sha256": "7230957b28c2805866574d887a7e81ff53c0b7ed944e96106403315d9b7556f7"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-view-lease-trial-8b8aeb5/TEST-uk.noammm.aamods.compat.ServerShutdownTest.xml",
+      "kind": "rail-view-lease-trial",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 569,
+      "sha256": "12d62538ddb44717bad812d7115b73837b767073d75be18ed70cf38183f62eed"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-view-lease-trial-8b8aeb5/TEST-uk.noammm.aamods.compat.ServerStopRequestTest.xml",
+      "kind": "rail-view-lease-trial",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 913,
+      "sha256": "050b478cddcf4ad04cc7329560ce941f29dd6f3c5f897702d53e26b8c3d6986d"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-view-lease-trial-8b8aeb5/TEST-uk.noammm.aamods.compat.ServerTeardownTest.xml",
+      "kind": "rail-view-lease-trial",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 1133,
+      "sha256": "ccf6dbaf9ebccf43c6c2d3c220bea4a4cf9fa72dbdd40fe157e5ae0cb723cb9d"
+    },
+    {
+      "root": "lab",
+      "path": "artifacts/rail-view-lease-trial-8b8aeb5/TEST-uk.noammm.aamods.PhoneScreenTrustTest.xml",
+      "kind": "rail-view-lease-trial",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 714,
+      "sha256": "6f4ce4382beb0c1aa6cf9501c64cd23a005e2e80f53013be125ec8ab3a6bd2b4"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-lease-stable-closed.png",
+      "kind": "rail-view-lease-trial",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 207770,
+      "sha256": "91b39c6d747c4eaa3ebb6eb7c5ee61b0b99d32c163c66a7c204992949a490a0f"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-lease-stable-grid.png",
+      "kind": "rail-view-lease-trial",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 198966,
+      "sha256": "26c3bb914eb0a99fb687516351d05a97032277248768a2593b09eddf0210e6e5"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-lease-stable-maps.png",
+      "kind": "rail-view-lease-trial",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 86333,
+      "sha256": "511a4e460207fa484743b88a666b6ee158b5362a63968449bdc3219d3d7a2495"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-lease-stable-populated.png",
+      "kind": "rail-view-lease-trial",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 217761,
+      "sha256": "e250a98c136951b64bf53c9f1491bd6fdf6cdc9b51111d4383c05c8f135f2d21"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-lease-stable-recents.png",
+      "kind": "rail-view-lease-trial",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 86545,
+      "sha256": "2693a1375d4fa52d3428ab706d0795eea5afe013ad406b5ea3e7d020314e757b"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-lease-stable-reconnected.png",
+      "kind": "rail-view-lease-trial",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 211747,
+      "sha256": "89473e8bcc37fd099256bf4f2996baaa90b13a7dbed5029ee15e3871957df312"
     }
   ]
 }

@@ -9025,6 +9025,62 @@
       "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
       "bytes": 2954,
       "sha256": "92ffb47b6e8bfe12b6017b6a1801de8c7eac67f3ab656746dce091cc96a52f9a"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-native-connected-abort-dhu.txt",
+      "kind": "aa-process-unhooked-startup-control",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 602,
+      "sha256": "dd7bfa3682b7cfab46d85eeed77b6d5c75d6b7ae9f980cfdeedb7d4bf716a95f"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-native-connected-abort-epoch.txt",
+      "kind": "aa-process-unhooked-startup-control",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 5693207,
+      "sha256": "2d1d8fe4f849debfb9b4de4bae2023031cd02b44c129cac8c5def91da9b4d33c"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-native-connected-abort-events.json",
+      "kind": "aa-process-unhooked-startup-control",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 245,
+      "sha256": "a7e01a2dedcc685cc7ea6e34221906630d91a2637bb64cfe2d425034921cd793"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-native-connected-abort-marker.txt",
+      "kind": "aa-process-unhooked-startup-control",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 13,
+      "sha256": "815f2098e0f9763c4d779e79f7ca8b6aa4440a703be1481df996ae0d5210947e"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-native-connected-abort-native.txt",
+      "kind": "aa-process-unhooked-startup-control",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 2941,
+      "sha256": "fd58b778880cea1371b5a7a8f9d6c73d7614226de2baa88e581ec219ede3f18f"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-native-connected-scope-before.json",
+      "kind": "aa-process-unhooked-startup-control",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 235,
+      "sha256": "fa9e5cd7856088358b0202fd6d512a55279f94c856a46b3817b15fe4bf33acd8"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-native-connected-scope-restored.json",
+      "kind": "aa-process-unhooked-startup-control",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 235,
+      "sha256": "fa9e5cd7856088358b0202fd6d512a55279f94c856a46b3817b15fe4bf33acd8"
     }
   ]
 }

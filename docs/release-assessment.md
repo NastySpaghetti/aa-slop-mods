@@ -10,7 +10,7 @@ Exact archived rc8 passes [H/V rail, ordered dial activation, glyph, representat
 
 The settled stable Recents and three-tab launcher observations supersede the earlier rc7 transitional-frame gap for those destinations. They do not establish full media playback, cold startup, physical transport or optional-feature acceptance. Sections below describe prior rc7 evidence and retained issues; their source identities must not be assigned to rc8.
 
-Current rc8 also has a [Connected-transition-triggered initialization crash](research/stable-startup-disconnect.md): projection5951 dies after explicit early DHU quit, with native Unable to access car / OutOfCarLifecycle. This current-byte failure is distinct from the earlier toll-status stack and remains unresolved.
+Current rc8 also has a [Connected-transition-triggered initialization crash](research/stable-startup-disconnect.md): projection5951 dies after explicit early DHU quit, with native Unable to access car / OutOfCarLifecycle. A matching AA-process-unhooked control also dies in the pending native connection-initialization callback, with Car no longer connected. AA-process hooks are therefore not necessary for that timing-triggered failure in this configured VM; retained framework/environment effects remain qualified. The original toll-status stack and cold-start reliability remain unresolved.
 
 ## Prior rc7 assessment and retained open issues
 

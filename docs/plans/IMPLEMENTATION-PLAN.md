@@ -1,7 +1,7 @@
 # AA Mods implementation plan
 
 Prepared: 2026-12-10, Europe/Paris.
-Status: ready for execution; planning only so far. No implementation goal created.
+Status: implementation active; rc9 archived and delivered locally. Completion remains open. The unchecked phase lists below preserve the original planning checklist; current evidence and remaining work are tracked in [the acceptance audit](../acceptance-audit.md), not inferred from unchecked historical boxes.
 
 Architectural basis: [ARCHITECTURAL-PLAN.md](ARCHITECTURAL-PLAN.md).
 Source: `ImNoammm/aa-mods`, baseline `9c8eceb620e1a5bbec05e574217805b75fa5d68a`.
@@ -130,6 +130,13 @@ Suggested commits: `docs: publish compatibility and recovery guidance`; `build: 
 
 ## Execution record
 
-Planning completed: architecture and implementation checklist written; public source inspected at the baseline above. No code changes, tool installations, APK analysis, VM setup, or runtime validation yet. Fill in dated results and source commit references in implementation documentation as work proceeds.
+The original planning snapshot above was approved and implementation is active. Current checkpoint,2026-12-11:
 
-No goal has been created. The user can establish the implementation goal from the agreed architecture and this checklist.
+- Baseline/toolchain and original feature inventory: [baseline investigation](../research/baseline-2026-12-10.md), [development](../development.md), [architecture](../architecture.md).
+- Exact artifacts, REA/supplementary analysis and compatibility migration: [mapping findings](../research/mapping-findings.md), [compatibility](../compatibility.md), and source-specific research records. Three independently selected profiles are implemented.
+- Rooted phone VMs/Vector/actual DHU: [virtual lab](../research/virtual-lab.md). Host-GPU configured cases pass; software-rendered failures remain recorded.
+- Frozen candidate:3aae746,0.2-rc9/code11,clean archive and installable debug APK. [Candidate validation](../candidate-validation.md) records46 JVM tests,42 source-only fixtures, assemblies/lint and exact hashes.
+- Current runtime: [rc9 record](../rc9-runtime-validation.md) includes all-profile H/V/controller/glyph/no-Back/reconnect and interrupted-client recovery; stable fresh framework/media/notification/simulated-call/default-media/handoff cases; beta newer native tabs/Phone Apps/gameplay/directional native Back; diagnostics export. Observations from older bytes remain labeled separately.
+- Release/lineage: [release policy](../release.md), [lineage review](../research/lineage-review.md), [acceptance audit](../acceptance-audit.md). All work remains local. Physical/eligible-transport limits and required behavior gaps are open; local delivery does not claim full completion.
+
+The audit is the current requirement-by-requirement record. Neither this execution summary nor the original checklist substitutes for missing behavior evidence or user acceptance of external limits.

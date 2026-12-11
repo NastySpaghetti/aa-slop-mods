@@ -4,7 +4,7 @@ Current source freeze: **0.2-rc9/code11**, commit3aae746e1fbce8b000316d3698ed844
 
 The change fixes same-fragment replacement-view callback ownership, with four deterministic JVM regressions and separate all-profile development runtime evidence. [Exact archived rc9 core H/V/controller/glyph/no-Back/reconnect checks](rc9-runtime-validation.md) now pass on all three supported profiles; beta newer tabs and restricted-sensor Phone Apps/Clock rendering also pass. Broader runtime acceptance remains open. Earlier rc8 now additionally has a completed host-GPU stable15-minute monitor and post-monitor Recents/reconnect evidence with current framework hooks; see [rc8 record](rc8-runtime-validation.md). Those results remain rc8-specific. Native early-abort, optional-feature, resolution and hardware/signing limits remain open. No feature removal, push, PR or publication.
 
-Current rc9 additionally passes a full host-GPU API36 beta boot with fresh framework loading, restricted-sensor Diamond Rush input and touch return to its library. The controller-only game-return attempt is **not passed** and remains an explicit open case; see [the precise record](rc9-runtime-validation.md).
+Current rc9 additionally passes a full host-GPU API36 beta boot with fresh framework loading, restricted-sensor Diamond Rush input and touch return to its library. A later current-byte beta run passes directional Up/native Back focus/controller click return from both title and active gameplay. Rotation-only access remains unverified; see [the precise record](rc9-runtime-validation.md).
 
 ## Prior rc8 assessment
 

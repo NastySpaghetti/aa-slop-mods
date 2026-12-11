@@ -95,3 +95,8 @@ For each new supported artifact or rail lifecycle change, retain a settled first
 ## Entertainment Back-control acceptance
 
 For profiles/environments exposing native Entertainment, distinguish opening the library, actual gameplay input and returning from the game. Use a fresh current score/board as input evidence; saved high scores and title screens are insufficient. Check the visible native Back arrow during gameplay and after the round ends. For controller acceptance retain the selected arrow immediately before click and the settled library afterward; a focus ring on an audio/menu control or a click across a transition is not a pass. Record touch return separately. Never silently substitute hardware Back or an older candidate's observation. Current rc9 has restricted-sensor gameplay/touch return evidence, but its recorded controller-only game-return attempt remains open.
+
+
+### rc9 beta game-controller procedure refinement
+
+For Diamond Rush, wait for the title or active board to settle before selecting Back. Directional Up during loading/GO may precede a visible selection; do not click on that basis. Capture the native arrow's visible ring, then send controller click as a separate action and retain the settled GameSnacks library. Current rc9 passes this sequence at title and active gameplay. Touch used to enter/start the game does not prove controller-only launch/play. Do not equate the game-page sound/menu with native header neighbours: the exact beta template provides only native Action.BACK. Rotation-only access needs its own demonstrated path; a selected Back arrow that remains selected after rotation cannot prove that path. Preserve the earlier inconclusive attempt alongside the later bounded pass.

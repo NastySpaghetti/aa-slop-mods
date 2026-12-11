@@ -6,7 +6,7 @@ Frozen source `3aae746e1fbce8b000316d3698ed84489b2b9968`, version 0.2-rc9/code 1
 
 [Current rc9 runtime validation](rc9-runtime-validation.md) records all-profile core H/V/controller/glyph/no-Back/reconnect, current-framework stable/beta host-GPU startup, beta newer tabs/Clock/restricted gameplay and stable synthetic media/notification/call tests. Diagnostics UI and independently saved beta report pass. Four deterministic view-ownership regressions cover the same-fragment callback gap; separate trial evidence remains labeled separately. Older-framework qualifications still apply to the earlier core H/V runs; later fresh-framework runs have their own narrower scope.
 
-Acceptance is open: native game controller-only return is not established, intentional startup-abort native failures remain, optional combinations and hardware-dependent behaviors are not all verified, and the requested hardware-limit decision is pending. The rc8 stable 15-minute monitor remains an rc8 result. No old test is relabeled rc9 and no feature is removed to avoid testing. Historical candidate records follow.
+Acceptance is open: native game rotation-only Back access is unverified (directional Up/controller click passes at title and active gameplay), intentional startup-abort native failures remain, optional combinations and hardware-dependent behaviors are not all verified, and the requested hardware-limit decision is pending. The rc8 stable 15-minute monitor remains an rc8 result. No old test is relabeled rc9 and no feature is removed to avoid testing. Historical candidate records follow.
 
 ## Replacement rc8 — clean build archived; core runtime checks pass on all three profiles
 

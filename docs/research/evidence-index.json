@@ -12008,6 +12008,70 @@
       "kind": "static-analysis-inventory",
       "bytes": 1523,
       "sha256": "3945fcaa1dc1ddf38f10c455ce4542343f43775e3e602a538b4a675c2865354d"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-stable-disabled-apps-final-pid.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 6,
+      "sha256": "b138f3ee054540a6f0198f8410ad9a99c63c4c5ac1e9b60d1a417eaaca81e6ff"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-stable-disabled-apps-log.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 5068440,
+      "sha256": "a701c2dbf7a6bdbf116f14ea6c4950bf89f3fbd462bb86014b9a0b79bd4cc04f"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-stable-disabled-apps-marker.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 15,
+      "sha256": "d5d7828442d7c37c30719a3125f33d39da55db3073207075ba22e3c5cc64eca1"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-stable-disabled-apps-original.json",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 124,
+      "sha256": "b99bb333601d78846fc7ed99effe4eaa9fdd5b4eedfe4af5647a3b0431a4252d"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-stable-disabled-apps-ready.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 362,
+      "sha256": "d3cf30e1d7316dbd6a53dbf3afde06eca77ede450250eaec832cb83794cc118c"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-stable-disabled-apps-restoration.json",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 250,
+      "sha256": "3672fe1b6f1f712c4f81bd27a593745555b45db7ccf3abcf1cd952ace7511a1f"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-stable-disabled-apps-settings.xml",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 803,
+      "sha256": "685047280679aa8cc7c5740d3f5a0fa732f574c14ccd6260d1c42b5b8bff793e"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc9-stable-disabled-apps-grid.png",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 175742,
+      "sha256": "8acdfdaa043127323a9c08fd5a19072900f0f5d667d4054812f24bc84894f4f7"
     }
   ]
 }

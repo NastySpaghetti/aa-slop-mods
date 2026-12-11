@@ -34,7 +34,7 @@ Primary runtime: rooted API 36 Google APIs x86_64 VM with ARM64 translation, Mag
 | Frame-rate cap | Callback and AA's 30 fps limit observed | Encoded-stream measurement |
 | Resolution preference | Picker persists 480p; adapters preflight/register | Developer type-3 path bypasses native preference read; documented DHU supplies one size per display. See resolution-negotiation.md in research; actual cap remains unverified |
 | Driving restrictions | Sensor conversion and fusion callbacks execute in stationary VM | Sensor/moderator scenarios; no physical driving test |
-| Required Google apps | Package-status/assistant callbacks execute | Missing-app scenarios |
+| Required Google apps | Exact rc9 stable: Maps/Google/Speech disabled-user together, package/assistant override callbacks execute and three-tab launcher renders; original enabled/default states restored | Uninstalled packages, option OFF contrast and assistant functionality while Google is disabled remain unverified |
 | Assistant tiles | Synthetic Weather removal observed; real Google News media service intentionally remains | Additional layout/toggle checks |
 | Default apps | Exact rc9 stable: original YouTube Music dashboard contrasts with selected Declared fixture track; persisted choice and override callback verified, original preferences restored | Full navigation/media choice matrix; a preceding startup stall remains retained separately |
 | Notification muting | Exact rc9 stable: synthetic MESSAGING suppressed when enabled and visible when disabled; local emulator incoming/ongoing call categories allowed, with AA Answer/end and Telecom state verification | Audible calls and MEDIA/NAVIGATION category positives remain unverified; older rows retain their source scope |

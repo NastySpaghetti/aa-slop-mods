@@ -10809,6 +10809,54 @@
       "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
       "bytes": 236471,
       "sha256": "3ebe39e3d61325d3ff1785469b5ef0c3df5f7daa75394326ddf8e051388f5edd"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-beta-diagnostics-export.json",
+      "kind": "rc9-diagnostics-and-native-header-analysis",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 5311,
+      "sha256": "efa3732a118359e4fc5703b8fc298de4028baa962cfbdc2ec8ea3e9a94bfa6bf"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-beta-diagnostics-state.xml",
+      "kind": "rc9-diagnostics-and-native-header-analysis",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 6532,
+      "sha256": "2381d4ba32775bf622e3270779ae2fbe990eb821b1b3ff63166eee4d6005b6db"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-beta-game-header-static.json",
+      "kind": "rc9-diagnostics-and-native-header-analysis",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 1091,
+      "sha256": "7b89665045089d19c88dff229f84adc9c34baf7ac94b8ae1768feb60d9f32b6a"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc9-diagnostics-dialog-end.png",
+      "kind": "rc9-diagnostics-and-native-header-analysis",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 304479,
+      "sha256": "a8684307e4404225443ea7bcc7833e0f0c87f7f2545089824c0ad248f5bc6e00"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc9-diagnostics-dialog-top.png",
+      "kind": "rc9-diagnostics-and-native-header-analysis",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 272682,
+      "sha256": "2bb7f2c17afb415f524a8677fa116f574f60704e29e317ba9ce3b6c327af276a"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc9-diagnostics-dialog-top.xml",
+      "kind": "rc9-diagnostics-and-native-header-analysis",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 8574,
+      "sha256": "ddc1aadf53b5f5058dfdfb466f7dd5dff3794b3811dcea0777e4712e9d4c0465"
     }
   ]
 }

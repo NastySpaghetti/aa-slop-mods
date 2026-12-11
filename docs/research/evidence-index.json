@@ -9273,6 +9273,110 @@
       "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
       "bytes": 170,
       "sha256": "1639ffb0ac52ab0102270c92c49fb4ebf28430808d62d10e905847c3dd7bd0b2"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-api34-stable-boot-epoch.txt",
+      "kind": "independent-api34-stable-startup-attempt",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 2569502,
+      "sha256": "ad0b054afd4f1082504fc0cef31eef85af31307906e02dfa95c450a450001935"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-api34-stable-boot-id.txt",
+      "kind": "independent-api34-stable-startup-attempt",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 38,
+      "sha256": "2c52122e955b1af99c32698620760d0336194d13525468139d1af4c9761815b0"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-api34-stable-final-epoch.txt",
+      "kind": "independent-api34-stable-startup-attempt",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 3373064,
+      "sha256": "9135f00a03795467e9ca5edc055ff404a96069d4485570614c0f91cc5eb4cde3"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-api34-stable-first-epoch.txt",
+      "kind": "independent-api34-stable-startup-attempt",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 3137996,
+      "sha256": "74dd5bc4b011138ea0feda9a3e2e5f07c43099b21221b1a93cd66e10abbf471b"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-api34-stable-launcher-anr.txt",
+      "kind": "independent-api34-stable-startup-attempt",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 978327,
+      "sha256": "1e56b358ebf13c535bdf392353f9ef6e50e4579d125ef2c828eaafc15174a05a"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-api34-stable-module-sha.txt",
+      "kind": "independent-api34-stable-startup-attempt",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 155,
+      "sha256": "80f69b9367e0f7e1707cd5362af66bd3ff986adb859b34f6d72f74b0ba25c9a4"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-api34-stable-projection-marker.txt",
+      "kind": "independent-api34-stable-startup-attempt",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 15,
+      "sha256": "eb7b00dbaaf7f0350dc4c9252a253fd8d9e9077bb173b2b92e080cc1e516d167"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-api34-stable-settings-before.xml",
+      "kind": "independent-api34-stable-startup-attempt",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 652,
+      "sha256": "ea06d39ea141a22cc01f161b69c81a82b1faa055d4fb8bc505fae02fa1241d4e"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-api34-stable-vector-modules.txt",
+      "kind": "independent-api34-stable-startup-attempt",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 13319,
+      "sha256": "4fafe932dca374fde900bbfde498ee5232a135f092329673e3c8f6768d98bd15"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-restored-boot-epoch.txt",
+      "kind": "independent-api34-stable-startup-attempt",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 2501175,
+      "sha256": "776304f9a5c873a4fb979421e5fc15266751fe4eea79d5e9e88b5695ebdadabf"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-restored-boot-id.txt",
+      "kind": "independent-api34-stable-startup-attempt",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 38,
+      "sha256": "733ce612f73a3ab022f2411840223f8de6f2f636e3ebc33a8dc088be788b4ad7"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc8-api34-stable-first.png",
+      "kind": "independent-api34-stable-startup-attempt",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 12416,
+      "sha256": "c6f827b3c436ea5ad7696985f22aaa1bd538a39f3d689aa09a59b663a2afb56f"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc8-api34-stable-later.png",
+      "kind": "independent-api34-stable-startup-attempt",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 126098,
+      "sha256": "dfe5a6439bf735ed61d5a6c4befecb475f20de2b5b39c1be72a6e5f03fc4f491"
     }
   ]
 }

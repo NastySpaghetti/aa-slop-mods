@@ -58,6 +58,7 @@ import uk.noammm.aamods.compat.Compatibility
 import uk.noammm.aamods.compat.CompatibilityProfile
 import uk.noammm.aamods.compat.Registration
 import uk.noammm.aamods.compat.FlagValueType
+import uk.noammm.aamods.compat.RailViewOwnership
 import org.json.JSONObject
 import java.io.File
 
@@ -1334,26 +1335,24 @@ class Entry : IXposedHookLoadPackage {
     // The rail's app shortcuts show the open apps, newest first, instead of Android Auto's picks (its navigation, music
     // and phone apps and a recent one). njv.m binds each slot; nkj.k builds the item for any app, phone apps included,
     // whose tap starts it the usual way (mpk.i), and an empty item (kfn.h) hides the slot.
-    @Volatile private var rail: Any? = null
-    @Volatile private var railViewGeneration = 0L
+    private val railOwnership = RailViewOwnership<Any>()
+    private val rail: Any? get() = railOwnership.current?.owner
 
     private fun railShowsOpenApps() {
         val symbols = requireNotNull(profile).recents
         queueRecentsMethod(symbols.rail, "onViewCreated", arrayOf(View::class.java, Bundle::class.java), object : XC_MethodHook() {
             override fun afterHookedMethod(param: MethodHookParam) {
                 if (param.hasThrowable()) return
-                val owner = param.thisObject
-                val generation = ++railViewGeneration
-                rail = owner
+                val lease = railOwnership.created(param.thisObject)
                 (param.args[0] as View).addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
                     override fun onViewAttachedToWindow(view: View) {
                         // Native layouts may detach and reattach the same view.
                         // A replaced generation must never reclaim ownership.
-                        if (railViewGeneration == generation) rail = owner
+                        railOwnership.attached(lease)
                     }
                     override fun onViewDetachedFromWindow(view: View) {
                         // An old view can detach after its replacement was created.
-                        if (rail === owner) rail = null
+                        railOwnership.detached(lease)
                     }
                 })
             }
@@ -1382,14 +1381,15 @@ class Entry : IXposedHookLoadPackage {
 
     // Binds all four slots again (fitShortcuts makes room for them, rather than Android Auto's two to four by height)
     private fun refreshRail() {
-        val fragment = rail ?: return
+        val lease = railOwnership.current ?: return
+        val fragment = lease.owner
         val symbols = requireNotNull(profile).recents
         val slots = symbols.railViews.map { XposedHelpers.getObjectField(fragment, it) as View? }
         val first = slots.firstOrNull() ?: return
         first.post {
             // Region callbacks may queue a refresh just before teardown. Never
             // bind old views with a new session's model (railItem reads rail).
-            if (rail !== fragment || !first.isAttachedToWindow) return@post
+            if (railOwnership.current !== lease || !first.isAttachedToWindow) return@post
             safely("rail apps") {
                 slots.forEachIndexed { slot, view ->
                     if (view != null && view.isAttachedToWindow) XposedHelpers.callStaticMethod(fragment.javaClass, symbols.railBind, view, railItem(slot) ?: return@forEachIndexed)

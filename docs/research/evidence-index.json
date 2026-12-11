@@ -9377,6 +9377,102 @@
       "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
       "bytes": 126098,
       "sha256": "dfe5a6439bf735ed61d5a6c4befecb475f20de2b5b39c1be72a6e5f03fc4f491"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-api34-hostgpu-boot-epoch.txt",
+      "kind": "api34-host-gpu-stable-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 2908802,
+      "sha256": "cacebfee72981a7b5a6617585a70d31eed05adbb7acb118efe9aaa871c929d82"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-api34-hostgpu-boot-id.txt",
+      "kind": "api34-host-gpu-stable-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 38,
+      "sha256": "ee9c72f041ae0378d36d0304239df9c0b6bd3e3cccb2a580556a4e788ce845cb"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-api34-hostgpu-emulator-snapshot.txt",
+      "kind": "api34-host-gpu-stable-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 19598,
+      "sha256": "5ebc2d27aca25feb122905688625bb9226ce14ddbe38c2a118db7aeb1c8f21ff"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-api34-hostgpu-final-epoch.txt",
+      "kind": "api34-host-gpu-stable-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 3448620,
+      "sha256": "9a597a4c262acec4187633b64ec97c850b3c32efae8b2ccdd316091881b2b735"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-api34-hostgpu-open-glyphs.json",
+      "kind": "api34-host-gpu-stable-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 779,
+      "sha256": "c7f44fc8d6c5cf93d2dd77a47f8c8ce121c0173d30e6c755415d3f39ceedef8e"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-api34-hostgpu-projection-marker.txt",
+      "kind": "api34-host-gpu-stable-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 15,
+      "sha256": "5fa3fe8cb64e00269432d6094ac5b4eac08226e1008842ed1a4edf55f8c4409a"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-api34-hostgpu-reconnect-epoch.txt",
+      "kind": "api34-host-gpu-stable-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 3370525,
+      "sha256": "ab71c00d1b51c2a7b5cf7b488e3c5c18d207b73af055370ac187082c32f4a384"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-api34-hostgpu-vector-modules.txt",
+      "kind": "api34-host-gpu-stable-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 15338,
+      "sha256": "73f783eab5630bb118125f9371ef03aadd98bbf4fd967d67b2fe6c956696f417"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc8-api34-hostgpu-first.png",
+      "kind": "api34-host-gpu-stable-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 180905,
+      "sha256": "0e9b9b3e71661297b07417a02a5a99a72280509a825cf076305d0ca1d5f24000"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc8-api34-hostgpu-open.png",
+      "kind": "api34-host-gpu-stable-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 27525,
+      "sha256": "be7139f64e2ff2b3f2c72926bfcc503936239e23e1dbb59247eeb7a3c30ca001"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc8-api34-hostgpu-reconnect.png",
+      "kind": "api34-host-gpu-stable-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 189433,
+      "sha256": "3d670b568e23ec8020ba8f6b85f187541951404eacc3f4c275f4e4c1f8a7f4bb"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc8-api34-hostgpu-return.png",
+      "kind": "api34-host-gpu-stable-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 183977,
+      "sha256": "f90a73d2fcfaab80c13e3b641ab8cd30fd40cf4cf91589b19e7f19801562a461"
     }
   ]
 }

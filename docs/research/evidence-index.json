@@ -9473,6 +9473,94 @@
       "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
       "bytes": 183977,
       "sha256": "f90a73d2fcfaab80c13e3b641ab8cd30fd40cf4cf91589b19e7f19801562a461"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-api36-hostgpu-boot-epoch.txt",
+      "kind": "api36-host-gpu-stable-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 5439922,
+      "sha256": "b9c8604893f94079d25d8d44a16b66debd7388d9fb8664b948bbf0d9d4c373b3"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-api36-hostgpu-boot-id.txt",
+      "kind": "api36-host-gpu-stable-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 38,
+      "sha256": "1c69333d47596fd2ea73ec2ff7ae40568c59431410e20f4d36a43ad56c391d1c"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-api36-hostgpu-clock-epoch.txt",
+      "kind": "api36-host-gpu-stable-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 5720743,
+      "sha256": "863983173c69a9b5863cba67a1d74ef21e9de6fd4f10d9a44f94188fb6c14858"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-api36-hostgpu-emulator-snapshot.txt",
+      "kind": "api36-host-gpu-stable-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 28248,
+      "sha256": "5d5ae1a252a4b1bac81915385783c721e82ba76802e6cd07c4d36c18f6c8d1b5"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-api36-hostgpu-first-epoch.txt",
+      "kind": "api36-host-gpu-stable-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 5664252,
+      "sha256": "8f98e2d63ab925ccf5ea215b39a4497a9836e0aa8de4d7a928688f02873f29b6"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-api36-hostgpu-projection-marker.txt",
+      "kind": "api36-host-gpu-stable-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 15,
+      "sha256": "d97da9433fb879e0b0433463aeebc1a69d18600c5dc7235effbdafab6b623597"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-api36-hostgpu-vector-modules.txt",
+      "kind": "api36-host-gpu-stable-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 15529,
+      "sha256": "868f3f95605b248aefbceae8f33813a8bf51c6c62e5daccba6a02729a8ecd30a"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc8-api36-hostgpu-clock.png",
+      "kind": "api36-host-gpu-stable-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 76791,
+      "sha256": "270de3e9456eef46e796b504239fdcb7cf89e4b71798d4446faa49549f7f093f"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc8-api36-hostgpu-first.png",
+      "kind": "api36-host-gpu-stable-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 170040,
+      "sha256": "c3f02bd15df0fce91cc88c4d15b83cb596d0c4931615fe6c5ed5f124c024994f"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc8-api36-hostgpu-launcher.png",
+      "kind": "api36-host-gpu-stable-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 176725,
+      "sha256": "2be018bd9fd0c0f8eafca0d9fb7a601ace1f20206634c1fd2666943c6bb256e6"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc8-api36-hostgpu-phoneapps.png",
+      "kind": "api36-host-gpu-stable-runtime",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 201196,
+      "sha256": "024a7fe2a3fc44b1bd12a599e32b3d2d062039bc04fc93f7bf8629feb6c2805c"
     }
   ]
 }

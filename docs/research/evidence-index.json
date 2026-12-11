@@ -11361,6 +11361,70 @@
       "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
       "bytes": 195765,
       "sha256": "8e16f8651950a0838c6b2a975b99994f1e92c29265d4228cab5f1729a4a58147"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-stable-handoff-cleaned-listeners.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 268,
+      "sha256": "9454e456abad971e99dd56b45839b999ac5a72ea6ba8f37ed1f8d55a1ca40766"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-stable-handoff-final-log.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 4418257,
+      "sha256": "d5fccc266da75ffbc0e2d78a61228430ff1ca171d6875d1efbbe2b069783add3"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-stable-handoff-final-pid.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 7,
+      "sha256": "2e4c301c63cba59d875b5bf51405573eb24b7e617be91161a7175280e07ff54f"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-stable-handoff-marker.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 15,
+      "sha256": "c64221452a8444d1a732ca6519dada75d93adc2052b133ebeb9bbf6535871c1c"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-stable-handoff-open-log.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 4209703,
+      "sha256": "29926f7469f6d9a762af381e50e7f76886d6efce59418dfb6288caa6721e566e"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc9-stable-handoff-before.png",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 171538,
+      "sha256": "05221caf0a1cf397a454f31c66de08e82bf917e22d9f39e13cb0f9c5c232e535"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc9-stable-handoff-phone.png",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 806089,
+      "sha256": "1c1ee7d8e7c10a5a7baa2a8fdd66eac5a7f6a2dcbcf4a023b6d84419e3f3c045"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc9-stable-handoff-recovered.png",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 61916,
+      "sha256": "d8815b1bd51fdb4d9b9ec4f89ce403d1d318785f5fb56118fca3feb946ebbc66"
     }
   ]
 }

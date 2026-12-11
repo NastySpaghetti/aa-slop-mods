@@ -12503,6 +12503,13 @@
       "kind": "delivery-boundary-review",
       "bytes": 973,
       "sha256": "402ef3fcbef6b6ce419b65fe549fc8d692fe129b2477e06f92ba59f977f62ac0"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/resolution-eligible-transport-analysis.json",
+      "kind": "static-analysis-inventory",
+      "bytes": 1311,
+      "sha256": "b049f4e0d1946c077cd81c8c6a893d93d9c84fd21475378bdb79de201688744c"
     }
   ]
 }

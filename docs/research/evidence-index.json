@@ -12448,6 +12448,54 @@
       "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
       "bytes": 176291,
       "sha256": "ec3f37055693da8e562bef80a48f6803e023742f71f3b049d1cdf6cb1ec6b5cd"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-microg-restored-boot-count.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 4,
+      "sha256": "a77b54178e2066fdc29229d4c0b59051caedc92e918e037928e185d39ad86316"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-microg-restored-boot-gms.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 1828559,
+      "sha256": "026830494383d0e6784d4db7bbde2667d3cedf87b4404b109ce1fc2f73bc7e07"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-microg-restored-boot-id.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 38,
+      "sha256": "63163466ca7b18ebfb9f4efa4c80d8b8852dbf26970f9982eee729f031256648"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-microg-restored-boot-log.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 3271713,
+      "sha256": "a1584280caf86b2b4644e6a6f7c54ce002114ef954b621dcdc9ae0530b06fdaa"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-microg-restored-boot-settings.xml",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 803,
+      "sha256": "685047280679aa8cc7c5740d3f5a0fa732f574c14ccd6260d1c42b5b8bff793e"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-microg-final-gms-state.json",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 245,
+      "sha256": "496929d8db7f641fd2e34372c0de20b5e117a6e660e2105145478ceaed873252"
     }
   ]
 }

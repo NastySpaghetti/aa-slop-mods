@@ -9777,6 +9777,94 @@
       "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
       "bytes": 211747,
       "sha256": "89473e8bcc37fd099256bf4f2996baaa90b13a7dbed5029ee15e3871957df312"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/lease-trial-legacy-final-epoch.txt",
+      "kind": "rail-view-lease-legacy-runtime",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 3549509,
+      "sha256": "2bd88f1bb83cbbaff73a5c38b7cd2dca8c1fd9edd1ea606045f13a8306c44d41"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/lease-trial-legacy-first-epoch.txt",
+      "kind": "rail-view-lease-legacy-runtime",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 3377898,
+      "sha256": "61a9ee5a8edd5b5f2d164b1a5d9bf4982c70f7d7ba7d86673db3efe434262b39"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/lease-trial-legacy-first-marker.txt",
+      "kind": "rail-view-lease-legacy-runtime",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 15,
+      "sha256": "674e61c94562b568b75ae19770a0240e2412c165cc9472e059c989f4fab7de34"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/lease-trial-legacy-quit-epoch.txt",
+      "kind": "rail-view-lease-legacy-runtime",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 3691855,
+      "sha256": "91080bcc9b274cf7471960c2fb62c7277a26aaf42bded25d47e50af6506a3724"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/lease-trial-legacy-reconnect-epoch.txt",
+      "kind": "rail-view-lease-legacy-runtime",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 3470020,
+      "sha256": "87356e695d43d8e63b039b5efdc921f10565d7cdf30bc0f81a4355edb450197a"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/lease-trial-legacy-settings-after.xml",
+      "kind": "rail-view-lease-legacy-runtime",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 652,
+      "sha256": "ea06d39ea141a22cc01f161b69c81a82b1faa055d4fb8bc505fae02fa1241d4e"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-lease-legacy-closed.png",
+      "kind": "rail-view-lease-legacy-runtime",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 218688,
+      "sha256": "9ec355cc19a5aeeb5fc2e793bf283e00cd77958c080d9b4217f3caf58e8a2fdf"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-lease-legacy-first.png",
+      "kind": "rail-view-lease-legacy-runtime",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 179328,
+      "sha256": "239ab014dcaa574e2da6399039bfc4e275e586bc12ead2952514bb4649eeb248"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-lease-legacy-populated.png",
+      "kind": "rail-view-lease-legacy-runtime",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 219221,
+      "sha256": "0bc0b81638257d121f1bf509dab18dc78680d7e86163277bb28d1789b2b182af"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-lease-legacy-recents.png",
+      "kind": "rail-view-lease-legacy-runtime",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 85498,
+      "sha256": "93a4a5fcb9ba6debaadedb641ef6cfd471172c7376bc88db7b4a112145700403"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-lease-legacy-reconnected.png",
+      "kind": "rail-view-lease-legacy-runtime",
+      "moduleBuildId": "066d7414b15ca793e48f3ba5b6af20c515ae371a0c33242362c5c75fd418fd04",
+      "bytes": 197815,
+      "sha256": "3ecc407774b5dda00ded60ebd494db4bb8825e5e7ebd3b2dd4a6dcfc55b43929"
     }
   ]
 }

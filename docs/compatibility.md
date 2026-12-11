@@ -35,7 +35,7 @@ Primary runtime: rooted API 36 Google APIs x86_64 VM with ARM64 translation, Mag
 | Required Google apps | Package-status/assistant callbacks execute | Missing-app scenarios |
 | Assistant tiles | Synthetic Weather removal observed; real Google News media service intentionally remains | Additional layout/toggle checks |
 | Default apps | Selected YouTube Music callback executes | Full navigation/media choice matrix |
-| Notification muting | Synthetic MESSAGING suppressed when enabled; normal visible message when disabled | Calls, media, navigation need suitable fixtures |
+| Notification muting | Exact rc9 stable: synthetic MESSAGING suppressed when enabled and visible when disabled; local emulator incoming/ongoing call categories allowed, with AA Answer/end and Telecom state verification | Audible calls and MEDIA/NAVIGATION category positives remain unverified; older rows retain their source scope |
 | Telemetry | Denied telemetry binds and typed sampling overrides observed | No comprehensive network-traffic proof |
 | microG | Renamed MicroG-RE 7.6.0 routing, system-server exact-profile gate, location/signature callbacks and rendered DHU launcher | Stock GMS coexists; no microG-only ROM certification; early-boot provider wait observed |
 

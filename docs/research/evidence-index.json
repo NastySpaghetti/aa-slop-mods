@@ -9217,6 +9217,62 @@
       "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
       "bytes": 155351,
       "sha256": "5e3816ffadbf8870e3890f286c5b3ad14ef5225f39a63f1c55909a083345f038"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-disabled-boot-complete.txt",
+      "kind": "fully-disabled-module-boot-control",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 3,
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-disabled-boot-count.txt",
+      "kind": "fully-disabled-module-boot-control",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 4,
+      "sha256": "a951e23594a3f4f473035249277fff93b85c2d9d21e4add532b377384ed31b89"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-disabled-boot-epoch.txt",
+      "kind": "fully-disabled-module-boot-control",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 2402351,
+      "sha256": "5357765b772d05b3c9f260eae4cd72fb3d12bf939ea840a0dec4b6fdd50c6d61"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-disabled-boot-id.txt",
+      "kind": "fully-disabled-module-boot-control",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 38,
+      "sha256": "48edf76969ce1b8fa8fc63b5458503a6b59c59859f2f525e7bac1a03a60a2aff"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-disabled-boot-modules-before.json",
+      "kind": "fully-disabled-module-boot-control",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 170,
+      "sha256": "1639ffb0ac52ab0102270c92c49fb4ebf28430808d62d10e905847c3dd7bd0b2"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-disabled-boot-modules-control.json",
+      "kind": "fully-disabled-module-boot-control",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 171,
+      "sha256": "0e358117df0d7483cbbb3915d47f379e87df4b85d6a03c9468778182fdc95925"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-disabled-boot-modules-restored.json",
+      "kind": "fully-disabled-module-boot-control",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 170,
+      "sha256": "1639ffb0ac52ab0102270c92c49fb4ebf28430808d62d10e905847c3dd7bd0b2"
     }
   ]
 }

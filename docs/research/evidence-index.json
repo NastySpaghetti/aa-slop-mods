@@ -10609,6 +10609,206 @@
       "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
       "bytes": 379291,
       "sha256": "c972a33d3e0f1a112c360f94a92c9339922051c59681c193b693ae307d9b555e"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-beta-freshboot-before-id.txt",
+      "kind": "rc9-fresh-framework-entertainment",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 38,
+      "sha256": "1c69333d47596fd2ea73ec2ff7ae40568c59431410e20f4d36a43ad56c391d1c"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-beta-freshboot-epoch.txt",
+      "kind": "rc9-fresh-framework-entertainment",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 3035710,
+      "sha256": "0c61e3a38b44e1a705403ff57d1b4aa31c840fb49629720d383d407190f44f8a"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-beta-freshboot-final-epoch.txt",
+      "kind": "rc9-fresh-framework-entertainment",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 5684908,
+      "sha256": "ecdabb06ceae142486a6b2624e58447f5b7953299c8f7d19a94c5bc2e0703ac2"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-beta-freshboot-id.txt",
+      "kind": "rc9-fresh-framework-entertainment",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 38,
+      "sha256": "2c8fb74d35613b84158de5086cf60f3d849c31e40eaf90726ce190a938d96243"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-beta-freshboot-placement-combined.txt",
+      "kind": "rc9-fresh-framework-entertainment",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 3665048,
+      "sha256": "ebd10f1364c040d0739be596ec599198c10389cdb7a9a02d3894792aab2c3722"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-beta-freshboot-projection-epoch.txt",
+      "kind": "rc9-fresh-framework-entertainment",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 3649382,
+      "sha256": "5aef17486203560e546947ffa0eb252758480ab6d13ab5008f979a283483092b"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-beta-freshboot-projection-marker.txt",
+      "kind": "rc9-fresh-framework-entertainment",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 15,
+      "sha256": "6d8b1dd606a03363741e126763735270188c163bd9637ae5dd23f8aca6ff28dd"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-beta-freshboot-vector-modules.txt",
+      "kind": "rc9-fresh-framework-entertainment",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 15579,
+      "sha256": "a05902e1606b3188146a67ae0e5382128282527edf23eba3f5b2e7e6dcdc1187"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-beta-game-end-epoch.txt",
+      "kind": "rc9-fresh-framework-entertainment",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 5576621,
+      "sha256": "b587355cba3aa2a651beeca3e13e2790da32572c176e97964f95919b19aa937d"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-beta-gameplay-epoch.txt",
+      "kind": "rc9-fresh-framework-entertainment",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 3579316,
+      "sha256": "5f03bb1f5ea763b5168c155f66c261967a727100427dbe4921e8a856b20bee15"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc9-beta-diamond-board.png",
+      "kind": "rc9-fresh-framework-entertainment",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 502133,
+      "sha256": "e5be94cff9e75007c5b4c180c223965b6a420b88f3fd9ea085e82a408513f707"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc9-beta-diamond-input.png",
+      "kind": "rc9-fresh-framework-entertainment",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 499673,
+      "sha256": "314bf6cf20d1904cdf4c86cb56f7209ae988add655edd71b9a8910c2b73dee27"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc9-beta-diamond-menu.png",
+      "kind": "rc9-fresh-framework-entertainment",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 463683,
+      "sha256": "8385e73f3250b6448dbbceb702b4dae800b8e4de17245eb9884946addc7b4130"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc9-beta-diamond-title.png",
+      "kind": "rc9-fresh-framework-entertainment",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 408927,
+      "sha256": "b8e7ecc29d2abe0d916aa7aa88ba58a80517a42692cfd08af156347ad45b62bf"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc9-beta-entertainment.png",
+      "kind": "rc9-fresh-framework-entertainment",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 92630,
+      "sha256": "6dd98dec9622794d605e03236dacbfd02ee786365c5a439af53e139b1fb0a49a"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc9-beta-freshboot-tabs.png",
+      "kind": "rc9-fresh-framework-entertainment",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 184967,
+      "sha256": "c745b438aae9f1287f1a9613dc533cd589a78c6d9874f35d51282872019007c3"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc9-beta-game-back-direct-focus.png",
+      "kind": "rc9-fresh-framework-entertainment",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 408323,
+      "sha256": "51d033ccf70206fc801dc04c522694778ae3ceebb8ff82fca0c2d234735a05d6"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc9-beta-game-back-directional.png",
+      "kind": "rc9-fresh-framework-entertainment",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 468963,
+      "sha256": "bf17f3898aa4078ee35aab411110362ab5e5ccea082b821df3b3e081faa2e32e"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc9-beta-game-back-focus.png",
+      "kind": "rc9-fresh-framework-entertainment",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 453114,
+      "sha256": "bfaf8fcfcf0e53e9c68a3dd03232a5dc027508e19872db6b2c4b7f7b3bacb0fe"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc9-beta-game-back-ready.png",
+      "kind": "rc9-fresh-framework-entertainment",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 469121,
+      "sha256": "09d4152de334e02e66fa1c3257b3f3769723ba60d3c0000e7b5ccf6146f8ecc9"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc9-beta-game-back-refocused.png",
+      "kind": "rc9-fresh-framework-entertainment",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 442647,
+      "sha256": "3c6678b1b457471eac1ae6aebb7280f81bbcd0df690d3e315da768d119956cf7"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc9-beta-game-back-return.png",
+      "kind": "rc9-fresh-framework-entertainment",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 469262,
+      "sha256": "f07bf73be64e2c40527f5b58a6d85921a9a3df73c405bdce824979db5d0d495e"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc9-beta-game-back-rotary.png",
+      "kind": "rc9-fresh-framework-entertainment",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 469370,
+      "sha256": "e0eba1d8f3d27ebaa59e7015d0d96af84e9a08e67271f5946f6ac9aeb5b2a296"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc9-beta-game-touch-return.png",
+      "kind": "rc9-fresh-framework-entertainment",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 253234,
+      "sha256": "134528c727308e4dc4bd5fecb3375de126bd5066190b2d1e720cfbaa0e7af25b"
+    },
+    {
+      "root": "checkout",
+      "path": "re/AA-ModsUpdated-rc9-beta-games-library.png",
+      "kind": "rc9-fresh-framework-entertainment",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 236471,
+      "sha256": "3ebe39e3d61325d3ff1785469b5ef0c3df5f7daa75394326ddf8e051388f5edd"
     }
   ]
 }

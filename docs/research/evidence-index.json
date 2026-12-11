@@ -11801,6 +11801,206 @@
       "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
       "bytes": 256554,
       "sha256": "3701e94d02fa641c4ac70d67689a61b21ee1c5991c46571dc75f57468eff918d"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-legacy-empty-action.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 65,
+      "sha256": "c8b8502b0181fa515108aecbb03cb3dc2c6df2ec41210b6c56cb449ed687f7c2"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-legacy-empty-before-pid.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 7,
+      "sha256": "0792550fd526f482b327b08e1c8aa6b53c3395578c2370575e18b7453b70aacf"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-legacy-empty-end.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 15,
+      "sha256": "c616130e8c7f6940c555fb131faa1ea3b43be0b03a01b797ec7bf6d138b4baa0"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-legacy-empty-final-pid.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 7,
+      "sha256": "0792550fd526f482b327b08e1c8aa6b53c3395578c2370575e18b7453b70aacf"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-legacy-empty-gate.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 217,
+      "sha256": "0ff82c308ed9ea83cdc3cb77831f17138fccd810810a9580c7415a554d0aec45"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-legacy-empty-log.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 3826007,
+      "sha256": "0a9aea2bfc8b65939a22ca14335942797f0a825fa1d1dba3e0cdac075eea2c46"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-legacy-empty-placement.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 184,
+      "sha256": "d298bd82d924a6f5a01c8ec28efc8f03585723cf02b6c1c4cbe0e22f16c1221a"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-legacy-empty-preflight.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 456,
+      "sha256": "18f1a5b1625f7ada5fac830fc817d7b382a1fcd89d17e3c45b2ba93bbd2e0ed1"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-legacy-empty-recovery-log.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 3921169,
+      "sha256": "c329e6b0b2a766ec8e901c471c9d03a233e06c53e40c4dd5629e084b6c48549a"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-legacy-empty-recovery-pid.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 7,
+      "sha256": "0792550fd526f482b327b08e1c8aa6b53c3395578c2370575e18b7453b70aacf"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-legacy-empty-start.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 15,
+      "sha256": "c10a641397fbe4d870bf0864a44620fe293b6ed59fba53bfcc2a55180d0c7bd4"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-beta-empty-action.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 65,
+      "sha256": "c8b8502b0181fa515108aecbb03cb3dc2c6df2ec41210b6c56cb449ed687f7c2"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-beta-empty-before-pid.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 7,
+      "sha256": "97779920e53725c144946cf93b368495b5a475404edb9abc92fc7f1d6f3a61ad"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-beta-empty-end.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 15,
+      "sha256": "98e2751f8813ab15acd5f8988d4b0c3c57947c4289dd7286061b5c9b6db5bbfe"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-beta-empty-final-pid.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 7,
+      "sha256": "97779920e53725c144946cf93b368495b5a475404edb9abc92fc7f1d6f3a61ad"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-beta-empty-gate.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 223,
+      "sha256": "5e862298ba9762a8fb839e3dba8f1268032e67cf1586c9416a25bb005116da8a"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-beta-empty-log.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 4995308,
+      "sha256": "a09f0fb090c52f8c40657d1c5e6c03f770f211b80938355ddcefa5535936c0b4"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-beta-empty-placement.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 190,
+      "sha256": "7ea27c2a2faf43d15c7ffeed07c07fefd7fe251c1964563ceed422a89aa0f90c"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-beta-empty-preflight.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 362,
+      "sha256": "d3cf30e1d7316dbd6a53dbf3afde06eca77ede450250eaec832cb83794cc118c"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-beta-empty-recovery-log.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 5031260,
+      "sha256": "0400cc58302985f1d35847b6c924a8748d3930977c89e8654e266e808b306315"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-beta-empty-recovery-pid.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 7,
+      "sha256": "97779920e53725c144946cf93b368495b5a475404edb9abc92fc7f1d6f3a61ad"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-beta-empty-start.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 15,
+      "sha256": "b2b86f33dd2f964123ec6d5fec68cd7da68d9200ea61f3dbd8529efe112612be"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc9-beta-empty-recovered.png",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 86091,
+      "sha256": "b35b8012afdd71313e1c239b66a4d491b8cceac25c15295b84af4a769376e232"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc9-legacy-empty-launcher.png",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 177719,
+      "sha256": "d9c1d4a5918b81c05a22e7ed53044dff711491bab6c0dac4c98be93671115bd4"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc9-legacy-empty-recovered.png",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 27693,
+      "sha256": "c59631241bfad8e84a863e66d56a0b10d044ea4f1b121db73aeb16819a6fa881"
     }
   ]
 }

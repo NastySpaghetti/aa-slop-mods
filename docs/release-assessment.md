@@ -10,6 +10,8 @@ Exact archived rc8 passes [H/V rail, ordered dial activation, glyph, representat
 
 The settled stable Recents and three-tab launcher observations supersede the earlier rc7 transitional-frame gap for those destinations. They do not establish full media playback, cold startup, physical transport or optional-feature acceptance. Sections below describe prior rc7 evidence and retained issues; their source identities must not be assigned to rc8.
 
+Current rc8 also has a [Connected-transition-triggered initialization crash](research/stable-startup-disconnect.md): projection5951 dies after explicit early DHU quit, with native Unable to access car / OutOfCarLifecycle. This current-byte failure is distinct from the earlier toll-status stack and remains unresolved.
+
 ## Prior rc7 assessment and retained open issues
 
 Status: **built and partially runtime validated; final acceptance open**. This document is the current concise assessment. Detailed run history and exclusions remain in [rc7 runtime validation](rc7-runtime-validation.md), [candidate validation](candidate-validation.md) and [the acceptance audit](acceptance-audit.md).

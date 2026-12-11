@@ -8985,6 +8985,46 @@
       "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
       "bytes": 5739484,
       "sha256": "bb5a3e1dc1381ec74a1a69c5faa13788dc8d9ccdf6740323b1fc859b9b98afb6"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-stable-connected-abort-dhu.txt",
+      "kind": "connected-startup-abort-failure",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 602,
+      "sha256": "dd7bfa3682b7cfab46d85eeed77b6d5c75d6b7ae9f980cfdeedb7d4bf716a95f"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-stable-connected-abort-epoch.txt",
+      "kind": "connected-startup-abort-failure",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 5826571,
+      "sha256": "d5eae060aa94a17973164c988e0f8bfd9b10feb2f19d1b8fefd8a1e53fe47c08"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-stable-connected-abort-events.json",
+      "kind": "connected-startup-abort-failure",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 245,
+      "sha256": "ca618649b5e9356869f7d2fc59ede8da6281b163073f754866e9cec59ba04db5"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-stable-connected-abort-marker.txt",
+      "kind": "connected-startup-abort-failure",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 13,
+      "sha256": "d9cf82bd71e964a49f224f6ec0e53d002be7f99429ecc73510f6fbe6063ff01a"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc8-stable-connected-abort-native.txt",
+      "kind": "connected-startup-abort-failure",
+      "moduleBuildId": "87386b85c3530cbd10aff5bf02820310f43e2e63d18ac57937d8b2c59f1f34c7",
+      "bytes": 2954,
+      "sha256": "92ffb47b6e8bfe12b6017b6a1801de8c7eac67f3ab656746dce091cc96a52f9a"
     }
   ]
 }

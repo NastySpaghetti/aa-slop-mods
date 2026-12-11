@@ -11601,6 +11601,62 @@
       "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
       "bytes": 169903,
       "sha256": "64ecf0997859795b6f9dd5d6d4dd7410920b7b44ea3b90170fd8f3dc934d5aa9"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-default-retry-connected-log.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 4580055,
+      "sha256": "ebafed7fdbd1ce49f006e86fb7b44a21b5028765ece5f9e8bcea3ec683b98354"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-default-retry-marker.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 15,
+      "sha256": "e8ecc1b5eb871e2fbca99cdb9e0d7fa3bb35a964034fd496761f06f7c2e2b30d"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-default-retry-ready-listeners.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 362,
+      "sha256": "cd65111ad6e580e6e397aa1e8b1ccfffedcbfc6b03632999584a659b35f38464"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-default-retry-ready-log.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 4655981,
+      "sha256": "bb9418c723fec47ed92c81725c05106d77d4daaa71d9daf24b38ddf6c3e6f7e4"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-default-retry-restored.xml",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 803,
+      "sha256": "685047280679aa8cc7c5740d3f5a0fa732f574c14ccd6260d1c42b5b8bff793e"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-default-retry-selected.xml",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 773,
+      "sha256": "206ec7d2159e2258bdecafe1c274067637cc57fc2e26b331b3a9e765202f1954"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc9-default-fixture.png",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 174576,
+      "sha256": "10b20b6026c9a126ff1115f76f67f36359658c4e4c2396d2c53def4552f7abcd"
     }
   ]
 }

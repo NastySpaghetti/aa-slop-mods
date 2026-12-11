@@ -31,7 +31,7 @@ Primary runtime: rooted API 36 Google APIs x86_64 VM with ARM64 translation, Mag
 | Open apps / recents | Empty and populated screens, newest-first order, switching, single close and close-all observed | Media reconnect cases |
 | Phone head unit | Local socket, pinned TLS, rendered dashboard, touch, repeated start/stop | Physical USB, audio and long-duration stability |
 | Shutdown race | Exact observed worker NPE handled without terminating projection; two classifier tests pass | Other failures remain visible |
-| Frame-rate cap | Callback and AA's 30 fps limit observed | Encoded-stream measurement |
+| Frame-rate cap | Exact rc9 stable, same60fps DHU offering: Lighter OFF configures CCodec60fps; restored ON invokes cap and configures30fps. Only lighter differs in saved preferences | Actual encoded-frame cadence, power/thermal response and physical decoder throughput remain unmeasured |
 | Resolution preference | Picker persists 480p; adapters preflight/register | Developer type-3 path bypasses native preference read; documented DHU supplies one size per display. See resolution-negotiation.md in research; actual cap remains unverified |
 | Driving restrictions | Sensor conversion and fusion callbacks execute in stationary VM | Sensor/moderator scenarios; no physical driving test |
 | Required Google apps | Exact rc9 stable: Maps/Google/Speech disabled-user together, package/assistant override callbacks execute and three-tab launcher renders; original enabled/default states restored | Uninstalled packages, option OFF contrast and assistant functionality while Google is disabled remain unverified |

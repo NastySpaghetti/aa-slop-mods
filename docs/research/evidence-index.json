@@ -12072,6 +12072,134 @@
       "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
       "bytes": 175742,
       "sha256": "8acdfdaa043127323a9c08fd5a19072900f0f5d667d4054812f24bc84894f4f7"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-lighter-off-log.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 4836181,
+      "sha256": "64ab26a5a3f27a607989d33f7f8b7ae43542a7b08ecf9d3d21566cc0f03788c9"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-lighter-off-marker.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 15,
+      "sha256": "37fcd56246577940be3cb29f85f41622beca798172d764f62c2136839c609ebf"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-lighter-off-observed0.xml",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 22376,
+      "sha256": "ca96438bf88eb3901f6495688363279970a95189a9c061698e02534f7d5005d6"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-lighter-off-observed1.xml",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 24370,
+      "sha256": "4ebd2c0eb4554e1afec84d3fde709e1ef350256a4a1fc7b5eebb58c2c9be4f99"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-lighter-off-observed2.xml",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 25369,
+      "sha256": "769a6501eb9baafa5f36e28d089254ff635838010374643412d1d7e16b1e6d95"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-lighter-off-settings.xml",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 804,
+      "sha256": "b8d4ec78dc8b6e7221cd5a864162d5549bf6159c0c22f7f79084cd117ffcfcfc"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-lighter-off-ui0.xml",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 24199,
+      "sha256": "9c936e3b82a94bbbfe485e69ac95bcb5345a489a4e9d462abab31fccc2a75e26"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-lighter-off-ui1.xml",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 24314,
+      "sha256": "23fc1530446e46ffa9fd2813450a6bba716b29b9f62fc9c2ec3fcef801b2eed5"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-lighter-off-ui2.xml",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 20564,
+      "sha256": "6759f360f43d4bfcaaf5a7b8e801c91211a0c25ff1e4af996e19fc7e1fa2eca3"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-lighter-off-ui3.xml",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 20564,
+      "sha256": "6759f360f43d4bfcaaf5a7b8e801c91211a0c25ff1e4af996e19fc7e1fa2eca3"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-lighter-off-ui4.xml",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 20564,
+      "sha256": "6759f360f43d4bfcaaf5a7b8e801c91211a0c25ff1e4af996e19fc7e1fa2eca3"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-lighter-restore-ui.xml",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 25370,
+      "sha256": "30fb0402dfbe7abd4f9f19da31e998c1db0afedf1cad58e57261f8b1623ad395"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-lighter-restored-log.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 4968545,
+      "sha256": "8b970fa3775d156c1b34b3e5fab20afb9ce08846cf1a6559618e8d39932112fc"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-lighter-restored-marker.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 15,
+      "sha256": "83410fc9fbe1418c88c82d6b7810a26d2e53d083bfe84f47e941222f6b5546e9"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-lighter-restored-settings.xml",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 803,
+      "sha256": "685047280679aa8cc7c5740d3f5a0fa732f574c14ccd6260d1c42b5b8bff793e"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc9-lighter-off.png",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 170436,
+      "sha256": "c6a9cdd959573e17a18717bd10c205304aa2b8647d2684759e80773a0e1087ba"
     }
   ]
 }

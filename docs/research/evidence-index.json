@@ -11657,6 +11657,150 @@
       "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
       "bytes": 174576,
       "sha256": "10b20b6026c9a126ff1115f76f67f36359658c4e4c2396d2c53def4552f7abcd"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-beta-back-retry-final-log.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 4891471,
+      "sha256": "f9874c5fe259e94208f3a2fefbfed93cd2a7d311c5007d85b19e62f5b513be77"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-beta-back-retry-marker.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 15,
+      "sha256": "95e10788a57025188554fb884143d7b635d8541914df34e1a73e71306979520d"
+    },
+    {
+      "root": "lab",
+      "path": "evidence/rc9-beta-back-retry-pid.txt",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 7,
+      "sha256": "97779920e53725c144946cf93b368495b5a475404edb9abc92fc7f1d6f3a61ad"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc9-back-active-focus.png",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 499499,
+      "sha256": "4fc0965f0bbc00725eefdc62f6f9c1137dc4e3fa5f29703948cd5ba8e4e84d0a"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc9-back-active-focus2.png",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 501799,
+      "sha256": "96e3211803bcb0350b44f064d017765918bc0117fbe2a3fd5f0034cb916f0d18"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc9-back-active-return.png",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 261662,
+      "sha256": "62b28e35d1eedeca2b3dd05d2b21480754f2c22364dad446744a1666448b9240"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc9-back-entertainment.png",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 90676,
+      "sha256": "3d689f8e165cd19d4ff4b1b4ceceb8e92fbfc9c9fb7e7ff987bae6521a689a14"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc9-back-game-menu.png",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 464599,
+      "sha256": "f5a70e0855fb3108f752fe5f6f20a94a59cf285bce5cc9e16058be69c815899b"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc9-back-game-relaunch.png",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 408884,
+      "sha256": "c8b38ba4b91f5c567231b5034590b9bd7db856377f36090ce396299b7f2ae34b"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc9-back-grid.png",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 150067,
+      "sha256": "10153f8d3368a7fb9631e7dd500cfaabba6906764bf5558dbaab978b51239f8a"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc9-back-grid2.png",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 169519,
+      "sha256": "65e0a3a43938b957c1745c45b7941fd3756b2a2079783cb4b09c69030772e670"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc9-back-header-right.png",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 408436,
+      "sha256": "12fcf4eec25fc8379bbed9f3126d6f118f7c50f56967257fbd97b2be57851f4f"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc9-back-library.png",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 236801,
+      "sha256": "f0296264a392581f2d9189cff2952fa70ffef5ac56ff8f41b75e278a0c080ec6"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc9-back-rotary-neighbor.png",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 408489,
+      "sha256": "976e8bb5c1d6182dde404b6bc125e929622460d8a7f2e6eb0ee5c19119c23022"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc9-back-rotary-neighbor2.png",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 408479,
+      "sha256": "107cd0df20243a2d6ea95131bcb6115896f0e4fba44c65ed46585e67644619fb"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc9-back-title-focus.png",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 87247,
+      "sha256": "696e8259d97e4c84af869d5aad8d3758ca19e4526a2084ace5f91aca19d1f88c"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc9-back-title-ready.png",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 411530,
+      "sha256": "5f6b9ec6bdc7119d0c0440f8648bb325c80118d1502f214791d51870ddb29c88"
+    },
+    {
+      "root": "checkout",
+      "path": "re/rc9-back-title-return.png",
+      "kind": "runtime-observation",
+      "moduleBuildId": "244b296d9cec11250e14a8fea5b227a30b321b2f9c4c3f63974af138d1f3cc16",
+      "bytes": 256554,
+      "sha256": "3701e94d02fa641c4ac70d67689a61b21ee1c5991c46571dc75f57468eff918d"
     }
   ]
 }

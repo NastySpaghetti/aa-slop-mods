@@ -15,6 +15,7 @@ Current development candidate: **0.2-rc9**, clean build archived; core H/V rail/
 </p>
 
 <p align="center">
+  <a href="https://github.com/NastySpaghetti/aa-slop-mods/actions/workflows/build.yml"><img alt="Fork build and unit checks" src="https://github.com/NastySpaghetti/aa-slop-mods/actions/workflows/build.yml/badge.svg"></a>
   <a href="https://github.com/ImNoammm/aa-mods/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ImNoammm/aa-mods?label=upstream%20release&color=9772FF"></a>
   <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white">
   <a href="LICENSE"><img alt="AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-lightgrey"></a>

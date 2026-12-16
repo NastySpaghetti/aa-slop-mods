@@ -8,7 +8,7 @@ NastySpaghetti directs/maintains this fork. OpenAI Codex produced the compatibil
 
 ## Exact publication scope
 
-Publish the complete local compatibility history to this fork's main by fast-forward, preserving the original baseline and229 existing work commits, plus this publication-documentation commit. This adds the tracked source, tests, CI, fixtures, scripts, mapping notes, decisions and documentation inventoried below. The destination contains no divergent commits at preflight. Recheck ancestry immediately before push; never force-push over new remote work.
+Publish the complete local compatibility history to this fork's main by fast-forward, preserving the original baseline and229 existing work commits, plus the initial publication-documentation commit. Subsequent CI corrections are separate focused commits and preserve that history. This adds the tracked source, tests, CI, fixtures, scripts, mapping notes, decisions and documentation inventoried below. The destination contains no divergent commits at preflight. Recheck ancestry immediately before push; never force-push over new remote work.
 
 The application source remains the frozen0.2-rc9/code11 candidate at3aae746e1fbce8b000316d3698ed84489b2b9968. The fork disclosure changes documentation, not the APK bytes. Source publication does not declare the full implementation goal complete or convert unverified features to passes.
 
@@ -170,3 +170,7 @@ The following inventory includes the publication documentation and the original1
 - `scripts/tests/Test-DeveloperSetupLaunch.Tests.ps1`
 - `scripts/tests/Test-RailLayout.Tests.ps1`
 - `scripts/tests/test_rail_frame.py`
+
+## First hosted CI follow-up
+
+Initial source upload51cbea0 succeeded. Its hosted workflow failed at JDK setup, before running application tests: requested17.0.21+2 did not exist. The local JDK release metadata and Adoptium exact-version API agree on Temurin17.0.21.1+2, represented by API/setup-java SemVer17.0.21+100000002. A focused CI/documentation correction pins that exact release. No app source or archived APK changes accompany this correction. Hosted validation is followed through separately; a successful push is not treated as a successful build.

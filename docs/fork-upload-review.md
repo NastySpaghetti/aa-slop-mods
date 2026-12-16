@@ -174,3 +174,7 @@ The following inventory includes the publication documentation and the original1
 ## First hosted CI follow-up
 
 Initial source upload51cbea0 succeeded. Its hosted workflow failed at JDK setup, before running application tests: requested17.0.21+2 did not exist. The local JDK release metadata and Adoptium exact-version API agree on Temurin17.0.21.1+2, represented by API/setup-java SemVer17.0.21+100000002. A focused CI/documentation correction pins that exact release. No app source or archived APK changes accompany this correction. Hosted validation is followed through separately; a successful push is not treated as a successful build.
+
+## Privacy rewrite follow-up
+
+The owner requested a full-history cleanup of personal context after the source upload. See [privacy cleanup](privacy-cleanup.md). The changed-path inventory above describes the initial upload, not an instruction to restore removed files. The application tree and original author credits remain unchanged. Current source history supersedes the earlier branch tips.

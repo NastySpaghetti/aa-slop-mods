@@ -79,6 +79,8 @@ The installable development APK is in `app/build/outputs/apk/debug/`; the releas
 
 ## Maintenance documentation
 
+The published history has undergone a [privacy cleanup](docs/privacy-cleanup.md). Existing clones should be replaced with a fresh clone so the retired history is not merged back.
+
 See the [changelog](CHANGELOG.md), [implemented architecture](docs/architecture.md), [troubleshooting guide](docs/troubleshooting.md), [compatibility matrix](docs/compatibility.md), [acceptance audit](docs/acceptance-audit.md) and [local release policy](docs/release.md). Build and lab reproduction instructions are in [development](docs/development.md); source-specific observations are in [testing](docs/testing.md).
 
 ## Credits

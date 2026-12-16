@@ -1,5 +1,7 @@
 # Local release candidate and update policy
 
+Current binary authorization: on2026-12-17 the owner explicitly authorized publishing v0.2-rc9 as a prerelease with the installable APK and full notes. The existing development certificate is retained. Private signing backups/credentials stay outside Git and are not release assets. See [rc9 notes](releases/v0.2-rc9.md). This does not resolve unverified hardware coverage.
+
 Current publication authorization: the user authorized a source/history push to https://github.com/NastySpaghetti/aa-slop-mods on2026-12-16, with explicit AI-driven-fork disclosure. See [upload rundown](fork-upload-review.md). Historical local-only statements below describe earlier checkpoints. Upstream PRs/pushes and binary releases are separate actions. Raw lab evidence, proprietary APKs and credentials remain excluded.
 
 Current candidate is **0.2-rc9 / code 11**, frozen source `3aae746`. The [release assessment](release-assessment.md) gives exact identities and open acceptance. Its clean checkout passes 46 JVM tests across 11 suites, debug/release assembly and release vital lint; 42 source-only fixtures and actionlint pass separately. The immutable 18-file archive is `artifacts/release-candidates/0.2-rc9-3aae746`. The installable debug APK uses the same local certificate as the field build; the release APK remains unsigned.

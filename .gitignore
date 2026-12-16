@@ -18,3 +18,7 @@ tools/
 
 # Python verification cache
 __pycache__/
+
+# Private signing backups and credential notes
+secrets/
+SIGNING-PRIVATE*

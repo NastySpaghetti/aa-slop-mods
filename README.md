@@ -8,7 +8,9 @@
 
 The purpose is to retain the original module's features while supporting newer Android Auto builds, including **17.6.663454**, **18.2.664624-release** and **18.3.165004-release.daily beta**. Native Entertainment and Phone Apps remain available. Read the [full fork/upload rundown](docs/fork-upload-review.md), [compatibility outcomes](docs/compatibility.md) and [known limitations](docs/acceptance-audit.md).
 
-Current development candidate: **0.2-rc9**, clean build archived; core H/V rail/input/reconnect checks pass on all three supported profiles, with broader acceptance still open. See the [release assessment](docs/release-assessment.md) for candidate provenance, verified results and open startup defects. The source is published here; lab APK archives and raw evidence are local artifacts, not bundled downloads. Older candidate results below retain their original identities.
+**[Download the rc9 prerelease APK and full release notes](https://github.com/NastySpaghetti/aa-slop-mods/releases/tag/v0.2-rc9).**
+
+Current development candidate: **0.2-rc9**, clean build archived; core H/V rail/input/reconnect checks pass on all three supported profiles, with broader acceptance still open. See the [release assessment](docs/release-assessment.md) for candidate provenance, verified results and open startup defects. The rc9 APK and public checksums/provenance are release assets; raw lab evidence remains local. Older candidate results below retain their original identities.
 
 <p align="center">
   Tweaks for Android Auto.
@@ -58,7 +60,7 @@ These inherited feature descriptions identify the available controls. They are n
 
 You'll need a rooted Android runtime with Vector and an exact supported Android Auto artifact. AA Mods hooks Android Auto's internal code, which changes with every version. A matching version label alone does not establish a matching APK; see [artifact identities](docs/research/baseline-2026-12-10.md).
 
-1. For this branch, build the local debug candidate using [development instructions](docs/development.md). Original upstream releases remain at [ImNoammm/aa-mods](https://github.com/ImNoammm/aa-mods/releases); they are separate artifacts.
+1. Download the [rc9 prerelease](https://github.com/NastySpaghetti/aa-slop-mods/releases/tag/v0.2-rc9), or build it using [development instructions](docs/development.md). Original upstream releases remain at [ImNoammm/aa-mods](https://github.com/ImNoammm/aa-mods/releases); they are separate artifacts.
 2. In Vector, turn on AA Mods and tick Android Auto in its scope. For the microG switch on a phone where Android
    Auto didn't come preinstalled, tick System Framework too and reboot.
 3. Open AA Mods. The first screen checks root, Vector and Android Auto, and can restart Android Auto for you.

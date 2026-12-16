@@ -25,3 +25,5 @@ The original implementation authorization kept all work local. On2026-12-16 the 
 ## Completion evidence
 
 The final candidate must identify its source/build/signing/artifact provenance, combine the old mod's freedom with newer native features, retain all three exact compatibility profiles, pass appropriate build/unit checks, render actual projection and report per-feature successes, limitations and remaining hardware-dependent coverage accurately.
+
+On2026-12-17 the owner additionally authorized the rc9 binary prerelease with APK/full release notes. The retained development signing identity preserves existing test-build upgrade compatibility. Key material and passwords remain outside Git and online assets. Upstream changes remain separately unauthorized, and documented validation limits remain open.

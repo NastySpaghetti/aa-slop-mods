@@ -18,9 +18,9 @@ The user's clarification on 2026-12-10 makes native feature preservation an acce
 - Distinguish an intentional optional override from an unintended regression. Review each migration and flag override against this rule, including newer beta behavior.
 - Verify app/tab placement and representative native flows in the VM, alongside the added mod features. Static registration is not enough.
 
-## Local-only delivery
+## Delivery authorization history
 
-All work stays local. No push, upstream pull request, release publication or external messages without explicit later instruction. Tool installation, artifact analysis and isolated VM testing are authorized. Do not claim physical head-unit, USB or microG-only ROM coverage without evidence.
+The original implementation authorization kept all work local. On2026-12-16 the user explicitly authorized uploading all changes to their fork, https://github.com/NastySpaghetti/aa-slop-mods, with a clear AI-driven-fork disclosure and detailed change rundown. That instruction authorizes the reviewed source/history push to this fork. It does not authorize an upstream PR, an upstream push, a binary release, or publishing credentials/proprietary lab artifacts. Earlier local-only statements remain historical checkpoints. Tool installation, artifact analysis and isolated VM testing remain authorized. Do not claim physical head-unit, USB or microG-only ROM coverage without evidence.
 
 ## Completion evidence
 

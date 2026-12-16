@@ -2,16 +2,20 @@
   <img src=".github/icon.svg" width="112" alt="AA Mods">
 </p>
 
-<h1 align="center">AA Mods</h1>
+<h1 align="center">AA Slop Mods — AI-driven compatibility fork</h1>
 
-Current local candidate: **0.2-rc9**, clean build archived; core H/V rail/input/reconnect checks pass on all three supported profiles, with broader acceptance still open. See the [release assessment](docs/release-assessment.md) for the exact APK, verified results and open startup defects. Older candidate results below retain their original identities.
+**This is an experimental, AI-driven fork of [ImNoammm/aa-mods](https://github.com/ImNoammm/aa-mods), maintained by [NastySpaghetti](https://github.com/NastySpaghetti).** Compatibility implementation, analysis, tests and documentation were produced with OpenAI Codex under human direction. It continues the original Kotlin/Vector architecture and AGPL-3.0 lineage. AI-generated code and test results require review; support is limited to the exact artifacts and cases documented below.
+
+The purpose is to retain the original module's features while supporting newer Android Auto builds, including **17.6.663454**, **18.2.664624-release** and **18.3.165004-release.daily beta**. Native Entertainment and Phone Apps remain available. Read the [full fork/upload rundown](docs/fork-upload-review.md), [compatibility outcomes](docs/compatibility.md) and [known limitations](docs/acceptance-audit.md).
+
+Current development candidate: **0.2-rc9**, clean build archived; core H/V rail/input/reconnect checks pass on all three supported profiles, with broader acceptance still open. See the [release assessment](docs/release-assessment.md) for candidate provenance, verified results and open startup defects. The source is published here; lab APK archives and raw evidence are local artifacts, not bundled downloads. Older candidate results below retain their original identities.
 
 <p align="center">
   Tweaks for Android Auto.
 </p>
 
 <p align="center">
-  <a href="https://github.com/ImNoammm/aa-mods/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ImNoammm/aa-mods?label=release&color=9772FF"></a>
+  <a href="https://github.com/ImNoammm/aa-mods/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ImNoammm/aa-mods?label=upstream%20release&color=9772FF"></a>
   <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white">
   <a href="LICENSE"><img alt="AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-lightgrey"></a>
 </p>
@@ -65,8 +69,8 @@ This branch has no automatic update channel. Install local candidates manually. 
 You'll need JDK 17 and the Android SDK.
 
 ```sh
-git clone https://github.com/ImNoammm/aa-mods.git
-cd aa-mods
+git clone https://github.com/NastySpaghetti/aa-slop-mods.git
+cd aa-slop-mods
 ./gradlew testDebugUnitTest assembleDebug assembleRelease
 ```
 
@@ -77,6 +81,8 @@ The installable development APK is in `app/build/outputs/apk/debug/`; the releas
 See the [changelog](CHANGELOG.md), [implemented architecture](docs/architecture.md), [troubleshooting guide](docs/troubleshooting.md), [compatibility matrix](docs/compatibility.md), [acceptance audit](docs/acceptance-audit.md) and [local release policy](docs/release.md). Build and lab reproduction instructions are in [development](docs/development.md); source-specific observations are in [testing](docs/testing.md).
 
 ## Credits
+
+- Fork maintenance and project direction: [NastySpaghetti](https://github.com/NastySpaghetti). Compatibility work is AI-driven with OpenAI Codex; original authorship remains credited below.
 
 - Original AA Mods implementation and Kotlin/Vector architecture: [ImNoammm](https://github.com/ImNoammm/aa-mods). Existing preference behavior and lineage are retained in this compatibility continuation.
 - The car screen on the phone is ported from [Headunit Revived](https://github.com/andreknieriem/open-headunit),

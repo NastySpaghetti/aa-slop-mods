@@ -276,6 +276,11 @@ class SettingsActivity : AppCompatActivity() {
 
     private fun LinearLayout.row(icon: Int, title: Int): View =
         layoutInflater.inflate(R.layout.item_setting, this, false).also {
+            // Repeated rows share layout IDs. Rebuild their values from prefs:
+            // restoring one saved toggle into every row fires the listeners
+            // and overwrites unrelated preferences. Exclude restoration too,
+            // including hierarchy state saved by an older APK.
+            it.isSaveFromParentEnabled = false
             it.findViewById<ImageView>(R.id.icon).setImageResource(icon)
             it.findViewById<TextView>(R.id.title).setText(title)
             addView(it)

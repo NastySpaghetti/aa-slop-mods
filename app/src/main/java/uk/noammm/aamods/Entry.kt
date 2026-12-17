@@ -830,8 +830,11 @@ class Entry : IXposedHookLoadPackage {
     @SuppressLint("SoonBlockedPrivateApi")
     private fun hookPhoneScreen() {
         val symbols = requireNotNull(profile).connection
-        val keyManager = XposedHelpers.findClass(symbols.keyManager, cl)
-        require(javax.net.ssl.X509KeyManager::class.java.isAssignableFrom(keyManager))
+        val keyManagers = (listOf(symbols.keyManager) + symbols.additionalKeyManagers).map {
+            XposedHelpers.findClass(it, cl).also { type ->
+                require(javax.net.ssl.X509KeyManager::class.java.isAssignableFrom(type))
+            }
+        }
         val start = XposedHelpers.findClass(PHONE_SCREEN_SERVER, cl).getDeclaredMethod("onStartCommand", Intent::class.java,
             Int::class.javaPrimitiveType, Int::class.javaPrimitiveType).apply { isAccessible = true }
         require(start.returnType == Int::class.javaPrimitiveType)
@@ -940,7 +943,8 @@ class Entry : IXposedHookLoadPackage {
         }
         val trustHook = object : XC_MethodHook() {
             override fun beforeHookedMethod(param: MethodHookParam) {
-                if (!keyManager.isInstance((param.args[0] as? Array<*>)?.firstOrNull())) return
+                val manager = (param.args[0] as? Array<*>)?.firstOrNull() ?: return
+                if (keyManagers.none { it.isInstance(manager) }) return
                 val google = (param.args[1] as? Array<*>)?.firstOrNull() as? X509TrustManager ?: return
                 val context = AndroidAppHelper.currentApplication() ?: return
                 val certificate = moduleContext(context).assets.open("headunit/cert.pem").use {

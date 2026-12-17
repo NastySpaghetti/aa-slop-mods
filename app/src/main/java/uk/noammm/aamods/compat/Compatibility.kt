@@ -32,7 +32,8 @@ data class DrivingSymbols(
 )
 data class ShutdownWorker(val owner: String, val contextField: String, val branchField: String, val branch: Int)
 data class ConnectionSymbols(val keyManager: String, val start: String, val callback: String, val usbState: String,
-    val shutdownWorker: ShutdownWorker? = null, val duplexController: String, val descriptorBinder: String)
+    val shutdownWorker: ShutdownWorker? = null, val duplexController: String, val descriptorBinder: String,
+    val additionalKeyManagers: List<String> = emptyList())
 data class NavigationSymbols(
     val state: String, val starter: String, val route: String, val token: String,
     val dashboardControllers: List<String>, val mapStartup: String, val appStartup: String,
@@ -145,7 +146,7 @@ object Compatibility {
             launcher = LauncherSymbols("oll", "olk", "oli"),
             appUi = AppUiSymbols(MethodSymbol("kxc", "m"), "lca", "olu", "omi", "omh", "olz", "spx",
                 "aaez", "sgw", "pss", "ptc"),
-            connection = ConnectionSymbols("tup", "lid", "twk", "ufw", ShutdownWorker("yyk", "a", "\$cid", 1), "sxw", "sye"),
+            connection = ConnectionSymbols("tup", "lid", "twk", "ufw", ShutdownWorker("yyk", "a", "\$cid", 1), "sxw", "sye", listOf("krb")),
             navigation = NavigationSymbols("okl", "okm", "sou", "spx", listOf("oqk", "opy"),
                 "old", "olg", "nkc", "njx", "njy", "c", false, "q"),
             recents = RecentsSymbols("phm", "phc", "pkr", "pgz", "f", "m", MethodSymbol("pkp", "c"),

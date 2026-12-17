@@ -38,11 +38,13 @@
       "limitation": "First full run hung the VM; cause unresolved. Split post-recovery passes do not certify uninterrupted long-run stability."
     },
     "18.3.665004": {
-      "acceptance": "pending on dev3; earlier dev2 evidence is separate"
+      "oldCandidate": "rotation preference loss and lite TLS untrusted-chain rejection reproduced again with previous injected build verified",
+      "fixedCandidate": "full mixed-preference/flags/lifecycle flow passed; missing-ACK and cancellation controls passed; recovery rendering and map-zoom touch passed; separate DHU protocol 1.7/TLS1.2/verification/rendering passed after listener readiness",
+      "settingsRestored": true
     }
   },
   "limits": [
-    "Not a completed cross-version acceptance candidate until remaining runtime gates pass.",
+    "Representative regression gates exercised on all three maintained versions; the unresolved 18.2 VM hang prevents a claim of uninterrupted cross-version stability.",
     "First AA17 DHU attempt had no accepted backend connection and is excluded; unguarded cold-start readiness is not certified.",
     "Physical phone backup, recovery assessment, installation and validation remain pending.",
     "User visible-success feedback is preliminary; no new public binary release has been authorized."

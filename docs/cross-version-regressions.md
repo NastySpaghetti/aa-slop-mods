@@ -24,7 +24,7 @@ below concern a rooted test runtime, not a personal phone certification.
 | --- | --- | --- |
 | 17.6.663454 | Reproduced: rotation changed the same seven enabled Boolean keys to false; flag override retained | The 18.3 certificate-mapping failure is absent in the observed trial: pin wrapper executed, dashboard rendered and Maps zoom responded to touch |
 | 18.2.664624 | Reproduced: rotation changed the same seven enabled keys to false; flag override retained | The 18.3 certificate-mapping rejection is absent in the observed trial: previous module build confirmed, client pin configured and settled Maps/media dashboard rendered |
-| 18.3.665004 release | Reproduced in the original incident trials | Reproduced: the lite TLS manager was not recognized; peer rejected the module client certificate |
+| 18.3.665004 release | Reproduced again with the previous candidate: rotation changed the same seven enabled keys to false; original fixture and rotation policy restored | Reproduced again with the previous injected build verified: lite service TLS startup rejected the client certificate with an untrusted-chain error |
 
 On 17.6, a fresh portrait baseline followed by phone-screen entry/return
 preserved the mixed fixture in one trial, even though explicit rotation
@@ -63,7 +63,7 @@ signing certificate is unchanged from dev2.
 | --- | --- | --- | --- | --- |
 | 17.6.663454 | Pass: both rotations, full flag workflow, phone entry/return, restart, process recreation; original XML restored | Pass: bridge-disabled missing ACK, cancellation beyond deadline without late error, restored bridge and successful subsequent projection | Generic identity match logged; settled Maps/media dashboard; map zoom responds to explicit default-display touch | Pass after observed listener readiness: protocol 1.7, TLS 1.2, verification OK, rendered 800x480 dashboard |
 | 18.2.664624 | Rotation and full flag workflow passed before an interrupted VM run; phone entry/return, restart and process recreation passed after runtime recovery | Pass after recovery: missing ACK, cancellation beyond deadline, restored bridge and subsequent projection | Generic identity match logged; settled Maps/media dashboard; explicit default-display touch changes map zoom | Pass after observed listener readiness: protocol 1.7, TLS 1.2, verification OK, rendered 800x480 dashboard |
-| 18.3.665004 release | Pending on dev3 | Pending on dev3 | Pending on dev3 | Pending on dev3 |
+| 18.3.665004 release | Pass: both rotations, full flag workflow, phone entry/return, restart and process recreation; original XML restored | Pass: missing ACK, cancellation beyond deadline without late error, restored bridge and subsequent projection | Generic identity match and exact injected build verified; settled Maps/media dashboard; explicit default-display touch changes map zoom | Pass after observed listener readiness: protocol 1.7, TLS 1.2, verification OK, rendered 800x480 dashboard |
 
 The first 17.6 DHU attempt reached neither protocol negotiation nor an accepted
 backend socket. Runtime stacks showed idle main loops and no recognizer frame;

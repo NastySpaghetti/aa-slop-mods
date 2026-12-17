@@ -24,9 +24,12 @@ def main():
     parser.add_argument('--serial', required=True)
     parser.add_argument('--prefs-file', required=True)
     parser.add_argument('--evidence-dir', type=Path, required=True)
+    parser.add_argument('--phone-control', choices=['normal', 'missing-ack', 'cancel-startup'], default='normal',
+                        help='Isolated negative control: temporarily disable the module bridge, restoring its default state afterward')
     parser.add_argument('--cases', nargs='+', choices=['rotation', 'flags', 'phone', 'restart', 'process'],
                         default=['rotation', 'flags', 'phone', 'restart', 'process'])
     args = parser.parse_args()
+    assert args.phone_control == 'normal' or 'phone' in args.cases
     repo = Path(__file__).resolve().parent.parent
     evidence = args.evidence_dir.resolve()
     assert args.serial.startswith('emulator-'), 'Refusing a physical-device fixture'
@@ -121,8 +124,24 @@ def main():
     data = ET.tostring(root, encoding='utf-8', xml_declaration=True)
     expected = decode(data)
     (evidence / 'expected.xml').write_bytes(data)
+    bridge = PACKAGE + '/.AndroidAutoBridge'
+    bridge_changed = False
+    marker = 'PHONE_CONTROL_' + uuid.uuid4().hex
+
+    def control_trace():
+        log = adb('logcat', '-d', '-s', 'AAModsPhoneScreen:I', 'AAModsPreferenceTest:I', 'VectorLegacyBridge:I')
+        return log.decode('utf-8', errors='replace').split(marker)[-1]
+
     try:
         adb('shell', 'tee', args.prefs_file, data=data)
+        if args.phone_control != 'normal':
+            state = adb('shell', 'dumpsys', 'package', PACKAGE).decode('utf-8', errors='replace')
+            (evidence / 'package-before.txt').write_text(state, encoding='utf-8')
+            assert 'Package [' + PACKAGE + ']' in state, 'Missing package state'
+            overrides = re.findall(r'(?m)^      (?:disabled|enabled)Components:\r?\n((?: {10}.+\r?\n)*)', state)
+            assert 'AndroidAutoBridge' not in ''.join(overrides), 'Bridge has a pre-existing component override'
+            bridge_changed = True
+            adb('shell', 'pm', 'disable', '--user', '0', bridge)
         adb('shell', 'wm', 'user-rotation', 'lock', '0')
         open_settings(); check('initial-open')
         if 'rotation' in args.cases:
@@ -140,6 +159,8 @@ def main():
                 tree = hierarchy()
                 row = next((n for n in tree.iter('node') if n.get('text') == 'Car screen on this phone'), None)
                 if row is not None:
+                    if args.phone_control != 'normal':
+                        adb('shell', 'log', '-t', 'AAModsPreferenceTest', marker)
                     tap(row); break
                 bounds = list(map(int, re.findall(r'\d+', next(tree.iter('node')).get('bounds'))))
                 adb('shell', 'input', 'swipe', str(bounds[2]//2), str(int(bounds[3]*.8)),
@@ -148,6 +169,28 @@ def main():
                 raise AssertionError('Phone projection row unavailable')
             time.sleep(5)
             check('phone-screen-open')
+            if args.phone_control == 'missing-ack':
+                deadline = time.monotonic() + 30
+                while time.monotonic() < deadline:
+                    if 'developer server startup failed: ACK' in control_trace():
+                        break
+                    time.sleep(.5)
+                else:
+                    raise AssertionError('No distinct missing-acknowledgement failure')
+                (evidence / 'failure-screen.png').write_bytes(adb('exec-out', 'screencap', '-p'))
+                check('missing-ack-failure')
+                print('PASS missing acknowledgement reported separately from root authorization', flush=True)
+            if args.phone_control == 'cancel-startup':
+                open_settings()  # Destroy the pending phone-screen activity before its ACK deadline.
+                check('cancel-pending-startup')
+                time.sleep(23)
+                trace = control_trace()
+                assert 'phone screen teardown acknowledgement:' in trace, 'Negative control did not intercept acknowledgement'
+                assert 'developer server startup failed:' not in trace, 'Cancelled startup emitted a late failure'
+                check('after-cancel-deadline')
+                print('PASS cancelled startup emits no late failure after the acknowledgement deadline', flush=True)
+            if args.phone_control != 'normal':
+                (evidence / 'control-log.txt').write_text(control_trace(), encoding='utf-8')
             adb('shell', 'input', 'keyevent', '4')
             open_settings(); check('phone-screen-return')
         if 'restart' in args.cases:
@@ -164,6 +207,8 @@ def main():
         except (AssertionError, subprocess.SubprocessError):
             pass
         stop()
+        if bridge_changed:
+            adb('shell', 'pm', 'default-state', '--user', '0', bridge)
         adb('shell', 'tee', args.prefs_file, data=original)
         assert adb('shell', 'cat', args.prefs_file) == original, 'Fixture restoration failed'
         if rotation == 'free':

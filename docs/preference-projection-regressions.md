@@ -118,9 +118,30 @@ Two attempted disabled-service negative controls still received AA teardown
 acknowledgements and therefore did not induce command failure; neither counts
 as a negative integration pass. Their component override was restored. Root
 failure differentiation is verified by host subprocess tests; root-manager
-prompt behavior and missing-ack UI still need device-level negative coverage.
+prompt behavior still needs physical-device negative coverage.
 The preserved-setting failure path was exercised earlier with the preference
 fix while the TLS rejection remained present.
+
+A later valid negative control disables the module's bridge provider only in
+the isolated emulator. Root commands and AA injection remain active; the
+injected shutdown hook logs the failed acknowledgement delivery. The exact
+dev2 APK then reaches its bounded `ACK` failure rather than a root failure.
+All mixed preference values/types remain intact through failure and return.
+The captured screen falls during the orientation transition and does not
+visually certify the toast's wording; the observed failure stage and activity's
+resource mapping establish its reporting path.
+
+With the same bridge control, returning to Settings before the deadline
+destroys the pending phone-screen activity. After waiting beyond the ACK
+deadline, no late startup failure is emitted, and every fixture value remains
+unchanged. Both tests restore the bridge's original default state, original
+preference bytes and rotation policy. Use `--cases phone --phone-control
+missing-ack` and `--cases phone --phone-control cancel-startup` with separate
+private evidence directories to repeat these cases on each supported build.
+After both controls, the installed APK is independently re-hashed against the
+candidate, the bridge default state and original preferences are checked, and
+a fresh attempt negotiates TLS 1.2 and renders the Maps/media dashboard again.
+The negative controls introduce no production changes or replacement APK.
 
 Runtime coverage on retained 17.6 and 18.2 profiles has not been repeated for
 this candidate. Their mappings and certificate match criteria are preserved.

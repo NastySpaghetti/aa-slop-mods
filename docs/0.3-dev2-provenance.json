@@ -24,7 +24,10 @@
     "debugLint": "passed: 31 warnings, no errors",
     "mixedPreferenceUi": "all cases passed on exact APK: rotation, flag editing, phone entry/return, restart, process recreation",
     "phoneProjection": "exact APK: TLS 1.2 and Maps/media dashboard rendered in HeadUnitActivity",
-    "dhuProjection": "exact APK: DHU 2.1 protocol 1.7, TLS 1.2, certificate verification OK and rendered 800x480 dashboard"
+    "dhuProjection": "exact APK: DHU 2.1 protocol 1.7, TLS 1.2, certificate verification OK and rendered 800x480 dashboard",
+    "missingAcknowledgement": "exact APK: injected/rooted VM bridge-disabled control reaches ACK failure and preserves every mixed preference value/type",
+    "startupCancellation": "exact APK: bridge-disabled pending startup cancelled before ACK deadline; no late startup failure and all preference values/types preserved",
+    "recoveryAfterNegativeControls": "bridge default state and original preference bytes restored; installed APK hash matches; subsequent TLS 1.2 and dashboard rendering verified"
   },
   "limits": [
     "Physical phone not available for backup, installation or validation.",

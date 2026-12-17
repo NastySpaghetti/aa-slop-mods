@@ -477,3 +477,11 @@ evidence of failed startup preserving the same mixed settings. A registration
 report, successful root command, or accessible surface alone is not proof of
 rendered projection. The current incident and qualified results are in
 [the regression record](preference-projection-regressions.md).
+
+Run the phone case separately with `--phone-control missing-ack` and
+`--phone-control cancel-startup`, using a new private evidence directory each
+time. These controls temporarily disable the module bridge in the isolated
+emulator, verify failure/cancellation without preference loss, and restore the
+component's original default state. They refuse a pre-existing component
+override. Verify successful projection after restoration; do not treat an
+uninjected or non-rooted runtime as equivalent negative coverage.

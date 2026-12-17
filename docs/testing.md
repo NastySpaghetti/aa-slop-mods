@@ -485,3 +485,14 @@ emulator, verify failure/cancellation without preference loss, and restore the
 component's original default state. They refuse a pre-existing component
 override. Verify successful projection after restoration; do not treat an
 uninjected or non-rooted runtime as equivalent negative coverage.
+
+When changing the fixture harness, run
+`scripts/tests/probe_preference_cleanup.py` with the same explicit emulator,
+preference-path and private evidence-directory arguments. It injects a failure
+only in final logcat collection while exercising real process recreation. The
+run must report the observation failure and independently verify original
+preference bytes were restored. `original.xml`, `original-rotation.txt` and
+`cleanup-report.json` stay private. A missing runtime or unconfirmed app stop
+must be reported as incomplete cleanup; never overwrite a live preference
+cache or claim restoration succeeded. Recover from the retained original only
+after runtime access and both stopped apps are verified.

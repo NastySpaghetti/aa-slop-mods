@@ -39,17 +39,23 @@ def main():
     evidence.mkdir(parents=True, exist_ok=True)
     assert not (evidence / 'original.xml').exists(), 'Use a new evidence directory'
 
-    def adb(*command, data=None):
-        return subprocess.check_output([args.adb, '-s', args.serial, *command], input=data, timeout=40)
+    def adb(*command, data=None, timeout=40):
+        return subprocess.check_output([args.adb, '-s', args.serial, *command], input=data, timeout=timeout)
 
     assert adb('shell', 'getprop', 'ro.kernel.qemu').strip() == b'1', 'Not an emulator'
     assert b'uid=0' in adb('shell', 'id'), 'Run adb root in the isolated emulator first'
 
-    def stop():
+    def stop(timeout=40):
         # Stop the reporting host before its provider to avoid reopening a cache
         # during the controlled fixture write. No app data is cleared.
-        adb('shell', 'am', 'force-stop', AA)
-        adb('shell', 'am', 'force-stop', PACKAGE)
+        failures = []
+        for package in (AA, PACKAGE):
+            try:
+                adb('shell', 'am', 'force-stop', package, timeout=timeout)
+            except (subprocess.SubprocessError, OSError) as error:
+                failures.append(package + ': ' + type(error).__name__)
+        if failures:
+            raise RuntimeError('Test apps could not be stopped: ' + ', '.join(failures))
 
     def decode(data):
         result = {}
@@ -99,6 +105,7 @@ def main():
     original = adb('shell', 'cat', args.prefs_file)
     (evidence / 'original.xml').write_bytes(original)
     rotation = adb('shell', 'wm', 'user-rotation').decode().strip()
+    (evidence / 'original-rotation.txt').write_text(rotation + '\n', encoding='utf-8')
     root = ET.fromstring(original)
     fixture = {
         'no_lockouts': True, 'any_app_launcher': False, 'start_on_launcher': True,
@@ -224,21 +231,66 @@ def main():
             adb('shell', 'am', 'force-stop', PACKAGE)
             open_settings(); check('process-restart')
     finally:
-        (evidence / 'logcat.txt').write_bytes(adb('logcat', '-d'))
+        primary_error = sys.exc_info()[1]
+        capture_failures = {}
+        cleanup_failures = {}
+        stopped = restored = rotation_restored = False
+        bridge_restored = not bridge_changed
         try:
-            ET.ElementTree(hierarchy()).write(evidence / 'final-ui.xml', encoding='utf-8')
-        except (AssertionError, subprocess.SubprocessError):
-            pass
-        stop()
-        if bridge_changed:
-            adb('shell', 'pm', 'default-state', '--user', '0', bridge)
-        adb('shell', 'tee', args.prefs_file, data=original)
-        assert adb('shell', 'cat', args.prefs_file) == original, 'Fixture restoration failed'
-        if rotation == 'free':
-            adb('shell', 'wm', 'user-rotation', 'free')
-        elif rotation.startswith('lock '):
-            adb('shell', 'wm', 'user-rotation', 'lock', rotation.split()[-1])
-        print('Restored original isolated preferences and rotation policy', flush=True)
+            try:
+                (evidence / 'logcat.txt').write_bytes(adb('logcat', '-d', timeout=10))
+            except (subprocess.SubprocessError, OSError) as error:
+                capture_failures['logcat'] = type(error).__name__
+            if not capture_failures:
+                try:
+                    ET.ElementTree(hierarchy()).write(evidence / 'final-ui.xml', encoding='utf-8')
+                except (AssertionError, subprocess.SubprocessError, OSError) as error:
+                    capture_failures['final-ui'] = type(error).__name__
+        finally:
+            # Evidence collection must never bypass restoration. If the runtime
+            # is unavailable, retain original.xml and explicitly report pending
+            # cleanup rather than writing into live preference caches.
+            try:
+                stop(timeout=10)
+                stopped = True
+            except Exception as error:
+                cleanup_failures['stop'] = type(error).__name__
+            if bridge_changed:
+                try:
+                    adb('shell', 'pm', 'default-state', '--user', '0', bridge, timeout=10)
+                    bridge_restored = True
+                except Exception as error:
+                    cleanup_failures['bridge'] = type(error).__name__
+            if stopped:
+                try:
+                    adb('shell', 'tee', args.prefs_file, data=original, timeout=10)
+                    assert adb('shell', 'cat', args.prefs_file, timeout=10) == original, 'Fixture restoration failed'
+                    restored = True
+                except Exception as error:
+                    cleanup_failures['preferences'] = type(error).__name__
+            else:
+                cleanup_failures['preferences'] = 'Deferred: test apps not confirmed stopped'
+            try:
+                if rotation == 'free':
+                    adb('shell', 'wm', 'user-rotation', 'free', timeout=10)
+                elif rotation.startswith('lock '):
+                    adb('shell', 'wm', 'user-rotation', 'lock', rotation.split()[-1], timeout=10)
+                else:
+                    raise ValueError('Unrecognized original rotation policy')
+                rotation_restored = True
+            except Exception as error:
+                cleanup_failures['rotation'] = type(error).__name__
+            (evidence / 'cleanup-report.json').write_text(json.dumps({
+                'casesFailed': primary_error is not None, 'captureFailures': capture_failures,
+                'cleanupFailures': cleanup_failures, 'appsStopped': stopped,
+                'preferencesRestored': restored, 'bridgeRestored': bridge_restored,
+                'rotationRestored': rotation_restored,
+            }, indent=2) + '\n', encoding='utf-8')
+            if cleanup_failures:
+                raise RuntimeError('Fixture cleanup incomplete; original.xml retained; see private cleanup-report.json') from primary_error
+            print('Restored original isolated preferences and rotation policy', flush=True)
+        if primary_error is None and 'logcat' in capture_failures:
+            raise RuntimeError('Preferences restored, but runtime log capture incomplete')
 
 
 if __name__ == '__main__':

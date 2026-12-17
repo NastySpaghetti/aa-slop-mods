@@ -32,7 +32,10 @@
       "settingsRestored": true
     },
     "18.2.664624": {
-      "acceptance": "pending"
+      "oldCandidate": "rotation preference loss reproduced; 18.3-style TLS mapping rejection absent in observed settled phone trial",
+      "fixedCandidate": "rotation and flags passed before VM interruption; after recovery phone entry/return, restart, process recreation, missing ACK, cancellation, recovery rendering and map-zoom touch passed; separate DHU protocol 1.7/TLS1.2/verification/rendering passed after listener readiness",
+      "settingsRestored": true,
+      "limitation": "First full run hung the VM; cause unresolved. Split post-recovery passes do not certify uninterrupted long-run stability."
     },
     "18.3.665004": {
       "acceptance": "pending on dev3; earlier dev2 evidence is separate"

@@ -23,7 +23,7 @@ below concern a rooted test runtime, not a personal phone certification.
 | Android Auto | Preference restoration defect | Phone-screen TLS failure |
 | --- | --- | --- |
 | 17.6.663454 | Reproduced: rotation changed the same seven enabled Boolean keys to false; flag override retained | The 18.3 certificate-mapping failure is absent in the observed trial: pin wrapper executed, dashboard rendered and Maps zoom responded to touch |
-| 18.2.664624 | Pending reproduction | Pending reproduction |
+| 18.2.664624 | Reproduced: rotation changed the same seven enabled keys to false; flag override retained | The 18.3 certificate-mapping rejection is absent in the observed trial: previous module build confirmed, client pin configured and settled Maps/media dashboard rendered |
 | 18.3.665004 release | Reproduced in the original incident trials | Reproduced: the lite TLS manager was not recognized; peer rejected the module client certificate |
 
 On 17.6, a fresh portrait baseline followed by phone-screen entry/return
@@ -32,6 +32,13 @@ reproduced the defect. Do not equate every phone entry with an identical
 background activity recreation sequence. A separate reused-task setup also
 lost values before the intended action; that does not count as a clean
 phone-entry reproduction.
+
+On 18.2, a separate old-candidate setup lost the same seven values during the
+initial Settings launch/recreation, before the intended phone action. It is
+retained as restoration-defect evidence, not counted as an isolated phone-entry
+trial. Direct phone-screen startup was checked separately with the old module
+build ID verified. Its early loading capture is excluded as complete-content
+evidence; the subsequent settled dashboard is retained.
 
 The harness now settles portrait while the app is stopped and uses a fresh
 task for the initial baseline only. Later lifecycle/process transitions retain
@@ -55,7 +62,7 @@ signing certificate is unchanged from dev2.
 | Android Auto | Mixed preference lifecycle / flags | Failure / cancellation / recovery | Actual phone projection | Separate DHU |
 | --- | --- | --- | --- | --- |
 | 17.6.663454 | Pass: both rotations, full flag workflow, phone entry/return, restart, process recreation; original XML restored | Pass: bridge-disabled missing ACK, cancellation beyond deadline without late error, restored bridge and successful subsequent projection | Generic identity match logged; settled Maps/media dashboard; map zoom responds to explicit default-display touch | Pass after observed listener readiness: protocol 1.7, TLS 1.2, verification OK, rendered 800x480 dashboard |
-| 18.2.664624 | Pending | Pending | Pending | Pending |
+| 18.2.664624 | Rotation and full flag workflow passed before an interrupted VM run; phone entry/return, restart and process recreation passed after runtime recovery | Pass after recovery: missing ACK, cancellation beyond deadline, restored bridge and subsequent projection | Generic identity match logged; settled Maps/media dashboard; explicit default-display touch changes map zoom | Pass after observed listener readiness: protocol 1.7, TLS 1.2, verification OK, rendered 800x480 dashboard |
 | 18.3.665004 release | Pending on dev3 | Pending on dev3 | Pending on dev3 | Pending on dev3 |
 
 The first 17.6 DHU attempt reached neither protocol negotiation nor an accepted
@@ -69,3 +76,31 @@ Raw settings, logs, stacks and screenshots remain private. Module preferences
 are checked byte for byte against the pre-switch backup after the accepted
 phone/DHU trials. Physical-phone behavior and all optional feature combinations
 are not certified by these representative runs.
+
+## 18.2 runtime interruption and fixture recovery
+
+The first dev3 18.2 run passed rotation and flag-editing checks, then timed out
+reading preferences during phone-screen startup. Logcat collection timed out
+too. Subsequent guest shell, raw exec and emulator-console probes did not
+respond despite a live emulator process and cached ADB transport status. Its
+graceful shutdown request did not respond; the specifically identified test VM
+was stopped and restarted with the same data and host GPU configuration. No
+data wipe occurred. The underlying hang's cause is not established, and this
+interrupted run is not accepted as a complete projection pass.
+
+The retained on-disk fixture after reboot matched every expected preference
+value/type. The pre-trial original was manually restored and verified byte for
+byte. The failed trial had not durably recorded its rotation policy; recovery
+explicitly established a portrait test baseline rather than inventing a saved
+policy. The harness now records that policy before modifying the fixture.
+
+This also exposed a harness cleanup defect: failed auxiliary log collection
+could bypass restoration. Cleanup now independently attempts both app stops,
+bridge restoration, preference restoration when both apps are confirmed stopped,
+and rotation restoration. A private cleanup report states what actually
+succeeded. Capture failure remains a failed evidence run even when restoration
+succeeds. It never silently claims a successful restore when the runtime is
+unavailable. The new live cleanup-failure probe injects a logcat timeout while
+using the real app process-recreation case; original preferences and policy are
+restored and the observation failure is reported. The post-recovery phone,
+restart and process cases pass, but do not erase the earlier hang.

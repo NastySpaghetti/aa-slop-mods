@@ -830,11 +830,7 @@ class Entry : IXposedHookLoadPackage {
     @SuppressLint("SoonBlockedPrivateApi")
     private fun hookPhoneScreen() {
         val symbols = requireNotNull(profile).connection
-        val keyManagers = (listOf(symbols.keyManager) + symbols.additionalKeyManagers).map {
-            XposedHelpers.findClass(it, cl).also { type ->
-                require(javax.net.ssl.X509KeyManager::class.java.isAssignableFrom(type))
-            }
-        }
+        val tlsContext = PhoneScreenTlsContext()
         val start = XposedHelpers.findClass(PHONE_SCREEN_SERVER, cl).getDeclaredMethod("onStartCommand", Intent::class.java,
             Int::class.javaPrimitiveType, Int::class.javaPrimitiveType).apply { isAccessible = true }
         require(start.returnType == Int::class.javaPrimitiveType)
@@ -943,15 +939,21 @@ class Entry : IXposedHookLoadPackage {
         }
         val trustHook = object : XC_MethodHook() {
             override fun beforeHookedMethod(param: MethodHookParam) {
-                val manager = (param.args[0] as? Array<*>)?.firstOrNull() ?: return
-                if (keyManagers.none { it.isInstance(manager) }) return
-                val google = (param.args[1] as? Array<*>)?.firstOrNull() as? X509TrustManager ?: return
+                if (!tlsContext.matches(param.args[0] as? Array<*>)) return
+                val managers = param.args[1] as? Array<*> ?: return
+                val index = managers.indexOfFirst { it is X509TrustManager }
+                if (index < 0) return
+                val google = managers[index] as X509TrustManager
+                if (google is PhoneScreenTrust) return
                 val context = AndroidAppHelper.currentApplication() ?: return
                 val certificate = moduleContext(context).assets.open("headunit/cert.pem").use {
                     CertificateFactory.getInstance("X.509").generateCertificate(it) as X509Certificate
                 }
-                param.args[1] = arrayOf<TrustManager>(PhoneScreenTrust(google, certificate))
-                logOnce("phone screen: additional pinned certificate configured")
+                @Suppress("UNCHECKED_CAST")
+                val updated = (managers as Array<TrustManager?>).clone()
+                updated[index] = PhoneScreenTrust(google, certificate)
+                param.args[1] = updated
+                logOnce("phone screen: GAL certificate identity matched; additional pinned certificate configured")
             }
         }
         val operations = mutableListOf({ XposedBridge.hookMethod(start, startHook) },

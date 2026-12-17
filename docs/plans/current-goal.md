@@ -2,6 +2,19 @@
 
 This document records the user's amendments to the original approved plan. The original plan remains a historical snapshot.
 
+## Active amendment: searchable flags and Android Auto 18.3 release
+
+The owner's 2026-12-17 amendment is the active implementation scope:
+
+- Implement a searchable flag-override panel with namespace filtering, local installed-APK candidate discovery, custom names, validated scalar value inputs, saved override editing/disabling/removal and an advanced raw editor. Preserve existing flag storage and hook semantics, with explicit Save/Cancel and Android Auto restart guidance.
+- Credit [HighwindBR/AA-Experiments](https://github.com/HighwindBR/AA-Experiments) prominently for the flag manager/discovery inspiration in this AI-driven application. Preserve ImNoammm's original authorship and the existing AGPL lineage. Record accurately whether source was adapted or independently implemented.
+- Test locally before handing over a candidate: parser and scanner regression tests, installed-package scanning, search/filter performance, persistence, lifecycle/draft restoration, compact-screen and keyboard layouts, then relevant Vector/DHU runtime checks. Record actual results and remaining limits without blanket equivalence claims.
+- Compare the supplied **18.3.665004-release** with **18.3.165004-release.daily** at archive, code and hook-target levels. Their APKs and four DEX files differ; do not infer identical behavior from version proximity.
+- Maintain **one 18.3 mapping**. Accept both exact artifacts only if the relevant implementations are shown equivalent and tested. If different mappings are needed, replace beta support with the validated release rather than maintaining a second 18.3 variant. Continue rejecting unknown APK identities.
+- Keep focused local Git history, complete documentation, private lab evidence outside Git, and no credentials, personal device details or workstation paths in committed content. Existing fork source-publication authorization remains; a new binary release and upstream PR require separate authorization.
+
+This amendment supersedes the older requirement below to retain the beta indefinitely. Existing native-feature preservation and compatibility requirements remain in force.
+
 Update ImNoammm/aa-mods from baseline 9c8eceb, preserving Kotlin/Vector architecture, preference keys, AGPL lineage and credits. Support the exact analyzed 17.6.663454 legacy artifact, 18.2.664624 stable milestone and user-supplied 18.3.165004-release.daily beta. Identify each artifact independently and reject unknown APK digests safely. Use REA artifact evidence and a controlled rooted Android VM with Vector and Desktop Head Unit. Deliver a locally validated release candidate with honest per-feature evidence, complete architecture/mapping/compatibility/test/release documentation and focused Git history.
 
 ## Native feature preservation

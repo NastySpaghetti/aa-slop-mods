@@ -6,6 +6,8 @@
 
 **This is an experimental, AI-driven fork of [ImNoammm/aa-mods](https://github.com/ImNoammm/aa-mods), maintained by [NastySpaghetti](https://github.com/NastySpaghetti).** Compatibility implementation, analysis, tests and documentation were produced with OpenAI Codex under human direction. It continues the original Kotlin/Vector architecture and AGPL-3.0 lineage. AI-generated code and test results require review; support is limited to the exact artifacts and cases documented below.
 
+The searchable flag manager being developed in this AI-coded fork takes its flag-management and local-discovery inspiration from **[HighwindBR/AA-Experiments](https://github.com/HighwindBR/AA-Experiments)** (GPL-3.0-or-later). Its authors deserve explicit credit. The current panel and bounded DEX name scanner are independently implemented for this project's existing Kotlin/Vector architecture; no AA-Experiments source has been copied. Candidate names do not establish verified flag types, defaults or support.
+
 The purpose is to retain the original module's features while supporting newer Android Auto builds, including **17.6.663454**, **18.2.664624-release** and **18.3.165004-release.daily beta**. Native Entertainment and Phone Apps remain available. Read the [full fork/upload rundown](docs/fork-upload-review.md), [compatibility outcomes](docs/compatibility.md) and [known limitations](docs/acceptance-audit.md).
 
 **[Download the rc9 prerelease APK and full release notes](https://github.com/NastySpaghetti/aa-slop-mods/releases/tag/v0.2-rc9).**
@@ -90,6 +92,7 @@ See the [changelog](CHANGELOG.md), [implemented architecture](docs/architecture.
 - Fork maintenance and project direction: [NastySpaghetti](https://github.com/NastySpaghetti). Compatibility work is AI-driven with OpenAI Codex; original authorship remains credited below.
 
 - Original AA Mods implementation and Kotlin/Vector architecture: [ImNoammm](https://github.com/ImNoammm/aa-mods). Existing preference behavior and lineage are retained in this compatibility continuation.
+- Searchable flag management and installed-APK discovery inspiration: [HighwindBR and AA-Experiments contributors](https://github.com/HighwindBR/AA-Experiments), GPL-3.0-or-later. See the disclosure above for the scope of reuse.
 - The car screen on the phone is ported from [Headunit Revived](https://github.com/andreknieriem/open-headunit),
   which builds on Michael Reid's headunit (AGPL-3.0).
 - Icons are Google's [Material Symbols](https://github.com/google/material-design-icons) (Apache License 2.0).

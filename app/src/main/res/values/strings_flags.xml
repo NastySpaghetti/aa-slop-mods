@@ -2,7 +2,7 @@
 <resources>
     <string name="flag_panel_help">Search for a name, tap a result and save your value. Discovered names have unverified types and support. Restart Android Auto after saving.</string>
     <string name="flag_search">Search names or saved values</string>
-    <string name="flag_saved_only">Saved overrides only</string>
+    <string name="flag_saved_only">Saved only</string>
     <string name="flag_add">Add flag</string>
     <string name="flag_refresh">Refresh</string>
     <string name="flag_advanced">Advanced</string>

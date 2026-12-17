@@ -13,7 +13,7 @@ internal object InstalledFlagCatalog {
         val info = context.packageManager.getPackageInfo(PACKAGE, 0)
         val application = requireNotNull(info.applicationInfo)
         val paths = listOf(application.sourceDir) + application.splitSourceDirs.orEmpty().sorted()
-        val material = "${info.longVersionCode}:${info.lastUpdateTime}:" + paths.joinToString("|") {
+        val material = "${androidx.core.content.pm.PackageInfoCompat.getLongVersionCode(info)}:${info.lastUpdateTime}:" + paths.joinToString("|") {
             val file = File(it); "$it:${file.length()}:${file.lastModified()}"
         }
         val digest = MessageDigest.getInstance("SHA-256").digest(material.toByteArray()).joinToString("") { "%02x".format(it) }

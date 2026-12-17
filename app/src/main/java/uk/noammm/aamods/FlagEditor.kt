@@ -5,8 +5,10 @@ import android.content.Context
 import android.os.Bundle
 import android.widget.*
 import androidx.fragment.app.DialogFragment
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 
@@ -16,6 +18,11 @@ class FlagEditor : DialogFragment() {
     private lateinit var value: EditText
     private lateinit var format: Spinner
     private lateinit var enabled: CheckBox
+    private lateinit var booleanValue: Spinner
+    private fun updateSaveEnabled() {
+        (dialog as? androidx.appcompat.app.AlertDialog)?.getButton(-1)?.isEnabled =
+            format.selectedItemPosition != 1 || booleanValue.selectedItemPosition > 0
+    }
     private val prefs get() = Prefs.open(requireContext()) ?: requireContext().getSharedPreferences(Prefs.FILE, Context.MODE_PRIVATE)
     private fun raw() = prefs.getString(Prefs.FLAGS, "").orEmpty()
     private fun save(text: String) {
@@ -32,46 +39,124 @@ class FlagEditor : DialogFragment() {
             val padding = (24 * resources.displayMetrics.density).toInt()
             setPadding(padding, 0, padding, 0)
         }
-        key = TextInputEditText(context).apply { hint = "Flag__name"; setSingleLine(); setText(state?.getString("key") ?: name.orEmpty()); isEnabled = name == null }
-        value = (if (rawMode) TextInputEditText(context) else MaterialAutoCompleteTextView(context)).apply {
+        box.addView(TextView(context).apply {
+            text = if (rawMode) "One per line. Comments begin with #. Saved verbatim; malformed records are ignored by the hook."
+                else "Choose a value format. The flag's expected format is unknown."
+            setPadding(0, 0, 0, (12 * resources.displayMetrics.density).toInt())
+        })
+        key = TextInputEditText(context).apply {
+            id = R.id.flag_name; hint = "Flag__name"; setSingleLine()
+            setText(state?.getString("key") ?: name.orEmpty()); isEnabled = name == null
+        }
+        value = TextInputEditText(context).apply {
+            id = R.id.flag_value
             hint = "Override value"
             setText(state?.getString("value") ?: if (rawMode) raw() else current?.value.orEmpty())
             if (rawMode) { minLines = 6; maxLines = 12; gravity = android.view.Gravity.TOP } else setSingleLine()
         }
         format = Spinner(context).apply {
+            id = R.id.flag_format
             adapter = ArrayAdapter(context, android.R.layout.simple_spinner_dropdown_item, listOf("Text", "Boolean", "Integer", "Decimal"))
             setSelection(state?.getInt("format") ?: 0)
         }
         enabled = CheckBox(context).apply { text = "Enabled"; isChecked = state?.getBoolean("enabled") ?: current?.enabled ?: true }
+        booleanValue = Spinner(context).apply {
+            adapter = ArrayAdapter(context, android.R.layout.simple_spinner_dropdown_item, listOf("Choose true or false", "true", "false"))
+            setSelection(when (value.text.toString()) { "true" -> 1; "false" -> 2; else -> 0 })
+            onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+                override fun onNothingSelected(parent: AdapterView<*>?) = Unit
+                override fun onItemSelected(parent: AdapterView<*>?, view: android.view.View?, position: Int, id: Long) {
+                    if (position > 0) value.setText(if (position == 1) "true" else "false")
+                    updateSaveEnabled()
+                }
+            }
+        }
         if (rawMode) box.addView(value) else {
             box.addView(TextInputLayout(context).apply { addView(key) })
             box.addView(TextView(context).apply { text = "Value format" })
             box.addView(format)
             val valueBox = TextInputLayout(context).apply { addView(value) }
             box.addView(valueBox)
+            val booleanBox = LinearLayout(context).apply {
+                orientation = LinearLayout.VERTICAL
+                addView(TextView(context).apply { text = "Override value" })
+                addView(booleanValue)
+            }
+            box.addView(booleanBox)
             box.addView(enabled)
             format.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
                 override fun onNothingSelected(parent: AdapterView<*>?) = Unit
                 override fun onItemSelected(parent: AdapterView<*>?, view: android.view.View?, position: Int, id: Long) {
-                    val choices = value as MaterialAutoCompleteTextView
-                    choices.setAdapter(ArrayAdapter(context, android.R.layout.simple_dropdown_item_1line,
-                        if (position == 1) listOf("true", "false") else emptyList()))
-                    valueBox.endIconMode = if (position == 1) TextInputLayout.END_ICON_DROPDOWN_MENU else TextInputLayout.END_ICON_NONE
+                    if (position == 1) booleanValue.setSelection(when (value.text.toString()) { "true" -> 1; "false" -> 2; else -> 0 })
+                    valueBox.visibility = if (position == 1) android.view.View.GONE else android.view.View.VISIBLE
+                    booleanBox.visibility = if (position == 1) android.view.View.VISIBLE else android.view.View.GONE
+                    updateSaveEnabled()
                 }
             }
         }
+        // AlertDialog's custom panel can otherwise measure a wrapping ScrollView
+        // at its full content height and place its actions outside a short window.
+        var topInset = 0
+        var bottomInset = 0
+        val scroll = object : ScrollView(context) {
+            override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+                val density = resources.displayMetrics.density
+                val wm = context.getSystemService(android.view.WindowManager::class.java)
+                var top = topInset
+                var bottom = bottomInset
+                val height = if (android.os.Build.VERSION.SDK_INT >= 30) {
+                    // Use the host window bounds, never this wrapping dialog's
+                    // own visible frame: subtracting from that frame repeatedly
+                    // shrinks the form on each keyboard layout pass.
+                    val metrics = wm.currentWindowMetrics
+                    val bars = metrics.windowInsets.getInsets(android.view.WindowInsets.Type.systemBars())
+                    top = maxOf(top, bars.top)
+                    bottom = maxOf(bottom, bars.bottom, metrics.windowInsets.getInsets(android.view.WindowInsets.Type.ime()).bottom)
+                    metrics.bounds.height()
+                } else {
+                    val metrics = android.util.DisplayMetrics()
+                    @Suppress("DEPRECATION")
+                    wm.defaultDisplay.getRealMetrics(metrics)
+                    metrics.heightPixels
+                }
+                val available = height - top - bottom
+                val cap = (available - 168 * density).toInt().coerceAtLeast((48 * density).toInt())
+                val parentCap = if (android.view.View.MeasureSpec.getMode(heightMeasureSpec) == android.view.View.MeasureSpec.UNSPECIFIED)
+                    cap else minOf(cap, android.view.View.MeasureSpec.getSize(heightMeasureSpec))
+                super.onMeasure(widthMeasureSpec, android.view.View.MeasureSpec.makeMeasureSpec(parentCap, android.view.View.MeasureSpec.AT_MOST))
+            }
+        }.apply { addView(box) }
+        ViewCompat.setOnApplyWindowInsetsListener(scroll) { view, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val bottom = maxOf(bars.bottom, insets.getInsets(WindowInsetsCompat.Type.ime()).bottom)
+            if (topInset != bars.top || bottomInset != bottom) {
+                topInset = bars.top; bottomInset = bottom
+                view.requestLayout()
+            }
+            insets
+        }
         val builder = MaterialAlertDialogBuilder(context).setTitle(if (rawMode) "Raw overrides: name=value" else "Edit flag")
-            .setMessage(if (rawMode) "One per line. Comments begin with #. Saved verbatim; malformed records are ignored by the hook." else "Input format validates your value; the installed flag's runtime type is not inferred.")
-            .setView(ScrollView(context).apply { addView(box) }).setPositiveButton("Save", null).setNegativeButton("Cancel", null)
+            // Material's h480dp resources reserve 80dp above and below even
+            // after the IME reduces the usable height. Keep a modest margin.
+            .setBackgroundInsetTop((12 * context.resources.displayMetrics.density).toInt())
+            .setBackgroundInsetBottom((12 * context.resources.displayMetrics.density).toInt())
+            .setView(scroll).setPositiveButton("Save", null).setNegativeButton("Cancel", null)
         if (!rawMode && current != null) builder.setNeutralButton("Remove") { _, _ -> save(FlagOverrides.replace(raw(), current.name, null)) }
         val dialog = builder.create()
-        dialog.setOnShowListener { dialog.getButton(-1).setOnClickListener {
+        dialog.window?.let {
+            WindowCompat.setDecorFitsSystemWindows(it, true)
+            it.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
+        }
+        dialog.setOnShowListener {
+            ViewCompat.requestApplyInsets(scroll)
+            updateSaveEnabled()
+            dialog.getButton(-1).setOnClickListener {
             if (rawMode) { save(value.text.toString()); dismiss(); return@setOnClickListener }
             val flagName = key.text.toString().trim(); val text = value.text.toString().trim()
             when {
-                !FlagOverrides.validName(flagName) -> key.error = "Use a name without spaces, # or = (maximum 512 characters)"
-                !FlagOverrides.validValue(text, format.selectedItem.toString()) -> value.error = "Invalid ${format.selectedItem} value"
-                name == null && FlagOverrides.parse(raw()).containsKey(flagName) -> key.error = "Already saved. Edit the existing entry instead."
+                !FlagOverrides.validName(flagName) -> { key.error = "Use a name without spaces, # or = (maximum 512 characters)"; key.requestFocus() }
+                !FlagOverrides.validValue(text, format.selectedItem.toString()) -> { value.error = "Invalid ${format.selectedItem} value"; value.requestFocus() }
+                name == null && FlagOverrides.parse(raw()).containsKey(flagName) -> { key.error = "Already saved. Edit the existing entry instead."; key.requestFocus() }
                 else -> { save(FlagOverrides.replace(raw(), flagName, FlagOverrides.Flag(flagName, text, enabled.isChecked))); dismiss() }
             }
         } }

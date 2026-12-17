@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="flag_name" type="id" />
+    <item name="flag_value" type="id" />
+    <item name="flag_format" type="id" />
+    <item name="flag_search" type="id" />
+</resources>

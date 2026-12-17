@@ -1,6 +1,6 @@
 # Implemented compatibility architecture
 
-This describes immutable rc5 source `040b9f4` plus the developer-setup display repair in `3ba24ee`. The trial is not the frozen rc5 APK. The approved planning documents remain historical snapshots. See [candidate validation](candidate-validation.md) for source-specific observations and [acceptance audit](acceptance-audit.md) for remaining requirements.
+This describes the current development architecture. Historical candidate records retain their original source/build identities and are not automatically evidence for this development build. The approved planning documents remain historical snapshots. See [candidate validation](candidate-validation.md) for source-specific observations and [acceptance audit](acceptance-audit.md) for remaining requirements.
 
 ## Runtime entry and identity
 
@@ -8,7 +8,7 @@ This describes immutable rc5 source `040b9f4` plus the developer-setup display r
 
 `compat/Compatibility.kt` binds reviewed symbol profiles to exact base APK SHA-256 values for 17.6.663454, 18.2.664624 and 18.3.665004 release in development (replacing the rc9 daily beta target). Labels and version families are not sufficient identities. Unknown digests do not receive speculative obfuscated hooks. The analyzed ARM64/split combinations and runtime coverage are recorded in [compatibility](compatibility.md).
 
-Profiles contain logical groups for flags, app validation, launcher metadata, application UI, connection handling, navigation/startup, recents and framework-related integration. Parameter, return, field and constructor checks in `Entry` resolve the prerequisites used by the migrated adapters before registration. A symbol's existence is not semantic evidence; reviewed call-flow evidence remains in the research notes. There is no runtime DEX-scanning dependency.
+Profiles contain logical groups for flags, app validation, launcher metadata, application UI, connection handling, navigation/startup, recents and framework-related integration. Parameter, return, field and constructor checks in `Entry` resolve the prerequisites used by the migrated adapters before registration. A symbol's existence is not semantic evidence; reviewed call-flow evidence remains in the research notes. Hook mapping and artifact admission do not depend on runtime DEX scanning. The optional settings catalogue scans candidate flag names independently; it never creates hook profiles.
 
 ## Registration and stateful features
 
@@ -47,3 +47,10 @@ Debug builds use the workstation's development key. Release assembly is unsigned
 Source review identifies a separate stale-view risk: the global rail fragment remained after view detachment, and refreshRail captured old slot views but looked up railItem through the current global model when its posted work later ran. The focused follow-up skips failed native onViewCreated callbacks, clears the owner on root detachment only if it is still that same owner, and rejects posted refreshes when owner identity changed or views detached. This does not suppress native constructor exceptions or establish the toll-card initialization crash's cause. It adds no obfuscated symbols, preferences or dependencies. The immutable rc7 archive and its earlier evidence are unchanged; this production follow-up needs its own build/runtime identity and validation before a replacement release freeze.
 
 The rc9 follow-up represents each created view generation with a distinct RailViewOwnership lease. Attach restores only the newest lease; detach clears only the current lease; queued refresh requires that exact lease. Fragment reuse cannot give an old view authority over its replacement. Four JVM regressions cover stale detach/attach, valid reattachment and queued-work invalidation. Development-byte replacement-rail/shortcut-removal checks pass on all three supported AA profiles; the frozen rc9 archive still requires its own runtime acceptance.
+
+
+## Searchable flag management
+
+The native Material bottom sheet keeps discovery, search and saved override editing outside the hook process. A bounded DEX reader extracts candidate strings from the installed base/split APKs; a package-identity-keyed atomic names-only cache avoids repeated reads. Scanning and debounced filtering use independent cancellable workers. Lifecycle/generation guards reject obsolete callbacks while accepting cached results before the dialog's first show. RecyclerView diffs keep filtering updates efficient.
+
+The editor stores drafts explicitly across recreation, including the Boolean picker. Automatic hierarchy restoration is disabled only for those manually restored controls to avoid competing restoration order. Inline field errors describe invalid input; explicit Save writes the existing `Prefs.FLAGS` format, Cancel does not write, and disabled overrides are retained as comments ignored by the existing hook parser. The advanced raw editor preserves comments and legacy text. Discovery cannot prove a flag's expected type, default or support. See [the flag manager design and tests](flag-manager.md).

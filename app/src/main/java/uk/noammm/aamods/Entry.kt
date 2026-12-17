@@ -1,5 +1,6 @@
 package uk.noammm.aamods
 
+import android.annotation.SuppressLint
 import android.app.AndroidAppHelper
 import android.app.ActivityOptions
 import android.content.BroadcastReceiver
@@ -489,6 +490,9 @@ class Entry : IXposedHookLoadPackage {
     // With the microG switch Android Auto gets everything it would from Play Services from an installed microG app and
     // never reaches Play Services itself. It only gets there through framework calls, all hooked here: service binds,
     // content providers, code loaded with createPackageContext. What microG lacks is refused, as without Play Services.
+    // This optional Xposed integration intentionally resolves host-framework internals.
+    // Strict member/type checks precede transactional hook installation.
+    @SuppressLint("SoonBlockedPrivateApi")
     private fun hookMicroG() {
         val symbols = requireNotNull(profile).microG
         val operations = ArrayList<() -> XC_MethodHook.Unhook>()
@@ -604,9 +608,15 @@ class Entry : IXposedHookLoadPackage {
     }
 
     private fun signedWithKeyMicroGMisses(context: Context, pkg: String): Boolean = try {
-        val info = context.packageManager.getPackageInfo(pkg, PackageManager.GET_SIGNING_CERTIFICATES)
+        val signatures = if (Build.VERSION.SDK_INT >= 28) {
+            context.packageManager.getPackageInfo(pkg, PackageManager.GET_SIGNING_CERTIFICATES)
+                .signingInfo?.apkContentsSigners.orEmpty()
+        } else {
+            @Suppress("DEPRECATION")
+            context.packageManager.getPackageInfo(pkg, PackageManager.GET_SIGNATURES).signatures.orEmpty()
+        }
         val sha1 = java.security.MessageDigest.getInstance("SHA-1")
-        info.signingInfo?.apkContentsSigners.orEmpty().any {
+        signatures.any {
             sha1.digest(it.toByteArray()).joinToString("") { b -> "%02x".format(b) } in GOOGLE_KEYS_MICROG_MISSES
         }
     } catch (_: PackageManager.NameNotFoundException) {
@@ -815,6 +825,9 @@ class Entry : IXposedHookLoadPackage {
     // The phone screen's side inside Android Auto: link it to the head unit server (linkPhoneScreen), keep that server
     // (it listens on port 5277 of every network) on the phone itself, and accept exactly AA Mods' certificate besides
     // the ones chaining to Google's Automotive Link root (the trust manager next to rvx in its car SSLContext).
+    // ActivityOptions.fromBundle is a host-framework hook contract, checked before
+    // registration and observed in the rooted runtime; it has no public equivalent.
+    @SuppressLint("SoonBlockedPrivateApi")
     private fun hookPhoneScreen() {
         val symbols = requireNotNull(profile).connection
         val keyManager = XposedHelpers.findClass(symbols.keyManager, cl)
@@ -1740,6 +1753,9 @@ class Entry : IXposedHookLoadPackage {
     // ioh, the car activity manager of each car connection, lives in :car. The recents screen asks it to close an app
     // with a broadcast only Android Auto itself can send: a not-exported receiver, or before Android 13 Android Auto's
     // own signature permission for exactly that.
+    // API 33+ uses NOT_EXPORTED; the older branch is restricted by AA's signature
+    // permission because that platform has no equivalent NOT_EXPORTED overload.
+    @SuppressLint("UnspecifiedRegisterReceiverFlag")
     private fun closeReceiver() {
         val constructors = XposedHelpers.findClass(requireNotNull(profile).recents.activityManager, cl).declaredConstructors
         require(constructors.isNotEmpty())

@@ -6,7 +6,7 @@ This describes immutable rc5 source `040b9f4` plus the developer-setup display r
 
 `Entry.handleLoadPackage` retains the upstream Vector/Xposed API 82 entry point. Android Auto initialization accepts only the first application callback and runs once per module instance, avoiding a secondary hosted application's class loader replacing the AA loader. Framework integration has a separate system-server lifecycle.
 
-`compat/Compatibility.kt` binds reviewed symbol profiles to exact base APK SHA-256 values for 17.6.663454, 18.2.664624 and 18.3.165004 daily beta. Labels and version families are not sufficient identities. Unknown digests do not receive speculative obfuscated hooks. The analyzed ARM64/split combinations and runtime coverage are recorded in [compatibility](compatibility.md).
+`compat/Compatibility.kt` binds reviewed symbol profiles to exact base APK SHA-256 values for 17.6.663454, 18.2.664624 and 18.3.665004 release in development (replacing the rc9 daily beta target). Labels and version families are not sufficient identities. Unknown digests do not receive speculative obfuscated hooks. The analyzed ARM64/split combinations and runtime coverage are recorded in [compatibility](compatibility.md).
 
 Profiles contain logical groups for flags, app validation, launcher metadata, application UI, connection handling, navigation/startup, recents and framework-related integration. Parameter, return, field and constructor checks in `Entry` resolve the prerequisites used by the migrated adapters before registration. A symbol's existence is not semantic evidence; reviewed call-flow evidence remains in the research notes. There is no runtime DEX-scanning dependency.
 

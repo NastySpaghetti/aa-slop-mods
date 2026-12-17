@@ -1,6 +1,6 @@
 # Compatibility and evidence
 
-Current candidate is the clean archived **0.2-rc9 / code 11** at `3aae746`. See [the release assessment](release-assessment.md), [exact rc9 runtime validation](rc9-runtime-validation.md), and [acceptance audit](acceptance-audit.md). Core H/V/controller/glyph/no-Back/reconnect checks pass on all three exact supported artifacts. Current-framework host-GPU stable/beta startup and the bounded current-byte media/notification/game cases are recorded separately. Native game rotation-only Back access, intentional initialization-abort failures, remaining optional combinations and hardware-dependent behavior remain open.
+The published prerelease is the clean archived **0.2-rc9 / code 11** at `3aae746`. See [the release assessment](release-assessment.md), [exact rc9 runtime validation](rc9-runtime-validation.md), and [acceptance audit](acceptance-audit.md). Core H/V/controller/glyph/no-Back/reconnect checks pass on all three exact supported artifacts. Current-framework host-GPU stable/beta startup and the bounded current-byte media/notification/game cases are recorded separately. Native game rotation-only Back access, intentional initialization-abort failures, remaining optional combinations and hardware-dependent behavior remain open.
 
 The following rc6 checkpoint and most per-feature observations are historical. They retain their original source identities; current rc9 rows are explicitly labeled. Earlier software-rendered failures remain evidence, while later host-GPU successes do not establish that graphics alone caused those failures. No universal cold-start, audio or hardware certification is claimed.
 
@@ -8,7 +8,11 @@ Historical checkpoint: **0.2-rc6 / 8**, frozen source `51fb05b`. Its clean-check
 
 The per-feature table below includes earlier source checkpoints. Their observations retain their own identities in testing.md; they are not automatically repeated rc6 behavior or a claim that every optional feature works on every head unit. API 34 snapshot rendering recovers, but its placement subcheck lacks independent WM evidence. API 36 snapshot and clean unattended startup remain unverified.
 
-## Accepted artifacts
+## Development 0.3.0 profile boundary
+
+The development selector retains the exact 17.6 and 18.2 artifacts below and replaces the daily beta with **18.3.665004-release / 183665004**, base SHA-256 `9f05c25427842b0aed6527fd5059a87e44e7dff07b25e0fe642d21e37f631b3a`. The beta digest is rejected by this development build. The new compatibility regression covers that boundary; release runtime validation is in progress. Do not apply historical beta results to the new release. See the [release comparison and current trial](research/aa-18.3-release-comparison.md).
+
+## Published rc9 accepted artifacts
 
 | Android Auto | Base APK SHA-256 | Scope |
 | --- | --- | --- |

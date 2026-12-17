@@ -3,10 +3,10 @@ package uk.noammm.aamods
 import android.net.Uri
 import android.os.ParcelFileDescriptor
 import android.util.Log
-import java.io.DataOutputStream
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import uk.noammm.aamods.compat.ServerStopRequest
+import uk.noammm.aamods.headunit.StartupException
 
 // The phone screen talks to Android Auto's own head unit server (port 5277), which isn't exported, so it's started and
 // stopped as root; "shutdown" closes its socket first. The phone screen opens no network socket in AA Mods, so a
@@ -27,7 +27,7 @@ object PhoneScreen {
 
     // Starts the server with the link's far end waiting; returns the phone screen's end
     @Synchronized
-    fun connect(): ParcelFileDescriptor {
+    internal fun connect(onFailure: (StartupException.Stage) -> Unit): ParcelFileDescriptor {
         val (ours, theirs) = ParcelFileDescriptor.createSocketPair()
         startup?.cancel()
         waiting?.close()
@@ -39,12 +39,18 @@ object PhoneScreen {
             // Wait for service destruction AND accepted forwarding/remote stop
             // completion before creating its replacement.
             val stop = "am start-foreground-service -a shutdown -n $SERVER --es $EXTRA_STOP_REQUEST ${request.id}"
-            if (!runAsRoot(stop) || !request.await(SERVER_STOP_TIMEOUT_SECONDS, TimeUnit.SECONDS) || !current(request)) {
-                failStartup(request)
+            val stopResult = RootCommand.execute(stop)
+            if (stopResult != RootCommand.Result.SUCCESS) {
+                failStartup(request, stopResult.startupStage(), onFailure)
+                return@execute
+            }
+            if (!request.await(SERVER_STOP_TIMEOUT_SECONDS, TimeUnit.SECONDS) || !current(request)) {
+                failStartup(request, StartupException.Stage.ACK, onFailure)
                 return@execute
             }
             Log.i("AAModsPhoneScreen", "prior developer server shutdown acknowledged")
-            if (!runAsRoot("am start-foreground-service -n $SERVER --ez $EXTRA_LINK true")) failStartup(request)
+            val startResult = RootCommand.execute("am start-foreground-service -n $SERVER --ez $EXTRA_LINK true")
+            if (startResult != RootCommand.Result.SUCCESS) failStartup(request, startResult.startupStage(), onFailure)
         }
         return ours
     }
@@ -59,13 +65,15 @@ object PhoneScreen {
     private fun current(request: ServerStopRequest) = startup === request && !request.isCancelled
 
     @Synchronized
-    private fun failStartup(request: ServerStopRequest) {
-        if (startup !== request) return
+    private fun failStartup(request: ServerStopRequest, stage: StartupException.Stage,
+                            onFailure: (StartupException.Stage) -> Unit) {
+        if (startup !== request || request.isCancelled) return
+        onFailure(stage) // Publish before closing the descriptor wakes the reader.
         request.cancel()
         startup = null
         waiting?.close()
         waiting = null
-        Log.w("AAModsPhoneScreen", "developer server startup cancelled or teardown not acknowledged")
+        Log.w("AAModsPhoneScreen", "developer server startup failed: $stage")
     }
 
     @Synchronized
@@ -78,11 +86,12 @@ object PhoneScreen {
     }
 }
 
-// Runtime.exec("su") prompts the root manager for root the first time
-fun runAsRoot(command: String): Boolean = try {
-    val su = ProcessBuilder("su").redirectErrorStream(true).start()
-    DataOutputStream(su.outputStream).use { it.writeBytes("$command\nexit\n"); it.flush() }
-    su.waitFor() == 0
-} catch (_: Exception) {
-    false
+private fun RootCommand.Result.startupStage() = when (this) {
+    RootCommand.Result.UNAVAILABLE -> StartupException.Stage.ROOT_UNAVAILABLE
+    RootCommand.Result.UNCONFIRMED -> StartupException.Stage.ROOT_UNCONFIRMED
+    RootCommand.Result.COMMAND_FAILED -> StartupException.Stage.ROOT_COMMAND
+    RootCommand.Result.TIMED_OUT -> StartupException.Stage.ROOT_TIMEOUT
+    RootCommand.Result.SUCCESS -> error("Successful command has no failure stage")
 }
+
+fun runAsRoot(command: String): Boolean = RootCommand.execute(command) == RootCommand.Result.SUCCESS

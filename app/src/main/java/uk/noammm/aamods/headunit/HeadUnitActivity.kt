@@ -18,7 +18,6 @@ import android.widget.FrameLayout
 import android.widget.Toast
 import uk.noammm.aamods.PhoneScreen
 import uk.noammm.aamods.R
-import java.net.ConnectException
 
 // The car screen on the phone's own display: asks Android Auto to start its head unit server, then runs one session
 // with it full screen in landscape. Leaving the screen ends the session and stops the server.
@@ -71,7 +70,17 @@ class HeadUnitActivity : Activity(), SurfaceHolder.Callback {
         session = Session(applicationContext, geometry, video.holder.surface) { error ->
             runOnUiThread {
                 if (error != null && !isFinishing) {
-                    val message = if (error is ConnectException) R.string.headunit_unreachable else R.string.headunit_ended
+                    val message = when ((error as? StartupException)?.stage) {
+                        StartupException.Stage.LINK -> R.string.headunit_unreachable
+                        StartupException.Stage.TLS -> R.string.headunit_tls_failed
+                        StartupException.Stage.VIDEO -> R.string.headunit_video_failed
+                        StartupException.Stage.ROOT_UNAVAILABLE -> R.string.root_unavailable
+                        StartupException.Stage.ROOT_UNCONFIRMED -> R.string.root_unconfirmed
+                        StartupException.Stage.ROOT_COMMAND -> R.string.root_command_failed
+                        StartupException.Stage.ROOT_TIMEOUT -> R.string.root_timed_out
+                        StartupException.Stage.ACK -> R.string.headunit_ack_failed
+                        null -> R.string.headunit_ended
+                    }
                     Toast.makeText(this, message, Toast.LENGTH_LONG).show()
                 }
                 finish()

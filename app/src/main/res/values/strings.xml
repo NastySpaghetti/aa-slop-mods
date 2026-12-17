@@ -68,7 +68,14 @@
     <string name="section_phone_screen">No screen in the car</string>
     <string name="phone_screen">Car screen on this phone</string>
     <string name="phone_screen_summary">Shows Android Auto on this phone itself, the way the car screen would. Starts Android Auto’s own head unit server, which needs root</string>
-    <string name="headunit_unreachable">Couldn’t reach Android Auto. Allow AA Mods root access in your root manager and try again</string>
+    <string name="headunit_unreachable">Android Auto did not open the phone-screen link. Check that AA Mods is enabled for Android Auto and has root authorization, then try again</string>
+    <string name="headunit_tls_failed">Android Auto closed or timed out while establishing the secure phone-screen connection. Try restarting Android Auto</string>
+    <string name="headunit_video_failed">The phone-screen video could not start. Try reopening the phone screen</string>
+    <string name="root_unavailable">Could not open a root shell. Check that your root manager is available</string>
+    <string name="root_unconfirmed">Root authorization could not be confirmed. Check AA Mods authorization in your root manager</string>
+    <string name="root_command_failed">Root access worked, but the Android Auto command failed. Check that Android Auto is installed and enabled</string>
+    <string name="root_timed_out">The root command timed out. Check for a pending authorization prompt, then try again</string>
+    <string name="headunit_ack_failed">Android Auto did not acknowledge the phone-screen request. Check that the module is enabled for Android Auto, then restart Android Auto</string>
     <string name="headunit_ended">Android Auto ended the phone screen</string>
 
     <string name="section_performance">Performance</string>

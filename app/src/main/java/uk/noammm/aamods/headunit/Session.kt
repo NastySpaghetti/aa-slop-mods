@@ -21,7 +21,6 @@ import java.io.DataInputStream
 import java.io.FileInputStream
 import java.io.FileOutputStream
 import java.io.OutputStream
-import java.net.ConnectException
 
 // One Android Auto session with the phone's own head unit server: connect, version exchange, TLS, then answer
 // Android Auto until either side says goodbye. Runs on its own thread; onEnd is called once, with an error or null.
@@ -45,6 +44,8 @@ internal class Session(
     private lateinit var output: OutputStream
     @Volatile private var running = true
     @Volatile private var connected = false
+    private var startupStage = StartupException.Stage.LINK
+    @Volatile private var startupFailure: StartupException.Stage? = null
     private val closed = java.util.concurrent.atomic.AtomicBoolean()
     // Touch and focus come from the UI thread, which may not do network I/O (StrictMode throws after the record was
     // already encrypted, and the skipped TLS record breaks the whole stream), so they go out on this thread, in order
@@ -100,11 +101,12 @@ internal class Session(
         try {
             connect()
             handshake()
+            startupStage = StartupException.Stage.VIDEO
             video.start()
             connected = true
             while (running) readFrame()
         } catch (e: Throwable) {
-            if (running) error = if (connected) e else ConnectException("Android Auto didn't answer").apply { initCause(e) }
+            if (running) error = if (connected) e else StartupException(startupFailure ?: startupStage, e)
             Log.w(TAG, "session ended", e)
         } finally {
             running = false
@@ -116,7 +118,7 @@ internal class Session(
 
     // A Unix socket the module connects to the server from inside Android Auto (see PhoneScreen)
     private fun connect() {
-        val link = PhoneScreen.connect().also { link = it }
+        val link = PhoneScreen.connect { startupFailure = it }.also { link = it }
         input = DataInputStream(FileInputStream(link.fileDescriptor).buffered(1 shl 16))
         output = FileOutputStream(link.fileDescriptor)
     }
@@ -135,6 +137,7 @@ internal class Session(
             writeRaw(Aap.plainFrame(Aap.CH_CONTROL, Aap.VERSION_REQUEST, byteArrayOf(0, 1, 0, 2)))
             while (readPlain().first != Aap.VERSION_RESPONSE) {
             }
+            startupStage = StartupException.Stage.TLS
             tls.handshake(
                 read = {
                     var message = readPlain()

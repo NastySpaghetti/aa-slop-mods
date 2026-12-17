@@ -256,10 +256,17 @@ class SettingsActivity : AppCompatActivity() {
     private fun restartAndroidAuto() {
         restart.isEnabled = false
         Executors.newSingleThreadExecutor().execute {
-            val ok = runAsRoot("am force-stop $GEARHEAD")
+            val result = RootCommand.execute("am force-stop $GEARHEAD")
+            val message = when (result) {
+                RootCommand.Result.SUCCESS -> R.string.restart_aa_done
+                RootCommand.Result.UNAVAILABLE -> R.string.root_unavailable
+                RootCommand.Result.UNCONFIRMED -> R.string.root_unconfirmed
+                RootCommand.Result.COMMAND_FAILED -> R.string.root_command_failed
+                RootCommand.Result.TIMED_OUT -> R.string.root_timed_out
+            }
             runOnUiThread {
                 restart.isEnabled = true
-                Snackbar.make(content, if (ok) R.string.restart_aa_done else R.string.restart_aa_failed, Snackbar.LENGTH_SHORT)
+                Snackbar.make(content, message, Snackbar.LENGTH_SHORT)
                     .setAnchorView(restart)
                     .show()
             }

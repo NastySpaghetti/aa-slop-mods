@@ -44,25 +44,29 @@ class FlagEditor : DialogFragment() {
                 else "Choose a value format. The flag's expected format is unknown."
             setPadding(0, 0, 0, (12 * resources.displayMetrics.density).toInt())
         })
+        // Draft fields have one restoration owner. Dialog hierarchy restoration
+        // otherwise races the format callback and can reset a Boolean picker
+        // before the hidden text field has regained its saved contents.
         key = TextInputEditText(context).apply {
-            id = R.id.flag_name; hint = "Flag__name"; setSingleLine()
+            id = R.id.flag_name; isSaveEnabled = false; hint = "Flag__name"; setSingleLine()
             setText(state?.getString("key") ?: name.orEmpty()); isEnabled = name == null
         }
         value = TextInputEditText(context).apply {
-            id = R.id.flag_value
+            id = R.id.flag_value; isSaveEnabled = false
             hint = "Override value"
             setText(state?.getString("value") ?: if (rawMode) raw() else current?.value.orEmpty())
             if (rawMode) { minLines = 6; maxLines = 12; gravity = android.view.Gravity.TOP } else setSingleLine()
         }
         format = Spinner(context).apply {
-            id = R.id.flag_format
+            id = R.id.flag_format; isSaveEnabled = false
             adapter = ArrayAdapter(context, android.R.layout.simple_spinner_dropdown_item, listOf("Text", "Boolean", "Integer", "Decimal"))
             setSelection(state?.getInt("format") ?: 0)
         }
-        enabled = CheckBox(context).apply { text = "Enabled"; isChecked = state?.getBoolean("enabled") ?: current?.enabled ?: true }
+        enabled = CheckBox(context).apply { isSaveEnabled = false; text = "Enabled"; isChecked = state?.getBoolean("enabled") ?: current?.enabled ?: true }
         booleanValue = Spinner(context).apply {
+            isSaveEnabled = false
             adapter = ArrayAdapter(context, android.R.layout.simple_spinner_dropdown_item, listOf("Choose true or false", "true", "false"))
-            setSelection(when (value.text.toString()) { "true" -> 1; "false" -> 2; else -> 0 })
+            setSelection(state?.getInt("booleanChoice") ?: when (value.text.toString()) { "true" -> 1; "false" -> 2; else -> 0 })
             onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
                 override fun onNothingSelected(parent: AdapterView<*>?) = Unit
                 override fun onItemSelected(parent: AdapterView<*>?, view: android.view.View?, position: Int, id: Long) {
@@ -84,10 +88,12 @@ class FlagEditor : DialogFragment() {
             }
             box.addView(booleanBox)
             box.addView(enabled)
+            var previousFormat = state?.getInt("format") ?: 0
             format.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
                 override fun onNothingSelected(parent: AdapterView<*>?) = Unit
                 override fun onItemSelected(parent: AdapterView<*>?, view: android.view.View?, position: Int, id: Long) {
-                    if (position == 1) booleanValue.setSelection(when (value.text.toString()) { "true" -> 1; "false" -> 2; else -> 0 })
+                    if (position == 1 && previousFormat != 1) booleanValue.setSelection(when (value.text.toString()) { "true" -> 1; "false" -> 2; else -> 0 })
+                    previousFormat = position
                     valueBox.visibility = if (position == 1) android.view.View.GONE else android.view.View.VISIBLE
                     booleanBox.visibility = if (position == 1) android.view.View.VISIBLE else android.view.View.GONE
                     updateSaveEnabled()
@@ -165,6 +171,7 @@ class FlagEditor : DialogFragment() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putString("key", key.text.toString()); outState.putString("value", value.text.toString())
+        outState.putInt("booleanChoice", booleanValue.selectedItemPosition)
         outState.putInt("format", format.selectedItemPosition); outState.putBoolean("enabled", enabled.isChecked)
     }
 }

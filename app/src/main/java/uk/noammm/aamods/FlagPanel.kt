@@ -212,7 +212,10 @@ class FlagPanel : BottomSheetDialogFragment() {
         scan = worker.submit {
             val result = runCatching { InstalledFlagCatalog.load(app, force) }
             if (!Thread.currentThread().isInterrupted) handler.post {
-                if (isAdded && dialog?.isShowing == true && generation == current) {
+                // Cached scans can finish before Dialog.show(), especially on rotation.
+                // The views already exist; dropping this callback would leave the
+                // progress indicator spinning and discard the restored catalogue.
+                if (isAdded && !isRemoving && generation == current) {
                     scanning = false; progress.isVisible = false
                     result.onSuccess { discovered = it; updateNamespaces(); refresh() }
                         .onFailure { discovered = emptySet(); scanNote = getString(R.string.flag_scan_unavailable); updateNamespaces(); refresh() }

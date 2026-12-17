@@ -18,6 +18,7 @@ def main():
     parser.add_argument('--adb', default='adb')
     parser.add_argument('--serial', required=True)
     parser.add_argument('--rotate', action='store_true', help='Also verify editor draft restoration through rotation')
+    parser.add_argument('--draft-only', action='store_true', help='Check draft selection and rotation, cancel without saving')
     parser.add_argument('--raw-only', action='store_true', help='Test advanced raw Save/Cancel using an empty isolated flag fixture')
     parser.add_argument('--search-keyboard-capture', metavar='PNG', help='Check a discovered search result above the keyboard and retain a screenshot')
     parser.add_argument('--keyboard-capture', metavar='PNG', help='Capture the editor with IME visible for visual layout review; cancel without saving')
@@ -214,6 +215,8 @@ def main():
         hide_keyboard()
         click('Text'); click('Boolean')
         tap(editor_text('Choose true or false', bottom=True)); click('true')
+        editor_text('true', bottom=True)
+        assert find(text='Save').get('enabled') == 'true', 'Boolean selection not committed before rotation'
         if args.rotate:
             adb('shell', 'wm', 'user-rotation', 'lock', '1')
             for _ in range(6):
@@ -227,6 +230,13 @@ def main():
             editor_text(name, bottom=False); editor_text('true', bottom=True)
             assert snapshot().get('rotation') == '0', 'Portrait rotation was not observed'
             print('PASS editor draft restoration through landscape and portrait rotation')
+        if args.draft_only:
+            click('Cancel')
+            panel = snapshot()
+            assert not any('Scanning installed Android Auto' in n.get('text', '') for n in panel.iter('node')), 'Cached catalogue remained scanning after rotation'
+            assert any(re.search(r'\d+ results · \d+ saved · [1-9]\d* discovered', n.get('text', '')) for n in panel.iter('node')), 'Restored catalogue results missing'
+            print('PASS Boolean selection and draft-only cancellation')
+            return
         click('Save'); created = True
         click('All namespaces')
         click('AaModsUiTest')

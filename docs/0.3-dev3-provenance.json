@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "moduleVersion": "0.3.0-dev3",
+  "versionCode": 14,
+  "repository": "https://github.com/NastySpaghetti/aa-slop-mods",
+  "productionSourceCheckpoint": "602a167bd5aa2ae259b915e6cc30db46c7cbbe5b",
+  "moduleBuildId": "6ec34812da782f0ac2fff462bf515b993fabe3358bb501e63da566ae5295d3ba",
+  "apk": {
+    "file": "aa-slop-mods-0.3.0-dev3.apk",
+    "bytes": 7828505,
+    "sha256": "b07f41746bf24c5c42e3d494399e81873ddd924a873c8ce08d37d63b8c461a0d",
+    "variant": "debug",
+    "certificateSha256": "09944d61610a1ec79fbfdaec958373f4963c36baee11bf8ffa94d290157578c6",
+    "signingIdentityChanged": false
+  },
+  "implementation": "Generic GAL authority-SPKI and signed-chain recognition; no obfuscated TLS key-manager class mappings",
+  "localChecks": {
+    "jvmTests": 67,
+    "jvmSuites": 15,
+    "jvmFailures": 0,
+    "evidenceVerifierFixtures": 42,
+    "debugAssembly": "passed",
+    "releaseAssembly": "passed, unsigned",
+    "releaseVitalLint": "passed",
+    "debugLintWarnings": 31,
+    "debugLintErrors": 0
+  },
+  "runtime": {
+    "17.6.663454": {
+      "oldCandidate": "rotation preference loss reproduced; 18.3-style TLS mapping rejection absent in observed phone trial",
+      "fixedCandidate": "full mixed-preference/flags/lifecycle flow passed; missing-ACK and cancellation controls passed; recovery rendering and map-zoom touch passed; separate DHU protocol 1.7/TLS1.2/verification/rendering passed after listener readiness",
+      "settingsRestored": true
+    },
+    "18.2.664624": {
+      "acceptance": "pending"
+    },
+    "18.3.665004": {
+      "acceptance": "pending on dev3; earlier dev2 evidence is separate"
+    }
+  },
+  "limits": [
+    "Not a completed cross-version acceptance candidate until remaining runtime gates pass.",
+    "First AA17 DHU attempt had no accepted backend connection and is excluded; unguarded cold-start readiness is not certified.",
+    "Physical phone backup, recovery assessment, installation and validation remain pending.",
+    "User visible-success feedback is preliminary; no new public binary release has been authorized."
+  ]
+}

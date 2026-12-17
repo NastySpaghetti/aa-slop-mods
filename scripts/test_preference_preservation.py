@@ -72,12 +72,13 @@ def main():
     def tap(node):
         x1, y1, x2, y2 = map(int, re.findall(r'\d+', node.get('bounds')))
         assert x2 > x1 and y2 > y1
-        adb('shell', 'input', 'tap', str((x1+x2)//2), str((y1+y2)//2))
+        adb('shell', 'input', '-d', '0', 'tap', str((x1+x2)//2), str((y1+y2)//2))
 
-    def open_settings():
+    def open_settings(fresh=False):
         # NEW_TASK alone can bring the task's current phone-screen surface to
         # front instead of Settings. Explicitly return to its existing activity.
-        adb('shell', 'am', 'start', '-W', '--activity-clear-top', '-n', PACKAGE + '/.SettingsActivity')
+        flags = ['-f', '0x10008000'] if fresh else ['--activity-clear-top']
+        adb('shell', 'am', 'start', '-W', *flags, '-n', PACKAGE + '/.SettingsActivity')
         deadline = time.monotonic() + 15
         while time.monotonic() < deadline:
             tree = hierarchy()
@@ -130,9 +131,21 @@ def main():
 
     def control_trace():
         log = adb('logcat', '-d', '-s', 'AAModsPhoneScreen:I', 'AAModsPreferenceTest:I', 'VectorLegacyBridge:I')
-        return log.decode('utf-8', errors='replace').split(marker)[-1]
+        text = log.decode('utf-8', errors='replace')
+        assert marker in text, 'Fresh control marker missing; refusing stale failure evidence'
+        return text.split(marker)[-1]
 
     try:
+        # Settle the starting orientation while the app is stopped. Start a fresh
+        # task only for the baseline: prior task state must not corrupt the
+        # fixture before the transition under test. Later recreation stays real.
+        adb('shell', 'wm', 'user-rotation', 'lock', '0')
+        for _ in range(6):
+            if hierarchy().get('rotation') == '0':
+                break
+            time.sleep(.5)
+        else:
+            raise AssertionError('Starting portrait orientation not observed')
         adb('shell', 'tee', args.prefs_file, data=data)
         if args.phone_control != 'normal':
             state = adb('shell', 'dumpsys', 'package', PACKAGE).decode('utf-8', errors='replace')
@@ -143,7 +156,17 @@ def main():
             bridge_changed = True
             adb('shell', 'pm', 'disable', '--user', '0', bridge)
         adb('shell', 'wm', 'user-rotation', 'lock', '0')
-        open_settings(); check('initial-open')
+        open_settings(fresh=True)
+        # A forced-landscape activity from the preceding trial can outlive am's
+        # return. Observe portrait before counting a portrait-to-phone transition.
+        adb('shell', 'wm', 'user-rotation', 'lock', '0')
+        for _ in range(6):
+            if hierarchy().get('rotation') == '0':
+                break
+            time.sleep(.5)
+        else:
+            raise AssertionError('Initial Settings portrait orientation not observed')
+        check('initial-open')
         if 'rotation' in args.cases:
             for orientation in ('1', '0'):
                 adb('shell', 'wm', 'user-rotation', 'lock', orientation)
@@ -163,7 +186,7 @@ def main():
                         adb('shell', 'log', '-t', 'AAModsPreferenceTest', marker)
                     tap(row); break
                 bounds = list(map(int, re.findall(r'\d+', next(tree.iter('node')).get('bounds'))))
-                adb('shell', 'input', 'swipe', str(bounds[2]//2), str(int(bounds[3]*.8)),
+                adb('shell', 'input', '-d', '0', 'swipe', str(bounds[2]//2), str(int(bounds[3]*.8)),
                     str(bounds[2]//2), str(int(bounds[3]*.3)), '200')
             else:
                 raise AssertionError('Phone projection row unavailable')
@@ -191,7 +214,7 @@ def main():
                 print('PASS cancelled startup emits no late failure after the acknowledgement deadline', flush=True)
             if args.phone_control != 'normal':
                 (evidence / 'control-log.txt').write_text(control_trace(), encoding='utf-8')
-            adb('shell', 'input', 'keyevent', '4')
+            adb('shell', 'input', '-d', '0', 'keyevent', '4')
             open_settings(); check('phone-screen-return')
         if 'restart' in args.cases:
             open_settings()

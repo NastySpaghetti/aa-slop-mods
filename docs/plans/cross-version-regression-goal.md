@@ -37,6 +37,5 @@ Publish source fixes only to the owner's `NastySpaghetti/aa-slop-mods` fork
 under existing authorization. No upstream PR or new binary release without
 separate authorization.
 
-The chat's goal tool rejected creation because an unfinished goal already
-exists. This document records the requested expanded objective without falsely
-marking the existing phone-validation goal complete.
+The user has adopted this expanded objective in the chat's active goal. The
+earlier phone-validation obligations remain part of the scope.

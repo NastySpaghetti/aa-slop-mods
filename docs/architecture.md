@@ -70,8 +70,11 @@ descriptor. The session tracks initial link, TLS and video startup separately;
 ordinary cancellation does not become a root-access warning. Teardown remains
 acknowledged and generation-fenced as before.
 
-The pinned-client hook recognizes the exact mapped key managers of both
-18.3 TLS implementations (`tup` and lite-path `krb`). It delegates unrelated
-certificates to Google's trust manager. DHU and the module's own phone-screen
-client require separate runtime evidence. See [the incident and validation
-record](preference-projection-regressions.md).
+The dev3 pinned-client hook recognizes the Automotive Link authority key and
+a consistent signed server chain through the standard X509 key-manager
+interface. It no longer maps obfuscated TLS manager classes. It preserves
+unrelated trust managers and delegates unrelated peer certificates to Google's
+original validator. Exact build support gates and checked private-API adapters
+remain. See [the generic TLS decision](decisions/generic-phone-screen-tls.md).
+DHU and the module's own phone-screen client require separate runtime evidence;
+earlier dev2 evidence remains in [the incident record](preference-projection-regressions.md).

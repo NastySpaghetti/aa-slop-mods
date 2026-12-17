@@ -16,6 +16,23 @@ class CompatibilityTest {
         assertFalse(latest.supports("unrecognized feature"))
     }
 
+    @Test fun releaseReplacesDailyBetaWithoutChangingOlderContracts() {
+        val release = Compatibility.select("9f05c25427842b0aed6527fd5059a87e44e7dff07b25e0fe642d21e37f631b3a")!!
+        assertEquals(183665004L, release.versionCode)
+        assertNull(Compatibility.select("b74c3ca57ef47814d9d5f8206a4b5c2eba1603e39b4745e389c87b95cfb2b86e"))
+        assertEquals(3, Compatibility.profiles.size)
+        assertEquals("q", release.navigation.dashboardMethod)
+        assertEquals("k", release.recents.mediaComponentField)
+        assertEquals("dh", release.recents.screenFinish)
+        assertEquals(1, release.connection.shutdownWorker!!.branch)
+        for (hash in listOf("fc9109c7c174da43576b60113cfeb72245fd10d4410f7271564c1d7f5daed4fc",
+            "978f5f9a21460646d71abf0415062a15aa3dfcf881465c90b3d1e0eb002c9934")) {
+            val older = Compatibility.select(hash)!!
+            assertEquals("p", older.navigation.dashboardMethod)
+            assertEquals("l", older.recents.mediaComponentField)
+        }
+    }
+
     @Test fun hashingBindsToFileBytes() {
         val file = File.createTempFile("aa-profile", ".bin")
         try {

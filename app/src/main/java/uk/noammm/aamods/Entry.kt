@@ -1125,7 +1125,7 @@ class Entry : IXposedHookLoadPackage {
         val dashboardStart = starter.getDeclaredMethod("k", Intent::class.java, XposedHelpers.findClass(symbols.route, cl))
             .apply { isAccessible = true; require(returnType == Void.TYPE) }
         val showDashboard = if (onlyOpenApps()) symbols.dashboardControllers.map { owner ->
-            XposedHelpers.findClass(owner, cl).getDeclaredMethod("p", Boolean::class.javaPrimitiveType,
+            XposedHelpers.findClass(owner, cl).getDeclaredMethod(symbols.dashboardMethod, Boolean::class.javaPrimitiveType,
                 XposedHelpers.findClass(ANIMATION_PARAMS, cl)).apply { isAccessible = true; require(returnType == Void.TYPE) }
         } else emptyList()
         val trackHook = object : XC_MethodHook() {
@@ -1269,7 +1269,7 @@ class Entry : IXposedHookLoadPackage {
         require(inheritedMethod(activity, "y", activity).returnType == Void.TYPE)
         require(inheritedMethod(activity, "l").returnType == Void.TYPE)
         val media = type(symbols.mediaConnection)
-        field(media, "l", ComponentName::class.java)
+        field(media, symbols.mediaComponentField, ComponentName::class.java)
         require(inheritedMethod(media, "b").returnType == Void.TYPE)
         require(inheritedMethod(media, "m", Any::class.java).returnType == Void.TYPE)
         require(inheritedMethod(media, "n").returnType == Boolean::class.javaPrimitiveType)
@@ -1699,7 +1699,7 @@ class Entry : IXposedHookLoadPackage {
         })
     }
 
-    private fun musicApp(connection: Any) = (XposedHelpers.getObjectField(connection, "l") as ComponentName).packageName
+    private fun musicApp(connection: Any) = (XposedHelpers.getObjectField(connection, requireNotNull(profile).recents.mediaComponentField) as ComponentName).packageName
 
     private fun musicConnectionsOf(app: String) = synchronized(musicConnections) {
         musicConnections.removeAll { it.get() == null }

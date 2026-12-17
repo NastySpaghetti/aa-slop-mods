@@ -459,3 +459,21 @@ Rail ownership follow-up cross-profile checkpoint: refined2a6eaf1/898fc658… no
 Both VM guest module APKs independently match debug4dd60534…/build87386b85…. Beta18.3 primary projection24769 passes480p/1080p actual DHU1.7/TLS1.2, independent default-display placement, measured rail geometry, ordered controller traversal, visible selected ring/glyphs, dial activation and native return without hardware Back.24769 survives reconnect and normal quit; all three native tabs render. Five retained reports are fresh after actual package-update cutoff, not necessarily after the later service marker; rejecting those early installation reports was a harness cutoff error, not disabled production freshness checks. Old framework hooks and historical crash bytes remain qualified. Full identities, timestamps and limits are in rc8-runtime-validation.md; legacy/stable final-byte acceptance remains required.
 
 Exact archived rc8 legacy and stable checkpoints complete core H/V rail/controller/glyph/activation/native return/reconnect repetition on all three exact supported profiles. Legacy2131 additionally passes active DHU→phone handoff, empty-list touch and closed-listener cleanup with empty crash bytes. Stable28781 passes an isolated interrupted TCP client71ms, subsequent actual DHU1.7/TLS1.2/default-display/Maps/Recents touch/three-tab return, without AA restart. Earlier blank launcher and media-placeholder frames remain excluded as complete-content proof. Details and qualifications are in rc8-runtime-validation.md; cold-start and external coverage gaps are still open.
+# Preference and phone-screen release gate
+
+For every newly supported Android Auto build, run
+`scripts/test_preference_preservation.py` on an isolated rooted emulator with
+mixed non-default settings. Supply the actual Vector preference path and an
+evidence directory outside Git. Run all cases: rotation, flag editing, phone
+screen entry/return, restart, and process recreation. Compare values and types,
+including unknown keys; never substitute an all-default fixture. Keep the
+automatic restoration result with the evidence.
+
+Separately verify actual phone-screen TLS and rendered output in
+`HeadUnitActivity`, plus a return/cancellation and a subsequent startup. DHU
+projection alone does not cover the module's client certificate. Run the root
+command subprocess tests and the pinned-trust negative tests, then retain
+evidence of failed startup preserving the same mixed settings. A registration
+report, successful root command, or accessible surface alone is not proof of
+rendered projection. The current incident and qualified results are in
+[the regression record](preference-projection-regressions.md).

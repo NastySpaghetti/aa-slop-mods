@@ -54,3 +54,24 @@ The rc9 follow-up represents each created view generation with a distinct RailVi
 The native Material bottom sheet keeps discovery, search and saved override editing outside the hook process. A bounded DEX reader extracts candidate strings from the installed base/split APKs; a package-identity-keyed atomic names-only cache avoids repeated reads. Scanning and debounced filtering use independent cancellable workers. Lifecycle/generation guards reject obsolete callbacks while accepting cached results before the dialog's first show. RecyclerView diffs keep filtering updates efficient.
 
 The editor stores drafts explicitly across recreation, including the Boolean picker. Automatic hierarchy restoration is disabled only for those manually restored controls to avoid competing restoration order. Inline field errors describe invalid input; explicit Save writes the existing `Prefs.FLAGS` format, Cancel does not write, and disabled overrides are retained as comments ignored by the existing hook parser. The advanced raw editor preserves comments and legacy text. Discovery cannot prove a flag's expected type, default or support. See [the flag manager design and tests](flag-manager.md).
+
+## Settings restoration and phone-screen startup
+
+Repeated Settings rows exclude parent hierarchy restoration and disable switch
+state saving. Their common layout ID must not restore one checked value into
+every row and fire persistence listeners; each row reads its value from prefs.
+The mixed-preference lifecycle gate covers this independently of flag drafts.
+
+Root commands use an effective-UID marker, drained output and a bounded wait.
+The caller receives availability, authorization, command-exit or timeout status;
+command output is neither logged nor exported. Phone-screen startup associates
+failure with its request generation and publishes it before closing the waiting
+descriptor. The session tracks initial link, TLS and video startup separately;
+ordinary cancellation does not become a root-access warning. Teardown remains
+acknowledged and generation-fenced as before.
+
+The pinned-client hook recognizes the exact mapped key managers of both
+18.3 TLS implementations (`tup` and lite-path `krb`). It delegates unrelated
+certificates to Google's trust manager. DHU and the module's own phone-screen
+client require separate runtime evidence. See [the incident and validation
+record](preference-projection-regressions.md).

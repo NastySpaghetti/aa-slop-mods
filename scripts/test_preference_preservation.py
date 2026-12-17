@@ -72,8 +72,16 @@ def main():
         adb('shell', 'input', 'tap', str((x1+x2)//2), str((y1+y2)//2))
 
     def open_settings():
-        adb('shell', 'am', 'start', '-n', PACKAGE + '/.SettingsActivity')
-        hierarchy()  # Wait for a real attached view tree, not just am's return.
+        # NEW_TASK alone can bring the task's current phone-screen surface to
+        # front instead of Settings. Explicitly return to its existing activity.
+        adb('shell', 'am', 'start', '-W', '--activity-clear-top', '-n', PACKAGE + '/.SettingsActivity')
+        deadline = time.monotonic() + 15
+        while time.monotonic() < deadline:
+            tree = hierarchy()
+            if any(n.get('resource-id') == PACKAGE + ':id/restart' for n in tree.iter('node')):
+                return
+            time.sleep(.25)
+        raise AssertionError('Settings did not expose its restart control after launch')
 
     def check(label):
         data = adb('shell', 'cat', args.prefs_file)
@@ -151,6 +159,10 @@ def main():
             open_settings(); check('process-restart')
     finally:
         (evidence / 'logcat.txt').write_bytes(adb('logcat', '-d'))
+        try:
+            ET.ElementTree(hierarchy()).write(evidence / 'final-ui.xml', encoding='utf-8')
+        except (AssertionError, subprocess.SubprocessError):
+            pass
         stop()
         adb('shell', 'tee', args.prefs_file, data=original)
         assert adb('shell', 'cat', args.prefs_file) == original, 'Fixture restoration failed'

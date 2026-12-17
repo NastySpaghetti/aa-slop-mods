@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "moduleVersion": "0.3.0-dev2",
+  "versionCode": 13,
+  "repository": "https://github.com/NastySpaghetti/aa-slop-mods",
+  "sourceCheckpoint": "2cd7961c2ed3979003a6084a3126ba75e846f300",
+  "moduleBuildId": "d0d34175715458f2864a07c5c2a375d09c718dd98147c7ba8738feca759216db",
+  "apk": {
+    "file": "aa-slop-mods-0.3.0-dev2.apk",
+    "variant": "debug",
+    "bytes": 7597547,
+    "sha256": "1649b0cd1aa9b3b0a1ee97cadd14855c7c2fd3c5633a512c71e47d0111c08457",
+    "certificateSha256": "09944d61610a1ec79fbfdaec958373f4963c36baee11bf8ffa94d290157578c6",
+    "signingIdentityChanged": false
+  },
+  "checks": {
+    "jvmTests": 60,
+    "jvmSuites": 14,
+    "jvmFailures": 0,
+    "sourceEvidenceFixtures": 42,
+    "debugAssembly": "passed",
+    "releaseAssembly": "passed, unsigned",
+    "releaseVitalLint": "passed",
+    "debugLint": "passed: 31 warnings, no errors",
+    "mixedPreferenceUi": "all cases passed on exact APK: rotation, flag editing, phone entry/return, restart, process recreation",
+    "phoneProjection": "exact APK: TLS 1.2 and Maps/media dashboard rendered in HeadUnitActivity",
+    "dhuProjection": "exact APK: DHU 2.1 protocol 1.7, TLS 1.2, certificate verification OK and rendered 800x480 dashboard"
+  },
+  "limits": [
+    "Physical phone not available for backup, installation or validation.",
+    "Previous lost phone settings have not been recovered.",
+    "Exact candidate runtime checks on retained 17.6 and 18.2 profiles not repeated.",
+    "Host root-runner negative cases do not certify every root-manager prompt flow."
+  ]
+}

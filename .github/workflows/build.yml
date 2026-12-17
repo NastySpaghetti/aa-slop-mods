@@ -32,10 +32,10 @@ jobs:
           $ErrorActionPreference = 'Stop'
           & "$env:ANDROID_HOME\cmdline-tools\latest\bin\sdkmanager.bat" 'platforms;android-36' 'build-tools;36.0.0'
           if ($LASTEXITCODE -ne 0) { throw 'SDK package installation failed' }
-      - name: Test, assemble and check release lint
+      - name: Test, assemble and check lint
         shell: pwsh
         run: |
-          ./scripts/Invoke-Build.ps1 -JdkHome $env:JAVA_HOME -SdkRoot $env:ANDROID_HOME -Tasks @('--no-watch-fs', 'testDebugUnitTest', 'assembleDebug', 'assembleRelease', 'lintVitalRelease')
+          ./scripts/Invoke-Build.ps1 -JdkHome $env:JAVA_HOME -SdkRoot $env:ANDROID_HOME -Tasks @('--no-watch-fs', 'testDebugUnitTest', 'assembleDebug', 'assembleRelease', 'lintVitalRelease', 'lintDebug')
       - name: Test rail evidence acceptance and rejection
         shell: pwsh
         run: ./scripts/tests/Test-RailLayout.Tests.ps1

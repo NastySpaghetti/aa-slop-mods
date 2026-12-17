@@ -19,6 +19,7 @@ def main():
     parser.add_argument('--serial', required=True)
     parser.add_argument('--rotate', action='store_true', help='Also verify editor draft restoration through rotation')
     parser.add_argument('--draft-only', action='store_true', help='Check draft selection and rotation, cancel without saving')
+    parser.add_argument('--validation-only', action='store_true', help='Reject malformed names, unset Booleans and invalid numeric values without saving')
     parser.add_argument('--raw-only', action='store_true', help='Test advanced raw Save/Cancel using an empty isolated flag fixture')
     parser.add_argument('--search-keyboard-capture', metavar='PNG', help='Check a discovered search result above the keyboard and retain a screenshot')
     parser.add_argument('--keyboard-capture', metavar='PNG', help='Capture the editor with IME visible for visual layout review; cancel without saving')
@@ -183,6 +184,28 @@ def main():
                 if args.rotate:
                     if keyboard_rotation == 'free': adb('shell', 'wm', 'user-rotation', 'free')
                     elif keyboard_rotation.startswith('lock '): adb('shell', 'wm', 'user-rotation', 'lock', keyboard_rotation.split()[-1])
+        return
+
+    if args.validation_only:
+        open_panel()
+        click('Add flag'); enter('Flag__name', 'bad=name'); hide_keyboard(); click('Save')
+        find(text='Use a name without spaces, # or = (maximum 512 characters)')
+        print('PASS invalid name has an inline error and is not saved')
+        hide_keyboard(); click('Cancel')
+        click('Add flag'); enter('Flag__name', name); hide_keyboard()
+        click('Text'); click('Boolean')
+        editor_text('Choose true or false', bottom=True)
+        assert find(text='Save').get('enabled') == 'false', 'Unset Boolean can be saved'
+        print('PASS unset Boolean cannot be saved')
+        click('Cancel')
+        for kind, invalid in [('Integer', '9223372036854775808'), ('Decimal', 'NaN')]:
+            click('Add flag'); enter('Flag__name', name); hide_keyboard()
+            click('Text'); click(kind)
+            enter('Override value', invalid); hide_keyboard(); click('Save')
+            find(text='Invalid ' + kind + ' value')
+            print('PASS invalid ' + kind + ' has an inline error and is not saved')
+            hide_keyboard(); click('Cancel')
+        print('PASS invalid name, unset Boolean, integer overflow and non-finite decimal rejected in UI')
         return
 
     if args.raw_only:

@@ -5,6 +5,7 @@ import android.content.Context
 import android.os.Bundle
 import android.widget.*
 import androidx.fragment.app.DialogFragment
+import androidx.core.widget.doAfterTextChanged
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -19,6 +20,8 @@ class FlagEditor : DialogFragment() {
     private lateinit var format: Spinner
     private lateinit var enabled: CheckBox
     private lateinit var booleanValue: Spinner
+    private lateinit var keyBox: TextInputLayout
+    private lateinit var valueBox: TextInputLayout
     private fun updateSaveEnabled() {
         (dialog as? androidx.appcompat.app.AlertDialog)?.getButton(-1)?.isEnabled =
             format.selectedItemPosition != 1 || booleanValue.selectedItemPosition > 0
@@ -76,10 +79,13 @@ class FlagEditor : DialogFragment() {
             }
         }
         if (rawMode) box.addView(value) else {
-            box.addView(TextInputLayout(context).apply { addView(key) })
+            keyBox = TextInputLayout(context).apply { addView(key) }
+            box.addView(keyBox)
             box.addView(TextView(context).apply { text = "Value format" })
             box.addView(format)
-            val valueBox = TextInputLayout(context).apply { addView(value) }
+            valueBox = TextInputLayout(context).apply { addView(value) }
+            key.doAfterTextChanged { keyBox.error = null }
+            value.doAfterTextChanged { valueBox.error = null }
             box.addView(valueBox)
             val booleanBox = LinearLayout(context).apply {
                 orientation = LinearLayout.VERTICAL
@@ -160,9 +166,9 @@ class FlagEditor : DialogFragment() {
             if (rawMode) { save(value.text.toString()); dismiss(); return@setOnClickListener }
             val flagName = key.text.toString().trim(); val text = value.text.toString().trim()
             when {
-                !FlagOverrides.validName(flagName) -> { key.error = "Use a name without spaces, # or = (maximum 512 characters)"; key.requestFocus() }
-                !FlagOverrides.validValue(text, format.selectedItem.toString()) -> { value.error = "Invalid ${format.selectedItem} value"; value.requestFocus() }
-                name == null && FlagOverrides.parse(raw()).containsKey(flagName) -> { key.error = "Already saved. Edit the existing entry instead."; key.requestFocus() }
+                !FlagOverrides.validName(flagName) -> { keyBox.error = "Use a name without spaces, # or = (maximum 512 characters)"; key.requestFocus() }
+                !FlagOverrides.validValue(text, format.selectedItem.toString()) -> { valueBox.error = "Invalid ${format.selectedItem} value"; value.requestFocus() }
+                name == null && FlagOverrides.parse(raw()).containsKey(flagName) -> { keyBox.error = "Already saved. Edit the existing entry instead."; key.requestFocus() }
                 else -> { save(FlagOverrides.replace(raw(), flagName, FlagOverrides.Flag(flagName, text, enabled.isChecked))); dismiss() }
             }
         } }

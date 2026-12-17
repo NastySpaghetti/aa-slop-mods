@@ -147,7 +147,13 @@ class SettingsActivity : AppCompatActivity() {
             }.findViewById(R.id.status)
         }
         section(R.string.section_flags) {
-            field(Prefs.FLAGS, R.drawable.ic_flag, R.string.flags_hint, R.string.flags_helper, multiline = true)
+            row(R.drawable.ic_flag, R.string.flags_hint).apply {
+                findViewById<TextView>(R.id.summary).text = "Search installed flags, add custom overrides and manage saved values ›"
+                setOnClickListener {
+                    if (supportFragmentManager.findFragmentByTag("flag-panel") == null)
+                        FlagPanel().show(supportFragmentManager, "flag-panel")
+                }
+            }
         }
         section(R.string.section_about) {
             row(R.drawable.ic_extension, R.string.diagnostics_view).apply {

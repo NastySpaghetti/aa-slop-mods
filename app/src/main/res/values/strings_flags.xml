@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="flag_panel_help">Search for a name, tap a result and save your value. Discovered names have unverified types and support. Restart Android Auto after saving.</string>
+    <string name="flag_search">Search names or saved values</string>
+    <string name="flag_saved_only">Saved overrides only</string>
+    <string name="flag_add">Add flag</string>
+    <string name="flag_refresh">Refresh</string>
+    <string name="flag_advanced">Advanced</string>
+    <string name="flag_counts">%1$d results · %2$d saved · %3$d discovered</string>
+    <string name="flag_empty">No matches. Clear the search or use Add flag for a custom name.</string>
+    <string name="flag_scanning">Scanning installed Android Auto…</string>
+    <string name="flag_scan_unavailable">Scan unavailable. You can still add custom flags or edit saved overrides.</string>
+</resources>

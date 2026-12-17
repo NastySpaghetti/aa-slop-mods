@@ -8,6 +8,8 @@
 
 The searchable flag manager being developed in this AI-coded fork takes its flag-management and local-discovery inspiration from **[HighwindBR/AA-Experiments](https://github.com/HighwindBR/AA-Experiments)** (GPL-3.0-or-later). Its authors deserve explicit credit. The current panel and bounded DEX name scanner are independently implemented for this project's existing Kotlin/Vector architecture; no AA-Experiments source has been copied. Candidate names do not establish verified flag types, defaults or support.
 
+Development work for **0.3.0-dev** is described in the [flag manager documentation](docs/flag-manager.md) and [18.3 release comparison](docs/research/aa-18.3-release-comparison.md). It is undergoing local validation. The published rc9 APK does not contain this manager or support the new 18.3.665004 release.
+
 The purpose is to retain the original module's features while supporting newer Android Auto builds, including **17.6.663454**, **18.2.664624-release** and **18.3.165004-release.daily beta**. Native Entertainment and Phone Apps remain available. Read the [full fork/upload rundown](docs/fork-upload-review.md), [compatibility outcomes](docs/compatibility.md) and [known limitations](docs/acceptance-audit.md).
 
 **[Download the rc9 prerelease APK and full release notes](https://github.com/NastySpaghetti/aa-slop-mods/releases/tag/v0.2-rc9).**

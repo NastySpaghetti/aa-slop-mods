@@ -112,3 +112,18 @@ failures, and original preferences match the pre-switch backup byte for byte.
 This establishes one complete passing repetition; it does not identify the
 earlier hang or establish long-duration reliability. No production change or
 VM restart was made between the accepted 18.3 run and this 18.2 repeat.
+
+## Owner test report — 17 December 2026
+
+After receiving the dev3 candidate, the owner reported that testing looked good
+and requested the GitHub update. This is a successful user-reported test, in
+addition to the controlled runtime results above. The report does not enumerate
+the scenarios exercised or independently establish the installed APK digest,
+so it is not assigned the full automated matrix's coverage. No personal device
+identifiers, settings or raw diagnostics are published.
+
+The private phone backup and evidence-backed recovery assessment have not been
+performed by the agent. Installation by the agent and an instrumented physical
+validation remain unverified; the successful user report is retained without
+claiming those separate steps occurred. The source update does not create a
+new binary release.

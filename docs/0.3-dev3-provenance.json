@@ -33,9 +33,9 @@
     },
     "18.2.664624": {
       "oldCandidate": "rotation preference loss reproduced; 18.3-style TLS mapping rejection absent in observed settled phone trial",
-      "fixedCandidate": "rotation and flags passed before VM interruption; after recovery phone entry/return, restart, process recreation, missing ACK, cancellation, recovery rendering and map-zoom touch passed; separate DHU protocol 1.7/TLS1.2/verification/rendering passed after listener readiness",
+      "fixedCandidate": "subsequent complete uninterrupted mixed-preference/flags/lifecycle sequence passed; missing-ACK and cancellation controls passed after earlier recovery; recovery rendering and map-zoom touch passed; separate DHU protocol 1.7/TLS1.2/verification/rendering passed after listener readiness",
       "settingsRestored": true,
-      "limitation": "First full run hung the VM; cause unresolved. Split post-recovery passes do not certify uninterrupted long-run stability."
+      "limitation": "First full run hung the VM; cause unresolved. A subsequent complete sequence passed without interruption; this does not establish long-duration stability."
     },
     "18.3.665004": {
       "oldCandidate": "rotation preference loss and lite TLS untrusted-chain rejection reproduced again with previous injected build verified",

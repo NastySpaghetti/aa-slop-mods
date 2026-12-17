@@ -62,7 +62,7 @@ signing certificate is unchanged from dev2.
 | Android Auto | Mixed preference lifecycle / flags | Failure / cancellation / recovery | Actual phone projection | Separate DHU |
 | --- | --- | --- | --- | --- |
 | 17.6.663454 | Pass: both rotations, full flag workflow, phone entry/return, restart, process recreation; original XML restored | Pass: bridge-disabled missing ACK, cancellation beyond deadline without late error, restored bridge and successful subsequent projection | Generic identity match logged; settled Maps/media dashboard; map zoom responds to explicit default-display touch | Pass after observed listener readiness: protocol 1.7, TLS 1.2, verification OK, rendered 800x480 dashboard |
-| 18.2.664624 | Rotation and full flag workflow passed before an interrupted VM run; phone entry/return, restart and process recreation passed after runtime recovery | Pass after recovery: missing ACK, cancellation beyond deadline, restored bridge and subsequent projection | Generic identity match logged; settled Maps/media dashboard; explicit default-display touch changes map zoom | Pass after observed listener readiness: protocol 1.7, TLS 1.2, verification OK, rendered 800x480 dashboard |
+| 18.2.664624 | Pass on a subsequent complete uninterrupted sequence: both rotations, full flag workflow, phone entry/return, restart and process recreation; original XML restored | Pass after recovery: missing ACK, cancellation beyond deadline, restored bridge and subsequent projection | Generic identity match logged; settled Maps/media dashboard; explicit default-display touch changes map zoom | Pass after observed listener readiness: protocol 1.7, TLS 1.2, verification OK, rendered 800x480 dashboard |
 | 18.3.665004 release | Pass: both rotations, full flag workflow, phone entry/return, restart and process recreation; original XML restored | Pass: missing ACK, cancellation beyond deadline without late error, restored bridge and subsequent projection | Generic identity match and exact injected build verified; settled Maps/media dashboard; explicit default-display touch changes map zoom | Pass after observed listener readiness: protocol 1.7, TLS 1.2, verification OK, rendered 800x480 dashboard |
 
 The first 17.6 DHU attempt reached neither protocol negotiation nor an accepted
@@ -104,3 +104,11 @@ unavailable. The new live cleanup-failure probe injects a logcat timeout while
 using the real app process-recreation case; original preferences and policy are
 restored and the observation failure is reported. The post-recovery phone,
 restart and process cases pass, but do not erase the earlier hang.
+
+A subsequent complete 18.2 sequence on the same frozen dev3 APK passed all
+rotation, flags, phone entry/return, restart and process-recreation checks
+without interruption. Its cleanup report contains no capture or restoration
+failures, and original preferences match the pre-switch backup byte for byte.
+This establishes one complete passing repetition; it does not identify the
+earlier hang or establish long-duration reliability. No production change or
+VM restart was made between the accepted 18.3 run and this 18.2 repeat.

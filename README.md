@@ -2,80 +2,90 @@
   <img src=".github/icon.svg" width="112" alt="AA Mods">
 </p>
 
-<h1 align="center">AA Slop Mods — AI-driven compatibility fork</h1>
-
-**This is an experimental, AI-driven fork of [ImNoammm/aa-mods](https://github.com/ImNoammm/aa-mods), maintained by [NastySpaghetti](https://github.com/NastySpaghetti).** Compatibility implementation, analysis, tests and documentation were produced with OpenAI Codex under human direction. It continues the original Kotlin/Vector architecture and AGPL-3.0 lineage. AI-generated code and test results require review; support is limited to the exact artifacts and cases documented below.
-
-The searchable flag manager in this AI-coded fork takes its flag-management and local-discovery inspiration from **[HighwindBR/AA-Experiments](https://github.com/HighwindBR/AA-Experiments)** (GPL-3.0-or-later). Its authors deserve explicit credit. The current panel and bounded DEX name scanner are independently implemented for this project's existing Kotlin/Vector architecture; no AA-Experiments source has been copied. Candidate names do not establish verified flag types, defaults or support.
-
-The current **0.3.0-dev3** development candidate includes the searchable flag manager, a shared preference-restoration fix and generic certificate-identity recognition for phone-screen projection. Representative regression checks pass on the exact supported **17.6.663454**, **18.2.664624** and **18.3.665004 release** artifacts. The owner reported successful testing on 17 December 2026; the precise physical test coverage and installed APK digest were not independently captured. See the [before/after regression matrix](docs/cross-version-regressions.md), [generic TLS design](docs/decisions/generic-phone-screen-tls.md) and [candidate provenance](docs/0.3-dev3-provenance.json) for evidence and limits.
-
-The [flag manager documentation](docs/flag-manager.md) and [18.3 release comparison](docs/research/aa-18.3-release-comparison.md) explain the feature and artifact scope. The published rc9 APK predates this work and does not contain the flag manager or support the new 18.3.665004 release.
-
-The purpose is to retain the original module's features while supporting newer Android Auto builds, with development profiles for **17.6.663454**, **18.2.664624-release** and **18.3.665004-release**. The development 18.3 release mapping replaces the daily beta and remains under validation; the published rc9 keeps its original beta support. Native Entertainment and Phone Apps remain available. Read the [full fork/upload rundown](docs/fork-upload-review.md), [compatibility outcomes](docs/compatibility.md) and [known limitations](docs/acceptance-audit.md).
-
-**[Download the rc9 prerelease APK and full release notes](https://github.com/NastySpaghetti/aa-slop-mods/releases/tag/v0.2-rc9).**
-
-Published prerelease: **0.2-rc9**, clean build archived; core H/V rail/input/reconnect checks pass on all three supported profiles, with broader acceptance still open. See the [release assessment](docs/release-assessment.md) for candidate provenance, verified results and open startup defects. The rc9 APK and public checksums/provenance are release assets; raw lab evidence remains local. Older candidate results below retain their original identities.
+<h1 align="center">AA Slop Mods</h1>
+<p align="center">An AI-driven compatibility fork of AA Mods, built on Kotlin and Vector.</p>
 
 <p align="center">
-  Tweaks for Android Auto.
-</p>
-
-<p align="center">
-  <a href="https://github.com/NastySpaghetti/aa-slop-mods/actions/workflows/build.yml"><img alt="Fork build and unit checks" src="https://github.com/NastySpaghetti/aa-slop-mods/actions/workflows/build.yml/badge.svg"></a>
-  <a href="https://github.com/ImNoammm/aa-mods/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ImNoammm/aa-mods?label=upstream%20release&color=9772FF"></a>
-  <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white">
+  <a href="https://github.com/NastySpaghetti/aa-slop-mods/actions/workflows/build.yml"><img alt="Build and unit checks" src="https://github.com/NastySpaghetti/aa-slop-mods/actions/workflows/build.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-lightgrey"></a>
 </p>
 
-<p align="center">
-  <a href="https://www.buymeacoffee.com/Noamm"><img alt="Buy Me A Coffee" src="https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png"></a>
-</p>
+AA Slop Mods adds configurable features to Android Auto on your phone and car screen. This experimental fork continues [ImNoammm's AA Mods](https://github.com/ImNoammm/aa-mods), maintained by [NastySpaghetti](https://github.com/NastySpaghetti) with OpenAI Codex under human direction.
 
-AA Mods is a Vector (Xposed) module that changes how Android Auto behaves on your phone and on the car screen.
-Everything is a switch in its settings app.
+**[Download 0.3.0-dev3 prerelease](https://github.com/NastySpaghetti/aa-slop-mods/releases/tag/v0.3.0-dev3)** · [Release notes](docs/releases/0.3.0-dev3.md) · [Compatibility](#compatibility) · [Setup](#setup) · [Documentation](#documentation)
 
-This local compatibility branch continues ImNoammm's AA Mods from commit `9c8eceb`. Development has exact-artifact profiles for Android Auto **17.6.663454**, **18.2.664624-release**, and **18.3.665004-release**, ARM64 / Android 12L+. The published rc9 instead retains its original daily-beta target; its historical observations below do not certify the new release. Other APKs are rejected by digest instead of guessing internal class names. The frozen `0.2-rc9` candidate passes clean-checkout build checks and exact-byte horizontal/vertical rail, controller, immediate-reconnect and interrupted-client recovery checks on all three profiles. Current stable cases include media controls/close/reopen, message muting with simulated-call preservation, configured media choice, encoder-rate option contrast, disabled-Google-app projection, custom web-tile touch and active phone-head-unit handoff. Beta retains the newer tabs, Phone Apps and restricted-sensor game input with directional-controller Back return. Source-specific results and limits are in [candidate validation](docs/candidate-validation.md), [the compatibility matrix](docs/compatibility.md) and [the acceptance audit](docs/acceptance-audit.md). No upstream release or publication is implied.
+## What's new in 0.3.0-dev3
 
-The goal is the old mod's freedom with newer Android Auto features: Phone Apps, Always parked and restriction controls remain available while Entertainment stays alongside the other native tabs. Open apps layout keeps the legacy behavior available and can be turned off to retain the native dashboard/recommendations with recents. Intentional hiding and muting remain configurable. See [the active requirements](docs/plans/current-goal.md).
+- **Searchable flag manager:** discover installed flag names, filter by namespace or saved entries, and add or edit typed overrides. Advanced raw editing remains available.
+- **Preferences survive recreation:** fixes settings being reset by rotation or phone-screen entry.
+- **Generic phone-screen TLS recognition:** identifies the verified certificate chain through standard interfaces, removing the version-specific TLS class-name lists.
+- **Clearer startup diagnostics:** distinguishes root authorization, command failure, timeout and missing acknowledgement.
+- **Android Auto 18.3 release support:** retains the newer native Entertainment and Phone Apps tabs alongside the inherited module controls.
 
-I wanted Android Auto to do what I tell it: open on the launcher instead of starting navigation and music by
-itself, let me close apps, run on microG and stop sending Google its telemetry. It grew from there.
+This is the exact tested development APK, version code **14**, using the existing signing identity. It is debug-signed and intended for prerelease testing. The [release assets](https://github.com/NastySpaghetti/aa-slop-mods/releases/tag/v0.3.0-dev3) include checksums and provenance. The older [0.2-rc9](https://github.com/NastySpaghetti/aa-slop-mods/releases/tag/v0.2-rc9) targets a different 18.3 daily beta and does not include the flag manager.
+
+## Compatibility
+
+These profiles target exact ARM64 Android Auto artifacts on **Android 12L or newer**. A matching version label alone is insufficient; unsupported APK hashes are rejected.
+
+| Android Auto | Dev3 regression checks |
+| --- | --- |
+| 17.6.663454 | Preferences/lifecycle, failure and cancellation, phone projection with touch, separate DHU: passed |
+| 18.2.664624 release | Same checks passed, including a complete uninterrupted repeat; an earlier VM hang remains unexplained |
+| 18.3.665004 release | Preferences/lifecycle, failure and cancellation, phone projection with touch, separate DHU: passed |
+
+**18.3.165004 daily beta is not supported by dev3.** It differs from the release build and is no longer a maintained target in this candidate.
+
+The owner reported successful testing on 17 December 2026. Scenario-level physical coverage and the installed APK digest were not independently captured. These representative checks do not certify every optional feature, audio/USB setup or long-duration session. See the [before/after regression matrix](docs/cross-version-regressions.md) and [exact candidate provenance](docs/0.3-dev3-provenance.json).
+
+## Setup
+
+You need root access, Vector and an exact supported Android Auto build.
+
+1. Back up your current settings and download the [dev3 APK](https://github.com/NastySpaghetti/aa-slop-mods/releases/tag/v0.3.0-dev3). Check its SHA-256 against the release's `SHA256SUMS.txt`.
+2. Install the APK. In Vector, enable AA Mods and select Android Auto in its scope.
+3. Open AA Mods and complete its root, Vector and Android Auto checks. Grant root access in your root manager when prompted.
+4. Restart Android Auto after changing settings. Reboot after changing module scope if required by Vector.
+
+For the microG option when Android Auto was not preinstalled, select System Framework in scope too and reboot. Read [signing, migration and rollback](docs/release.md) before replacing another installation. Updates are installed manually; there is no automatic update channel. Previously lost settings are not automatically reconstructed.
 
 ## Features
 
-These inherited feature descriptions identify the available controls. They are not blanket validation claims: resolution negotiation and physical audio/USB still need eligible runtime evidence, and microG results remain specific to the recorded VM configurations. See the compatibility matrix for each outcome.
+Settings remain configurable. The native Entertainment and Phone Apps tabs are retained.
 
-<table>
-  <tr><td><img src=".github/icons/apps.svg" width="32" alt=""></td><td>Open any app on your phone inside Android Auto.</td></tr>
-  <tr><td><img src=".github/icons/local_parking.svg" width="32" alt=""></td><td>Always parked, so typing and full lists stay unlocked while the car moves.</td></tr>
-  <tr><td><img src=".github/icons/home.svg" width="32" alt=""></td><td>Start on the app launcher. No navigation, music or autoplay until you open them yourself.</td></tr>
-  <tr><td><img src=".github/icons/overview_key.svg" width="32" alt=""></td><td>A recents button to switch between open apps or close them. Closing an app really stops it, music apps included.</td></tr>
-  <tr><td><img src=".github/icons/smartphone.svg" width="32" alt=""></td><td>The car screen on the phone itself, for cars without a screen.</td></tr>
-  <tr><td><img src=".github/icons/install_mobile.svg" width="32" alt=""></td><td>Sideloaded car apps, ones with Android Auto support that aren't from the Play Store.</td></tr>
-  <tr><td><img src=".github/icons/speed.svg" width="32" alt=""></td><td>Lighter on older phones, with a lower frame rate and a cap on the car screen resolution.</td></tr>
-  <tr><td><img src=".github/icons/block.svg" width="32" alt=""></td><td>No required Google apps: it runs without Google Maps, the Google app or Speech Services.</td></tr>
-  <tr><td><img src=".github/icons/shield.svg" width="32" alt=""></td><td>Android Auto's telemetry switched off.</td></tr>
-  <tr><td><img src=".github/icons/admin_panel_settings.svg" width="32" alt=""></td><td>microG instead of Play Services, so Android Auto never talks to Play Services.</td></tr>
-  <tr><td><img src=".github/icons/notifications_off.svg" width="32" alt=""></td><td>Muted notifications (calls, media and navigation still show) and no News or Weather tiles.</td></tr>
-  <tr><td><img src=".github/icons/flag.svg" width="32" alt=""></td><td>Android Auto's hidden UX Prototype web app, and raw flag overrides for everything else.</td></tr>
-</table>
+| Area | Available controls |
+| --- | --- |
+| Apps and navigation | Open phone apps in Android Auto; launcher-first startup; recents, app switching and closing; sideloaded car apps |
+| Interface | Optional legacy open-apps layout, native dashboard with recents, Always parked and restriction controls |
+| Phone projection | Show the Android Auto car screen on the phone itself |
+| Performance | Lower frame-rate mode and resolution cap |
+| Privacy and notifications | Telemetry controls, notification muting while retaining calls/media/navigation, optional News and Weather hiding |
+| Google services | Optional operation without selected Google apps; microG integration |
+| Experiments | Searchable flag overrides, custom names, typed values, Advanced raw editor and the UX Prototype web tile |
 
-## Getting it
+Feature availability is broader than the representative regression coverage above. Consult the [feature compatibility outcomes](docs/compatibility.md) for individual results and limits.
 
-You'll need a rooted Android runtime with Vector and an exact supported Android Auto artifact. AA Mods hooks Android Auto's internal code, which changes with every version. A matching version label alone does not establish a matching APK; see [artifact identities](docs/research/baseline-2026-12-10.md).
+### Using flag overrides
 
-1. Download the [rc9 prerelease](https://github.com/NastySpaghetti/aa-slop-mods/releases/tag/v0.2-rc9), or build it using [development instructions](docs/development.md). Original upstream releases remain at [ImNoammm/aa-mods](https://github.com/ImNoammm/aa-mods/releases); they are separate artifacts.
-2. In Vector, turn on AA Mods and tick Android Auto in its scope. For the microG switch on a phone where Android
-   Auto didn't come preinstalled, tick System Framework too and reboot.
-3. Open AA Mods. The first screen checks root, Vector and Android Auto, and can restart Android Auto for you.
+Open **Flag overrides → Flags**. Search for a name, filter by namespace or saved entries, and select a result to edit. Use **Add flag** for a custom name. Choose the value type and select **Save**; **Cancel** discards the draft. Disable keeps a saved value, while Remove deletes its record. Restart Android Auto to apply changes.
 
-This branch has no automatic update channel. Install local candidates manually. Read [signing, migration and rollback](docs/release.md) before replacing another installation.
+Discovered names are candidates: the app cannot determine their expected types, defaults or effects. The chosen value format is validated, but a discovered flag is not guaranteed to work. See the [flag manager guide](docs/flag-manager.md).
 
-## Building it
+## Documentation
 
-You'll need JDK 17 and the Android SDK.
+| Topic | Guide |
+| --- | --- |
+| Current prerelease | [Release notes](docs/releases/0.3.0-dev3.md), [provenance](docs/0.3-dev3-provenance.json) |
+| Regression evidence | [Cross-version matrix](docs/cross-version-regressions.md), [generic TLS design](docs/decisions/generic-phone-screen-tls.md) |
+| Usage and support | [Flag manager](docs/flag-manager.md), [troubleshooting](docs/troubleshooting.md), [migration and rollback](docs/release.md) |
+| Development | [Build and lab setup](docs/development.md), [architecture](docs/architecture.md), [repeatable tests](docs/testing.md) |
+| Historical results | [Changelog](CHANGELOG.md), [rc9 release assessment](docs/release-assessment.md), [acceptance audit](docs/acceptance-audit.md) |
+
+The repository underwent a [privacy cleanup](docs/privacy-cleanup.md). Replace clones containing the retired history with a fresh clone so it is not merged back.
+
+### Build from source
+
+Use JDK 17 and the Android SDK; see [development instructions](docs/development.md) for the full setup.
 
 ```sh
 git clone https://github.com/NastySpaghetti/aa-slop-mods.git
@@ -83,24 +93,14 @@ cd aa-slop-mods
 ./gradlew testDebugUnitTest assembleDebug assembleRelease
 ```
 
-The installable development APK is in `app/build/outputs/apk/debug/`; the release APK in `app/build/outputs/apk/release/` is unsigned. Do not distribute a debug-signed APK as a production release.
+The installable development APK is under `app/build/outputs/apk/debug/`. Release assembly under `app/build/outputs/apk/release/` is unsigned. A fresh build is a separate artifact from the frozen tested prerelease APK.
 
-## Maintenance documentation
+## Credits and license
 
-The published history has undergone a [privacy cleanup](docs/privacy-cleanup.md). Existing clones should be replaced with a fresh clone so the retired history is not merged back.
+- **Original AA Mods:** [ImNoammm](https://github.com/ImNoammm/aa-mods), including the Kotlin/Vector architecture and original feature implementation. This fork continues baseline `9c8eceb`. [Support the original author](https://www.buymeacoffee.com/Noamm).
+- **Fork direction and maintenance:** [NastySpaghetti](https://github.com/NastySpaghetti). Compatibility implementation, analysis, tests and documentation are AI-driven with OpenAI Codex under human direction.
+- **Flag-management and local-discovery inspiration:** [HighwindBR and AA-Experiments contributors](https://github.com/HighwindBR/AA-Experiments), GPL-3.0-or-later. The panel and bounded DEX name scanner are independently implemented for this project's Kotlin/Vector architecture; no AA-Experiments source was copied.
+- **Phone head unit:** ported from [Headunit Revived](https://github.com/andreknieriem/open-headunit), building on Michael Reid's headunit, under AGPL-3.0.
+- **Icons:** Google's [Material Symbols](https://github.com/google/material-design-icons), Apache License 2.0.
 
-See the [changelog](CHANGELOG.md), [implemented architecture](docs/architecture.md), [troubleshooting guide](docs/troubleshooting.md), [compatibility matrix](docs/compatibility.md), [acceptance audit](docs/acceptance-audit.md) and [local release policy](docs/release.md). Build and lab reproduction instructions are in [development](docs/development.md); source-specific observations are in [testing](docs/testing.md).
-
-## Credits
-
-- Fork maintenance and project direction: [NastySpaghetti](https://github.com/NastySpaghetti). Compatibility work is AI-driven with OpenAI Codex; original authorship remains credited below.
-
-- Original AA Mods implementation and Kotlin/Vector architecture: [ImNoammm](https://github.com/ImNoammm/aa-mods). Existing preference behavior and lineage are retained in this compatibility continuation.
-- Searchable flag management and installed-APK discovery inspiration: [HighwindBR and AA-Experiments contributors](https://github.com/HighwindBR/AA-Experiments), GPL-3.0-or-later. See the disclosure above for the scope of reuse.
-- The car screen on the phone is ported from [Headunit Revived](https://github.com/andreknieriem/open-headunit),
-  which builds on Michael Reid's headunit (AGPL-3.0).
-- Icons are Google's [Material Symbols](https://github.com/google/material-design-icons) (Apache License 2.0).
-
-## License
-
-AGPL-3.0, because the car screen on the phone is built on Headunit Revived. See [LICENSE](LICENSE).
+This project is licensed under **AGPL-3.0**. See [LICENSE](LICENSE).

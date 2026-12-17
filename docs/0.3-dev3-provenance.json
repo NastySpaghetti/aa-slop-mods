@@ -47,11 +47,18 @@
     "Representative regression gates exercised on all three maintained versions; the unresolved 18.2 VM hang prevents a claim of uninterrupted cross-version stability.",
     "First AA17 DHU attempt had no accepted backend connection and is excluded; unguarded cold-start readiness is not certified.",
     "Agent phone backup and recovery assessment remain unperformed; agent installation and instrumented physical validation remain unverified.",
-    "Owner reports successful testing; no new public binary release has been authorized."
+    "Owner reports successful testing. Prerelease publication of these exact APK bytes was authorized on 2026-12-17."
   ],
   "ownerFeedback": {
     "date": "2026-12-17",
     "result": "Owner reported successful testing and requested a GitHub update.",
     "coverage": "User reported; individual scenarios and installed APK digest not independently captured."
+  },
+  "publication": {
+    "tag": "v0.3.0-dev3",
+    "prerelease": true,
+    "authorizedDate": "2026-12-17",
+    "productionSourcesUnchangedSinceCheckpoint": true,
+    "apkRebuiltForPublication": false
   }
 }

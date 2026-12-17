@@ -125,5 +125,5 @@ identifiers, settings or raw diagnostics are published.
 The private phone backup and evidence-backed recovery assessment have not been
 performed by the agent. Installation by the agent and an instrumented physical
 validation remain unverified; the successful user report is retained without
-claiming those separate steps occurred. The source update does not create a
-new binary release.
+claiming those separate steps occurred. The subsequent prerelease publication was separately authorized on the same
+date; see the [release notes](releases/0.3.0-dev3.md).

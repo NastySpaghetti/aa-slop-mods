@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.0-dev3 prerelease — 2026-12-17
+
+- Added the searchable flag manager with installed-name discovery, namespace/saved filters, typed overrides, draft restoration and Advanced raw editing.
+- Replaced the 18.3 daily-beta target with exact 18.3.665004 release support, retaining exact 17.6 and 18.2 profiles.
+- Fixed shared settings-row restoration resetting preferences during rotation and phone-screen entry.
+- Replaced obfuscated TLS key-manager class lists with generic verified certificate-identity recognition; improved bounded root-command and startup-stage diagnostics.
+- Added repeatable mixed-preference lifecycle, missing-ACK, cancellation and fixture-cleanup gates. Recorded actual phone rendering/touch and separate DHU checks on all three maintained versions.
+- Retained the existing signing identity and published the exact tested debug-signed APK, code 14. Owner testing was reported successful; the earlier VM hang and physical-coverage limits remain documented.
+- Reorganized the README around download, compatibility, setup, features, documentation and credits.
+
+See the [full release notes](docs/releases/0.3.0-dev3.md) and [before/after regression matrix](docs/cross-version-regressions.md).
+
 ## 0.2-rc9 prerelease — 2026-12-17
 
 This branch continues upstream `9c8eceb`. The current source freeze is `0.2-rc9` / 11, adding per-view rail ownership so late callbacks and queued refreshes cannot affect a replacement view on the same fragment. Four deterministic lifecycle regressions bring the JVM suite to46 tests. The separately identified development APK passes representative rail reconnect/shortcut removal on all three supported AA profiles; clean rc9 packaging is complete, with46 JVM tests/42 source-only fixtures and exact-byte core rail/reconnect evidence on all three supported profiles. Full acceptance remains open. Earlier rc8 core H/V/input/reconnect and host-GPU startup evidence retain their own identity, including open intentional-abort/native failures and environmental limits. Use MODULE_BUILD_ID and APK SHA-256 to identify any local rebuild. The owner authorized the rc9 prerelease APK and full release notes; the existing development certificate is retained. See [release notes](docs/releases/v0.2-rc9.md) for precise support and limitations.

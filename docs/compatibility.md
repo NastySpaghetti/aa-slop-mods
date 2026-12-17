@@ -10,7 +10,7 @@ The per-feature table below includes earlier source checkpoints. Their observati
 
 ## Development 0.3.0 profile boundary
 
-The development selector retains the exact 17.6 and 18.2 artifacts below and replaces the daily beta with **18.3.665004-release / 183665004**, base SHA-256 `9f05c25427842b0aed6527fd5059a87e44e7dff07b25e0fe642d21e37f631b3a`. The beta digest is rejected by this development build. The new compatibility regression covers that boundary; release runtime validation is in progress. Do not apply historical beta results to the new release. See the [release comparison and current trial](research/aa-18.3-release-comparison.md).
+The development selector retains the exact 17.6 and 18.2 artifacts below and replaces the daily beta with **18.3.665004-release / 183665004**, base SHA-256 `9f05c25427842b0aed6527fd5059a87e44e7dff07b25e0fe642d21e37f631b3a`. The beta digest is rejected by this development build. The new compatibility regression covers that boundary; bounded local release runtime checks have passed with the qualifications in the current validation record. Do not apply historical beta results to the new release. See the [release comparison and current trial](research/aa-18.3-release-comparison.md).
 
 ## Published rc9 accepted artifacts
 

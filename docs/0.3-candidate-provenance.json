@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "moduleVersion": "0.3.0-dev",
+  "versionCode": 12,
+  "repository": "https://github.com/NastySpaghetti/aa-slop-mods",
+  "sourceCheckpoint": "49786ce2b884c2a1b33575b7c82faba13114c2e9",
+  "moduleBuildId": "e3bdfcc07c8bc21d3102e9b1830feb3b3ff4a88eb3e87e10c8b03c68bc377ede",
+  "installableApk": {
+    "file": "aa-slop-mods-0.3.0-dev.apk",
+    "bytes": 8947096,
+    "sha256": "97eb7af133d81d53a841e2caa3ab0e6fea204b9089d3be3248f4defc02261f27",
+    "variant": "debug",
+    "certificateSha256": "09944d61610a1ec79fbfdaec958373f4963c36baee11bf8ffa94d290157578c6",
+    "signingIdentityChanged": false
+  },
+  "jvm": {
+    "tests": 56,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": 13
+  },
+  "localChecks": {
+    "debugAssembly": "passed",
+    "releaseAssembly": "passed (unsigned output)",
+    "releaseVitalLint": "passed",
+    "debugLint": "passed: 31 warnings, no errors or baseline",
+    "sourceOnlyFixtures": 42,
+    "actionlint": "passed"
+  },
+  "acceptedBaseApks": {
+    "17.6.663454": "fc9109c7c174da43576b60113cfeb72245fd10d4410f7271564c1d7f5daed4fc",
+    "18.2.664624": "978f5f9a21460646d71abf0415062a15aa3dfcf881465c90b3d1e0eb002c9934",
+    "18.3.665004": "9f05c25427842b0aed6527fd5059a87e44e7dff07b25e0fe642d21e37f631b3a"
+  },
+  "betaPolicy": "18.3.165004 daily beta is no longer admitted; one maintained 18.3 release mapping",
+  "runtimeEvidence": {
+    "18.3CurrentApk": "UI invalid-input/raw/keyboard checks, saved discovered override observed in live reader after reboot, five live registration reports, H/V rail/controller/glyph checks, native tabs/Clock/Open apps, immediate reconnect with process continuity, GameSnacks catalogue, final empty crash buffer",
+    "17.6CurrentApk": "full flag edit/search/filter/rotation/persistence/disable/re-enable/removal flow and native dashboard projection; empty crash buffer",
+    "18.2": "mapping preserved; exact artifact scanner probe and earlier feature-development UI evidence; final APK projection not repeated"
+  },
+  "limits": [
+    "Earlier release development trial had a renderer RESUME ANR; one later clean-reboot/native-layout success does not establish universal cold-start reliability.",
+    "Physical head-unit, hardware USB/audio/touch, complete gameplay, microG-only firmware and every optional combination remain unverified.",
+    "Candidate names do not prove flag types/defaults/support. Android Auto must restart to reload overrides."
+  ],
+  "publication": "Local APK handoff only; new binary release requires separate authorization",
+  "validationRecord": "docs/0.3-validation.md",
+  "mappingRecord": "docs/18.3-release-mapping.md"
+}
